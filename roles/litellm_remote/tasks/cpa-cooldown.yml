@@ -1,0 +1,35 @@
+---
+- name: Disable CPA cooldowns so provider quota resets take effect immediately
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import os, shutil, tempfile
+        from pathlib import Path
+        import yaml
+        path = Path('/opt/litellm-remote/cpa-config.yaml')
+        config = yaml.safe_load(path.read_text())
+        settings = config.setdefault('routing', {}).setdefault('cooldown', {})
+        if settings.get('disable-cooling') is True:
+            print('unchanged')
+        else:
+            fd, backup = tempfile.mkstemp(prefix='cpa-config.before-cooldown-', suffix='.yaml', dir=path.parent)
+            os.close(fd)
+            shutil.copyfile(path, backup)
+            settings['disable-cooling'] = True
+            with path.open('w') as output:
+                yaml.safe_dump(config, output, sort_keys=False)
+            print('changed')
+  register: remote_cpa_cooldown_result
+  changed_when: remote_cpa_cooldown_result.stdout == 'changed'
+  no_log: true
+  diff: false
+
+- name: Restart only CPA to clear existing in-memory cooldowns
+  ansible.builtin.command:
+    argv: [docker, restart, litellm-remote-cpa-1]
+  changed_when: true
+  when:
+    - not ansible_check_mode
+    - remote_cpa_cooldown_result is changed

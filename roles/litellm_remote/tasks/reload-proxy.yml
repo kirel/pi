@@ -1,0 +1,33 @@
+---
+- name: Reload only the remote proxy using its currently running image
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import json, os, subprocess, tempfile
+        from pathlib import Path
+        os.chdir('/opt/litellm-remote')
+        before = json.loads(subprocess.check_output(['docker', 'inspect', 'litellm-remote-proxy-1']))[0]
+        fd, override = tempfile.mkstemp(prefix='.catalog-image-', suffix='.json', dir='.')
+        try:
+            with os.fdopen(fd, 'w') as output:
+                json.dump({'services': {'proxy': {'image': before['Image']}}}, output)
+            command = ['docker', 'compose', '-f', 'compose.json', '-f', 'dns.override.yml', '-f', override]
+            subprocess.run(command + ['config', '--quiet'], check=True, capture_output=True)
+            subprocess.run(command + ['up', '-d', '--no-deps', '--pull', 'never', '--no-build', '--force-recreate', 'proxy'], check=True, capture_output=True)
+            after = json.loads(subprocess.check_output(['docker', 'inspect', 'litellm-remote-proxy-1']))[0]
+            assert after['Image'] == before['Image'], 'Unexpected image change'
+        finally:
+            os.unlink(override)
+        print('Remote proxy reloaded with existing image')
+  changed_when: true
+
+- name: Verify remote readiness after the scoped reload
+  ansible.builtin.uri:
+    url: https://litellm-remote.kirelabs.org/health/readiness
+    status_code: 200
+  register: remote_catalog_ready
+  until: remote_catalog_ready.status == 200
+  retries: 24
+  delay: 5

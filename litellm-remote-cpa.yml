@@ -1,0 +1,8 @@
+---
+- name: Configure cooldown handling on the independent Dashserv CPA
+  hosts: dashserv
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Apply CPA cooldown policy
+      ansible.builtin.import_tasks: roles/litellm_remote/tasks/cpa-cooldown.yml

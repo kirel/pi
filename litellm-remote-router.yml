@@ -1,0 +1,8 @@
+---
+- name: Configure routing on the independent Dashserv gateway
+  hosts: dashserv
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Apply remote router settings
+      ansible.builtin.import_tasks: roles/litellm_remote/tasks/router.yml

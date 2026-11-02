@@ -1,0 +1,33 @@
+---
+- name: Disable persistent router cooldowns for transient provider errors
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import os, shutil, tempfile
+        from pathlib import Path
+        import yaml
+        path = Path('/opt/litellm-remote/config.yaml')
+        config = yaml.safe_load(path.read_text())
+        settings = config.setdefault('router_settings', {})
+        if settings.get('disable_cooldowns') is True:
+            print('unchanged')
+        else:
+            fd, backup = tempfile.mkstemp(prefix='config.before-router-', suffix='.yaml', dir=path.parent)
+            os.close(fd)
+            shutil.copyfile(path, backup)
+            settings['disable_cooldowns'] = True
+            with path.open('w') as output:
+                yaml.safe_dump(config, output, sort_keys=False)
+            print('changed')
+  register: remote_router_result
+  changed_when: remote_router_result.stdout == 'changed'
+  no_log: true
+  diff: false
+
+- name: Reload the changed remote router
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/roles/litellm_remote/tasks/reload-proxy.yml"
+  when:
+    - not ansible_check_mode
+    - remote_router_result is changed
