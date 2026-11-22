@@ -1,0 +1,18 @@
+---
+- name: Configure only Mealie native AI and its restricted gateway key
+  hosts: homelab
+  gather_facts: false
+  tasks:
+    - name: Reconcile only the Mealie service team and key using the existing API workflow
+      ansible.builtin.include_role:
+        name: llm_tools
+        tasks_from: managed_virtual_keys.yml
+      vars:
+        litellm_managed_keys_api_base_url: "{{ mealie_ai_base_url | regex_replace('/v1$', '') }}"
+        litellm_managed_virtual_keys: "{{ {'mealie': mealie_ai_key} }}"
+        litellm_managed_virtual_key_teams: "{{ {'mealie': mealie_ai_team} }}"
+      when: not ansible_check_mode
+    - name: Configure Mealie native group AI settings
+      ansible.builtin.include_role:
+        name: mealie
+        tasks_from: ai.yml

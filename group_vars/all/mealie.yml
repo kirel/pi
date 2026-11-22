@@ -1,0 +1,19 @@
+---
+mealie_ai_base_url: https://litellm-remote.kirelabs.org/v1
+mealie_ai_images: true
+mealie_ai_model: "{{ (access_policy | access_grants('mealie')).models | first }}"
+mealie_ai_provider_name: Kirelabs LiteLLM
+mealie_ai_key:
+  key: "{{ vault_mealie_litellm_api_key }}"
+  key_alias: mealie
+  team_id: "{{ access_policy.clients['mealie'].team_id }}"
+  models: "{{ (access_policy | access_grants('mealie')).models }}"
+  allowed_routes: [llm_api_routes]
+  mcp_access_groups: []
+mealie_ai_team:
+  team_id: "{{ access_policy.clients['mealie'].team_id }}"
+  team_alias: Mealie
+  models: "{{ (access_policy | access_grants('mealie')).models }}"
+  object_permission:
+    mcp_access_groups: []
+    mcp_servers: []

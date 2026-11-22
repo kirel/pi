@@ -1,0 +1,83 @@
+---
+- name: Add only the local Mealie MCP runtime and family permissions
+  hosts: litellm_local
+  gather_facts: false
+  become: true
+  vars:
+    mealie_mcp_base_image: "{{ litellm_proxy_runtime_image }}"
+  tasks:
+    - name: Read the owning MCP catalog
+      ansible.builtin.include_vars:
+        file: roles/llm_tools/defaults/main.yml
+        name: catalog
+    - name: Prepare isolated MCP build directory
+      ansible.builtin.file:
+        path: "{{ config_root }}/mealie/mcp-build"
+        state: directory
+        mode: '0700'
+    - name: Render pinned runtime layer
+      ansible.builtin.template:
+        src: roles/mealie/templates/Dockerfile.mcp.j2
+        dest: "{{ config_root }}/mealie/mcp-build/Dockerfile"
+        mode: '0644'
+      vars:
+        mealie_mcp_install_url: "{{ catalog.litellm_mcp_servers.mealie.install.args[0] }}"
+    - name: Copy the narrow filesystem argument restriction
+      ansible.builtin.copy:
+        src: roles/mealie/files/restrict-mcp-files.py
+        dest: "{{ config_root }}/mealie/mcp-build/restrict-mcp-files.py"
+        mode: '0644'
+    - name: Build the Mealie runtime layer without upgrading the gateway
+      community.docker.docker_image:
+        name: "{{ litellm_mcp_runtime_image }}"
+        source: build
+        build:
+          path: "{{ config_root }}/mealie/mcp-build"
+          pull: false
+      when: not ansible_check_mode
+    - name: Reconcile only Mealie catalog runtime and family grants
+      ansible.builtin.command:
+        argv: [python3, -c, "{{ lookup('file', 'roles/mealie/files/deploy-mcp.py') }}"]
+        stdin: >-
+          {{ {'apply': not ansible_check_mode, 'config_root': config_root, 'image': litellm_mcp_runtime_image,
+          'server': catalog.litellm_mcp_servers.mealie | dict2items | rejectattr('key', 'equalto', 'install') | items2dict,
+          'aliases': access_policy | access_clients_for_capability('recipes')} | to_json }}
+      check_mode: false
+      no_log: true
+      diff: false
+      register: mealie_mcp_deploy
+      failed_when: false
+      changed_when: (mealie_mcp_deploy.stdout | from_json).changed
+    - name: Report sanitized deployment plan and rollback location
+      ansible.builtin.debug:
+        msg: "{{ mealie_mcp_deploy.stdout | from_json }}"
+    - name: Require successful MCP reconciliation
+      ansible.builtin.assert:
+        that: mealie_mcp_deploy.rc == 0
+
+- name: Add Mealie to the existing family Hermes local-gateway selection
+  hosts: hetzner
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Append only the Mealie selection to family Docker agent configs
+      ansible.builtin.command:
+        argv: [docker, exec, -i, --user, hermes, "hermes-{{ item }}", /opt/hermes/.venv/bin/python, -]
+        stdin: "{{ lookup('file', 'roles/mealie/files/hermes-mcp-select.py') }}"
+      loop: >-
+        {{ access_policy.clients | dict2items |
+           selectattr('key', 'in', access_policy | access_clients_for_capability('recipes')) |
+           selectattr('value.docker_agent', 'defined') | map(attribute='value.docker_agent') | list }}
+      register: mealie_hermes_selection
+      changed_when: "'MEALIE_SELECTION_ADDED' in mealie_hermes_selection.stdout"
+      when: not ansible_check_mode
+    - name: Append only Mealie to Daniel's manual local gateway selection
+      ansible.builtin.command:
+        argv: [/home/daniel/.hermes/hermes-agent/venv/bin/python, -]
+        stdin: "{{ lookup('file', 'roles/mealie/files/hermes-mcp-select.py') }}"
+      environment:
+        HERMES_HOME: /home/daniel/.hermes
+      become_user: daniel
+      register: mealie_daniel_selection
+      changed_when: "'MEALIE_SELECTION_ADDED' in mealie_daniel_selection.stdout"
+      when: not ansible_check_mode

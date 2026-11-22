@@ -1,0 +1,42 @@
+networks:
+  mealie:
+    ipam:
+      config:
+        - subnet: 10.208.0.0/24
+services:
+  mealie:
+    image: {{ mealie_image }}
+    networks: [mealie]
+    container_name: mealie
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:{{ services.mealie.http_port }}:9000"
+    volumes:
+      - "{{ mealie_folder }}/data:/app/data"
+    environment:
+      PUID: "{{ uid }}"
+      PGID: "{{ uid }}"
+      TZ: Europe/Berlin
+      BASE_URL: "https://{{ services.mealie.domain }}"
+      DB_ENGINE: sqlite
+      ALLOW_SIGNUP: "false"
+      ALLOW_PASSWORD_LOGIN: "true"
+      OIDC_AUTH_ENABLED: "true"
+      OIDC_PROVIDER_NAME: Pocket ID
+      OIDC_CLIENT_ID: mealie-pocket-id
+      OIDC_CLIENT_SECRET: {{ mealie_oidc_secret.content | b64decode | to_json }}
+      OIDC_CONFIGURATION_URL: "https://{{ services.pocket_id.domain }}/.well-known/openid-configuration"
+      OIDC_SIGNUP_ENABLED: "true"
+      OIDC_USER_GROUP: family
+      OIDC_ADMIN_GROUP: admins
+      OIDC_AUTO_REDIRECT: "false"
+      OIDC_REQUIRES_EMAIL_VERIFICATION: "true"
+    dns:
+      - "{{ homelab_nuc_ip }}"
+    labels:
+      homepage.group: "{{ services.mealie.group }}"
+      homepage.name: Mealie
+      homepage.href: "https://{{ services.mealie.domain }}"
+      homepage.icon: mealie.png
+      homepage.server: "{{ inventory_hostname }}"
+      homepage.container: mealie

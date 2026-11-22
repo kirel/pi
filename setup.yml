@@ -33,6 +33,7 @@
     - { role: nuc_autoheal, become: true, tags: [nuc-autoheal] }
     - { role: llm_observability, become: true, tags: [llm, llm-observability] }
     - { role: cpa, become: true, tags: [llm, cpa] }
+    - { role: mealie, become: true, tags: [mealie] }
     - { role: readeck, become: true, tags: [readeck] }
     - { role: qbittorrent, become: true, tags: [qbittorrent] }
     - { role: prowlarr, become: true, tags: [prowlarr, media-automation] }

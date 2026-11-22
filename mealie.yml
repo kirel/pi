@@ -1,0 +1,6 @@
+---
+- name: Deploy only Mealie
+  hosts: homelab
+  gather_facts: false
+  roles:
+    - { role: mealie, tags: [mealie] }

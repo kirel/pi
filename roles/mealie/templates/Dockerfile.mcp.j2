@@ -1,0 +1,9 @@
+# Preserve the deployed gateway and all existing MCP runtimes.
+FROM {{ mealie_mcp_base_image }}
+USER root
+RUN python -m venv /opt/mealie-mcp \
+    && /opt/mealie-mcp/bin/pip install --no-cache-dir {{ mealie_mcp_install_url }} \
+    && ln -s /opt/mealie-mcp/bin/mealie-mcp-server /usr/local/bin/mealie-mcp-server
+
+COPY restrict-mcp-files.py /tmp/restrict-mcp-files.py
+RUN /opt/mealie-mcp/bin/python /tmp/restrict-mcp-files.py && rm /tmp/restrict-mcp-files.py

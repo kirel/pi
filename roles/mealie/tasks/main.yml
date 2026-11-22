@@ -1,0 +1,71 @@
+---
+- name: Create private Mealie directory within the existing backup source
+  ansible.builtin.file:
+    path: "{{ mealie_folder }}"
+    state: directory
+    mode: '0700'
+
+- name: Create persistent Mealie data directory
+  ansible.builtin.file:
+    path: "{{ mealie_folder }}/data"
+    state: directory
+    owner: "{{ uid }}"
+    group: "{{ uid }}"
+    mode: '0750'
+
+- name: Write only the Mealie OIDC client manifest
+  ansible.builtin.copy:
+    content: "{{ {'mealie': pocket_id_clients.mealie} | to_nice_json }}"
+    dest: "{{ mealie_folder }}/oidc-client.json"
+    mode: '0600'
+
+- name: Reconcile only the Mealie Pocket ID client with the existing reconciler
+  ansible.builtin.command:
+    argv: [python3, "{{ config_root }}/pocket-id/linkding-client.py", "{{ config_root }}/pocket-id", "http://127.0.0.1:1411", "{{ mealie_folder }}/oidc-client.json"]
+  register: mealie_client
+  changed_when: "'CLIENT_CHANGED' in mealie_client.stdout"
+  no_log: true
+
+- name: Read the host-managed OIDC secret
+  ansible.builtin.slurp:
+    src: "{{ config_root }}/pocket-id/secrets/mealie-client-secret"
+  register: mealie_oidc_secret
+  no_log: true
+  when: not ansible_check_mode
+
+- name: Render private Mealie Compose configuration
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ mealie_folder }}/compose.yml"
+    mode: '0600'
+  no_log: true
+  diff: false
+  when: not ansible_check_mode
+
+- name: Start only Mealie
+  community.docker.docker_compose_v2:
+    project_src: "{{ mealie_folder }}"
+    project_name: mealie
+    pull: missing
+    wait: true
+    wait_timeout: 180
+  no_log: true
+  when: not ansible_check_mode
+
+- name: Install local recovery bootstrap and verification
+  ansible.builtin.copy:
+    src: bootstrap.py
+    dest: "{{ mealie_folder }}/bootstrap.py"
+    mode: '0700'
+
+- name: Secure and verify the recovery admin before publishing
+  ansible.builtin.command:
+    argv: [python3, "{{ mealie_folder }}/bootstrap.py", "{{ mealie_folder }}", "http://127.0.0.1:{{ services.mealie.http_port }}"]
+  register: mealie_bootstrap
+  changed_when: "'ADMIN_SECURED' in mealie_bootstrap.stdout"
+  no_log: true
+  when: not ansible_check_mode
+
+- name: Reconcile configured native AI provider
+  ansible.builtin.import_tasks: ai.yml
+  when: mealie_ai_base_url is defined

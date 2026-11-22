@@ -1,0 +1,73 @@
+---
+# Add only Mealie; the normal Caddy/Pi-hole roles also derive it from services.yml.
+- name: Publish the secured Mealie instance without reconciling unrelated services
+  hosts: homelab
+  gather_facts: false
+  tasks:
+    - name: Require a healthy Mealie and secured recovery login before ingress
+      ansible.builtin.command:
+        argv: [python3, "{{ config_root }}/mealie/bootstrap.py", "{{ config_root }}/mealie", "http://127.0.0.1:{{ services.mealie.http_port }}"]
+      changed_when: false
+      no_log: true
+      when: not ansible_check_mode
+
+    - name: Read Caddy configuration privately to avoid duplicate hosts after a full role deploy
+      ansible.builtin.slurp:
+        src: "{{ caddy_folder }}/Caddyfile"
+      register: mealie_caddy_before
+      no_log: true
+
+    - name: Add the private Mealie virtual host
+      ansible.builtin.blockinfile:
+        path: "{{ caddy_folder }}/Caddyfile"
+        marker: '# {mark} ANSIBLE MEALIE'
+        backup: true
+        block: |
+          {{ services.mealie.domain }} {
+                  reverse_proxy localhost:{{ services.mealie.http_port }}
+                  import internal_only
+                  tls {
+                      dns regfish {env.REGFISH_TOKEN}
+                      resolvers {{ services.mealie.tls_resolvers | join(" ") }}
+                  }
+                  log
+          }
+      when: "'# BEGIN ANSIBLE MEALIE' in (mealie_caddy_before.content | b64decode) or (services.mealie.domain ~ ' {') not in (mealie_caddy_before.content | b64decode)"
+      register: mealie_caddy
+      no_log: true
+      diff: false
+
+    - name: Validate Caddy before hot reload
+      ansible.builtin.shell: >-
+        docker exec -i caddy caddy validate --config - --adapter caddyfile
+        < {{ (caddy_folder ~ '/Caddyfile') | quote }}
+      changed_when: false
+      no_log: true
+      when: not ansible_check_mode
+
+    - name: Hot reload Caddy without restarting the container
+      # The file bind mount retains its old inode after atomic template writes.
+      ansible.builtin.shell: >-
+        docker exec -i caddy caddy reload --config - --adapter caddyfile
+        < {{ (caddy_folder ~ '/Caddyfile') | quote }}
+      changed_when: mealie_caddy.changed
+      when: not ansible_check_mode
+      no_log: true
+
+- name: Add only the Mealie CNAME while preserving live DNS configuration and image
+  hosts: homelab,nameserver
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Copy existing scoped DNS reconciler
+      ansible.builtin.copy:
+        src: scripts/pihole_n8n_dns.py
+        dest: /tmp/pihole-mealie-dns.py
+        mode: '0700'
+      check_mode: false
+    - name: Plan or reconcile the Mealie CNAME
+      ansible.builtin.command:
+        argv: "{{ ['python3', '/tmp/pihole-mealie-dns.py', '--allow-create', '--domain', services.mealie.domain, '--target', 'homelab-nuc.lan'] + ([] if ansible_check_mode else ['--apply']) }}"
+      check_mode: false
+      register: mealie_dns
+      changed_when: "'Applied;' in mealie_dns.stdout"

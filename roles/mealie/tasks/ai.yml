@@ -1,0 +1,40 @@
+---
+- name: Reconcile native AI settings without restarting Mealie
+  ansible.builtin.command:
+    argv: [python3, -c, "{{ lookup('file', role_path ~ '/files/configure-ai.py') }}"]
+    stdin: >-
+      {{ {'base': 'http://127.0.0.1:' ~ services.mealie.http_port,
+      'root': mealie_folder, 'check': ansible_check_mode, 'images': mealie_ai_images,
+      'provider': {'name': mealie_ai_provider_name, 'baseUrl': mealie_ai_base_url,
+      'model': mealie_ai_model, 'apiKey': vault_mealie_litellm_api_key,
+      'timeout': 300, 'requestHeaders': {}, 'requestParams': {}}} | to_json }}
+  check_mode: false
+  no_log: true
+  diff: false
+  register: mealie_ai_result
+  changed_when: (mealie_ai_result.stdout | from_json).changed
+- name: Report only native AI configuration status
+  ansible.builtin.debug:
+    msg: "{{ mealie_ai_result.stdout | from_json }}"
+- name: Verify the Mealie key cannot administer LiteLLM
+  ansible.builtin.uri:
+    url: "{{ mealie_ai_base_url | regex_replace('/v1$', '') }}/key/list"
+    headers:
+      Authorization: "Bearer {{ vault_mealie_litellm_api_key }}"
+    status_code: [401, 403]
+  no_log: true
+  when: not ansible_check_mode
+- name: Verify other models are denied for Mealie
+  ansible.builtin.uri:
+    url: "{{ mealie_ai_base_url }}/chat/completions"
+    method: POST
+    headers:
+      Authorization: "Bearer {{ vault_mealie_litellm_api_key }}"
+    body_format: json
+    body:
+      model: gpt-6-astra-cpa
+      messages: [{role: user, content: 'Reply OK'}]
+      max_tokens: 1
+    status_code: [401, 403]
+  no_log: true
+  when: not ansible_check_mode
