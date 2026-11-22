@@ -1,0 +1,62 @@
+[
+  {
+    "arm": "baseline",
+    "sampling": "greedy",
+    "context": 16384,
+    "C": 3,
+    "think": false,
+    "cache": "cold",
+    "error": "no visible content",
+    "http_status": null
+  },
+  {
+    "arm": "baseline",
+    "sampling": "greedy",
+    "context": 16384,
+    "C": 3,
+    "think": false,
+    "cache": "reuse",
+    "error": "no visible content",
+    "http_status": null
+  },
+  {
+    "arm": "baseline",
+    "sampling": "greedy",
+    "context": 32768,
+    "C": 3,
+    "think": false,
+    "cache": "cold",
+    "error": "no visible content",
+    "http_status": null
+  },
+  {
+    "arm": "baseline",
+    "sampling": "greedy",
+    "context": 32768,
+    "C": 3,
+    "think": false,
+    "cache": "cold",
+    "error": "no visible content",
+    "http_status": null
+  },
+  {
+    "arm": "baseline-production-main",
+    "sampling": "production",
+    "context": 32768,
+    "C": 3,
+    "think": false,
+    "cache": "cold",
+    "error": "no visible content",
+    "http_status": null
+  },
+  {
+    "arm": "candidate-fast",
+    "sampling": "production",
+    "context": 16384,
+    "C": 3,
+    "think": false,
+    "cache": "cold",
+    "error": "no visible content",
+    "http_status": null
+  }
+]

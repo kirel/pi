@@ -1,0 +1,18 @@
+{
+  "at": 1794138086.0889275,
+  "event": "external_model_interference",
+  "evidence": "LlamaSwap logs show other curl and AsyncOpenAI clients loading Qwen3.8-27B-Instruct-AutoRound-vLLM in the shared 3090 group, replacing Strata. The current UD seed-2 state-9 request spent over four minutes waiting across model loads. Controller suspended with SIGSTOP; no other client/model was stopped.",
+  "rows_preserved": 411,
+  "completed_paired_seed": 2026110801,
+  "affected_block_seed": 2026110802,
+  "affected_arm": "ud",
+  "subsequent_events": [
+    {
+      "at": 1794139535.304083,
+      "event": "external_27b_load_recurred_after_idle_window",
+      "segment": "segment-2",
+      "excluded_rows": 42,
+      "controller": "resume.py killed; other clients/models untouched"
+    }
+  ]
+}

@@ -1,0 +1,1164 @@
+{
+  "inkling-reference": {
+    "hermes": [
+      {
+        "rep": 0,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 43.05422987905331,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null
+      },
+      {
+        "rep": 1,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 15.879608219023794,
+        "tool_calls": 5,
+        "valid_tool_arguments": true,
+        "error_class": null
+      },
+      {
+        "rep": 2,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 14.414677208987996,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null
+      },
+      {
+        "rep": 0,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 10.214406123152003,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null
+      },
+      {
+        "rep": 1,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 10.428116204915568,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null
+      },
+      {
+        "rep": 2,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 6.982249476015568,
+        "tool_calls": 2,
+        "valid_tool_arguments": true,
+        "error_class": null
+      }
+    ],
+    "speed": [
+      {
+        "cache_n": 0,
+        "prompt_n": 2213,
+        "prompt_ms": 3751.196,
+        "prompt_per_token_ms": 1.6950727519204698,
+        "prompt_per_second": 589.9451801505439,
+        "predicted_n": 128,
+        "predicted_ms": 2276.59,
+        "predicted_per_token_ms": 17.925905511811024,
+        "predicted_per_second": 55.78518749533293
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 2213,
+        "prompt_ms": 3693.989,
+        "prompt_per_token_ms": 1.6692223226389518,
+        "prompt_per_second": 599.0813724675412,
+        "predicted_n": 128,
+        "predicted_ms": 2281.879,
+        "predicted_per_token_ms": 17.967551181102362,
+        "predicted_per_second": 55.65588710006096
+      },
+      {
+        "cache_n": 0,
+        "prompt_n": 2213,
+        "prompt_ms": 3702.147,
+        "prompt_per_token_ms": 1.6729087211929508,
+        "prompt_per_second": 597.7612450288981,
+        "predicted_n": 128,
+        "predicted_ms": 2291.127,
+        "predicted_per_token_ms": 18.040370078740157,
+        "predicted_per_second": 55.431235370191175
+      }
+    ],
+    "raw": [
+      {
+        "content": " Paris.\n\nA. Noun clause\n\nB. Adjective clause\n\n",
+        "tokens": [
+          152717,
+          13,
+          68014,
+          32,
+          13,
+          220,
+          44781,
+          164452,
+          68014,
+          33,
+          13,
+          220,
+          57345,
+          745,
+          164452,
+          68014
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " four, five, six, seven, eight, nine, ten.\n\nCount",
+        "tokens": [
+          150792,
+          11,
+          152199,
+          11,
+          151894,
+          11,
+          152977,
+          11,
+          157381,
+          11,
+          154109,
+          11,
+          150482,
+          13,
+          68014,
+          2635
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " x**2\n\ndef cube(x):\n    return x**3",
+        "tokens": [
+          149924,
+          145054,
+          17,
+          68014,
+          1719,
+          164148,
+          7,
+          87,
+          8,
+          25,
+          198,
+          149862,
+          150583,
+          149924,
+          145054,
+          18
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      }
+    ],
+    "greedy_chat": [
+      {
+        "answer": "Haus",
+        "logprob_count": 70
+      },
+      {
+        "answer": "Paris",
+        "logprob_count": 44
+      },
+      {
+        "answer": "63",
+        "logprob_count": 40
+      }
+    ]
+  },
+  "ninfer-single": {
+    "hermes": [
+      {
+        "rep": 0,
+        "task": "edit",
+        "passed": false,
+        "elapsed_s": 17.829131945967674,
+        "tool_calls": 4,
+        "valid_tool_arguments": false,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.232,
+        "failure": "terminal received code instead of required command",
+        "unit_tests_passed": 4
+      },
+      {
+        "rep": 1,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 6.759731746977195,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.486
+      },
+      {
+        "rep": 2,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 8.824652000097558,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.653
+      },
+      {
+        "rep": 0,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 12.08236455800943,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.9
+      },
+      {
+        "rep": 1,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 22.319084326038137,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.67
+      },
+      {
+        "rep": 2,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 4.571299879113212,
+        "tool_calls": 2,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.337
+      }
+    ],
+    "context": {
+      "elapsed": 76.85243451897986,
+      "usage": {
+        "completion_tokens": 156,
+        "completion_tokens_details": {
+          "reasoning_tokens": 127
+        },
+        "prompt_tokens": 58007,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 58163
+      },
+      "answer": "Route: amber  \nPrüfsumme: 583194  \nAufbewahrungsdauer: 47 days",
+      "passed": true,
+      "short_answer": "391",
+      "short_passed": true
+    },
+    "speed": [
+      {
+        "cache_n": 0,
+        "draft_n": 440,
+        "draft_n_accepted": 62,
+        "predicted_ms": 2486.203524,
+        "predicted_n": 128,
+        "predicted_per_second": 51.08190008341409,
+        "predicted_per_token_ms": 19.5764057007874,
+        "prompt_ms": 1048.584738,
+        "prompt_n": 2213,
+        "prompt_per_second": 2110.4636752780966,
+        "prompt_per_token_ms": 0.4738295246272029
+      },
+      {
+        "cache_n": 0,
+        "draft_n": 354,
+        "draft_n_accepted": 76,
+        "predicted_ms": 1974.00692,
+        "predicted_n": 128,
+        "predicted_per_second": 64.33614731198612,
+        "predicted_per_token_ms": 15.54336157480315,
+        "prompt_ms": 1074.3422389999998,
+        "prompt_n": 2213,
+        "prompt_per_second": 2059.8650222110464,
+        "prompt_per_token_ms": 0.48546870266606407
+      },
+      {
+        "cache_n": 0,
+        "draft_n": 140,
+        "draft_n_accepted": 106,
+        "predicted_ms": 809.331906,
+        "predicted_n": 128,
+        "predicted_per_second": 156.91955186553588,
+        "predicted_per_token_ms": 6.372692173228346,
+        "prompt_ms": 1076.0852240000002,
+        "prompt_n": 2213,
+        "prompt_per_second": 2056.5285635777855,
+        "prompt_per_token_ms": 0.48625631450519663
+      }
+    ],
+    "devices": [
+      {
+        "Driver": "",
+        "Count": 0,
+        "DeviceIDs": [
+          "0"
+        ],
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": {}
+      }
+    ],
+    "raw": [
+      {
+        "content": " Paris.\n\nA. Noun\n\nB. Pronoun\n\nC. ",
+        "tokens": [
+          152717,
+          13,
+          68014,
+          32,
+          13,
+          220,
+          44781,
+          68014,
+          33,
+          13,
+          191849,
+          665,
+          68014,
+          34,
+          13,
+          220
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " four, five, six, seven, eight, nine, ten.\n\nCount",
+        "tokens": [
+          150792,
+          11,
+          152199,
+          11,
+          151894,
+          11,
+          152977,
+          11,
+          157381,
+          11,
+          154109,
+          11,
+          150482,
+          13,
+          68014,
+          2635
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " x*x\n\ndef cube(x):\n    return x*x",
+        "tokens": [
+          149924,
+          9,
+          87,
+          68014,
+          1719,
+          164148,
+          7,
+          87,
+          8,
+          25,
+          198,
+          149862,
+          150583,
+          149924,
+          9,
+          87
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      }
+    ],
+    "greedy_chat": [
+      {
+        "answer": "Haus",
+        "logprob_count": 1
+      },
+      {
+        "answer": "Paris",
+        "logprob_count": 1
+      },
+      {
+        "answer": "63",
+        "logprob_count": 1
+      }
+    ],
+    "min_free_mib": {
+      "0": 1448,
+      "1": 20832
+    }
+  },
+  "ninfer-dual": {
+    "hermes": [
+      {
+        "rep": 0,
+        "task": "edit",
+        "passed": false,
+        "elapsed_s": 17.13278831494972,
+        "tool_calls": 4,
+        "valid_tool_arguments": false,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.833,
+        "failure": "terminal received code instead of required command",
+        "unit_tests_passed": 4
+      },
+      {
+        "rep": 1,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 7.385273633059114,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.834
+      },
+      {
+        "rep": 2,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 7.509442802052945,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.845
+      },
+      {
+        "rep": 0,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 12.623069748980924,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.411
+      },
+      {
+        "rep": 1,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 4.445015497971326,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.502
+      },
+      {
+        "rep": 2,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 4.7487942250445485,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.539
+      }
+    ],
+    "context": {
+      "elapsed": 79.70607124897651,
+      "usage": {
+        "completion_tokens": 225,
+        "completion_tokens_details": {
+          "reasoning_tokens": 197
+        },
+        "prompt_tokens": 58007,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 58232
+      },
+      "answer": "Route: amber; Prüfsumme: 583194; Aufbewahrungsdauer: 47 days",
+      "passed": true,
+      "short_answer": "391",
+      "short_passed": true
+    },
+    "speed": [
+      {
+        "cache_n": 0,
+        "draft_n": 463,
+        "draft_n_accepted": 59,
+        "predicted_ms": 2190.5379740000003,
+        "predicted_n": 128,
+        "predicted_per_second": 57.97662560859124,
+        "predicted_per_token_ms": 17.24833050393701,
+        "prompt_ms": 1176.489208,
+        "prompt_n": 2213,
+        "prompt_per_second": 1881.0202294690323,
+        "prompt_per_token_ms": 0.5316263931314957
+      },
+      {
+        "cache_n": 0,
+        "draft_n": 410,
+        "draft_n_accepted": 67,
+        "predicted_ms": 1925.8371809999999,
+        "predicted_n": 128,
+        "predicted_per_second": 65.9453463942651,
+        "predicted_per_token_ms": 15.16407229133858,
+        "prompt_ms": 1195.594017,
+        "prompt_n": 2213,
+        "prompt_per_second": 1850.9627587070806,
+        "prompt_per_token_ms": 0.54025938409399
+      },
+      {
+        "cache_n": 0,
+        "draft_n": 145,
+        "draft_n_accepted": 106,
+        "predicted_ms": 692.971245,
+        "predicted_n": 128,
+        "predicted_per_second": 183.26878772581682,
+        "predicted_per_token_ms": 5.456466496062991,
+        "prompt_ms": 1195.521596,
+        "prompt_n": 2213,
+        "prompt_per_second": 1851.074884305143,
+        "prompt_per_token_ms": 0.5402266588341618
+      }
+    ],
+    "devices": [
+      {
+        "Driver": "",
+        "Count": 0,
+        "DeviceIDs": [
+          "0",
+          "1"
+        ],
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": {}
+      }
+    ],
+    "raw": [
+      {
+        "content": " Paris.\n\nA. Noun\n\nB. Pronoun\n\nC. ",
+        "tokens": [
+          152717,
+          13,
+          68014,
+          32,
+          13,
+          220,
+          44781,
+          68014,
+          33,
+          13,
+          191849,
+          665,
+          68014,
+          34,
+          13,
+          220
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " four, five, six, seven, eight, nine, ten.\n\nCount",
+        "tokens": [
+          150792,
+          11,
+          152199,
+          11,
+          151894,
+          11,
+          152977,
+          11,
+          157381,
+          11,
+          154109,
+          11,
+          150482,
+          13,
+          68014,
+          2635
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " x*x\n\ndef cube(x):\n    return x*x",
+        "tokens": [
+          149924,
+          9,
+          87,
+          68014,
+          1719,
+          164148,
+          7,
+          87,
+          8,
+          25,
+          198,
+          149862,
+          150583,
+          149924,
+          9,
+          87
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      }
+    ],
+    "greedy_chat": [
+      {
+        "answer": "Haus",
+        "logprob_count": 1
+      },
+      {
+        "answer": "Paris",
+        "logprob_count": 1
+      },
+      {
+        "answer": "63",
+        "logprob_count": 1
+      }
+    ],
+    "min_free_mib": {
+      "0": 8042,
+      "1": 13214
+    }
+  },
+  "ninfer-single-auto": {
+    "hermes": [
+      {
+        "rep": 0,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 17.170010230038315,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.418
+      },
+      {
+        "rep": 1,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 6.668025776045397,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.497
+      },
+      {
+        "rep": 2,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 7.108958967030048,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.528
+      },
+      {
+        "rep": 0,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 13.243893703911453,
+        "tool_calls": 2,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.991
+      },
+      {
+        "rep": 1,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 23.13159970799461,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.726
+      },
+      {
+        "rep": 2,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 4.589190859114751,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.336
+      }
+    ],
+    "context": {
+      "elapsed": 76.15939485887066,
+      "usage": {
+        "completion_tokens": 156,
+        "completion_tokens_details": {
+          "reasoning_tokens": 127
+        },
+        "prompt_tokens": 58007,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 58163
+      },
+      "answer": "Route: amber  \nPrüfsumme: 583194  \nAufbewahrungsdauer: 47 days",
+      "passed": true,
+      "short_answer": "391",
+      "short_passed": true
+    },
+    "speed": [
+      {
+        "cache_n": 0,
+        "draft_n": 157,
+        "draft_n_accepted": 57,
+        "predicted_ms": 1480.330794,
+        "predicted_n": 128,
+        "predicted_per_second": 85.7916355687187,
+        "predicted_per_token_ms": 11.656147984251968,
+        "prompt_ms": 1144.030045,
+        "prompt_n": 2213,
+        "prompt_per_second": 1934.3897563459534,
+        "prompt_per_token_ms": 0.5169588996836872
+      },
+      {
+        "cache_n": 0,
+        "draft_n": 131,
+        "draft_n_accepted": 70,
+        "predicted_ms": 1201.60914,
+        "predicted_n": 128,
+        "predicted_per_second": 105.69160617403426,
+        "predicted_per_token_ms": 9.461489291338584,
+        "prompt_ms": 1170.161238,
+        "prompt_n": 2213,
+        "prompt_per_second": 1891.1923657481468,
+        "prompt_per_token_ms": 0.5287669399005874
+      },
+      {
+        "cache_n": 0,
+        "draft_n": 95,
+        "draft_n_accepted": 92,
+        "predicted_ms": 803.779384,
+        "predicted_n": 128,
+        "predicted_per_second": 158.0035548659954,
+        "predicted_per_token_ms": 6.328971527559055,
+        "prompt_ms": 1165.068021,
+        "prompt_n": 2213,
+        "prompt_per_second": 1899.4599114483806,
+        "prompt_per_token_ms": 0.5264654410302757
+      }
+    ],
+    "devices": [
+      {
+        "Driver": "",
+        "Count": 0,
+        "DeviceIDs": [
+          "0"
+        ],
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": {}
+      }
+    ],
+    "raw": [
+      {
+        "content": " Paris.\n\nA. Noun\n\nB. Pronoun\n\nC. ",
+        "tokens": [
+          152717,
+          13,
+          68014,
+          32,
+          13,
+          220,
+          44781,
+          68014,
+          33,
+          13,
+          191849,
+          665,
+          68014,
+          34,
+          13,
+          220
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " four, five, six, seven, eight, nine, ten.\n\nCount",
+        "tokens": [
+          150792,
+          11,
+          152199,
+          11,
+          151894,
+          11,
+          152977,
+          11,
+          157381,
+          11,
+          154109,
+          11,
+          150482,
+          13,
+          68014,
+          2635
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " x*x\n\ndef cube(x):\n    return x*x",
+        "tokens": [
+          149924,
+          9,
+          87,
+          68014,
+          1719,
+          164148,
+          7,
+          87,
+          8,
+          25,
+          198,
+          149862,
+          150583,
+          149924,
+          9,
+          87
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      }
+    ],
+    "greedy_chat": [
+      {
+        "answer": "Haus",
+        "logprob_count": 1
+      },
+      {
+        "answer": "Paris",
+        "logprob_count": 1
+      },
+      {
+        "answer": "63",
+        "logprob_count": 1
+      }
+    ],
+    "min_free_mib": {
+      "0": 1462,
+      "1": 20832
+    }
+  },
+  "ninfer-dual-auto": {
+    "hermes": [
+      {
+        "rep": 0,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 16.898247699951753,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.78
+      },
+      {
+        "rep": 1,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 5.842065579025075,
+        "tool_calls": 3,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.64
+      },
+      {
+        "rep": 2,
+        "task": "edit",
+        "passed": false,
+        "elapsed_s": 6.822341469116509,
+        "tool_calls": 4,
+        "valid_tool_arguments": false,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.751,
+        "failure": "terminal received code instead of required command",
+        "unit_tests_passed": 4
+      },
+      {
+        "rep": 0,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 12.399124064017087,
+        "tool_calls": 4,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.38
+      },
+      {
+        "rep": 1,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 4.739086047047749,
+        "tool_calls": 2,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 0.513
+      },
+      {
+        "rep": 2,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 21.537232158938423,
+        "tool_calls": 2,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 2.267
+      }
+    ],
+    "context": {
+      "elapsed": 78.66971389204264,
+      "usage": {
+        "completion_tokens": 225,
+        "completion_tokens_details": {
+          "reasoning_tokens": 197
+        },
+        "prompt_tokens": 58007,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 58232
+      },
+      "answer": "Route: amber; Prüfsumme: 583194; Aufbewahrungsdauer: 47 days",
+      "passed": true,
+      "short_answer": "391",
+      "short_passed": true
+    },
+    "speed": [
+      {
+        "cache_n": 0,
+        "draft_n": 165,
+        "draft_n_accepted": 54,
+        "predicted_ms": 1362.5017690000002,
+        "predicted_n": 128,
+        "predicted_per_second": 93.21088815408355,
+        "predicted_per_token_ms": 10.728360385826774,
+        "prompt_ms": 1181.105978,
+        "prompt_n": 2213,
+        "prompt_per_second": 1873.6675973373153,
+        "prompt_per_token_ms": 0.5337125973791234
+      },
+      {
+        "cache_n": 0,
+        "draft_n": 138,
+        "draft_n_accepted": 62,
+        "predicted_ms": 1184.7768780000001,
+        "predicted_n": 128,
+        "predicted_per_second": 107.19317903501488,
+        "predicted_per_token_ms": 9.328951795275591,
+        "prompt_ms": 1193.109113,
+        "prompt_n": 2213,
+        "prompt_per_second": 1854.81778312425,
+        "prompt_per_token_ms": 0.5391365173971984
+      },
+      {
+        "cache_n": 0,
+        "draft_n": 94,
+        "draft_n_accepted": 92,
+        "predicted_ms": 684.8032450000001,
+        "predicted_n": 128,
+        "predicted_per_second": 185.45472867903828,
+        "predicted_per_token_ms": 5.392151535433071,
+        "prompt_ms": 1193.027381,
+        "prompt_n": 2213,
+        "prompt_per_second": 1854.9448531055968,
+        "prompt_per_token_ms": 0.5390995847266155
+      }
+    ],
+    "devices": [
+      {
+        "Driver": "",
+        "Count": 0,
+        "DeviceIDs": [
+          "0",
+          "1"
+        ],
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": {}
+      }
+    ],
+    "raw": [
+      {
+        "content": " Paris.\n\nA. Noun\n\nB. Pronoun\n\nC. ",
+        "tokens": [
+          152717,
+          13,
+          68014,
+          32,
+          13,
+          220,
+          44781,
+          68014,
+          33,
+          13,
+          191849,
+          665,
+          68014,
+          34,
+          13,
+          220
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " four, five, six, seven, eight, nine, ten.\n\nCount",
+        "tokens": [
+          150792,
+          11,
+          152199,
+          11,
+          151894,
+          11,
+          152977,
+          11,
+          157381,
+          11,
+          154109,
+          11,
+          150482,
+          13,
+          68014,
+          2635
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      },
+      {
+        "content": " x*x\n\ndef cube(x):\n    return x*x",
+        "tokens": [
+          149924,
+          9,
+          87,
+          68014,
+          1719,
+          164148,
+          7,
+          87,
+          8,
+          25,
+          198,
+          149862,
+          150583,
+          149924,
+          9,
+          87
+        ],
+        "tokens_predicted": 16,
+        "stop_type": "limit"
+      }
+    ],
+    "greedy_chat": [
+      {
+        "answer": "Haus",
+        "logprob_count": 1
+      },
+      {
+        "answer": "Paris",
+        "logprob_count": 1
+      },
+      {
+        "answer": "63",
+        "logprob_count": 1
+      }
+    ],
+    "min_free_mib": {
+      "0": 8058,
+      "1": 13218
+    }
+  },
+  "Qwen3.8-27B-Instruct-AutoRound-vLLM": {
+    "hermes": [
+      {
+        "rep": 0,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 22.841775242006406,
+        "tool_calls": 5,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 2.938
+      },
+      {
+        "rep": 1,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 15.656480554956943,
+        "tool_calls": 6,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 2.141
+      },
+      {
+        "rep": 2,
+        "task": "edit",
+        "passed": true,
+        "elapsed_s": 17.402419995050877,
+        "tool_calls": 5,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 2.385
+      },
+      {
+        "rep": 0,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 10.868361877044663,
+        "tool_calls": 4,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.498
+      },
+      {
+        "rep": 1,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 12.643722403794527,
+        "tool_calls": 5,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 1.744
+      },
+      {
+        "rep": 2,
+        "task": "retrieval",
+        "passed": true,
+        "elapsed_s": 26.88748734910041,
+        "tool_calls": 8,
+        "valid_tool_arguments": true,
+        "error_class": null,
+        "two_gpu_energy_wh_estimate": 3.463
+      }
+    ],
+    "min_free_mib": {
+      "0": 6124,
+      "1": 5212
+    }
+  }
+}

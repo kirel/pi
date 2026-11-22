@@ -1,0 +1,82 @@
+{
+  "scope": "read-only follow-up; no production changes",
+  "initial_gateway_s": [
+    6.939974223030731,
+    6.7064943599980325,
+    4.927925969939679
+  ],
+  "initial_gateway_execution_ids": [
+    "47841",
+    "47843",
+    "47845"
+  ],
+  "shopping_only_gateway_s": [
+    6.07007402414456,
+    5.013307631015778,
+    5.201816021930426
+  ],
+  "shopping_only_execution_ids": [
+    "47859",
+    "47861",
+    "47863"
+  ],
+  "dashserv_n8n_public_s": [
+    0.7169593428261578,
+    0.5887188129127026,
+    0.7508267690427601
+  ],
+  "dashserv_n8n_public_execution_ids": [
+    "47847",
+    "47849",
+    "47851"
+  ],
+  "dashserv_n8n_tailnet_s": [
+    0.7241197479888797,
+    1.8496095836162567,
+    1.064394528977573
+  ],
+  "dashserv_n8n_tailnet_execution_ids": [
+    "47853",
+    "47855",
+    "47857"
+  ],
+  "todoist_tasks_ms": [
+    316.621112,
+    224.162543,
+    201.072164
+  ],
+  "todoist_sections_ms": [
+    171.284033,
+    162.868735,
+    163.989081
+  ],
+  "todoist_pages_each": [
+    1,
+    1,
+    1
+  ],
+  "hermes_container_dns_s": {
+    "remote_unspec": 4.07655547792092,
+    "remote_ipv4": 4.032895897049457,
+    "n8n_unspec": 4.0519630999770015,
+    "n8n_ipv4": 4.1909809790086
+  },
+  "hermes_container_resolver_upstreams": [
+    "192.168.50.4",
+    "100.100.100.100",
+    "1.1.1.1"
+  ],
+  "tcp_range_s": [
+    0.01893670205026865,
+    0.021749858977273107
+  ],
+  "tls_range_s": [
+    0.028672243934124708,
+    0.03729016683064401
+  ],
+  "active_workflow_versions": {
+    "DvIUXUvO0fGnXseG": "88fac9e1-dd9e-4aa9-8861-60fa96e5cd30",
+    "woGpVPKNAKntvUJY": "570027cb-8967-4474-aa8b-c716163778df",
+    "iwne0jSsKHaOLMj0": "10d8dcb9-7138-4cd4-aee3-24f74d3a2501"
+  }
+}

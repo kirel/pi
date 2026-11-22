@@ -1,0 +1,39 @@
+
+PLAY [Reconcile only AI Lab Local Hermes DNS and its exact egress rules] *******
+
+TASK [Load defaults without executing the role] ********************************
+ok: [ailab-ubuntu]
+
+TASK [Reconcile bounded files and target service only] *************************
+ok: [ailab-ubuntu]
+
+TASK [Report sanitized scope and verification] *********************************
+ok: [ailab-ubuntu] => {
+    "msg": {
+        "changed": false,
+        "compose_only_dns_changed": true,
+        "dns_after": [
+            "192.168.50.5",
+            "192.168.50.4",
+            "100.100.100.100",
+            "1.1.1.1"
+        ],
+        "dns_before": [
+            "192.168.50.5",
+            "192.168.50.4",
+            "100.100.100.100",
+            "1.1.1.1"
+        ],
+        "firewall_additions": [
+            "iptables -A HERMES-EGRESS -s 172.30.50.0/24 -d 192.168.50.5 -p udp --dport 53 -j ACCEPT\n",
+            "iptables -A HERMES-EGRESS -s 172.30.50.0/24 -d 192.168.50.5 -p tcp --dport 53 -j ACCEPT\n"
+        ],
+        "firewall_only_two_rules_added": true,
+        "service": "hermes-local",
+        "would_change": false
+    }
+}
+
+PLAY RECAP *********************************************************************
+ailab-ubuntu               : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

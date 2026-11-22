@@ -1,0 +1,47 @@
+{
+  "name": "n8n.kirelabs.org.",
+  "qtype": "A",
+  "transport": "UDP",
+  "transaction_id": 607,
+  "getaddrinfo_s": 4.0548692448064685,
+  "events": [
+    {
+      "epoch": 1794510146.884424,
+      "event": "Docker forwards query to 192.168.50.4; no DNS response"
+    },
+    {
+      "epoch": 1794510150.885702,
+      "event": "Docker fallback query to 100.100.100.100"
+    },
+    {
+      "epoch": 1794510150.886483,
+      "event": "100.100.100.100 returns SERVFAIL"
+    },
+    {
+      "epoch": 1794510150.886885,
+      "event": "Docker fallback query to 1.1.1.1"
+    },
+    {
+      "epoch": 1794510150.931322,
+      "event": "1.1.1.1 returns NOERROR / A answer"
+    }
+  ],
+  "timeout_to_first_fallback_s": 4.001277923583984,
+  "tailscale_response_s": 0.0007810592651367188,
+  "public_response_s": 0.04443717002868652,
+  "tcpdump_filter": "udp port 53 and (udp[20:4] = 0x0e6c6974 or udp[20:4] = 0x036e386e)",
+  "capture_packets": 14,
+  "capture_kernel_drops": 0,
+  "docker_log": "resolver UDP 192.168.50.4 i/o timeout at 2026-11-12T19:02:30.885305016Z for matching source port 54830",
+  "neighbor_192_168_50_4": "FAILED",
+  "docker_dns": [
+    "192.168.50.4",
+    "100.100.100.100",
+    "1.1.1.1"
+  ],
+  "container_network": "hermes-agents_hermes-agents-local",
+  "container_ipv4": "172.30.50.2",
+  "container_pid_at_probe": 1270269,
+  "host_resolver": "systemd-resolved 127.0.0.53 -> current 192.168.50.5, backup 192.168.50.4",
+  "proposal_warning": "NUC DNS port 53 currently absent from HERMES-EGRESS allowlist; DNS and ACL must be reconciled together"
+}

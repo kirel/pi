@@ -1,0 +1,52 @@
+{
+  "started_at": 1794132055.0405276,
+  "controller": "9f93e9d4ab23",
+  "models": {
+    "gsq": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+    "ud": "Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata"
+  },
+  "image": "ghcr.io/niko1221/strata@sha256:c3a853420670f4c0f5a948c2d9e9904af4cedf52b11bc8cf167602dc5c578bcc",
+  "seeds": [
+    2026110801,
+    2026110802,
+    2026110803
+  ],
+  "blocks": [
+    [
+      "gsq",
+      0
+    ],
+    [
+      "ud",
+      0
+    ],
+    [
+      "ud",
+      1
+    ],
+    [
+      "gsq",
+      1
+    ],
+    [
+      "gsq",
+      2
+    ],
+    [
+      "ud",
+      2
+    ]
+  ],
+  "quality_trials_per_profile": 516,
+  "fresh_task_count": 60,
+  "sha256": {
+    "experiments/strata/expanded-v31-results-2026-11-08/benchmark.py": "98b01b6c74b450b8dbdbb7524dc6999ea7924e2277547e67d4c620e0e2579b28",
+    "experiments/strata/expanded-v31-results-2026-11-08/cases.py": "dc82cea61f62636eab5135187e2b2c277ce1452780e244ae0abce872790e3d5b",
+    "scripts/benchmark_ha_tool_quality.py": "b3efa082425635c46a3f1f6c9c373a9c501137c82f5b7fd8b7e0fa28ac8d7844",
+    "scripts/benchmark_flash_prefill.py": "8af00e94c75f151b62e2f7cc984824921c5023c1a1de93fbb7c570055c50c853",
+    "experiments/strata/ha-q3-results-2026-10-04/cases.json": "45fda714232f67c2b0a8fa5169cc29ea184db34905c39bdb1f42bd4ed65ef466",
+    "experiments/strata/ha-q3-results-2026-10-04/ha-tools-live.json": "62f57e049c33dd83292294a0960a51136786e8685e2b7a20aa2c17eaf3902bd3",
+    "experiments/strata/ha-q3-results-2026-10-04/system.txt": "c862baeca352329c66200371c34fcf0dc4b3cc8b45de2f3b72b8593631d9818a",
+    "experiments/strata/reasoning-results-2026-10-06/prefill-corpus.json": "86b20f0d173a4c8b691cbd0d9ffeedf1cb4cc7457885b50a5fe97d997586e4e6"
+  }
+}

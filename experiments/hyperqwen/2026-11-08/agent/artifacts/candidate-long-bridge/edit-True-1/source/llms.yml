@@ -1,0 +1,857 @@
+llamaswap_enabled: true
+llamaswap_crispasr_realtime_port: 10303
+
+model_group_alias:
+  home: "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink"
+  home-fast: "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink"
+  home-smart: "Qwen3.8-27B-Instruct-AutoRound-vLLM"
+  home-vision: "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink"
+  home-ha: "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink"
+  home-hermes: "Qwen3.8-27B-Instruct-AutoRound-vLLM"
+  home-embed: "qwen3-embedding"
+  home-asr: "whisper-large-v3-turbo-q8-crispasr"
+  home-tts: "qwen3-tts"
+  home-tts-design: "qwen3-tts-design"
+  home-remote: "google/gemini-3-flash-preview"
+
+# llama.cpp --fit is not implemented for tensor split mode. Keep the total KV
+# pools explicit so qwen3-embedding, CrispASR, and qwen3-tts can stay resident
+# with at least the existing GPU headroom. Unified KV lets three concurrent
+# sequences share each pool instead of dividing it into equal per-slot contexts.
+llama_parallel_slots: 3
+llama_prompt_cache_ram_mib: 8192
+llama_native_context_qwen36: 262144
+llama_native_context_qwen38: 262144
+# The dense 27B has a substantially larger KV footprint per token. The 35B
+# uses the same conservative pool so GPU1 keeps its reserve after TTS JIT.
+llama_ctx_size_qwen35_3090: 376832
+llama_ctx_size_qwen27_3090: 376832
+llama_n_predict_3090: 32768
+
+litellm_fallbacks:
+  - home: ["home-remote"]
+  - home-fast: ["home-remote"]
+  - home-smart: ["home-remote"]
+
+openrouter_models:
+  - openai/gpt-5.5
+  - anthropic/claude-haiku-4.5
+  - anthropic/claude-sonnet-4.6
+  - anthropic/claude-opus-4.8
+  - deepseek/deepseek-v4-flash
+  - deepseek/deepseek-v4-pro
+  - google/gemini-3.5-flash
+  - google/gemini-3.1-flash-lite
+
+litellm_extra_models:
+  - model_name: home-asr-stream
+    litellm_params:
+      model: openai/whisper-large-v3-turbo-q8-crispasr
+      api_key: unused
+      api_base: "http://{{ llm_inference_host }}:{{ llamaswap_crispasr_realtime_port }}/v1"
+    model_info:
+      mode: realtime
+
+  # CLIProxyAPI is exposed to LiteLLM as an OpenAI-compatible upstream. Keep
+  # the public aliases suffixed with -cpa so callers can select this quota pool
+  # explicitly and usage remains attributable in both LiteLLM and Usage Keeper.
+  - model_name: gpt-6-astra-cpa
+    litellm_params:
+      model: openai/gpt-6-astra
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: gpt-6.1-sol-cpa
+    litellm_params:
+      model: openai/gpt-6.1-sol
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: gpt-6-sol-cpa
+    litellm_params:
+      model: openai/gpt-6-sol
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: gpt-6-luna-cpa
+    litellm_params:
+      model: openai/gpt-6-luna
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: gemini-4-argon-high-cpa
+    litellm_params:
+      model: openai/gemini-4-argon-high
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      base_model: gemini/gemini-4-argon
+      supports_reasoning: true
+      supports_function_calling: true
+      supports_vision: true
+
+  - model_name: gemini-3.8-flash-high-cpa
+    litellm_params:
+      model: openai/gemini-3.8-flash-high
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      base_model: gemini/gemini-3.8-flash
+      supports_reasoning: true
+      supports_function_calling: true
+      supports_vision: true
+
+  - model_name: glm-5.3-flash-openrouter
+    litellm_params:
+      model: openrouter/z-ai/glm-5.3-flash
+      api_key: os.environ/OPENROUTER_API_KEY
+      use_chat_completions_api: true
+    model_info:
+      supports_reasoning: true
+      supports_function_calling: true
+      supports_vision: true
+
+  - model_name: gpt-5.6-sol-cpa
+    litellm_params:
+      model: openai/gpt-5.6-sol
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: gpt-5.6-terra-cpa
+    litellm_params:
+      model: openai/gpt-5.6-terra
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: gpt-5.6-luna-cpa
+    litellm_params:
+      model: openai/gpt-5.6-luna
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: gpt-5.5-cpa
+    litellm_params:
+      model: openai/gpt-5.5
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: claude-opus-5-5-high-cpa
+    litellm_params:
+      model: openai/claude-opus-5-5-high
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      base_model: anthropic/claude-opus-5-5
+
+  - model_name: claude-sonnet-5-5-high-cpa
+    litellm_params:
+      model: openai/claude-sonnet-5-5-high
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      base_model: anthropic/claude-sonnet-5-5
+
+  - model_name: gemini-3.1-pro-low-cpa
+    litellm_params:
+      model: openai/gemini-3.1-pro-low
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: gemini-3.6-flash-high-cpa
+    litellm_params:
+      model: openai/gemini-3.6-flash-high
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+  - model_name: grok-4.5-cpa
+    litellm_params:
+      model: openai/grok-4.5
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+
+    model_info:
+      base_model: xai/grok-4.5
+      # CPA xai registry limits output below the native API catalog.
+      max_output_tokens: 65536
+
+  # Media models must declare their endpoint mode. They are invoked through
+  # LiteLLM's native image/video APIs, not through /chat/completions.
+  - model_name: gpt-image-2-cpa
+    litellm_params:
+      model: openai/gpt-image-2
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  # Hermes' native OpenAI image provider sends the upstream model name
+  # verbatim, so expose the same CPA backend without the routing suffix too.
+  - model_name: gpt-image-2
+    litellm_params:
+      model: openai/gpt-image-2
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gpt-image-2.5-sunburst-cpa
+    litellm_params:
+      model: openai/gpt-image-2.5-sunburst
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gpt-image-2.5-sunburst
+    litellm_params:
+      model: openai/gpt-image-2.5-sunburst
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gpt-image-2.5-flare-cpa
+    litellm_params:
+      model: openai/gpt-image-2.5-flare
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gpt-image-2.5-flare
+    litellm_params:
+      model: openai/gpt-image-2.5-flare
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gpt-image-2.6-sunburst-cpa
+    litellm_params:
+      model: openai/gpt-image-2.6-sunburst
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gpt-image-2.6-sunburst
+    litellm_params:
+      model: openai/gpt-image-2.6-sunburst
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gpt-image-2.6-flare-cpa
+    litellm_params:
+      model: openai/gpt-image-2.6-flare
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gpt-image-2.6-flare
+    litellm_params:
+      model: openai/gpt-image-2.6-flare
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: gemini-3.1-flash-image-cpa
+    litellm_params:
+      model: openai/gemini-3.1-flash-image
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: grok-imagine-image-cpa
+    litellm_params:
+      model: openai/grok-imagine-image
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: grok-imagine-image-quality-cpa
+    litellm_params:
+      model: openai/grok-imagine-image-quality
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: image_generation
+
+  - model_name: grok-imagine-video-cpa
+    litellm_params:
+      model: openai/grok-imagine-video
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: video_generation
+
+  - model_name: grok-imagine-video-1.5-preview-cpa
+    litellm_params:
+      model: openai/grok-imagine-video-1.5-preview
+      api_key: os.environ/CPA_API_KEY
+      api_base: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
+    model_info:
+      mode: video_generation
+
+  - model_name: glm-5.3
+    litellm_params:
+      model: openai/glm-5.3
+      allowed_openai_params: [reasoning_effort]
+      api_key: os.environ/ZAI_API_KEY
+      api_base: https://api.z.ai/api/coding/paas/v4
+      use_chat_completions_api: true
+    # Restrict this deployment to Daniel's bare-metal Hermes team, including
+    # when other keys inherit all proxy models.
+    model_info:
+      team_id: "{{ access_policy.clients.hermes.team_id }}"
+      team_public_model_name: glm-5.3
+      supports_reasoning: true
+
+  - model_name: glm-5.3-flash
+    litellm_params:
+      model: openai/glm-5.3-flash
+      allowed_openai_params: [reasoning_effort]
+      api_key: os.environ/ZAI_API_KEY
+      api_base: https://api.z.ai/api/coding/paas/v4
+      # Hermes speaks the Responses API, while Z.AI's coding endpoint exposes
+      # Chat Completions. Ask LiteLLM to bridge /responses to /chat/completions.
+      use_chat_completions_api: true
+    # Keep the same OpenAI-compatible Z.AI coding endpoint and explicit
+    # reasoning capability. The live Z.AI Coding Plan catalog exposes
+    # glm-5.3-flash on this endpoint.
+    model_info:
+      supports_reasoning: true
+
+llamaswap_models:
+  # Keep public model IDs stable once exposed via LiteLLM/LlamaSwap.
+  # Existing aliases are mixed-case because clients may already depend on them.
+  # For new entries, prefer the upstream model family name plus a backend suffix
+  # only when we expose multiple runtimes of the same base model.
+
+  - alias: Qwen3.6-35B-A3B-Instruct
+    # Keep the proven total KV budget, but share it dynamically across three
+    # concurrent sequences. Idle histories are moved to the host prompt cache
+    # and selected automatically by prefix similarity. Q6_K was validated with
+    # parallel LLM, TTS, ASR, and embedding requests (minimum free: GPU0
+    # 2145 MiB, GPU1 1008 MiB).
+    cmd: >-
+      /app/llama-server
+      -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q6_K
+      --port ${PORT}
+      --ctx-size {{ llama_ctx_size_qwen35_3090 }}
+      --parallel {{ llama_parallel_slots }}
+      --kv-unified
+      --cache-ram {{ llama_prompt_cache_ram_mib }}
+      --cache-idle-slots
+      --n-predict {{ llama_n_predict_3090 }}
+      --n-gpu-layers 99
+      -sm tensor
+      --fit off
+      -fa on
+      --cache-type-k q4_0
+      --cache-type-v q4_0
+      --temp 1.0
+      --top-p 0.95
+      --top-k 20
+      --min-p 0.0
+      --presence-penalty 1.5
+      --spec-type draft-mtp
+      --spec-draft-n-max 2
+      --chat-template-kwargs '{"preserve_thinking": true}'
+      --jinja
+    supports_function_calling: true
+    supports_vision: true
+    supports_reasoning: true
+    context_window: "{{ llama_native_context_qwen36 }}"
+    max_input_tokens: "{{ llama_native_context_qwen36 }}"
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params:
+      - extra_body
+      - reasoning_effort
+    group: "3090"
+    env:
+      - "CUDA_VISIBLE_DEVICES={{gpu_3090_0_uuid}},{{gpu_3090_1_uuid}}"
+    variants:
+      nothink:
+        temperature: 0.7
+        top_p: 0.8
+        extra_body:
+          cache_prompt: true
+          chat_template_kwargs:
+            enable_thinking: false
+
+  - alias: Qwen3.8-27B-Instruct
+    enabled: false
+    # Use the same dynamic three-sequence layout and total KV budget as the 35B
+    # model. Dynamic 3.0 UD-Q6_K_M is the closest size match to the previous
+    # Q6_K and preserves its runtime headroom alongside the resident services.
+    cmd: >-
+      /app/llama-server
+      -hf unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_M
+      --port ${PORT}
+      --ctx-size {{ llama_ctx_size_qwen27_3090 }}
+      --parallel {{ llama_parallel_slots }}
+      --kv-unified
+      --cache-ram {{ llama_prompt_cache_ram_mib }}
+      --cache-idle-slots
+      --n-predict {{ llama_n_predict_3090 }}
+      --n-gpu-layers 99
+      -sm tensor
+      --fit off
+      -fa on
+      --cache-type-k q4_0
+      --cache-type-v q4_0
+      --temp 1.0
+      --top-p 0.95
+      --top-k 20
+      --min-p 0.0
+      --presence-penalty 0.0
+      --spec-type draft-mtp
+      --spec-draft-n-max 2
+      --chat-template-kwargs '{"preserve_thinking": true}'
+      --jinja
+    supports_function_calling: true
+    supports_vision: true
+    supports_reasoning: true
+    context_window: "{{ llama_native_context_qwen38 }}"
+    max_input_tokens: "{{ llama_native_context_qwen38 }}"
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params:
+      - extra_body
+      - reasoning_effort
+    group: "3090"
+    env:
+      - "CUDA_VISIBLE_DEVICES={{gpu_3090_0_uuid}},{{gpu_3090_1_uuid}}"
+    variants:
+      nothink:
+        temperature: 0.7
+        top_p: 0.8
+        presence_penalty: 1.5
+        extra_body:
+          cache_prompt: true
+          chat_template_kwargs:
+            enable_thinking: false
+
+  - alias: Qwen3.8-27B-Instruct-AutoRound-vLLM
+    # Production winner from the club-3090 comparison: vLLM 0.27.1 with its
+    # pinned W4A8 AutoRound patch, no MTP, three sequences, and the existing
+    # 0.755 per-GPU budget. On real 16K Phoenix/Home Assistant requests this kept
+    # the 73.5% prefix-cache hit ratio while improving warm TTFT to 0.32-0.34s;
+    # MTP4 reduced cache hits to 45.5%, took 2.8-3.8s warm, and lost a tool call.
+    # A cache-empty 64927-64933-token single-request sweep kept the 8192-token
+    # scheduler budget and compared long-prefill chunks 2048/4096/6144/8192.
+    # First-run times were 34.41s, 33.17-34.18s, 33.49s, and 33.58s. The larger
+    # chunks showed no gain beyond run variance and reduced transient free VRAM,
+    # so retain the 4096-token production threshold.
+    cmd: >-
+      docker run --rm --init --name ${MODEL_ID}
+      --runtime nvidia
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      -v {{ llamaswap_config_path }}/cache:/root/.cache
+      -v {{ llamaswap_config_path }}/vllm-club3090:/etc/club3090:ro
+      --ipc=host
+      -e HF_HOME=/root/.cache/huggingface
+      -e VLLM_MARLIN_INPUT_DTYPE=int8
+      -e VLLM_WORKER_MULTIPROC_METHOD=spawn
+      -e NCCL_CUMEM_ENABLE=0
+      -e NCCL_P2P_DISABLE=1
+      -e VLLM_NO_USAGE_STATS=1
+      -e VLLM_USE_FLASHINFER_SAMPLER=0
+      -e OMP_NUM_THREADS=1
+      -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+      --entrypoint /bin/bash
+      vllm/vllm-openai:v0.32.0
+      /etc/club3090/run-vllm.sh
+      Frozenlock/Qwen3.8-27B-int4-AutoRound
+      --served-model-name ${MODEL_ID}
+      --host 0.0.0.0
+      --port ${PORT}
+      --quantization auto_round
+      --dtype bfloat16
+      --tensor-parallel-size 2
+      --gpu-memory-utilization 0.755
+      --max-model-len {{ llama_native_context_qwen38 }}
+      --max-num-seqs {{ llama_parallel_slots }}
+      --max-num-batched-tokens 8192
+      --long-prefill-token-threshold 4096
+      --kv-cache-dtype fp8_e4m3
+      --enable-prefix-caching
+      --enable-chunked-prefill
+      --disable-custom-all-reduce
+      --reasoning-parser qwen3
+      --enable-auto-tool-choice
+      --tool-call-parser qwen3_coder
+      --default-chat-template-kwargs '{"enable_thinking":false,"reasoning_effort":"low"}'
+      --override-generation-config '{"temperature":0.7,"top_p":0.8,"top_k":20,"min_p":0.0,"presence_penalty":1.5}'
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    litellm_params:
+      temperature: 1.0
+      top_p: 0.95
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: true
+          reasoning_effort: low
+    supports_function_calling: true
+    supports_vision: true
+    supports_reasoning: true
+    context_window: "{{ llama_native_context_qwen38 }}"
+    max_input_tokens: "{{ llama_native_context_qwen38 }}"
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params:
+      - extra_body
+      - reasoning_effort
+    group: "3090"
+    variants:
+      nothink:
+        temperature: 0.7
+        top_p: 0.8
+        presence_penalty: 1.5
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: false
+
+  - alias: Qwen3.8-Flash-Next-IQ3_XXS-Strata
+    # Multimodal Q3 HA experiment: native GSQ-RCO IQ3_XXS, mmap experts.
+    # Same two-3090 and 28 GiB RAM limits as the IQ2 test.
+    cmd: >-
+      docker run --rm --init --pull never --name ${MODEL_ID}
+      --runtime nvidia
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      --memory 28g --memory-swap 28g --ulimit memlock=-1
+      --log-driver local --log-opt max-size=10m --log-opt max-file=3
+      -v {{ llamaswap_strata_data_path }}:/data
+      -v {{ llamaswap_config_path }}/strata-start.sh:/strata-start.sh:ro
+      -e STRATA_MODEL=IQ3_XXS
+      -e STRATA_VISION=gpu
+      -e STRATA_CONVERSATION_CACHE_MIB=2048
+      -e STRATA_CONVERSATION_CACHE_SLOTS=4
+      -e STRATA_ALLOWED_HOSTS={{ llm_inference_host }},{{ services.strata.domain }}
+      -e PORT=${PORT}
+      -e STRATA_GPU_UUIDS={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}
+      -e STRATA_LAYER_SPLIT=auto
+      --entrypoint /bin/sh
+      {{ llamaswap_strata_image }} /strata-start.sh
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    use_model_name: qwen3.8-flash-next
+    # Keep the tested Responses-to-Chat bridge until native compatibility is verified.
+    use_chat_completions_api: true
+    check_endpoint: /health
+    supports_function_calling: true
+    supports_vision: true
+    supports_reasoning: true
+    context_window: 131072
+    max_input_tokens: 131072
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params: [extra_body, reasoning_effort]
+    # Lowest active reasoning for the HA/Local Hermes everyday trial.
+    # Keep NoThink as an explicit request variant of this same backend.
+    litellm_params:
+      reasoning_effort: low
+      temperature: 0.7
+      top_p: 0.8
+      presence_penalty: 1.5
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: true
+    group: "3090"
+    variants:
+      nothink:
+        reasoning_effort: none
+        temperature: 0.7
+        top_p: 0.8
+        presence_penalty: 1.5
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: false
+
+  - alias: Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata
+    # Unsloth Dynamic v3.1 smallest Q3; same GPU, context and container limits.
+    cmd: >-
+      docker run --rm --init --pull never --name ${MODEL_ID}
+      --runtime nvidia
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      --memory 28g --memory-swap 28g --ulimit memlock=-1
+      --log-driver local --log-opt max-size=10m --log-opt max-file=3
+      -v {{ llamaswap_strata_data_path }}:/data
+      -v {{ llamaswap_config_path }}/strata-start.sh:/strata-start.sh:ro
+      -e STRATA_MODEL=unsloth-UD-IQ3_XXS
+      -e STRATA_CONVERSATION_CACHE_MIB=2048
+      -e STRATA_CONVERSATION_CACHE_SLOTS=4
+      -e STRATA_ALLOWED_HOSTS={{ llm_inference_host }},{{ services.strata.domain }}
+      -e PORT=${PORT}
+      -e STRATA_GPU_UUIDS={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}
+      -e STRATA_LAYER_SPLIT=auto
+      --entrypoint /bin/sh
+      {{ llamaswap_strata_image }} /strata-start.sh
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    use_model_name: qwen3.8-flash-next
+    # Keep the tested Responses-to-Chat bridge until native compatibility is verified.
+    use_chat_completions_api: true
+    check_endpoint: /health
+    supports_function_calling: true
+    supports_vision: true
+    supports_reasoning: true
+    context_window: 131072
+    max_input_tokens: 131072
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params: [extra_body, reasoning_effort]
+    # Lowest active reasoning for the HA/Local Hermes everyday trial.
+    # Keep NoThink as an explicit request variant of this same backend.
+    litellm_params:
+      reasoning_effort: low
+      temperature: 0.7
+      top_p: 0.8
+      presence_penalty: 1.5
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: true
+    group: "3090"
+    variants:
+      nothink:
+        reasoning_effort: none
+        temperature: 0.7
+        top_p: 0.8
+        presence_penalty: 1.5
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: false
+
+  - alias: Qwen3.8-Flash-Next-IQ3_S-Strata
+    # Multimodal Q3_S experiment: native GSQ-RCO IQ3_S, mmap experts.
+    # Same two-3090 and 28 GiB RAM limits as the IQ3_XXS deployment.
+    cmd: >-
+      docker run --rm --init --pull never --name ${MODEL_ID}
+      --runtime nvidia
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      --memory 28g --memory-swap 28g --ulimit memlock=-1
+      --log-driver local --log-opt max-size=10m --log-opt max-file=3
+      -v {{ llamaswap_strata_data_path }}:/data
+      -v {{ llamaswap_config_path }}/strata-start.sh:/strata-start.sh:ro
+      -e STRATA_MODEL=IQ3_S
+      -e STRATA_VISION=gpu
+      -e STRATA_CONVERSATION_CACHE_MIB=2048
+      -e STRATA_CONVERSATION_CACHE_SLOTS=4
+      -e STRATA_ALLOWED_HOSTS={{ llm_inference_host }},{{ services.strata.domain }}
+      -e PORT=${PORT}
+      -e STRATA_GPU_UUIDS={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}
+      -e STRATA_LAYER_SPLIT=auto
+      --entrypoint /bin/sh
+      {{ llamaswap_strata_image }} /strata-start.sh
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    use_model_name: qwen3.8-flash-next
+    use_chat_completions_api: true
+    check_endpoint: /health
+    supports_function_calling: true
+    supports_vision: true
+    supports_reasoning: true
+    context_window: 131072
+    max_input_tokens: 131072
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params: [extra_body, reasoning_effort]
+    litellm_params:
+      reasoning_effort: low
+      temperature: 0.7
+      top_p: 0.8
+      presence_penalty: 1.5
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: true
+    group: "3090"
+    variants:
+      nothink:
+        reasoning_effort: none
+        temperature: 0.7
+        top_p: 0.8
+        presence_penalty: 1.5
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: false
+
+  - alias: qwen3-embedding
+    # Default embedding runtime: enough headroom for ~400 token chunks plus
+    # wrappers/metadata without reserving long-document KV by default.
+    # Lower-memory fallback: 2048/512/512. Long-document case: 8192/2048/2048.
+    cmd: >-
+      /app/llama-server
+      -hf PeterAM4/Qwen3-Embedding-0.6B-GGUF:Q4_K_M-imat
+      --port ${PORT}
+      --embeddings
+      --ctx-size 4096
+      --batch-size 1024
+      --ubatch-size 1024
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --n-gpu-layers 99
+    supports_function_calling: false
+    supports_vision: false
+    supports_reasoning: false
+    context_window: 4096
+    max_input_tokens: 4096
+    encoding_format: "float"
+    group: "forever"
+    env:
+      - "CUDA_VISIBLE_DEVICES={{gpu_3090_0_uuid}}"
+
+  - alias: whisper-large-v3-turbo-q8-crispasr
+    # OpenAI-compatible CrispASR sibling managed by llama-swap. Keep the exact
+    # Whisper filename explicit: CrispASR 0.8.23 resolves unknown shorthand
+    # names to Whisper Base.
+    cmd: >-
+      docker run
+      --init
+      --rm
+      --pull never
+      --name {{ llamaswap_crispasr_container_name }}
+      --label io.kirelabs.managed-by=llama-swap
+      --log-driver local
+      --log-opt max-size=10m
+      --log-opt max-file=3
+      --network {{ llamaswap_backend_network }}
+      --gpus device={{ llamaswap_crispasr_gpu_uuid }}
+      -p {{ llamaswap_crispasr_wyoming_port }}:{{ llamaswap_crispasr_wyoming_port }}
+      -p {{ ansible_host }}:{{ llamaswap_crispasr_realtime_port }}:{{ llamaswap_crispasr_ws_port + 1 }}
+      -v {{ llamaswap_crispasr_cache_path }}:{{ llamaswap_crispasr_cache_container_path }}
+      --entrypoint crispasr
+      {{ llamaswap_crispasr_image }}
+      --server
+      --host 0.0.0.0
+      --port {{ llamaswap_crispasr_internal_port }}
+      --wyoming-port {{ llamaswap_crispasr_wyoming_port }}
+      --ws-port {{ llamaswap_crispasr_ws_port }}
+      --cache-dir {{ llamaswap_crispasr_cache_container_path }}
+      --backend whisper
+      --hf-repo {{ llamaswap_crispasr_model_repo }}:{{ llamaswap_crispasr_model_file }}
+      --server-workers {{ llamaswap_crispasr_workers }}
+      --language de
+    cmd_stop: >-
+      docker stop --time 15 {{ llamaswap_crispasr_container_name }}
+    proxy: "http://{{ llamaswap_crispasr_container_name }}:{{ llamaswap_crispasr_internal_port }}"
+    check_endpoint: "/health"
+    supports_function_calling: false
+    supports_vision: false
+    supports_reasoning: false
+    mode: audio_transcription
+    group: "asr"
+
+  - alias: qwen3-tts
+    # OpenAI-compatible CrispASR Qwen3-TTS sibling. The stable de-host reference
+    # is migrated from the previous faster-qwen3-tts cache during deployment.
+    aliases:
+      - home-tts
+    use_model_name: qwen3-tts
+    cmd: >-
+      docker run
+      --init
+      --rm
+      --pull never
+      --name {{ llamaswap_crispasr_tts_container_name }}
+      --label io.kirelabs.managed-by=llama-swap
+      --log-driver local
+      --log-opt max-size=10m
+      --log-opt max-file=3
+      --network {{ llamaswap_backend_network }}
+      --gpus device={{ llamaswap_crispasr_tts_gpu_uuid }}
+      -v {{ llamaswap_crispasr_tts_cache_path }}:{{ llamaswap_crispasr_tts_cache_container_path }}
+      -v {{ llamaswap_crispasr_tts_voices_path }}:{{ llamaswap_crispasr_tts_voices_container_path }}:ro
+      --entrypoint crispasr
+      {{ llamaswap_crispasr_image }}
+      --server
+      --host 0.0.0.0
+      --port {{ llamaswap_crispasr_tts_internal_port }}
+      --cache-dir {{ llamaswap_crispasr_tts_cache_container_path }}
+      --backend {{ llamaswap_crispasr_tts_backend }}
+      -m auto
+      --voice-dir {{ llamaswap_crispasr_tts_voices_container_path }}
+      --language de
+      --i-have-rights
+    cmd_stop: >-
+      docker stop --time 15 {{ llamaswap_crispasr_tts_container_name }}
+    proxy: "http://{{ llamaswap_crispasr_tts_container_name }}:{{ llamaswap_crispasr_tts_internal_port }}"
+    # Carry the existing server --i-have-rights attestation into the new API.
+    filters:
+      setParams:
+        consent_attestation?: "The operator has attested voice rights via the configured --i-have-rights option."
+        spoken_disclaimer: false
+        marking_attestation?: "The operator requests no spoken disclaimer for this household TTS service and accepts responsibility for appropriate AI disclosure."
+    check_endpoint: "/health"
+    supports_function_calling: false
+    supports_vision: false
+    supports_reasoning: false
+    mode: audio_speech
+    group: "tts"
+    ttl: 0
+
+  - alias: qwen3-tts-design
+    # VoiceDesign is a separate Qwen3-TTS checkpoint. It shares GPU1 and the
+    # model cache with the Base backend. LlamaSwap swaps the two TTS members
+    # without evicting the active 3090 LLM, then unloads VoiceDesign after its
+    # short idle TTL.
+    aliases:
+      - home-tts-design
+    use_model_name: qwen3-tts-design
+    allowed_openai_params:
+      - instructions
+    cmd: >-
+      docker run
+      --init
+      --rm
+      --pull never
+      --name {{ llamaswap_crispasr_tts_design_container_name }}
+      --label io.kirelabs.managed-by=llama-swap
+      --log-driver local
+      --log-opt max-size=10m
+      --log-opt max-file=3
+      --network {{ llamaswap_backend_network }}
+      --gpus device={{ llamaswap_crispasr_tts_gpu_uuid }}
+      -v {{ llamaswap_crispasr_tts_cache_path }}:{{ llamaswap_crispasr_tts_cache_container_path }}
+      --entrypoint crispasr
+      {{ llamaswap_crispasr_image }}
+      --server
+      --host 0.0.0.0
+      --port {{ llamaswap_crispasr_tts_internal_port }}
+      --cache-dir {{ llamaswap_crispasr_tts_cache_container_path }}
+      --backend {{ llamaswap_crispasr_tts_design_backend }}
+      -m auto
+      --language de
+    cmd_stop: >-
+      docker stop --time 15 {{ llamaswap_crispasr_tts_design_container_name }}
+    proxy: "http://{{ llamaswap_crispasr_tts_design_container_name }}:{{ llamaswap_crispasr_tts_internal_port }}"
+    check_endpoint: "/health"
+    supports_function_calling: false
+    supports_vision: false
+    supports_reasoning: false
+    mode: audio_speech
+    group: "tts"
+    ttl: 60
+
+llamaswap_model_groups:
+  forever:
+    persistent: true
+    swap: false
+    exclusive: false
+  asr:
+    persistent: true
+    swap: false
+    exclusive: false
+  tts:
+    swap: true
+    exclusive: false
+  "3090":
+    persistent: true
+    swap: true
+    exclusive: false
+
+llamaswap_preload:
+  - "{{ model_group_alias['home-embed'] }}"
+  - "{{ model_group_alias['home-asr'] }}"
+  - "qwen3-tts"
+  - "{{ model_group_alias['home-hermes'] }}"

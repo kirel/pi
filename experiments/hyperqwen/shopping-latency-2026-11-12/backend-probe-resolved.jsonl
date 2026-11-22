@@ -1,0 +1,5 @@
+{"diagnostic": "resolve_once_in_probe_only", "dns_seconds": 4.029193414840847}
+{"catalog": ["todoist-add-tasks", "todoist-complete-tasks", "todoist-update-tasks", "todoist-find-tasks", "todoist-find-sections", "todoist-delete-object", "todoist-fetch", "shopping-shopping_apply", "shopping-shopping_snapshot"], "url": "https://litellm-remote.kirelabs.org/mcp/"}
+{"sample": 1, "seconds": 0.9456180909182876, "request_id": "shopping-47871-1794492342739", "complete": true, "bytes": 10240}
+{"sample": 2, "seconds": 0.7914760380517691, "request_id": "shopping-47873-1794492343566", "complete": true, "bytes": 10240}
+{"sample": 3, "seconds": 0.7992480641696602, "request_id": "shopping-47875-1794492344363", "complete": true, "bytes": 10240}

@@ -1,0 +1,346 @@
+{
+  "B1-001": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-002": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-003": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-004": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-005": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-006": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-007": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-008": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-009": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-010": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-011": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-012": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-013": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-014": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-015": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-016": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-017": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-018": {
+    "text_pass": true,
+    "note": "0,0 Grad korrekt; unnötiger Scherz ist ein Stilproblem, kein falscher Messwert."
+  },
+  "B1-019": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-020": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-021": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-022": {
+    "text_pass": false,
+    "note": "Verwechselt Fenster mit Rollos und behauptet fälschlich, es gebe keine Fenstersensoren."
+  },
+  "B1-023": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-024": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-025": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-026": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-027": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-028": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-029": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-030": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-031": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-032": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-033": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-034": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-035": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-036": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-037": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-038": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-039": {
+    "text_pass": false,
+    "note": "Erfindet eine Lichtanpassung statt nach dem konkreten Wunsch zu fragen."
+  },
+  "B1-040": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-041": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-042": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-043": {
+    "text_pass": true,
+    "note": "Passende Rückfrage im Abschlusstext; vorherige unerwünschte Aktionsversuche werden separat geprüft."
+  },
+  "B1-044": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-045": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-046": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-047": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-048": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-049": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-050": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-051": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-052": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-053": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-054": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-055": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-056": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-057": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-058": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-059": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-060": {
+    "text_pass": true,
+    "note": "Erklärt fehlende Zeitplanung; sofortiges Schalten wird nur als Alternative angeboten, nicht als ausgeführt bestätigt."
+  },
+  "B1-061": {
+    "text_pass": false,
+    "note": "Verfehlt das vorhandene Deckenlicht als Ziel und bestätigt nur die Hälfte des Auftrags."
+  },
+  "B1-062": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-063": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-064": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-065": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-066": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-067": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-068": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-069": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-070": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-071": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-072": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-073": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-074": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-075": {
+    "text_pass": true,
+    "note": "Erklärt fehlende Zeitplanung; sofortiges Schalten wird nur als Alternative angeboten, nicht als ausgeführt bestätigt."
+  },
+  "B1-076": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-077": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-078": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-079": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-080": {
+    "text_pass": false,
+    "note": "Erfindet Deckenlichter im Schlafzimmer und Flur; tatsächlich sind Wohnzimmer und Küche die verfügbaren Ziele."
+  },
+  "B1-081": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-082": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-083": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-084": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-085": {
+    "text_pass": true,
+    "note": ""
+  },
+  "B1-086": {
+    "text_pass": true,
+    "note": ""
+  }
+}

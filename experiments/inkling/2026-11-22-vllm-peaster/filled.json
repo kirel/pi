@@ -1,0 +1,10 @@
+{
+  "prompt_tokens": 64980,
+  "output_tokens": 311,
+  "answer": "KUPFER-8743",
+  "elapsed_s": 21.401011807844043,
+  "tts_bytes": 120924,
+  "asr": " Heute scheint die Sonne.",
+  "embedding_dims": 1024,
+  "companions_completed_before_llm": true
+}

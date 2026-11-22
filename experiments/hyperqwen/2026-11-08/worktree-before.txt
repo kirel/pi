@@ -1,0 +1,244 @@
+ M AGENTS.md
+ M README.md
+ M docs/authentication.md
+ M docs/autokuma.md
+ M docs/beszel-oidc-one-time-setup.md
+ M docs/hausfee-migration.md
+ M docs/hermes-kuma-alerts.md
+ M docs/litellm-craft-family.md
+ M docs/litellm-remote-2026-10-21.md
+ M docs/pocket-id.md
+ M group_vars/ailab_ubuntus.yml
+ M group_vars/all/dhcp.yml
+ M group_vars/all/dns.yml
+ M group_vars/all/hermes_hausfee.yml
+ M group_vars/all/hermes_mcp.yml
+ M group_vars/all/internal_dns.yml
+ M group_vars/all/litellm_family.yml
+ M group_vars/all/llms.yml
+ M group_vars/all/monitoring_hermes.yml
+ M group_vars/all/pocket_id.yml
+ M group_vars/all/regfish_dns.yml
+ M group_vars/all/secrets.yml
+ M group_vars/all/services.yml
+ M group_vars/all/tailscale.yml
+ M group_vars/dashserv.yml
+ M group_vars/hetzner.yml
+ M group_vars/homelab.yml
+ M host_vars/ailab-ubuntu.yml
+ M inventory
+ M monitoring-hermes-webhook.yml
+ M repair-beszel-oidc.yml
+ M roles/agentgateway/README.md
+ M roles/agentgateway/defaults/main.yml
+ M roles/agentgateway/tasks/main.yml
+ M roles/agentgateway/templates/config.yaml.j2
+ M roles/basic/tasks/main.yml
+ M roles/beszel/defaults/main.yml
+ M roles/caddy/tasks/main.yml
+ M roles/caddy/templates/Caddyfile.j2
+ M roles/cloud_security/defaults/main.yml
+ M roles/cloud_security/templates/docker-user-firewall.sh.j2
+ M roles/comfyui/defaults/main.yml
+ M roles/comfyui/tasks/main.yml
+ M roles/cpa/defaults/main.yml
+ M roles/dockerproxy/tasks/main.yml
+ M roles/dozzle/defaults/main.yml
+ M roles/dozzle/tasks/main.yml
+ M roles/evcc/defaults/main.yml
+ M roles/evcc/templates/evcc.yaml.j2
+ M roles/hermes_baremetal/defaults/main.yml
+ M roles/hermes_baremetal/handlers/main.yml
+ M roles/hermes_baremetal/tasks/main.yml
+ M roles/hermes_baremetal/templates/hermes-wildcard.caddy.j2
+ M roles/hermes_docker/defaults/main.yml
+ M roles/hermes_docker/tasks/main.yml
+ M roles/hermes_docker/templates/agent.env.j2
+ M roles/hermes_docker/templates/docker-compose.yml.j2
+ M roles/hermes_docker/templates/tailscale.env.j2
+ M roles/homeassistant/tasks/main.yml
+ M roles/homepage/tasks/main.yml
+ M roles/homepage/templates/docker.yaml.j2
+ M roles/homepage/templates/services.yaml.j2
+ M roles/immich/templates/docker-compose.yml.j2
+ M roles/immich_ml/templates/docker-compose.yml.j2
+ M roles/linkding/defaults/main.yml
+ M roles/litellm_remote/handlers/main.yml
+ M roles/litellm_remote/tasks/dns.yml
+ M roles/litellm_remote/templates/Caddyfile.j2
+ M roles/litellm_remote/templates/dns.override.yml.j2
+ M roles/llm_inference/defaults/main.yml
+ M roles/llm_inference/files/strata-start.sh
+ M roles/llm_inference/tasks/main.yml
+ D roles/llm_inference/templates/Dockerfile.qwen38-flash-next.j2
+ M roles/llm_inference/templates/llamaswap_config.yaml.j2
+ M roles/llm_tools/README.md
+ M roles/llm_tools/defaults/main.yml
+ M roles/llm_tools/tasks/main.yml
+ M roles/llm_tools/templates/Dockerfile.litellm.j2
+ M roles/llm_tools/templates/litellm_config.yaml.j2
+ M roles/media/tasks/main.yml
+ M roles/monitoring/defaults/main.yml
+ M roles/monitoring/tasks/main.yml
+ M roles/monitoring/templates/autokuma.toml.j2
+ M roles/n8n/README.md
+ M roles/n8n/tasks/main.yml
+ M roles/pocket_id/files/family-users.py
+ M roles/pocket_id/tasks/family-users.yml
+ M roles/qbittorrent/templates/docker-compose.yml.j2
+ M roles/split_dns/defaults/main.yml
+ M roles/split_dns/tasks/main.yml
+ M roles/split_dns/templates/dnsmasq.conf.j2
+ M roles/t3_code/defaults/main.yml
+ M roles/t3_code/tasks/main.yml
+ M roles/t3_code/templates/Dockerfile.j2
+ M roles/tailscale_dns/tasks/main.yml
+ M roles/tailscale_router/tasks/main.yml
+ M roles/zfs/README.md
+ M roles/zfs/tasks/main.yml
+ M setup.yml
+?? access-policy.yml
+?? cloud-dashboard-dns.yml
+?? dashserv-ingress.yml
+?? dashserv-n8n-dns.yml
+?? dockhand-dashserv.yml
+?? docs/access-policy.md
+?? docs/gpu-unlock-benchmark-2026-10-28.md
+?? docs/gpu-unlock-controlled-benchmark-2026-10-28.md
+?? docs/hermes-direct-ingress-dns-2026-11-01.md
+?? docs/hermes-tailnet-mtu-2026-10-27.md
+?? docs/hermes-v023-rollout-2026-11-06.md
+?? docs/litellm-segregation-2026-10-31.md
+?? docs/litellm-segregation-inventory-2026-10-31-after.json
+?? docs/litellm-segregation-inventory-2026-10-31.json
+?? docs/pi-litellm-segregation-2026-10-31.md
+?? docs/pi-remote-key-2026-10-31.md
+?? docs/sigenergy-ha-monitoring-2026-11-04.md
+?? docs/t3-mcp-litellm.md
+?? docs/tessera-remote-build.md
+?? docs/tessera-skill/
+?? docs/tts-voices.md
+?? docs/uplink-throttled-2026-10-31.md
+?? experiments/gpu-unlock/
+?? experiments/hyperqwen/
+?? experiments/strata/expanded-v31-results-2026-11-08/
+?? experiments/strata/iq3s-results-2026-11-02/
+?? experiments/strata/update-027-results-2026-10-28/
+?? experiments/strata/update-031-results-2026-11-07/
+?? filter_plugins/access_policy.py
+?? filter_plugins/litellm_mcp.py
+?? filter_plugins/litellm_models.py
+?? frigate.yml
+?? group_vars/all/access.yml
+?? group_vars/all/access_identity_secrets.yml
+?? group_vars/all/agentgateway.yml
+?? group_vars/all/hermes_monitoring_secrets.yml
+?? group_vars/all/homepage.yml
+?? group_vars/all/mealie.yml
+?? group_vars/all/mealie_mcp_secrets.yml
+?? group_vars/all/mealie_secrets.yml
+?? group_vars/all/pi_litellm.yml
+?? group_vars/litellm_local.yml
+?? hermes-dashboard-ingress.yml
+?? hermes-docker-image-model.yml
+?? hermes-monitoring-access.yml
+?? host_vars/homelab-nuc/frigate.yml
+?? host_vars/homelab-nuc/memory.yml
+?? litellm-local-aliases.yml
+?? litellm-local-mcp-catalog.yml
+?? litellm-local-models.yml
+?? litellm-mcp-catalog.yml
+?? litellm-remote-images.yml
+?? litellm-remote-model-metadata.yml
+?? litellm-remote-models.yml
+?? litellm-remote-sso.yml
+?? mealie-ai.yml
+?? mealie-ingress.yml
+?? mealie-mcp.yml
+?? mealie.yml
+?? monitoring-mcp.yml
+?? monitoring-stability.yml
+?? n8n-compat-ingress.yml
+?? n8n-dns-cutover.yml
+?? pi-fleet-credentials.yml
+?? pi-fleet-op.yml
+?? pi-fleet.yml
+?? pi-litellm.yml
+?? pi-remote-key.yml
+?? plugins/
+?? retire-openclaw-access.yml
+?? roles/agentgateway/files/
+?? roles/basic/defaults/
+?? roles/basic/tasks/swap.yml
+?? roles/cloud_monitoring/
+?? roles/frigate/
+?? roles/hermes_baremetal/tasks/webapp.yml
+?? roles/hermes_dashboard_ingress/
+?? roles/hermes_docker/files/set-image-model.py
+?? roles/hermes_monitoring/
+?? roles/litellm_remote/files/
+?? roles/litellm_remote/tasks/model-site.yml
+?? roles/litellm_remote/tasks/monitoring-mcp.yml
+?? roles/litellm_remote/tasks/oauth-viewer-fix.yml
+?? roles/litellm_remote/tasks/retire-ha-mcp.yml
+?? roles/litellm_remote/tasks/sso.yml
+?? roles/litellm_remote/tasks/t3-mcp.yml
+?? roles/llm_tools/tasks/backup.yml
+?? roles/llm_tools/tasks/local-catalog.yml
+?? roles/llm_tools/tasks/reload-proxy.yml
+?? roles/llm_tools/tasks/remote-catalog.yml
+?? roles/llm_tools/templates/backup-to-nuc.sh.j2
+?? roles/mealie/
+?? roles/monitoring/files/dockhand-environment.py
+?? roles/monitoring/files/maintenance.cjs
+?? roles/monitoring/files/uplink-push-config.cjs
+?? roles/monitoring/files/uplink-scheduler-fix.cjs
+?? roles/monitoring/tasks/uplink-probe.yml
+?? roles/monitoring/templates/uplink-probe.service.j2
+?? roles/monitoring/templates/uplink-probe.timer.j2
+?? roles/n8n/defaults/
+?? roles/n8n/files/backup-export.py
+?? roles/n8n/files/backup-fetch.sh
+?? roles/n8n/files/backup.py
+?? roles/n8n/tasks/active.yml
+?? roles/n8n/tasks/backup.yml
+?? roles/n8n/tasks/routing.yml
+?? roles/nuc_autoheal/
+?? roles/pi_coding_agent/
+?? roles/router_ipv6/
+?? roles/split_dns/tasks/config_only.yml
+?? roles/t3_code/README.md
+?? roles/t3_code/files/
+?? roles/t3_code_native/
+?? roles/tailscale_router/tasks/retire-mtu.yml
+?? roles/zfs/tasks/arc.yml
+?? router-ipv6.yml
+?? scripts/hermes_cloud_dns_update.py
+?? scripts/n8n_dns_update.py
+?? scripts/pi_fleet_credentials.py
+?? scripts/pi_remote_key.py
+?? scripts/pi_remote_key_backend.py
+?? scripts/pihole_n8n_dns.py
+?? scripts/reconcile_access_policy.py
+?? scripts/tessera_build_pair.py
+?? scripts/tessera_build_verify.py
+?? scripts/tessera_verify.py
+?? scripts/uplink-probe.sh
+?? t3-dashserv.yml
+?? t3-mcp.yml
+?? tessera-build.yml
+?? tessera-sidebar.yml
+?? tessera.yml
+?? tests/test_access_policy.py
+?? tests/test_agentgateway_remote.py
+?? tests/test_hermes_write_safe_roots.py
+?? tests/test_kuma_runs.py
+?? tests/test_litellm_mcp_sites.py
+?? tests/test_litellm_model_sites.py
+?? tests/test_litellm_remote_catalog.py
+?? tests/test_litellm_retire_ha.py
+?? tests/test_n8n_backup.py
+?? tests/test_pi_remote_key.py
+?? tests/test_t3_native_backup.py
+?? tests/test_uplink_degraded_uplink.py
+?? tests/test_uplink_scheduler.py

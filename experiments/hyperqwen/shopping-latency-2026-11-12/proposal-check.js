@@ -1,0 +1,23 @@
+// Offline fixtures only: no MCP, HTTP, tokens or production writes.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {plan,verify,shape,PROJECT}=require(path.resolve(__dirname,'../../../scripts/shopping/logic.js'));
+const task=(id,description)=>({id,content:'Fixture-Milch',description,projectId:PROJECT,sectionId:'cold',parentId:null,recurring:false,uncompletable:false});
+const a=task('fixture-a','Hafer, 2 Liter'),b=task('fixture-b','Kuhmilch, 1 Liter');
+const state={complete:true,projectId:PROJECT,tasks:[a,b],sections:[{id:'cold',name:'Kühlregal'},{id:'other',name:'Woanders'}]};
+const request=operations=>({request_id:'fixture-request-20261113',operations});
+const same=plan(request([{action:'add',content:a.content,description:a.description,section:'Kühlregal',expected_candidates:[shape(a),shape(b)]}]),state);
+assert.equal(same.commands.length,0);assert.equal(verify(same,{},state).results[0].status,'already_present');
+assert.equal(state.tasks[0].description,'Hafer, 2 Liter');assert.equal(state.tasks.length,2);
+assert.throws(()=>plan(request([{action:'add',content:a.content,description:a.description,section:'Kühlregal',expected_candidates:[shape(a)]}]),state),/stale_add_candidates/);
+const operations=['A','B'].map(s=>({action:'add',content:'Synthetic fixture '+s,description:'TEST, NICHT KAUFEN',section:'Woanders',expected_candidates:[]}));
+const batch=plan(request(operations),state);assert.equal(batch.commands.length,2);
+assert.throws(()=>plan(request(operations),{...state,complete:false}),/incomplete_snapshot/);
+const inserted=batch.entries.map((e,i)=>({id:'new-'+i,...e.desired,projectId:PROJECT}));
+const mapping=Object.fromEntries(batch.entries.map((e,i)=>[e.temp_id,'new-'+i]));
+assert.equal(verify(batch,{temp_id_mapping:mapping},{...state,tasks:[a,b,...inserted]}).verified,true);
+assert.equal(verify(batch,{temp_id_mapping:mapping},{...state,tasks:[a,b,{...inserted[0],description:'wrong'},inserted[1]]}).verified,false);
+const original=fs.readFileSync(path.join(__dirname,'loaded-einkaufsliste.md'),'utf8'),candidate=fs.readFileSync(path.join(__dirname,'candidate-einkaufsliste.md'),'utf8');
+const decisions=s=>s.split('## Product decisions')[1].split('## Normal path')[0];assert.equal(decisions(original),decisions(candidate));
+for(const safety of ['All\n   assigned users are included','expected_candidates','Never blindly re-add','Never guess names','uncertain','partial','request_id','complete: true','up to 25 affected tasks'])assert.ok(candidate.includes(safety),safety);
+assert.ok(candidate.includes('profile-specific'));assert.ok(candidate.includes('same round'));assert.ok(candidate.includes('Wait for the required skills'));
+console.log('Offline proposal checks passed: variants/quantities, full candidates, batch, completeness, exact readback and preserved skill safety. No agent-following or latency claim.');

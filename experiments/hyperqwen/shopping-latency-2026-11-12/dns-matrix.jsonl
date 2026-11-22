@@ -1,0 +1,80 @@
+{"scope": "host", "server": "127.0.0.53", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 2, "truncated": false, "seconds": 0.0007606970611959696}
+{"scope": "host", "server": "127.0.0.53", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 2, "truncated": false, "seconds": 0.0006552198901772499}
+{"scope": "host", "server": "127.0.0.53", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.0008994308300316334}
+{"scope": "host", "server": "127.0.0.53", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.0008315150626003742}
+{"scope": "host", "server": "127.0.0.53", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 2, "truncated": false, "seconds": 0.00067528011277318}
+{"scope": "host", "server": "127.0.0.53", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 2, "truncated": false, "seconds": 0.0006486058700829744}
+{"scope": "host", "server": "127.0.0.53", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.000781303970143199}
+{"scope": "host", "server": "127.0.0.53", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.0007976600900292397}
+{"scope": "host", "server": "192.168.50.4", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "TimeoutError", "seconds": 1.20141437696293}
+{"scope": "host", "server": "192.168.50.4", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "TimeoutError", "seconds": 1.2005495780613273}
+{"scope": "host", "server": "192.168.50.4", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "TimeoutError", "seconds": 1.2013751489575952}
+{"scope": "host", "server": "192.168.50.4", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "TimeoutError", "seconds": 1.2006048699840903}
+{"scope": "host", "server": "192.168.50.4", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "TimeoutError", "seconds": 1.2008952249307185}
+{"scope": "host", "server": "192.168.50.4", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "TimeoutError", "seconds": 1.2013317779637873}
+{"scope": "host", "server": "192.168.50.4", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "TimeoutError", "seconds": 1.20216596708633}
+{"scope": "host", "server": "192.168.50.4", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "TimeoutError", "seconds": 1.201225747121498}
+{"scope": "host", "server": "100.100.100.100", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.001651632133871317}
+{"scope": "host", "server": "100.100.100.100", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.01239641010761261}
+{"scope": "host", "server": "100.100.100.100", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.004982128972187638}
+{"scope": "host", "server": "100.100.100.100", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.01131844101473689}
+{"scope": "host", "server": "100.100.100.100", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.00467665190808475}
+{"scope": "host", "server": "100.100.100.100", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.006209108978509903}
+{"scope": "host", "server": "100.100.100.100", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.00046708201989531517}
+{"scope": "host", "server": "100.100.100.100", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.005798099096864462}
+{"scope": "host", "server": "1.1.1.1", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.04803145211189985}
+{"scope": "host", "server": "1.1.1.1", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.057267445838078856}
+{"scope": "host", "server": "1.1.1.1", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.02989314799197018}
+{"scope": "host", "server": "1.1.1.1", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.05748769291676581}
+{"scope": "host", "server": "1.1.1.1", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.03308960306458175}
+{"scope": "host", "server": "1.1.1.1", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.04374286881648004}
+{"scope": "host", "server": "1.1.1.1", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.04264402505941689}
+{"scope": "host", "server": "1.1.1.1", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.06342530413530767}
+{"scope": "host", "server": "192.168.50.5", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 2, "truncated": false, "seconds": 0.0006430430803447962}
+{"scope": "host", "server": "192.168.50.5", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 2, "truncated": false, "seconds": 0.009243805892765522}
+{"scope": "host", "server": "192.168.50.5", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.0006597379688173532}
+{"scope": "host", "server": "192.168.50.5", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.008395865093916655}
+{"scope": "host", "server": "192.168.50.5", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 2, "truncated": false, "seconds": 0.0006141960620880127}
+{"scope": "host", "server": "192.168.50.5", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 2, "truncated": false, "seconds": 0.022537306882441044}
+{"scope": "host", "server": "192.168.50.5", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.0006900029256939888}
+{"scope": "host", "server": "192.168.50.5", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.013095383998006582}
+{"scope": "container", "server": "127.0.0.11", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 4.038053041091189}
+{"scope": "container", "server": "127.0.0.11", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.22320995200425386}
+{"scope": "container", "server": "127.0.0.11", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 4.031144645996392}
+{"scope": "container", "server": "127.0.0.11", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.2176999468356371}
+{"scope": "container", "server": "127.0.0.11", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 4.029535088920966}
+{"scope": "container", "server": "127.0.0.11", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 3.190904021030292}
+{"scope": "container", "server": "127.0.0.11", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 4.03281603497453}
+{"scope": "container", "server": "127.0.0.11", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 2.4486256919335574}
+{"scope": "container", "server": "192.168.50.4", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "TimeoutError", "seconds": 1.2011446559336036}
+{"scope": "container", "server": "192.168.50.4", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "TimeoutError", "seconds": 1.2017172041814774}
+{"scope": "container", "server": "192.168.50.4", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "TimeoutError", "seconds": 1.2005466129630804}
+{"scope": "container", "server": "192.168.50.4", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "OSError", "seconds": 0.9482721970416605}
+{"scope": "container", "server": "192.168.50.4", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "TimeoutError", "seconds": 1.2016010561492294}
+{"scope": "container", "server": "192.168.50.4", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "TimeoutError", "seconds": 1.201510279206559}
+{"scope": "container", "server": "192.168.50.4", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "TimeoutError", "seconds": 1.200631758896634}
+{"scope": "container", "server": "192.168.50.4", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "TimeoutError", "seconds": 1.2014652050565928}
+{"scope": "container", "server": "100.100.100.100", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.0010679599363356829}
+{"scope": "container", "server": "100.100.100.100", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.0011942330747842789}
+{"scope": "container", "server": "100.100.100.100", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.0005579809658229351}
+{"scope": "container", "server": "100.100.100.100", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.0010813791304826736}
+{"scope": "container", "server": "100.100.100.100", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.0005156199913471937}
+{"scope": "container", "server": "100.100.100.100", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.0009640881326049566}
+{"scope": "container", "server": "100.100.100.100", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.0005604010075330734}
+{"scope": "container", "server": "100.100.100.100", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 2, "answers": 0, "truncated": false, "seconds": 0.0009264550171792507}
+{"scope": "container", "server": "1.1.1.1", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.02363547100685537}
+{"scope": "container", "server": "1.1.1.1", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.04925656598061323}
+{"scope": "container", "server": "1.1.1.1", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.0573379120323807}
+{"scope": "container", "server": "1.1.1.1", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.06956575880758464}
+{"scope": "container", "server": "1.1.1.1", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.04490858013741672}
+{"scope": "container", "server": "1.1.1.1", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "response", "rcode": 0, "answers": 1, "truncated": false, "seconds": 0.04531899490393698}
+{"scope": "container", "server": "1.1.1.1", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.028541479958221316}
+{"scope": "container", "server": "1.1.1.1", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "response", "rcode": 0, "answers": 0, "truncated": false, "seconds": 0.06849524821154773}
+{"scope": "container", "server": "192.168.50.5", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "udp", "status": "TimeoutError", "seconds": 1.2013604720123112}
+{"scope": "container", "server": "192.168.50.5", "name": "litellm-remote.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "ConnectionRefusedError", "seconds": 0.0002749278210103512}
+{"scope": "container", "server": "192.168.50.5", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "udp", "status": "TimeoutError", "seconds": 1.2009876249358058}
+{"scope": "container", "server": "192.168.50.5", "name": "litellm-remote.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "ConnectionRefusedError", "seconds": 0.00019167386926710606}
+{"scope": "container", "server": "192.168.50.5", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "udp", "status": "TimeoutError", "seconds": 1.2013485128991306}
+{"scope": "container", "server": "192.168.50.5", "name": "n8n.kirelabs.org", "qtype": 1, "transport": "tcp", "status": "ConnectionRefusedError", "seconds": 0.0009547530207782984}
+{"scope": "container", "server": "192.168.50.5", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "udp", "status": "TimeoutError", "seconds": 1.2008723099716008}
+{"scope": "container", "server": "192.168.50.5", "name": "n8n.kirelabs.org", "qtype": 28, "transport": "tcp", "status": "ConnectionRefusedError", "seconds": 0.00038973893970251083}

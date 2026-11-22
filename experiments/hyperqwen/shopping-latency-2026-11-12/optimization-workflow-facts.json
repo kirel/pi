@@ -1,0 +1,832 @@
+{
+  "workflows": {
+    "DvIUXUvO0fGnXseG": {
+      "activeVersionId": "88fac9e1-dd9e-4aa9-8861-60fa96e5cd30",
+      "updatedAt": "2026-09-29T23:34:42.365Z",
+      "settings": {
+        "executionOrder": "v1",
+        "saveDataErrorExecution": "none",
+        "saveDataSuccessExecution": "none",
+        "executionTimeout": 60,
+        "callerPolicy": "workflowsFromSameOwner",
+        "availableInMCP": false
+      },
+      "connections": {
+        "Start": {
+          "main": [
+            [
+              {
+                "node": "Read tasks",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Read tasks": {
+          "main": [
+            [
+              {
+                "node": "Read sections",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Read sections": {
+          "main": [
+            [
+              {
+                "node": "Return snapshot",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "nodes": [
+        {
+          "name": "Start",
+          "type": "n8n-nodes-base.executeWorkflowTrigger",
+          "typeVersion": 1.1,
+          "parameters": {
+            "inputSource": "passthrough"
+          }
+        },
+        {
+          "name": "Read tasks",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.3,
+          "retryOnFail": true,
+          "maxTries": 2,
+          "waitBetweenTries": 1000,
+          "parameters": {
+            "url": "https://api.todoist.com/api/v1/tasks",
+            "authentication": "predefinedCredentialType",
+            "nodeCredentialType": "todoistApi",
+            "sendQuery": true,
+            "queryParameters": {
+              "parameters": [
+                {
+                  "name": "project_id",
+                  "value": "6Jhc7FCRmrMQPgW7"
+                },
+                {
+                  "name": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "options": {
+              "timeout": 15000,
+              "pagination": {
+                "pagination": {
+                  "paginationMode": "updateAParameterInEachRequest",
+                  "parameters": {
+                    "parameters": [
+                      {
+                        "type": "qs",
+                        "name": "cursor",
+                        "value": "={{ $response.body.next_cursor || \"\" }}"
+                      }
+                    ]
+                  },
+                  "paginationCompleteWhen": "other",
+                  "completeExpression": "={{ !$response.body.next_cursor }}",
+                  "limitPagesFetched": true,
+                  "maxRequests": 100
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read sections",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.3,
+          "retryOnFail": true,
+          "maxTries": 2,
+          "waitBetweenTries": 1000,
+          "parameters": {
+            "url": "https://api.todoist.com/api/v1/sections",
+            "authentication": "predefinedCredentialType",
+            "nodeCredentialType": "todoistApi",
+            "sendQuery": true,
+            "queryParameters": {
+              "parameters": [
+                {
+                  "name": "project_id",
+                  "value": "6Jhc7FCRmrMQPgW7"
+                },
+                {
+                  "name": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "options": {
+              "timeout": 15000,
+              "pagination": {
+                "pagination": {
+                  "paginationMode": "updateAParameterInEachRequest",
+                  "parameters": {
+                    "parameters": [
+                      {
+                        "type": "qs",
+                        "name": "cursor",
+                        "value": "={{ $response.body.next_cursor || \"\" }}"
+                      }
+                    ]
+                  },
+                  "paginationCompleteWhen": "other",
+                  "completeExpression": "={{ !$response.body.next_cursor }}",
+                  "limitPagesFetched": true,
+                  "maxRequests": 100
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Return snapshot",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "parameters": {
+            "mode": "raw",
+            "jsonOutput": "={{ { request_id: 'shopping-' + $execution.id + '-' + $now.toMillis(), projectId: '6Jhc7FCRmrMQPgW7', complete: !$('Read tasks').all().slice(-1)[0].json.next_cursor && !$('Read sections').all().slice(-1)[0].json.next_cursor, tasks: $('Read tasks').all().flatMap(p => p.json.results).map(t => ({id:t.id,content:t.content,description:t.description,projectId:t.project_id,sectionId:t.section_id,parentId:t.parent_id,recurring:!!t.due?.is_recurring,uncompletable:!!t.is_uncompletable})), sections: $('Read sections').all().flatMap(p => p.json.results).map(s => ({id:s.id,name:s.name,projectId:s.project_id})) } }}",
+            "options": {}
+          }
+        }
+      ]
+    },
+    "woGpVPKNAKntvUJY": {
+      "activeVersionId": "570027cb-8967-4474-aa8b-c716163778df",
+      "updatedAt": "2026-09-29T23:34:53.128Z",
+      "settings": {
+        "executionOrder": "v1",
+        "saveDataErrorExecution": "none",
+        "saveDataSuccessExecution": "none",
+        "executionTimeout": 120,
+        "callerPolicy": "workflowsFromSameOwner",
+        "availableInMCP": false
+      },
+      "connections": {
+        "Start": {
+          "main": [
+            [
+              {
+                "node": "Acquire lock",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Acquire lock": {
+          "main": [
+            [
+              {
+                "node": "Lock acquired",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Lock acquired": {
+          "main": [
+            [
+              {
+                "node": "Read current",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Busy",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Read current": {
+          "main": [
+            [
+              {
+                "node": "Plan",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Failure",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Plan": {
+          "main": [
+            [
+              {
+                "node": "Changes needed",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Conflict",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Changes needed": {
+          "main": [
+            [
+              {
+                "node": "Write first",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Read after first",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Write first": {
+          "main": [
+            [
+              {
+                "node": "Read after first",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Read after first": {
+          "main": [
+            [
+              {
+                "node": "Verify first",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Failure",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Verify first": {
+          "main": [
+            [
+              {
+                "node": "Merge pending",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Failure",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Merge pending": {
+          "main": [
+            [
+              {
+                "node": "Complete duplicates",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Result",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Complete duplicates": {
+          "main": [
+            [
+              {
+                "node": "Read after merge",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Read after merge": {
+          "main": [
+            [
+              {
+                "node": "Verify final",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Failure",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Verify final": {
+          "main": [
+            [
+              {
+                "node": "Result",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "Failure",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Failure": {
+          "main": [
+            [
+              {
+                "node": "Result",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Conflict": {
+          "main": [
+            [
+              {
+                "node": "Result",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Result": {
+          "main": [
+            [
+              {
+                "node": "Release lock",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Release lock": {
+          "main": [
+            [
+              {
+                "node": "Return",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "nodes": [
+        {
+          "name": "Start",
+          "type": "n8n-nodes-base.executeWorkflowTrigger",
+          "typeVersion": 1.1,
+          "parameters": {
+            "workflowInputs": {
+              "values": [
+                {
+                  "name": "query",
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Acquire lock",
+          "type": "n8n-nodes-base.executeCommand",
+          "typeVersion": 1,
+          "parameters": {
+            "command": "=node -e 'const f=require('\"'\"'fs'\"'\"'),p='\"'\"'/tmp/data/shopping-apply-lock'\"'\"';try{f.mkdirSync(p);f.writeFileSync(p+'\"'\"'/owner'\"'\"',process.argv[1]);console.log(JSON.stringify({acquired:true}));}catch(e){if(e.code!=='\"'\"'EEXIST'\"'\"')throw e;console.log(JSON.stringify({acquired:false}));}' {{ $execution.id }}"
+          }
+        },
+        {
+          "name": "Lock acquired",
+          "type": "n8n-nodes-base.if",
+          "typeVersion": 2.2,
+          "parameters": {
+            "conditions": {
+              "options": {
+                "caseSensitive": true,
+                "leftValue": "",
+                "typeValidation": "strict",
+                "version": 2
+              },
+              "conditions": [
+                {
+                  "id": "9738dff9-5cdf-45cc-a807-878b068279f3",
+                  "leftValue": "={{ JSON.parse($json.stdout).acquired }}",
+                  "rightValue": "",
+                  "operator": {
+                    "type": "boolean",
+                    "operation": "true",
+                    "singleValue": true
+                  }
+                }
+              ],
+              "combinator": "and"
+            },
+            "options": {}
+          }
+        },
+        {
+          "name": "Busy",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "parameters": {
+            "source": "scripts/shopping/logic.js + node wrapper"
+          }
+        },
+        {
+          "name": "Read current",
+          "type": "n8n-nodes-base.executeWorkflow",
+          "typeVersion": 1.3,
+          "onError": "continueErrorOutput",
+          "parameters": {
+            "workflowId": {
+              "__rl": true,
+              "mode": "id",
+              "value": "DvIUXUvO0fGnXseG"
+            },
+            "workflowInputs": {
+              "mappingMode": "defineBelow",
+              "value": {},
+              "matchingColumns": [],
+              "schema": []
+            },
+            "options": {
+              "waitForSubWorkflow": true
+            }
+          }
+        },
+        {
+          "name": "Plan",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "onError": "continueErrorOutput",
+          "parameters": {
+            "source": "scripts/shopping/logic.js + node wrapper"
+          }
+        },
+        {
+          "name": "Changes needed",
+          "type": "n8n-nodes-base.if",
+          "typeVersion": 2.2,
+          "parameters": {
+            "conditions": {
+              "options": {
+                "caseSensitive": true,
+                "leftValue": "",
+                "typeValidation": "strict",
+                "version": 2
+              },
+              "conditions": [
+                {
+                  "id": "5ce761f5-5187-46dc-9c43-34245a5d424f",
+                  "leftValue": "={{ $json.commands.length > 0 }}",
+                  "rightValue": "",
+                  "operator": {
+                    "type": "boolean",
+                    "operation": "true",
+                    "singleValue": true
+                  }
+                }
+              ],
+              "combinator": "and"
+            },
+            "options": {}
+          }
+        },
+        {
+          "name": "Write first",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.3,
+          "onError": "continueRegularOutput",
+          "parameters": {
+            "method": "POST",
+            "url": "https://api.todoist.com/api/v1/sync",
+            "authentication": "predefinedCredentialType",
+            "nodeCredentialType": "todoistApi",
+            "sendBody": true,
+            "contentType": "form-urlencoded",
+            "bodyParameters": {
+              "parameters": [
+                {
+                  "name": "commands",
+                  "value": "={{ JSON.stringify($('Plan').first().json.commands) }}"
+                },
+                {
+                  "name": "resource_types",
+                  "value": "[]"
+                }
+              ]
+            },
+            "options": {
+              "timeout": 15000
+            }
+          }
+        },
+        {
+          "name": "Read after first",
+          "type": "n8n-nodes-base.executeWorkflow",
+          "typeVersion": 1.3,
+          "onError": "continueErrorOutput",
+          "parameters": {
+            "workflowId": {
+              "__rl": true,
+              "mode": "id",
+              "value": "DvIUXUvO0fGnXseG"
+            },
+            "workflowInputs": {
+              "mappingMode": "defineBelow",
+              "value": {},
+              "matchingColumns": [],
+              "schema": []
+            },
+            "options": {
+              "waitForSubWorkflow": true
+            }
+          }
+        },
+        {
+          "name": "Verify first",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "onError": "continueErrorOutput",
+          "parameters": {
+            "source": "scripts/shopping/logic.js + node wrapper"
+          }
+        },
+        {
+          "name": "Merge pending",
+          "type": "n8n-nodes-base.if",
+          "typeVersion": 2.2,
+          "parameters": {
+            "conditions": {
+              "options": {
+                "caseSensitive": true,
+                "leftValue": "",
+                "typeValidation": "strict",
+                "version": 2
+              },
+              "conditions": [
+                {
+                  "id": "56b106c8-c5f3-494a-9232-0f65c9bff8ad",
+                  "leftValue": "={{ $json.commands.length > 0 }}",
+                  "rightValue": "",
+                  "operator": {
+                    "type": "boolean",
+                    "operation": "true",
+                    "singleValue": true
+                  }
+                }
+              ],
+              "combinator": "and"
+            },
+            "options": {}
+          }
+        },
+        {
+          "name": "Complete duplicates",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.3,
+          "onError": "continueRegularOutput",
+          "parameters": {
+            "method": "POST",
+            "url": "https://api.todoist.com/api/v1/sync",
+            "authentication": "predefinedCredentialType",
+            "nodeCredentialType": "todoistApi",
+            "sendBody": true,
+            "contentType": "form-urlencoded",
+            "bodyParameters": {
+              "parameters": [
+                {
+                  "name": "commands",
+                  "value": "={{ JSON.stringify($('Verify first').first().json.commands) }}"
+                },
+                {
+                  "name": "resource_types",
+                  "value": "[]"
+                }
+              ]
+            },
+            "options": {
+              "timeout": 15000
+            }
+          }
+        },
+        {
+          "name": "Read after merge",
+          "type": "n8n-nodes-base.executeWorkflow",
+          "typeVersion": 1.3,
+          "onError": "continueErrorOutput",
+          "parameters": {
+            "workflowId": {
+              "__rl": true,
+              "mode": "id",
+              "value": "DvIUXUvO0fGnXseG"
+            },
+            "workflowInputs": {
+              "mappingMode": "defineBelow",
+              "value": {},
+              "matchingColumns": [],
+              "schema": []
+            },
+            "options": {
+              "waitForSubWorkflow": true
+            }
+          }
+        },
+        {
+          "name": "Verify final",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "onError": "continueErrorOutput",
+          "parameters": {
+            "source": "scripts/shopping/logic.js + node wrapper"
+          }
+        },
+        {
+          "name": "Conflict",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "parameters": {
+            "source": "scripts/shopping/logic.js + node wrapper"
+          }
+        },
+        {
+          "name": "Failure",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "parameters": {
+            "source": "scripts/shopping/logic.js + node wrapper"
+          }
+        },
+        {
+          "name": "Result",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "parameters": {
+            "source": "scripts/shopping/logic.js + node wrapper"
+          }
+        },
+        {
+          "name": "Release lock",
+          "type": "n8n-nodes-base.executeCommand",
+          "typeVersion": 1,
+          "parameters": {
+            "command": "=node -e 'const f=require('\"'\"'fs'\"'\"'),p='\"'\"'/tmp/data/shopping-apply-lock'\"'\"';if(f.readFileSync(p+'\"'\"'/owner'\"'\"','\"'\"'utf8'\"'\"')!==process.argv[1])throw Error('\"'\"'lock_owner_mismatch'\"'\"');f.unlinkSync(p+'\"'\"'/owner'\"'\"');f.rmdirSync(p);console.log('\"'\"'released'\"'\"');' {{ $execution.id }}"
+          }
+        },
+        {
+          "name": "Return",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "parameters": {
+            "source": "scripts/shopping/logic.js + node wrapper"
+          }
+        }
+      ]
+    },
+    "iwne0jSsKHaOLMj0": {
+      "activeVersionId": "10d8dcb9-7138-4cd4-aee3-24f74d3a2501",
+      "updatedAt": "2026-09-29T23:34:57.750Z",
+      "settings": {
+        "executionOrder": "v1",
+        "saveDataErrorExecution": "none",
+        "saveDataSuccessExecution": "none",
+        "executionTimeout": 90,
+        "callerPolicy": "workflowsFromSameOwner",
+        "availableInMCP": false
+      },
+      "connections": {
+        "shopping_snapshot": {
+          "ai_tool": [
+            [
+              {
+                "node": "Shopping MCP",
+                "type": "ai_tool",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "shopping_apply": {
+          "ai_tool": [
+            [
+              {
+                "node": "Shopping MCP",
+                "type": "ai_tool",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "nodes": [
+        {
+          "name": "Shopping MCP",
+          "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+          "typeVersion": 2,
+          "parameters": {
+            "path": "shopping-experiment",
+            "authentication": "bearerAuth"
+          }
+        },
+        {
+          "name": "shopping_snapshot",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+          "typeVersion": 2.2,
+          "parameters": {
+            "description": "Read all open tasks (including assigned tasks) and sections in the shared Einkaufsliste. No inputs, no changes. Check complete=true before treating this as the full list.",
+            "workflowId": {
+              "__rl": true,
+              "mode": "id",
+              "value": "DvIUXUvO0fGnXseG"
+            },
+            "workflowInputs": {
+              "mappingMode": "defineBelow",
+              "value": {},
+              "matchingColumns": [],
+              "schema": [],
+              "attemptToConvertTypes": false,
+              "convertFieldsToString": false
+            }
+          }
+        },
+        {
+          "name": "shopping_apply",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+          "typeVersion": 1.3,
+          "parameters": {
+            "name": "shopping_apply",
+            "description": "Apply up to 25 shopping changes and verify them. Always read shopping_snapshot first. request_id: copy from shopping_snapshot and reuse only for exactly the same request. operations array: add {content,description,section,expected_candidates:[matching snapshot tasks]}; update {id,expected:snapshot task,content?,description?}; move {id,expected,section}; complete {id,expected}; merge {id:survivor,expected,duplicates:[{id,expected}]}. Section is its live name. Meaning/variants are your decision; never merge variants or invent speech. Check every result status; uncertain/partial/conflict is not success. Permanent deletion unsupported.",
+            "source": "database",
+            "workflowId": {
+              "__rl": true,
+              "mode": "id",
+              "value": "woGpVPKNAKntvUJY"
+            },
+            "specifyInputSchema": true,
+            "schemaType": "manual",
+            "inputSchema": "{\"type\": \"object\", \"required\": [\"request_id\", \"operations\"], \"additionalProperties\": false, \"properties\": {\"request_id\": {\"type\": \"string\", \"pattern\": \"^[a-zA-Z0-9_-]{12,80}$\", \"description\": \"Copy from the fresh snapshot; reuse only for an identical retry.\"}, \"operations\": {\"type\": \"array\", \"minItems\": 1, \"maxItems\": 25, \"items\": {\"type\": \"object\", \"required\": [\"action\"], \"additionalProperties\": false, \"properties\": {\"action\": {\"type\": \"string\", \"enum\": [\"add\", \"update\", \"move\", \"complete\", \"merge\"]}, \"id\": {\"type\": \"string\"}, \"content\": {\"type\": \"string\"}, \"description\": {\"type\": \"string\"}, \"section\": {\"type\": \"string\"}, \"expected\": {\"type\": \"object\", \"additionalProperties\": true}, \"expected_candidates\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"additionalProperties\": true}}, \"duplicates\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"expected\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"expected\": {\"type\": \"object\", \"additionalProperties\": true}}, \"additionalProperties\": false}}}}}}}"
+          }
+        }
+      ]
+    }
+  },
+  "execution_lookup": {
+    "47889": "NOT_FOUND",
+    "47895": "NOT_FOUND",
+    "apply_list": []
+  },
+  "recorded_calls_note": "Recorded exact Snapshot execution IDs; Apply execution/node timing unavailable because saveDataSuccessExecution=none. No workflow executed for this review."
+}

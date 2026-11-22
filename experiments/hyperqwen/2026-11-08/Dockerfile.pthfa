@@ -1,0 +1,4 @@
+FROM local/hyperqwen-bench:6ab9bd0
+# Ubuntu's official vLLM image installs to dist-packages; keep the same gate there.
+RUN sed -i 's/"site-packages" in pkg.parts/("site-packages" in pkg.parts or "dist-packages" in pkg.parts)/' /app/pthfa/tests/gate_test.py
+RUN PY=/app/venv/bin/python MAX_JOBS=2 bash /app/pthfa/install.sh

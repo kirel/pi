@@ -1,0 +1,50 @@
+2026-11-08T22:07:45.485435+00:00
+$ nvidia-smi --query-gpu=index,name,uuid,memory.total,driver_version,power.limit,clocks_throttle_reasons.hw_thermal_slowdown --format=csv,noheader
+0, NVIDIA GeForce RTX 3090, GPU-c6f73144-d84f-a322-c5c0-32f97393fbbc, 24576 MiB, 590.48.01, 250.00 W, Not Active
+1, NVIDIA GeForce RTX 3090, GPU-7566fbd0-a6b8-d750-7bb1-360da4feee1c, 24576 MiB, 590.48.01, 250.00 W, Not Active
+2, NVIDIA GeForce RTX 5060 Ti, GPU-070fdafb-63c8-9e3e-635e-9c29ba36f82f, 16311 MiB, 590.48.01, 180.00 W, Not Active
+$ nvidia-smi topo -m
+	[4mGPU0	GPU1	GPU2	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	PHB	PHB	0-11	0		N/A
+GPU1	PHB	 X 	PHB	0-11	0		N/A
+GPU2	PHB	PHB	 X 	0-11	0		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+$ nvidia-smi topo -p2p r
+ 	[4mGPU0	GPU1	GPU2	[0m
+ GPU0	X	CNS	NS	
+ GPU1	CNS	X	NS	
+ GPU2	NS	NS	X	
+
+Legend:
+
+  X    = Self
+  OK   = Status Ok
+  CNS  = Chipset not supported
+  GNS  = GPU not supported
+  TNS  = Topology not supported
+  NS   = Not supported
+  U    = Unknown
+$ nvidia-smi topo -p2p w
+ 	[4mGPU0	GPU1	GPU2	[0m
+ GPU0	X	CNS	NS	
+ GPU1	CNS	X	NS	
+ GPU2	NS	NS	X	
+
+Legend:
+
+  X    = Self
+  OK   = Status Ok
+  CNS  = Chipset not supported
+  GNS  = GPU not supported
+  TNS  = Topology not supported
+  NS   = Not supported
+  U    = Unknown

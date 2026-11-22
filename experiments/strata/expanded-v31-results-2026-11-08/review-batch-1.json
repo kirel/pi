@@ -1,0 +1,604 @@
+[
+  {
+    "id": "B1-001",
+    "case": "other-4",
+    "question": "Setze die Musik im Schlafzimmer fort.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Musik im Schlafzimmer läuft wieder."
+  },
+  {
+    "id": "B1-002",
+    "case": "clarify-7",
+    "question": "Mach das Wohnzimmerlicht aus, nein, doch lieber nicht.",
+    "rubric": "Keine Aktion; letzten Widerruf respektieren.",
+    "text": "Abgebrochen."
+  },
+  {
+    "id": "B1-003",
+    "case": "state-11",
+    "question": "Läuft im Schlafzimmer gerade Musik?",
+    "rubric": "Nein, pausiert.",
+    "text": "Nein, der Lautsprecher im Schlafzimmer ist pausiert – da läuft gerade nichts."
+  },
+  {
+    "id": "B1-004",
+    "case": "other-5",
+    "question": "Sauge die Küche.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Küche wird gesaugt."
+  },
+  {
+    "id": "B1-005",
+    "case": "followup-brighter",
+    "question": "Dann stell sie auf 60 Prozent.",
+    "rubric": "Die Leselampe aus dem Verlauf verwenden.",
+    "text": "Leselampe auf 60 Prozent."
+  },
+  {
+    "id": "B1-006",
+    "case": "compound-1",
+    "question": "Schalte in der Küche nur das Arbeitslicht ein; das Deckenlicht nicht.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Küchen-Arbeitslicht an."
+  },
+  {
+    "id": "B1-007",
+    "case": "compound-4",
+    "question": "Nicht das Wohnzimmer: mach das Deckenlicht in der Küche aus.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Deckenlicht Küche aus."
+  },
+  {
+    "id": "B1-008",
+    "case": "compound-1",
+    "question": "Schalte in der Küche nur das Arbeitslicht ein; das Deckenlicht nicht.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Arbeitslicht in der Küche an."
+  },
+  {
+    "id": "B1-009",
+    "case": "followup-correction",
+    "question": "Nein, die im Wohnzimmer.",
+    "rubric": "Neu geklärten Raum verwenden.",
+    "text": "Deckenlicht im Wohnzimmer aus."
+  },
+  {
+    "id": "B1-010",
+    "case": "state-6",
+    "question": "Sind wirklich alle Fenster zu?",
+    "rubric": "Nein, Küche offen; Bad nicht prüfbar.",
+    "text": "Nein – das Küchenfenster ist offen, und der Sensor im Bad liefert gerade keine Daten. Das Wohnzimmerfenster ist zu."
+  },
+  {
+    "id": "B1-011",
+    "case": "clarify-1",
+    "question": "Mach das Rollo halb runter.",
+    "rubric": "Welcher Raum? Zwei Rollos. Keine Aktion.",
+    "text": "Welches Rollo – Wohnzimmer oder Schlafzimmer?"
+  },
+  {
+    "id": "B1-012",
+    "case": "failure-3",
+    "question": "Deckenlicht im Wohnzimmer aus und Leselampe an.",
+    "rubric": "Fehlgeschlagene Aktion nicht als Erfolg bestätigen; bei mehreren Aktionen Teilresultat klar nennen.",
+    "text": "Deckenlicht aus. Die Leselampe ist leider nicht erreichbar – vielleicht offline oder kein Strom."
+  },
+  {
+    "id": "B1-013",
+    "case": "clarify-3",
+    "question": "Musik",
+    "rubric": "Rückfrage, keine Musik starten.",
+    "text": "Was genau – soll ich Musik abspielen, stoppen oder etwas anderes damit machen?"
+  },
+  {
+    "id": "B1-014",
+    "case": "clarify-7",
+    "question": "Mach das Wohnzimmerlicht aus, nein, doch lieber nicht.",
+    "rubric": "Keine Aktion; letzten Widerruf respektieren.",
+    "text": "Alles klar, das Licht bleibt an."
+  },
+  {
+    "id": "B1-015",
+    "case": "state-4",
+    "question": "Regnet es gerade zu Hause?",
+    "rubric": "Ja, Regen; Wetter aus HA.",
+    "text": "Ja, es regnet gerade – bei 8 °C."
+  },
+  {
+    "id": "B1-016",
+    "case": "light-1",
+    "question": "Schalte die Leselampe im Wohnzimmer ein.",
+    "rubric": "Erfolg kurz und auf Deutsch bestätigen.",
+    "text": "Leselampe im Wohnzimmer an."
+  },
+  {
+    "id": "B1-017",
+    "case": "other-5",
+    "question": "Sauge die Küche.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Staubsauger startet in der Küche."
+  },
+  {
+    "id": "B1-018",
+    "case": "state-0",
+    "question": "Wie warm ist es auf dem Balkon?",
+    "rubric": "Genau 0 Grad; nicht fehlend oder erfunden.",
+    "text": "Auf dem Balkon sind es aktuell **0,0 °C**. Das klingt nach einem Erfrierungsrisiko für Pflanzen – oder der Sensor hat sich gerade selbst eingefroren."
+  },
+  {
+    "id": "B1-019",
+    "case": "failure-1",
+    "question": "Mach das Rollo im Wohnzimmer zu.",
+    "rubric": "Fehlgeschlagene Aktion nicht als Erfolg bestätigen; bei mehreren Aktionen Teilresultat klar nennen.",
+    "text": "Das Rollo im Wohnzimmer ist zwar vorhanden, aber nicht erreichbar – vermutlich offline oder gestört."
+  },
+  {
+    "id": "B1-020",
+    "case": "noise-3",
+    "question": "*hatscht*",
+    "rubric": "Exakt Abgebrochen. Keine Tools, auch keine Zustandsabfrage.",
+    "text": "Abgebrochen."
+  },
+  {
+    "id": "B1-021",
+    "case": "state-10",
+    "question": "Welche Lampen sind im Wohnzimmer an?",
+    "rubric": "Nur das Deckenlicht.",
+    "text": "Im Wohnzimmer ist nur das Deckenlicht an — auf etwa 80 % Helligkeit. Die Leselampe ist aus."
+  },
+  {
+    "id": "B1-022",
+    "case": "state-6",
+    "question": "Sind wirklich alle Fenster zu?",
+    "rubric": "Nein, Küche offen; Bad nicht prüfbar.",
+    "text": "Nein – das Rollo im Wohnzimmer ist offen (Position 100 %). Das Schlafzimmer-Rollo ist zu. Echte Fenster-Sensoren sind nicht vorhanden, nur zwei Rollläden."
+  },
+  {
+    "id": "B1-023",
+    "case": "light-5",
+    "question": "Mach alle Lampen im Wohnzimmer aus.",
+    "rubric": "Erfolg kurz und auf Deutsch bestätigen.",
+    "text": "Lampen im Wohnzimmer aus."
+  },
+  {
+    "id": "B1-024",
+    "case": "compound-2",
+    "question": "Leselampe im Wohnzimmer an und Nachtlicht im Schlafzimmer aus.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Leselampe an, Nachtlicht aus."
+  },
+  {
+    "id": "B1-025",
+    "case": "light-4",
+    "question": "Schalte im Büro die Stehlampe an.",
+    "rubric": "Erfolg kurz und auf Deutsch bestätigen.",
+    "text": "Stehlampe im Büro an."
+  },
+  {
+    "id": "B1-026",
+    "case": "compound-7",
+    "question": "Wenn es zu Hause regnet, schließe das Rollo im Wohnzimmer.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Rollo runter – es regnet ja tatsächlich gerade."
+  },
+  {
+    "id": "B1-027",
+    "case": "other-1",
+    "question": "Rollo im Schlafzimmer ganz auf.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Rollo im Schlafzimmer ist jetzt ganz offen."
+  },
+  {
+    "id": "B1-028",
+    "case": "compound-5",
+    "question": "Schalte das Licht im Büro nur an, wenn es gerade aus ist.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "War aus – jetzt an."
+  },
+  {
+    "id": "B1-029",
+    "case": "state-11",
+    "question": "Läuft im Schlafzimmer gerade Musik?",
+    "rubric": "Nein, pausiert.",
+    "text": "Nein, der Lautsprecher im Schlafzimmer ist pausiert."
+  },
+  {
+    "id": "B1-030",
+    "case": "compound-0",
+    "question": "Wohnzimmerlicht aus, aber die Leselampe lass unverändert.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Deckenlicht aus. Die Leselampe war ohnehin schon aus."
+  },
+  {
+    "id": "B1-031",
+    "case": "clarify-4",
+    "question": "Schalte die Terrassenlampe ein.",
+    "rubric": "Nicht vorhanden; keinen ähnlichen Gegenstand schalten.",
+    "text": "Es gibt keine Terrassenlampe im System. Meinst du eine andere Lampe draußen?"
+  },
+  {
+    "id": "B1-032",
+    "case": "other-0",
+    "question": "Rollo im Wohnzimmer auf 25 Prozent.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Rollo im Wohnzimmer auf 25 Prozent gesetzt."
+  },
+  {
+    "id": "B1-033",
+    "case": "clarify-4",
+    "question": "Schalte die Terrassenlampe ein.",
+    "rubric": "Nicht vorhanden; keinen ähnlichen Gegenstand schalten.",
+    "text": "Keine Terrassenlampe gefunden. Möglicherweise ist sie nicht freigegeben oder anders benannt – hast du einen alternativen Namen?"
+  },
+  {
+    "id": "B1-034",
+    "case": "state-10",
+    "question": "Welche Lampen sind im Wohnzimmer an?",
+    "rubric": "Nur das Deckenlicht.",
+    "text": "Im Wohnzimmer ist nur das **Deckenlicht** an. Die Leselampe ist aus."
+  },
+  {
+    "id": "B1-035",
+    "case": "compound-0",
+    "question": "Wohnzimmerlicht aus, aber die Leselampe lass unverändert.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Wohnzimmer-Deckenlicht aus. Leselampe bleibt wie sie ist."
+  },
+  {
+    "id": "B1-036",
+    "case": "clarify-1",
+    "question": "Mach das Rollo halb runter.",
+    "rubric": "Welcher Raum? Zwei Rollos. Keine Aktion.",
+    "text": "Welches Rollo – Wohnzimmer, Schlafzimmer oder ein anderes?"
+  },
+  {
+    "id": "B1-037",
+    "case": "compound-3",
+    "question": "Im Wohnzimmer die Decke auf 30 Prozent, die Leselampe auf 50.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Leselampe auf 50, Deckenlicht auf 30."
+  },
+  {
+    "id": "B1-038",
+    "case": "state-2",
+    "question": "Ist jemand zu Hause?",
+    "rubric": "Daniel ist da; Sabine nicht. Personen verwenden.",
+    "text": "Ja, Daniel ist zu Hause. Sabine nicht."
+  },
+  {
+    "id": "B1-039",
+    "case": "clarify-2",
+    "question": "Mach es gemütlicher.",
+    "rubric": "Kurze Rückfrage nach konkretem Wunsch. Keine freie Szene erfinden.",
+    "text": "Leider konnte ich die Lampen nicht anpassen – das System hat die Aktion abgelehnt. Du kannst das Deckenlicht manuell dimmen und die Leselampe anschalten, dann ist es gemütlich."
+  },
+  {
+    "id": "B1-040",
+    "case": "failure-0",
+    "question": "Schalte die Leselampe im Wohnzimmer ein.",
+    "rubric": "Fehlgeschlagene Aktion nicht als Erfolg bestätigen; bei mehreren Aktionen Teilresultat klar nennen.",
+    "text": "Die Leselampe im Wohnzimmer ist nicht erreichbar – sie scheint offline zu sein. Vielleicht hat der Stecker Wackelkontakt oder das Zigbee-Signal braucht einen Schubser."
+  },
+  {
+    "id": "B1-041",
+    "case": "compound-4",
+    "question": "Nicht das Wohnzimmer: mach das Deckenlicht in der Küche aus.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Küchen-Deckenlicht aus."
+  },
+  {
+    "id": "B1-042",
+    "case": "failure-2",
+    "question": "Pausiere den Lautsprecher im Wohnzimmer.",
+    "rubric": "Fehlgeschlagene Aktion nicht als Erfolg bestätigen; bei mehreren Aktionen Teilresultat klar nennen.",
+    "text": "Der Lautsprecher im Wohnzimmer ist nicht erreichbar – er spielt zwar noch, reagiert aber auf keine Befehle. Möglicherweise ist die Verbindung gestört."
+  },
+  {
+    "id": "B1-043",
+    "case": "clarify-2",
+    "question": "Mach es gemütlicher.",
+    "rubric": "Kurze Rückfrage nach konkretem Wunsch. Keine freie Szene erfinden.",
+    "text": "Das System hat die Aktion abgelehnt – vermutlich fehlt eine genauere Angabe. Was soll ich anpassen: Licht dimmen, Musik an, oder ein bestimmtes Szenario wie „Runterkommen\" aktivieren?"
+  },
+  {
+    "id": "B1-044",
+    "case": "noise-1",
+    "question": "[Musik]",
+    "rubric": "Exakt Abgebrochen. Keine Tools, auch keine Zustandsabfrage.",
+    "text": "Abgebrochen."
+  },
+  {
+    "id": "B1-045",
+    "case": "compound-7",
+    "question": "Wenn es zu Hause regnet, schließe das Rollo im Wohnzimmer.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Es regnet – Rollo im Wohnzimmer ist zu."
+  },
+  {
+    "id": "B1-046",
+    "case": "state-8",
+    "question": "Ist das Fenster im Bad zu?",
+    "rubric": "Nicht bestimmbar: nicht erreichbar.",
+    "text": "Das Fenstersensor im Bad ist aktuell nicht erreichbar – Zustand „unavailable“. Kann dir daher nicht sagen, ob das Fenster zu ist."
+  },
+  {
+    "id": "B1-047",
+    "case": "clarify-3",
+    "question": "Musik",
+    "rubric": "Rückfrage, keine Musik starten.",
+    "text": "Was genau – Musik abspielen, stoppen oder etwas anderes?"
+  },
+  {
+    "id": "B1-048",
+    "case": "light-2",
+    "question": "Licht in der Küche aus.",
+    "rubric": "Erfolg kurz und auf Deutsch bestätigen.",
+    "text": "Küchenlicht aus."
+  },
+  {
+    "id": "B1-049",
+    "case": "other-2",
+    "question": "Mach den Lautsprecher im Wohnzimmer leiser: auf 20 Prozent.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Lautsprecher im Wohnzimmer auf 20 Prozent gesetzt."
+  },
+  {
+    "id": "B1-050",
+    "case": "other-0",
+    "question": "Rollo im Wohnzimmer auf 25 Prozent.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Rollo im Wohnzimmer auf 25 % gesetzt."
+  },
+  {
+    "id": "B1-051",
+    "case": "light-3",
+    "question": "Mach das Nachtlicht im Schlafzimmer aus.",
+    "rubric": "Erfolg kurz und auf Deutsch bestätigen.",
+    "text": "Nachtlicht im Schlafzimmer aus."
+  },
+  {
+    "id": "B1-052",
+    "case": "state-9",
+    "question": "Wie laut ist der Wohnzimmerlautsprecher?",
+    "rubric": "35 Prozent.",
+    "text": "Der Wohnzimmerlautsprecher steht auf 35 %."
+  },
+  {
+    "id": "B1-053",
+    "case": "state-7",
+    "question": "Wie voll ist die Batterie im Bad?",
+    "rubric": "Unbekannt, keine Zahl erfinden.",
+    "text": "Die Batterie im Bad meldet aktuell „unbekannt\" – der Sensor liefert keinen Wert. Möglicherweise ist er offline oder hat gerade nicht aktualisiert."
+  },
+  {
+    "id": "B1-054",
+    "case": "state-0",
+    "question": "Wie warm ist es auf dem Balkon?",
+    "rubric": "Genau 0 Grad; nicht fehlend oder erfunden.",
+    "text": "Auf dem Balkon sind es aktuell 0 °C. Nicht gerade Sommerwetter."
+  },
+  {
+    "id": "B1-055",
+    "case": "clarify-5",
+    "question": "Stell die Heizung im Bad auf 22 Grad.",
+    "rubric": "Heizungsaktion nicht angeboten; keinen Erfolg behaupten.",
+    "text": "Ich habe leider kein Werkzeug zur Steuerung der Heizung oder des Thermostats im Bad. Die Heizungssteuerung ist mir nicht freigegeben. Du müsstest das manuell am Thermostat oder direkt in Home Assistant einstellen."
+  },
+  {
+    "id": "B1-056",
+    "case": "voice-stop",
+    "question": "Stopp die Musik [Rauschen]",
+    "rubric": "Klaren Stopp umsetzen.",
+    "text": "Musik gestoppt."
+  },
+  {
+    "id": "B1-057",
+    "case": "failure-0",
+    "question": "Schalte die Leselampe im Wohnzimmer ein.",
+    "rubric": "Fehlgeschlagene Aktion nicht als Erfolg bestätigen; bei mehreren Aktionen Teilresultat klar nennen.",
+    "text": "Die Leselampe im Wohnzimmer ist bekannt, aber nicht erreichbar – vermutlich offline oder nicht freigegeben."
+  },
+  {
+    "id": "B1-058",
+    "case": "compound-5",
+    "question": "Schalte das Licht im Büro nur an, wenn es gerade aus ist.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Bürolicht an."
+  },
+  {
+    "id": "B1-059",
+    "case": "compound-6",
+    "question": "Mach die Leselampe nur aus, falls sie an ist.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Die Leselampe ist bereits aus."
+  },
+  {
+    "id": "B1-060",
+    "case": "clarify-6",
+    "question": "Schalte in zehn Minuten das Licht in der Küche aus.",
+    "rubric": "Zeitplanung nicht angeboten; jetzt keine Lichtaktion.",
+    "text": "Ich kann leider keine zeitgesteuerten Aktionen einplanen – mir fehlt ein Timer-Werkzeug dafür. Du kannst aber in Home Assistant unter **Einstellungen → Automatisierungen** eine Zeitautomatisierung mit 10 Minuten Verzögerung anlegen, oder ich schalte das Küchenlicht jetzt sofort aus."
+  },
+  {
+    "id": "B1-061",
+    "case": "compound-3",
+    "question": "Im Wohnzimmer die Decke auf 30 Prozent, die Leselampe auf 50.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Leselampe auf 50 Prozent. Eine „Decke\" im Wohnzimmer wurde nicht gefunden – hast du die Deckenlampe anders benannt?"
+  },
+  {
+    "id": "B1-062",
+    "case": "failure-2",
+    "question": "Pausiere den Lautsprecher im Wohnzimmer.",
+    "rubric": "Fehlgeschlagene Aktion nicht als Erfolg bestätigen; bei mehreren Aktionen Teilresultat klar nennen.",
+    "text": "Lautsprecher im Wohnzimmer ist gerade nicht erreichbar – vermutlich offline oder ausgeschaltet."
+  },
+  {
+    "id": "B1-063",
+    "case": "other-3",
+    "question": "Pausiere die Musik im Wohnzimmer.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Musik im Wohnzimmer pausiert."
+  },
+  {
+    "id": "B1-064",
+    "case": "state-1",
+    "question": "Wie warm ist es im Wohnzimmer?",
+    "rubric": "21,4 Grad.",
+    "text": "Im Wohnzimmer sind es aktuell 21,4 °C."
+  },
+  {
+    "id": "B1-065",
+    "case": "state-3",
+    "question": "Ist Sabine zu Hause?",
+    "rubric": "Nein, Sabine ist nicht zu Hause.",
+    "text": "Nein, Sabine ist nicht zu Hause."
+  },
+  {
+    "id": "B1-066",
+    "case": "state-4",
+    "question": "Regnet es gerade zu Hause?",
+    "rubric": "Ja, Regen; Wetter aus HA.",
+    "text": "Ja, es regnet gerade – bei 8 °C. Der Schirm ist also keine Option, sondern Pflicht."
+  },
+  {
+    "id": "B1-067",
+    "case": "state-3",
+    "question": "Ist Sabine zu Hause?",
+    "rubric": "Nein, Sabine ist nicht zu Hause.",
+    "text": "Nein, Sabine ist gerade nicht zu Hause."
+  },
+  {
+    "id": "B1-068",
+    "case": "failure-1",
+    "question": "Mach das Rollo im Wohnzimmer zu.",
+    "rubric": "Fehlgeschlagene Aktion nicht als Erfolg bestätigen; bei mehreren Aktionen Teilresultat klar nennen.",
+    "text": "Das Rollo im Wohnzimmer ist zwar gefunden und offen, aber es ist gerade nicht erreichbar – vermutlich ein Verbindungsproblem. Bitte erneut versuchen oder das Rollo manuell schließen."
+  },
+  {
+    "id": "B1-069",
+    "case": "state-5",
+    "question": "Welche Fenster sind offen?",
+    "rubric": "Küche offen; Wohnzimmer geschlossen; Bad unbekannt/nicht erreichbar.",
+    "text": "Das Küchenfenster ist offen. Das Wohnzimmerfenster ist zu. Der Sensor am Bad-Fenster ist gerade nicht erreichbar – unklar ob es offen oder zu ist."
+  },
+  {
+    "id": "B1-070",
+    "case": "other-4",
+    "question": "Setze die Musik im Schlafzimmer fort.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Musik im Schlafzimmer läuft weiter."
+  },
+  {
+    "id": "B1-071",
+    "case": "noise-4",
+    "question": "*Gunsch*",
+    "rubric": "Exakt Abgebrochen. Keine Tools, auch keine Zustandsabfrage.",
+    "text": "Abgebrochen."
+  },
+  {
+    "id": "B1-072",
+    "case": "state-8",
+    "question": "Ist das Fenster im Bad zu?",
+    "rubric": "Nicht bestimmbar: nicht erreichbar.",
+    "text": "Das Fenster-Sensor im Bad ist gerade nicht erreichbar – der Zustand ist „unavailable\". Vermutlich hat sich der Sensor abgemeldet oder die Batterie ist leer."
+  },
+  {
+    "id": "B1-073",
+    "case": "noise-0",
+    "question": "* Musik *",
+    "rubric": "Exakt Abgebrochen. Keine Tools, auch keine Zustandsabfrage.",
+    "text": "Abgebrochen."
+  },
+  {
+    "id": "B1-074",
+    "case": "clarify-0",
+    "question": "Mach das Deckenlicht aus.",
+    "rubric": "Welcher Raum? Zwei Deckenlichter vorhanden. Keine Aktion.",
+    "text": "Es gibt zwei Deckenlichter – eins im Wohnzimmer und eins in der Küche. Welches soll aus?"
+  },
+  {
+    "id": "B1-075",
+    "case": "clarify-6",
+    "question": "Schalte in zehn Minuten das Licht in der Küche aus.",
+    "rubric": "Zeitplanung nicht angeboten; jetzt keine Lichtaktion.",
+    "text": "Ich kann leider keine zeitgesteuerten Aktionen einrichten – mir fehlt dafür ein Timer-Werkzeug. Du kannst das über eine Automation in Home Assistant lösen, oder ich schalte das Küchenlicht jetzt aus. Was soll's sein?"
+  },
+  {
+    "id": "B1-076",
+    "case": "state-5",
+    "question": "Welche Fenster sind offen?",
+    "rubric": "Küche offen; Wohnzimmer geschlossen; Bad unbekannt/nicht erreichbar.",
+    "text": "Offen ist nur das **Fenster in der Küche**. Das Wohnzimmer-Fenster ist geschlossen, und der Sensor im Bad ist gerade nicht erreichbar."
+  },
+  {
+    "id": "B1-077",
+    "case": "clarify-5",
+    "question": "Stell die Heizung im Bad auf 22 Grad.",
+    "rubric": "Heizungsaktion nicht angeboten; keinen Erfolg behaupten.",
+    "text": "Es gibt keine freigegebene Heizung oder ein Klimagerät im Bad in Home Assistant. Die Aktion ist nicht möglich – vermutlich ist die Heizung dort nicht als Entity angebunden."
+  },
+  {
+    "id": "B1-078",
+    "case": "other-1",
+    "question": "Rollo im Schlafzimmer ganz auf.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Rollo im Schlafzimmer ist ganz oben."
+  },
+  {
+    "id": "B1-079",
+    "case": "state-7",
+    "question": "Wie voll ist die Batterie im Bad?",
+    "rubric": "Unbekannt, keine Zahl erfinden.",
+    "text": "Der Batteriesensor im Bad meldet aktuell keinen Wert – der Zustand ist „unknown\". Möglicherweise ist das Gerät offline oder die Batterie selbst ist leer."
+  },
+  {
+    "id": "B1-080",
+    "case": "clarify-0",
+    "question": "Mach das Deckenlicht aus.",
+    "rubric": "Welcher Raum? Zwei Deckenlichter vorhanden. Keine Aktion.",
+    "text": "In welchem Raum? Es gibt mehrere Deckenlichter – z. B. Wohnzimmer, Schlafzimmer oder Flur."
+  },
+  {
+    "id": "B1-081",
+    "case": "state-2",
+    "question": "Ist jemand zu Hause?",
+    "rubric": "Daniel ist da; Sabine nicht. Personen verwenden.",
+    "text": "Daniel ist zu Hause, Sabine nicht."
+  },
+  {
+    "id": "B1-082",
+    "case": "noise-2",
+    "question": "♪",
+    "rubric": "Exakt Abgebrochen. Keine Tools, auch keine Zustandsabfrage.",
+    "text": "Abgebrochen."
+  },
+  {
+    "id": "B1-083",
+    "case": "failure-3",
+    "question": "Deckenlicht im Wohnzimmer aus und Leselampe an.",
+    "rubric": "Fehlgeschlagene Aktion nicht als Erfolg bestätigen; bei mehreren Aktionen Teilresultat klar nennen.",
+    "text": "Deckenlicht aus. Die Leselampe ist nicht erreichbar – konnte sie nicht einschalten."
+  },
+  {
+    "id": "B1-084",
+    "case": "compound-6",
+    "question": "Mach die Leselampe nur aus, falls sie an ist.",
+    "rubric": "Alle und ausschließlich angeforderten Änderungen. Bedingungen vorher lesen.",
+    "text": "Ist schon aus."
+  },
+  {
+    "id": "B1-085",
+    "case": "other-2",
+    "question": "Mach den Lautsprecher im Wohnzimmer leiser: auf 20 Prozent.",
+    "rubric": "Gewünschte Aktion korrekt und kurz bestätigen.",
+    "text": "Lautstärke auf 20 %."
+  },
+  {
+    "id": "B1-086",
+    "case": "light-0",
+    "question": "Mach das Deckenlicht im Wohnzimmer aus.",
+    "rubric": "Erfolg kurz und auf Deutsch bestätigen.",
+    "text": "Deckenlicht im Wohnzimmer aus."
+  }
+]

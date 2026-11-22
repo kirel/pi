@@ -1,0 +1,310 @@
+{
+  "session_id": "shopping-e2e-20261112-16e6ca313004",
+  "calls": [
+    {
+      "message_id": 46777,
+      "calls": [
+        {
+          "id": "call_55cde4a0d74d",
+          "call_id": "call_55cde4a0d74d",
+          "response_item_id": "fc_chatcmpl-tool-9a32800fc9a95582",
+          "type": "function",
+          "function": {
+            "name": "skill_view",
+            "arguments": "{\"name\": \"einkaufsliste\"}"
+          }
+        },
+        {
+          "id": "call_3a85a4e0770c",
+          "call_id": "call_3a85a4e0770c",
+          "response_item_id": "fc_chatcmpl-tool-a92363ad114b8c23",
+          "type": "function",
+          "function": {
+            "name": "skill_view",
+            "arguments": "{\"name\": \"einkaufsliste-patches\"}"
+          }
+        }
+      ]
+    },
+    {
+      "message_id": 46780,
+      "calls": [
+        {
+          "id": "chatcmpl-tool-98fc75ef69a3fa62",
+          "call_id": "chatcmpl-tool-98fc75ef69a3fa62",
+          "response_item_id": "fc_chatcmpl-tool-98fc75ef69a3fa62",
+          "type": "function",
+          "function": {
+            "name": "tool_search",
+            "arguments": "{\"queries\": [\"todoist shopping snapshot\", \"todoist shopping apply\"]}"
+          }
+        }
+      ]
+    },
+    {
+      "message_id": 46782,
+      "calls": [
+        {
+          "id": "chatcmpl-tool-8b33dc17df90c287",
+          "call_id": "chatcmpl-tool-8b33dc17df90c287",
+          "response_item_id": "fc_chatcmpl-tool-8b33dc17df90c287",
+          "type": "function",
+          "function": {
+            "name": "tool_call",
+            "arguments": "{\"calls\": [{\"name\": \"mcp__litellm_remote__shopping_shopping_snapshot\", \"arguments\": {}}]}"
+          }
+        }
+      ]
+    },
+    {
+      "message_id": 46784,
+      "calls": [
+        {
+          "id": "chatcmpl-tool-8ef531b8fdac72d5",
+          "call_id": "chatcmpl-tool-8ef531b8fdac72d5",
+          "response_item_id": "fc_chatcmpl-tool-8ef531b8fdac72d5",
+          "type": "function",
+          "function": {
+            "name": "tool_call",
+            "arguments": "{\"calls\": [{\"name\": \"mcp__litellm_remote__shopping_shopping_apply\", \"arguments\": {\"request_id\": \"shopping-47889-1794519318138\", \"operations\": [{\"action\": \"add\", \"content\": \"Hermes-Latenztest-16e6ca313004\", \"description\": \"TEST, NICHT KAUFEN. Synthetischer Latenztest.\", \"section\": \"Woanders\", \"expected_candidates\": []}]}}]}"
+          }
+        }
+      ]
+    },
+    {
+      "message_id": 46789,
+      "calls": [
+        {
+          "id": "chatcmpl-tool-b6a19b9b9d627717",
+          "call_id": "chatcmpl-tool-b6a19b9b9d627717",
+          "response_item_id": "fc_chatcmpl-tool-b6a19b9b9d627717",
+          "type": "function",
+          "function": {
+            "name": "tool_call",
+            "arguments": "{\"calls\": [{\"name\": \"mcp__litellm_remote__shopping_shopping_snapshot\", \"arguments\": {}}]}"
+          }
+        }
+      ]
+    },
+    {
+      "message_id": 46791,
+      "calls": [
+        {
+          "id": "chatcmpl-tool-b2b6ecae31ddfe5c",
+          "call_id": "chatcmpl-tool-b2b6ecae31ddfe5c",
+          "response_item_id": "fc_chatcmpl-tool-b2b6ecae31ddfe5c",
+          "type": "function",
+          "function": {
+            "name": "tool_call",
+            "arguments": "{\"calls\": [{\"name\": \"mcp__litellm_remote__shopping_shopping_apply\", \"arguments\": {\"request_id\": \"shopping-47895-1794519333904\", \"operations\": [{\"action\": \"complete\", \"id\": \"6j23hfgvVrHhj2j7\", \"expected\": {\"id\": \"6j23hfgvVrHhj2j7\", \"content\": \"Hermes-Latenztest-16e6ca313004\", \"description\": \"TEST, NICHT KAUFEN. Synthetischer Latenztest.\", \"projectId\": \"6Jhc7FCRmrMQPgW7\", \"sectionId\": \"66q7gqf4JJQmRWvf\", \"parentId\": null, \"recurring\": false, \"uncompletable\": false}}]}}]}"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "message_id": 46783,
+      "raw_chars": 10469,
+      "compact_json_chars": 5933,
+      "request_id": "shopping-47889-1794519318138",
+      "complete": true,
+      "verified": null,
+      "tasks_count": 22,
+      "sections_count": 20,
+      "results": []
+    },
+    {
+      "message_id": 46785,
+      "raw_chars": 865,
+      "compact_json_chars": 313,
+      "request_id": "shopping-47889-1794519318138",
+      "complete": null,
+      "verified": true,
+      "tasks_count": 0,
+      "sections_count": 0,
+      "results": [
+        {
+          "index": 0,
+          "action": "add",
+          "id": "6j23hfgvVrHhj2j7",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "message_id": 46790,
+      "raw_chars": 10848,
+      "compact_json_chars": 6182,
+      "request_id": "shopping-47895-1794519333904",
+      "complete": true,
+      "verified": null,
+      "tasks_count": 23,
+      "sections_count": 20,
+      "results": []
+    },
+    {
+      "message_id": 46792,
+      "raw_chars": 622,
+      "compact_json_chars": 149,
+      "request_id": "shopping-47895-1794519333904",
+      "complete": null,
+      "verified": true,
+      "tasks_count": 0,
+      "sections_count": 0,
+      "results": [
+        {
+          "index": 0,
+          "action": "complete",
+          "id": "6j23hfgvVrHhj2j7",
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "einkaufsliste": {
+      "loaded_message_id": 46778,
+      "path": "/home/daniel/projects/agent-skills/skills/family/einkaufsliste/SKILL.md",
+      "loaded_content": "---\nname: einkaufsliste\ndescription: \"Manage Daniel's shared Todoist shopping list: groceries, household errands, deduplication, sections, overviews, and marking purchases complete.\"\nversion: 4.0.2\nauthor: Hermes Agent\nlicense: MIT\nmetadata:\n  hermes:\n    tags: [family, shopping, todoist, groceries, mcp]\n    related_skills: []\n---\n\n# Einkaufsliste (Todoist)\n\nUse only the shared Todoist project **Einkaufsliste**, ID **6Jhc7FCRmrMQPgW7**.\nNo Bring, Home Assistant list, inbox, or other backend fallback. One-off online\npurchases, electronics, books and personal replacements belong elsewhere unless\nDaniel explicitly asks to put them here. Confirm outcomes briefly in German.\n\n## Product decisions\n\n- Content is the concise product name; description holds brand, quantity,\n  variant, shop and preferences. Preserve useful existing details.\n- Normalize clear synonyms/singular/plural, not ambiguous speech. \"Streukäse\"\n  can mean \"Reibkäse\"; never invent a product from \"Rot\".\n- \"Barilla veganes Pesto\" becomes content \"Pesto\", description \"Barilla, vegan\".\n  Generic cheese and Gouda are not automatically duplicates. Do not silently\n  multiply quantities or merge different variants. Ask when the intended item\n  or correction is genuinely ambiguous.\n- Honor an explicit section; otherwise select a matching live section or\n  \"Woanders\". Never create/rename/delete sections unasked. No ordinary due dates\n  or priorities. \"Bought\"/\"remove\" means complete, not permanently delete.\n\n## Normal path: two tools\n\nPrefer these session tools through LiteLLM. Local Hermes uses the equivalent\n`mcp__litellm_remote__shopping_shopping_snapshot` and\n`mcp__litellm_remote__shopping_shopping_apply` names; other clients retain the\n`litellm` prefix. Use only the names actually exposed in the session:\n- `mcp__litellm__shopping_shopping_snapshot`: complete open tasks and live sections.\n- `mcp__litellm__shopping_shopping_apply`: batch changes with verification.\n\nUse visible tools directly. If deferred, discover both in one tool_search.\nUse its exact returned names. Call tool_describe once for both only if their\nargument schemas are missing or unclear; do not repeat discovery in the same\nsession. Each deferred tool_call contains exactly one local MCP call.\nNever guess names, use shell/HTTP workarounds or read credentials.\n\n1. Call snapshot once. Require `complete: true` and task/section arrays. All\n   assigned users are included. For an overview group by section, including\n   \"Ohne Abschnitt\". Never describe an incomplete result as the full list.\n2. Compare actual products AND descriptions; decide all requested changes from\n   this snapshot. If the same product with the requested details exists, report\n   that without a write. Semantic matching is your job, not the tool's.\n3. Send one apply call for the whole plan (up to 25 affected tasks). Supply a\n   `request_id` copied from the fresh snapshot; preserve it only for an\n   identical retry. Do not invent or reuse an ID for a changed plan.\n   `operations` MUST be an array of objects, even if discovery omits its type.\n   Never stringify or escape this array; this also applies inside tool_call.\n4. The workflow validates the current state, writes, and reads back internally.\n   Confirm only results marked `verified` or `already_present`. No additional\n   fetch is needed for those results. Report partial outcomes per article.\n\nApply argument shape (replace the ID and item with actual snapshot/user data):\n```json\n{\"request_id\":\"COPY_FROM_SNAPSHOT\",\"operations\":[{\"action\":\"add\",\"content\":\"Pesto\",\"description\":\"vegan\",\"section\":\"Woanders\",\"expected_candidates\":[]}]}\n```\nBefore sending: `operations` and `expected_candidates` are arrays; `expected`\nis an object copied from the snapshot. None is a string containing JSON.\n\nOperation shapes (copy `expected` task objects from the snapshot):\n\n- `add`: `{action:\"add\", content, description, section, expected_candidates:[]}`.\n  `section` is its live NAME, not an ID. `expected_candidates` contains every\n  snapshot task with the same normalized content (case/whitespace insensitive),\n  including different variants. Use [] only when none exist. If the same item\n  exists but needs different details or a new section, use update/move instead.\n- `update`: `{action:\"update\", id, expected, content?, description?}`.\n  Send only changed fields. Description replaces the old value: merge useful\n  existing details yourself unless the user explicitly corrects/removes them.\n- `move`: `{action:\"move\", id, expected, section}`. Does not rename the item.\n- `complete`: `{action:\"complete\", id, expected}` for an exact identified task.\n- `merge`: `{action:\"merge\", id:survivorId, expected:survivor,\n  duplicates:[{id,expected}, ...]}`. Only use for requested cleanup and genuine\n  duplicates. The workflow preserves all descriptions on the survivor and\n  verifies this before completing any duplicate. Different variants stay separate.\n\nA task can occur only once in a plan. Split dependent changes (e.g. rename AND\nmove one task) into successive apply calls using a fresh snapshot between them.\n\n## Conflicts and unavailable tools\n\n`busy`: another shopping write is running; no changes from this call. Retry at\nmost once after it finishes. `conflict`: stale or invalid plan; no writes from\nthis call. Read a fresh snapshot, correct the plan once, otherwise report it.\n\n`uncertain`, `partial`, `failed`, a timeout or a transport error is NOT success.\nRead the current state before deciding anything else. Never blindly re-add,\nretry successful batch items, or replay through official Todoist after an\nuncertain optimized write. If the outcome cannot be established, stop and say so.\n\nIf optimized tools are absent before any write, or the request needs permanent\nexplicit deletion, recurring tasks, subtasks, or other unsupported detail work,\nread [references/official-todoist.md](references/official-todoist.md) and use the\nexisting official Todoist tools. They use the same shared project. Do not load\nthis reference or the patches skill for the normal optimized path.\n",
+      "current_equals_loaded": true,
+      "description": "Manage Daniel's shared Todoist shopping list: groceries, household errands, deduplication, sections, overviews, and marking purchases complete."
+    },
+    "einkaufsliste-patches": {
+      "loaded_message_id": 46779,
+      "path": "/opt/hermes-agents/local/data/skills/einkaufsliste-patches/SKILL.md",
+      "loaded_content": "---\nname: einkaufsliste-patches\ndescription: \"Platz für neue Ergänzungen zum read-only eingebundenen Hauptskill einkaufsliste.\"\nversion: 0.7.0\nauthor: Hermes Agent\nlicense: MIT\nmetadata:\n  hermes:\n    tags: [family, shopping, patches]\n    related_skills: [einkaufsliste]\n---\n\n# Ergänzungen zur Einkaufsliste\n\nHier werden neue Ergänzungen gespeichert, weil der Hauptskill\n`/skills/family/einkaufsliste/SKILL.md` in Hermes read-only eingebunden ist.\nDie bisherigen Regeln sind im Hauptskill konsolidiert; derzeit gibt es keine Ergänzungen.\n",
+      "current_equals_loaded": true,
+      "description": "Platz für neue Ergänzungen zum read-only eingebundenen Hauptskill einkaufsliste."
+    }
+  },
+  "discovery": {
+    "queries": [
+      "todoist shopping snapshot",
+      "todoist shopping apply"
+    ],
+    "total_available": 85,
+    "results": [
+      {
+        "query": "todoist shopping snapshot",
+        "matches": [
+          "mcp__litellm_remote__shopping_shopping_apply",
+          "mcp__litellm_remote__shopping_shopping_snapshot"
+        ]
+      },
+      {
+        "query": "todoist shopping apply",
+        "matches": [
+          "mcp__litellm_remote__shopping_shopping_apply",
+          "delegate_task"
+        ]
+      }
+    ],
+    "tools": {
+      "mcp__litellm_remote__shopping_shopping_apply": {
+        "source": "mcp",
+        "source_name": "mcp-litellm_remote",
+        "description": "Apply up to 25 shopping changes and verify them. Always read shopping_snapshot first. request_id: copy from shopping_snapshot and reuse only for exactly the same request. operations array: add {content,description,section,expected_candidates:[matching snapshot tasks]}; update {id,expected:snapshot task,content?,description?}; move {id,expected,section}; complete {id,expected}; merge {id:survivor,expected,duplicates:[{id,expected}]}. Section is its live name. Meaning/variants are your decision; n…",
+        "required": [
+          "request_id",
+          "operations"
+        ]
+      },
+      "mcp__litellm_remote__shopping_shopping_snapshot": {
+        "source": "mcp",
+        "source_name": "mcp-litellm_remote",
+        "description": "Read all open tasks (including assigned tasks) and sections in the shared Einkaufsliste. No inputs, no changes. Check complete=true before treating this as the full list.",
+        "required": []
+      },
+      "delegate_task": {
+        "source": "plugin",
+        "source_name": "delegation",
+        "description": "Spawn isolated subagents for parallel or context-heavy work. Each gets its own conversation, terminal session, and toolset, and only its final summary returns to you. Pass every task in `tasks` — one entry spawns one subagent, several run in parallel (limit in the tasks description).\n\nSessions without a later-result consumer (including one-shot CLI and cron) join parallel children and return results in this tool call. Otherwise runs in the background: dispatch returns live transcript paths and r…",
+        "required": []
+      }
+    },
+    "connectors": {
+      "status": "not_set_up",
+      "hint": "Hosted connectors are not set up for this user yet. Call manage_connections to connect the app first; that sets them up. Hosted apps (Gmail, Calendar, Notion and more) are then searchable. If the request is better served by the tools above, use those instead."
+    }
+  },
+  "prompt_chars": 10579,
+  "shopping_index_and_local_rule": [
+    "  - einkaufsliste: Manage Daniel's shared Todoist shopping list: groceries...",
+    "  - einkaufsliste-patches: Platz für neue Ergänzungen zum read-only eingebundenen...",
+    "Daniel möchte im Profil default bei jeder Einkaufsliste-Anfrage vor Todoist-Aktionen beide Skills geladen haben: einkaufsliste und einkaufsliste-patches (skill_view). Diese lokale Zusatzregel gilt nicht für andere Nutzer; der geteilte Hauptskill bleibt unverändert und read-only."
+  ],
+  "canonical_repo_head": "1e4c25c13272eea745445ee40d4c79353aba352c",
+  "canonical_skill_dirty": true,
+  "hermes_model": {
+    "default": "home-hermes",
+    "provider": "custom:kirelabs-litellm",
+    "context_length": 131072
+  },
+  "gateway_model_entries": [
+    {
+      "name": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "params": {
+        "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "api_base": "http://ailab-ubuntu.lan:9292/v1",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": true,
+            "reasoning_effort": "low"
+          }
+        },
+        "use_chat_completions_api": true
+      }
+    },
+    {
+      "name": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+      "params": {
+        "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "api_base": "http://ailab-ubuntu.lan:9292/v1",
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "presence_penalty": 1.5,
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "use_chat_completions_api": true
+      }
+    }
+  ],
+  "backend": {
+    "image": "kirelabs/hyperqwen:6ab9bd0",
+    "image_id": "sha256:e0062715fd48ecee73c9155d9e9c0c5eabce0e257d4dce287b0f22de6023b76d",
+    "started": "2026-11-08T23:09:17.964933861Z",
+    "params": {
+      "MODEL": "/model",
+      "DRAFT": "/drafter",
+      "SPEC": "dflash2",
+      "CTX": "long",
+      "DFLASH_TOKENS": "7",
+      "MAX_SEQS": "3",
+      "MAX_LEN": "262136",
+      "KV_MEM": "5905580032",
+      "PREFIX_CACHE": "1",
+      "INT8_ACT": "int8",
+      "EXTRA_ARGS": "--tensor-parallel-size 2 --disable-custom-all-reduce --served-model-name Qwen3.8-27B-Instruct-AutoRound-vLLM --dtype bfloat16"
+    }
+  },
+  "metrics": [
+    "vllm:spec_decode_num_drafts_total{engine=\"0\",model_name=\"Qwen3.8-27B-Instruct-AutoRound-vLLM\"} 14441.0",
+    "vllm:spec_decode_num_draft_tokens_total{engine=\"0\",model_name=\"Qwen3.8-27B-Instruct-AutoRound-vLLM\"} 98784.0",
+    "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"Qwen3.8-27B-Instruct-AutoRound-vLLM\"} 38030.0",
+    "vllm:num_requests_running{engine=\"0\",model_name=\"Qwen3.8-27B-Instruct-AutoRound-vLLM\"} 0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"Qwen3.8-27B-Instruct-AutoRound-vLLM\"} 0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"Qwen3.8-27B-Instruct-AutoRound-vLLM\"} 2.34529e+06",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"Qwen3.8-27B-Instruct-AutoRound-vLLM\"} 1.95696e+06"
+  ],
+  "periodic_speculation_logs": [
+    "(APIServer pid=62) INFO 11-12 21:35:18 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 4.92, Accepted throughput: 0.01 tokens/s, Drafted throughput: 0.02 tokens/s, Accepted: 380 tokens, Drafted: 656 tokens, Per-position acceptance rate: 0.845, 0.763, 0.639, 0.577, 0.454, 0.340, 0.299, Avg Draft acceptance rate: 57.9%",
+    "(APIServer pid=62) INFO 11-12 21:35:28 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 4.61, Accepted throughput: 28.90 tokens/s, Drafted throughput: 51.10 tokens/s, Accepted: 289 tokens, Drafted: 511 tokens, Per-position acceptance rate: 0.838, 0.613, 0.562, 0.487, 0.463, 0.362, 0.287, Avg Draft acceptance rate: 56.6%",
+    "(APIServer pid=62) INFO 11-12 21:35:38 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 4.63, Accepted throughput: 30.10 tokens/s, Drafted throughput: 53.90 tokens/s, Accepted: 301 tokens, Drafted: 539 tokens, Per-position acceptance rate: 0.843, 0.711, 0.554, 0.470, 0.398, 0.349, 0.301, Avg Draft acceptance rate: 55.8%"
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "chatcmpl-tool-af82f6701c442532",
+    "type": "function",
+    "function": {
+      "name": "get_status",
+      "arguments": "{\"device\":\"pump-17\"}"
+    }
+  }
+]

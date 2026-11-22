@@ -1,0 +1,6 @@
+FROM local/hyperqwen-baseline:20261108
+WORKDIR /app
+COPY source/ /app/
+RUN mkdir -p /app/venv/bin && ln -s "$(command -v python3)" /app/venv/bin/python && ln -s "$(command -v vllm)" /app/venv/bin/vllm && SP=$(python3 -c 'import vllm,os;print(os.path.dirname(vllm.__file__))' | tail -1) && bash patches/apply.sh "$SP" && PY=/app/venv/bin/python bash kvarn/install.sh
+ENV HOME=/cache MAX_JOBS=2
+ENTRYPOINT ["bash", "/app/docker/entrypoint.sh"]

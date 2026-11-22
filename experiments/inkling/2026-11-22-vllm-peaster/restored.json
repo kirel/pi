@@ -1,0 +1,14 @@
+{
+  "qwen_arithmetic": "56",
+  "running": {
+    "Qwen3.8-27B-Instruct-AutoRound-vLLM": "ready",
+    "qwen3-embedding": "ready",
+    "qwen3-tts": "ready",
+    "whisper-large-v3-turbo-q8-crispasr": "ready"
+  },
+  "companion_http": {
+    "qwen3-embedding": 200,
+    "whisper-large-v3-turbo-q8-crispasr": 200,
+    "qwen3-tts": 200
+  }
+}

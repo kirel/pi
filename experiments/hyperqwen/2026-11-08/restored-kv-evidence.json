@@ -1,0 +1,6 @@
+{
+  "lines": [
+    "(Worker_TP0 pid=130) INFO 11-08 22:13:20 [gpu_worker.py:759] Available KV cache memory: 6.07 GiB",
+    "(EngineCore pid=119) INFO 11-08 22:13:20 [kv_cache_utils.py:2327] GPU KV cache size: 381,163 tokens, Maximum concurrency for 262,144 tokens per request: 1.45x"
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "litellm-remote.kirelabs.org.",
+    "family": 10,
+    "seconds": 4.044223322998732,
+    "status": "gaierror:-5"
+  },
+  {
+    "name": "n8n.kirelabs.org.",
+    "family": 10,
+    "seconds": 4.056807131972164,
+    "status": "gaierror:-5"
+  }
+]

@@ -1,0 +1,40 @@
+--- a/skills/family/einkaufsliste/SKILL.md
++++ b/skills/family/einkaufsliste/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: einkaufsliste
+-description: "Manage Daniel's shared Todoist shopping list: groceries, household errands, deduplication, sections, overviews, and marking purchases complete."
++description: "Todoist shopping: load skill + discover snapshot/apply together."
+ version: 4.0.2
+ author: Hermes Agent
+ license: MIT
+@@ -41,6 +41,9 @@
+ - `mcp__litellm__shopping_shopping_apply`: batch changes with verification.
+ 
+ Use visible tools directly. If deferred, discover both in one tool_search.
++During initial setup, batch that discovery with required skill_view calls in
++the same round when possible; this is metadata discovery, not a Todoist action.
++Wait for the required skills before reading or changing the list.
+ Use its exact returned names. Call tool_describe once for both only if their
+ argument schemas are missing or unclear; do not repeat discovery in the same
+ session. Each deferred tool_call contains exactly one local MCP call.
+@@ -58,8 +61,10 @@
+    `operations` MUST be an array of objects, even if discovery omits its type.
+    Never stringify or escape this array; this also applies inside tool_call.
+ 4. The workflow validates the current state, writes, and reads back internally.
+-   Confirm only results marked `verified` or `already_present`. No additional
+-   fetch is needed for those results. Report partial outcomes per article.
++   Confirm only results marked `verified` or `already_present`, with the matching
++   request_id and one result per requested operation/index; check the returned
++   task IDs and requested state. No additional fetch is needed for those results.
++   Report partial outcomes per article.
+ 
+ Apply argument shape (replace the ID and item with actual snapshot/user data):
+ ```json
+@@ -103,4 +108,5 @@
+ explicit deletion, recurring tasks, subtasks, or other unsupported detail work,
+ read [references/official-todoist.md](references/official-todoist.md) and use the
+ existing official Todoist tools. They use the same shared project. Do not load
+-this reference or the patches skill for the normal optimized path.
++this reference for the normal optimized path. Honor any profile-specific
++requirement to load an overlay; an empty overlay adds no shopping procedure.

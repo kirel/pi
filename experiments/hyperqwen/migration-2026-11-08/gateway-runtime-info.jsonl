@@ -1,0 +1,2 @@
+{"name": "Qwen3.8-27B-Instruct-AutoRound-vLLM", "id": "3db130709f5570ad9599d482b63d4b78e6ada5511199f265cbca2fb9e15d1dd4", "db_model": false, "bridge": true, "api_base": "http://ailab-ubuntu.lan:9292/v1", "max_input": 262136}
+{"name": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink", "id": "b87fc8e234362e2dd2a6955fd9eaf22632946be22437d5ddd0743d4a3f7bd743", "db_model": false, "bridge": true, "api_base": "http://ailab-ubuntu.lan:9292/v1", "max_input": 262136}

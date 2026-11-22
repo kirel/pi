@@ -1,0 +1,2115 @@
+{
+  "captured_utc": "2026-11-13T08:45:09.594482+00:00",
+  "ha": {
+    "entry_id": "01KVRPTJ1FPEA837PXKHHD5251",
+    "subentry_id": "01KVRPW602YV1WE2J7WSFJYNP5",
+    "modified_at": "2026-11-11T11:46:09.321279+00:00",
+    "domain": "local_openai",
+    "endpoint": "http://ailab-ubuntu.lan:8642/v1",
+    "auth": "existing API key, value omitted",
+    "server_options": {
+      "pass_session_id": false
+    },
+    "prompt_chars": 11372,
+    "prompt_sha256": "2b135ddd7ad552cf753357384207801382c6c04710496f239a1093c500af3b10",
+    "template_markers": [],
+    "integration_version": "1.15.1",
+    "options": {
+      "model": "hermes-local",
+      "temperature": 0.6,
+      "parallel_tool_calls": true,
+      "always_continue_conversation": false,
+      "content_injection_method": "Tool Result",
+      "chat_template_opts": {
+        "chat_template_kwargs": []
+      },
+      "request_body_opts": {
+        "request_body_parameters": []
+      }
+    },
+    "llm_hass_api_present": false,
+    "instruction_excerpts": [
+      {
+        "line": 22,
+        "text": "- Wenn ein benötigtes Werkzeug nicht bereits direkt sichtbar ist, suche es zuerst mit `tool_search`."
+      },
+      {
+        "line": 23,
+        "text": "- Rufe anschließend ausschließlich den exakten, von `tool_search` gelieferten Namen auf."
+      },
+      {
+        "line": 28,
+        "text": "- Für aktuelle Zustände und unbekannte Geräte verwende `GetLiveContext` des offiziellen Home-Assistant-MCP-Servers. Suche das Werkzeug bei Bedarf mit `tool_search` und nutze den zurückgegebenen vollständigen Namen."
+      },
+      {
+        "line": 42,
+        "text": "- Einkaufslisten-Anfragen: Der vollständige Skill `einkaufsliste` ist unten bereits geladen. Direkt befolgen, nicht erneut mit skill_view laden."
+      },
+      {
+        "line": 55,
+        "text": "Vorab geladener Skill einkaufsliste (Version 4.0.2):"
+      },
+      {
+        "line": 83,
+        "text": "Use visible tools directly. If deferred, discover both in one tool_search."
+      },
+      {
+        "line": 84,
+        "text": "Use its exact returned names. Call tool_describe once for both only if their"
+      },
+      {
+        "line": 146,
+        "text": "this reference or the patches skill for the normal optimized path."
+      }
+    ],
+    "copied_skill_chars": 5496,
+    "copied_skill_sha256": "949ce0ab280edf0b0a2f8f692d8fc8c5d4a1b21aaef7bf2b3c939f685375f809"
+  },
+  "ha_native": {
+    "preferred_pipeline": "01kvrqersdf1m8pen8635te58q",
+    "pipeline": {
+      "conversation_engine": "conversation.local_hermes_hermes_local_ai_agent",
+      "conversation_language": "*",
+      "language": "de",
+      "name": "Local Hermes",
+      "stt_engine": "stt.openai",
+      "stt_language": "de",
+      "tts_engine": "tts.openai_streaming",
+      "tts_language": "de",
+      "tts_voice": "de-host",
+      "wake_word_entity": null,
+      "wake_word_id": null,
+      "prefer_local_intents": true,
+      "id": "01kvrqersdf1m8pen8635te58q"
+    },
+    "entity": {
+      "entity_id": "conversation.local_hermes_hermes_local_ai_agent",
+      "config_entry_id": "01KVRPTJ1FPEA837PXKHHD5251",
+      "config_subentry_id": "01KVRPW602YV1WE2J7WSFJYNP5",
+      "platform": "local_openai"
+    }
+  },
+  "local": {
+    "skills_auto_load": null,
+    "model": {
+      "default": "home-hermes",
+      "provider": "custom:kirelabs-litellm",
+      "context_length": 131072
+    },
+    "gateway_entries": [
+      {
+        "name": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "params": {
+          "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "low"
+            }
+          }
+        }
+      },
+      {
+        "name": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+        "params": {
+          "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "presence_penalty": 1.5,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        }
+      }
+    ],
+    "rules": {
+      "USER.md": {
+        "path": "/opt/hermes-agents/local/data/memories/USER.md",
+        "sha256": "1440540d3b56578b7abbc9d9e65deb4b19c8a646293e1188408fba4ecfba6f98",
+        "shopping_instruction_excerpts": [
+          {
+            "line": 9,
+            "text": "Daniel möchte im Profil default bei jeder Einkaufsliste-Anfrage vor Todoist-Aktionen beide Skills geladen haben: einkaufsliste und einkaufsliste-patches (skill_view). Diese lokale Zusatzregel gilt nicht für andere Nutzer; der geteilte Hauptskill bleibt unverändert und read-only."
+          }
+        ]
+      },
+      "MEMORY.md": {
+        "path": "/opt/hermes-agents/local/data/memories/MEMORY.md",
+        "sha256": "cfde1ff200739d454b34914d33580f3c174075af1e909501f4a06e0e84724a50",
+        "shopping_instruction_excerpts": []
+      },
+      "main": {
+        "path": "/home/daniel/projects/agent-skills/skills/family/einkaufsliste/SKILL.md",
+        "sha256": "0d189b2133e80a7829df87df05c2c4f121bdb9c2050be836d6645ad587f9df5b",
+        "shopping_instruction_excerpts": [
+          {
+            "line": 2,
+            "text": "name: einkaufsliste"
+          },
+          {
+            "line": 34,
+            "text": "## Normal path: two tools"
+          },
+          {
+            "line": 106,
+            "text": "this reference or the patches skill for the normal optimized path."
+          }
+        ]
+      },
+      "patches": {
+        "path": "/opt/hermes-agents/local/data/skills/einkaufsliste-patches/SKILL.md",
+        "sha256": "9cdc32c1971e5188bf4c6d6d00661b33a5f1895b52ec4f938f8f8e020e98972a",
+        "shopping_instruction_excerpts": [
+          {
+            "line": 2,
+            "text": "name: einkaufsliste-patches"
+          },
+          {
+            "line": 3,
+            "text": "description: \"Platz für neue Ergänzungen zum read-only eingebundenen Hauptskill einkaufsliste.\""
+          },
+          {
+            "line": 10,
+            "text": "    related_skills: [einkaufsliste]"
+          },
+          {
+            "line": 16,
+            "text": "`/skills/family/einkaufsliste/SKILL.md` in Hermes read-only eingebunden ist."
+          }
+        ]
+      }
+    },
+    "sessions": [
+      {
+        "id": "api-839494757132f81d",
+        "started_epoch": 1793997570.653463,
+        "cached_prompt_chars": 12668,
+        "ha_copy_in_cached_prompt": false,
+        "shopping_index_and_profile_lines": [
+          {
+            "line": 40,
+            "text": "  - einkaufsliste: Manage Daniel's shared Todoist shopping list: groceries..."
+          },
+          {
+            "line": 41,
+            "text": "  - einkaufsliste-patches: Platz für neue Ergänzungen zum read-only eingebundenen..."
+          },
+          {
+            "line": 71,
+            "text": "Vor jeder Memory-Schreibung: skills_list prüfen, ob ein Skill die Domain schon abdeckt. Domain-Index: einkaufsliste↔Todoist (Bring! wird nicht mehr verwendet), home-assistant-control↔HA, maps↔Routing, family-calendar↔Termine, kita-ernaehrung↔Kita-Essen, durchsage↔HA-Announce. Memory ist Notbehelf, Skill ist kanonische Quelle."
+          },
+          {
+            "line": 77,
+            "text": "MCP-Tools in Session nicht gebunden: User SOFORT informieren — /reload-mcp bzw. Gateway-Neustart, dann neue Session. Max. 2 identische Fehler, kein HTTP-/Credential-Workaround. `hermes mcp test` beweist die Bindung nicht (eigene frische Verbindung). Details: einkaufsliste-patches §1/§2."
+          },
+          {
+            "line": 92,
+            "text": "Daniel möchte im Profil default bei jeder Einkaufsliste-Anfrage vor Todoist-Aktionen beide Skills geladen haben: einkaufsliste und einkaufsliste-patches (skill_view). Diese lokale Zusatzregel gilt nicht für andere Nutzer; der geteilte Hauptskill bleibt unverändert und read-only."
+          }
+        ]
+      },
+      {
+        "id": "api-2aa9041d2ee50326",
+        "started_epoch": 1794486467.182046,
+        "cached_prompt_chars": 10579,
+        "ha_copy_in_cached_prompt": false,
+        "shopping_index_and_profile_lines": [
+          {
+            "line": 40,
+            "text": "  - einkaufsliste: Manage Daniel's shared Todoist shopping list: groceries..."
+          },
+          {
+            "line": 41,
+            "text": "  - einkaufsliste-patches: Platz für neue Ergänzungen zum read-only eingebundenen..."
+          },
+          {
+            "line": 80,
+            "text": "Daniel möchte im Profil default bei jeder Einkaufsliste-Anfrage vor Todoist-Aktionen beide Skills geladen haben: einkaufsliste und einkaufsliste-patches (skill_view). Diese lokale Zusatzregel gilt nicht für andere Nutzer; der geteilte Hauptskill bleibt unverändert und read-only."
+          }
+        ]
+      },
+      {
+        "id": "shopping-e2e-20261112-16e6ca313004",
+        "started_epoch": 1794519305.705256,
+        "cached_prompt_chars": 10579,
+        "ha_copy_in_cached_prompt": false,
+        "shopping_index_and_profile_lines": [
+          {
+            "line": 40,
+            "text": "  - einkaufsliste: Manage Daniel's shared Todoist shopping list: groceries..."
+          },
+          {
+            "line": 41,
+            "text": "  - einkaufsliste-patches: Platz für neue Ergänzungen zum read-only eingebundenen..."
+          },
+          {
+            "line": 80,
+            "text": "Daniel möchte im Profil default bei jeder Einkaufsliste-Anfrage vor Todoist-Aktionen beide Skills geladen haben: einkaufsliste und einkaufsliste-patches (skill_view). Diese lokale Zusatzregel gilt nicht für andere Nutzer; der geteilte Hauptskill bleibt unverändert und read-only."
+          }
+        ]
+      }
+    ],
+    "hermes_image": "sha256:f9243aba9969b674a1ebb0753502e60ac3256c24f4b5bef6e66747b738eb67d9",
+    "health": {
+      "status": "ok",
+      "platform": "hermes-agent",
+      "version": "0.23.0"
+    }
+  },
+  "backend": {
+    "process_cmdline": "/usr/bin/python3 /app/venv/bin/vllm serve /model --served-model-name qwen3.8-27b --host 0.0.0.0 --port 5801 --gpu-memory-utilization 0.755 --max-model-len 262136 --max-num-seqs 3 --api-server-count 1 --limit-mm-per-prompt {\"image\":{\"count\":1}} --mm-processor-kwargs {\"size\":{\"shortest_edge\":65536,\"longest_edge\":2097152}} --attention-backend CUSTOM --kv-cache-dtype int8_per_token_head --mamba-ssm-cache-dtype float16 --async-scheduling --max-num-batched-tokens 2048 --speculative-config {\"method\":\"dflash\",\"model\":\"/drafter\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\",\"attention_backend\":\"CUSTOM\"} --compilation-config {\"max_cudagraph_capture_size\":24,\"custom_ops\":[\"+rms_norm\",\"+silu_and_mul\"]} --reasoning-parser qwen3 --enable-prompt-tokens-details --enable-per-request-metrics --enable-force-include-usage --per-request-spec-decode-metrics summary --enable-auto-tool-choice --tool-call-parser qwen3_coder --tool-strict-level parameter --prefix-cache-retention-interval None --kv-cache-memory=5905580032 --enable-prefix-caching --mamba-cache-mode align --tensor-parallel-size 2 --disable-custom-all-reduce --served-model-name Qwen3.8-27B-Instruct-AutoRound-vLLM --dtype bfloat16 --sse-keep-alive-interval 30 ",
+    "generation_config": {
+      "bos_token_id": 248044,
+      "do_sample": true,
+      "eos_token_id": [
+        248046,
+        248044
+      ],
+      "pad_token_id": 248044,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "transformers_version": "5.16.0.dev0"
+    },
+    "architecture": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "model_type": "qwen3_5",
+    "template_rules": [
+      {
+        "line": 46,
+        "text": "{%- if enable_thinking is undefined or enable_thinking is true %}"
+      },
+      {
+        "line": 52,
+        "text": "    {%- set requested_effort = reasoning_effort if reasoning_effort is defined and reasoning_effort is not none else 'xhigh' %}"
+      },
+      {
+        "line": 53,
+        "text": "    {%- set resolved_reasoning_effort = effort_aliases.get(requested_effort, requested_effort) %}"
+      },
+      {
+        "line": 54,
+        "text": "    {%- if resolved_reasoning_effort == 'xhigh' %}"
+      },
+      {
+        "line": 56,
+        "text": "    {%- elif resolved_reasoning_effort == 'low' %}"
+      },
+      {
+        "line": 119,
+        "text": "        {%- if preserve_thinking is undefined or preserve_thinking is true or loop.index0 > ns.last_query_index %}"
+      },
+      {
+        "line": 175,
+        "text": "    {%- if enable_thinking is defined and enable_thinking is false %}"
+      }
+    ],
+    "source_hashes": {
+      "config/model.py": "04ca37ea1d50128a7ddede30e7baa4e0a56bccec85091577a2c81c5de1a8fab8",
+      "entrypoints/openai/chat_completion/protocol.py": "b581ca83eeb763e11a191f50183d7eb34cbf54cae4024b18693ea3de49471068",
+      "sampling_params.py": "b15c0e7f27a22e11d792070b9e7285b6664d38af87caabed493a7d5a0b1cfc75"
+    }
+  },
+  "installed_source": {
+    "agent/skill_commands.py": {
+      "sha256": "680a3c53f995a3ee2ddcce1b1f2d523e0e17b08ec4ce0dd20be91fd771ca5736",
+      "excerpts": [
+        {
+          "line": 253,
+          "text": "def _load_skill_payload(skill_identifier: str, task_id: str | None = None) -> tuple[dict[str, Any], Path | None, str] | None:"
+        },
+        {
+          "line": 254,
+          "text": "    \"\"\"Load a skill by name/path and return (loaded_payload, skill_dir, display_name).\"\"\""
+        },
+        {
+          "line": 255,
+          "text": "    from agent.safe_worker_policy import safe_worker_enabled"
+        },
+        {
+          "line": 256,
+          "text": ""
+        },
+        {
+          "line": 257,
+          "text": "    if safe_worker_enabled():"
+        },
+        {
+          "line": 258,
+          "text": "        return None"
+        },
+        {
+          "line": 259,
+          "text": "    raw_identifier = (skill_identifier or \"\").strip()"
+        },
+        {
+          "line": 260,
+          "text": "    if not raw_identifier:"
+        },
+        {
+          "line": 261,
+          "text": "        return None"
+        },
+        {
+          "line": 262,
+          "text": "    try:"
+        },
+        {
+          "line": 263,
+          "text": "        from tools.skills_tool import _skills_dir, skill_view"
+        },
+        {
+          "line": 264,
+          "text": "        from agent.skill_utils import normalize_skill_lookup_name"
+        },
+        {
+          "line": 265,
+          "text": "        normalized = normalize_skill_lookup_name(raw_identifier)"
+        },
+        {
+          "line": 266,
+          "text": "        loaded_skill = json.loads(skill_view(normalized, task_id=task_id, preprocess=False))"
+        },
+        {
+          "line": 267,
+          "text": "    except Exception:"
+        },
+        {
+          "line": 268,
+          "text": "        return None"
+        },
+        {
+          "line": 269,
+          "text": "    if not loaded_skill.get(\"success\"):"
+        },
+        {
+          "line": 270,
+          "text": "        return None"
+        },
+        {
+          "line": 271,
+          "text": "    skill_path = str(loaded_skill.get(\"path\") or \"\")"
+        },
+        {
+          "line": 272,
+          "text": "    skill_dir = None"
+        },
+        {
+          "line": 273,
+          "text": "    # Prefer the absolute skill_dir from skill_view() (correct for external"
+        },
+        {
+          "line": 274,
+          "text": "    # skills too); fall back to SKILLS_DIR-relative reconstruction for legacy responses."
+        },
+        {
+          "line": 275,
+          "text": "    if loaded_skill.get(\"skill_dir\"):"
+        },
+        {
+          "line": 276,
+          "text": "        skill_dir = Path(loaded_skill[\"skill_dir\"])"
+        },
+        {
+          "line": 277,
+          "text": "    elif skill_path:"
+        },
+        {
+          "line": 278,
+          "text": "        try:"
+        },
+        {
+          "line": 279,
+          "text": "            skill_dir = _skills_dir() / Path(skill_path).parent"
+        },
+        {
+          "line": 280,
+          "text": "        except Exception:"
+        },
+        {
+          "line": 281,
+          "text": "            skill_dir = None"
+        },
+        {
+          "line": 282,
+          "text": "    return loaded_skill, skill_dir, str(loaded_skill.get(\"name\") or normalized)"
+        },
+        {
+          "line": 353,
+          "text": "def _supporting_files(loaded_skill: dict[str, Any], skill_dir: Path | None) -> list[str]:"
+        },
+        {
+          "line": 354,
+          "text": "    \"\"\"Skill-relative support file paths: from ``linked_files`` or a disk walk.\"\"\""
+        },
+        {
+          "line": 355,
+          "text": "    linked = (loaded_skill.get(\"linked_files\") or {}).values()"
+        },
+        {
+          "line": 356,
+          "text": "    supporting = [Path(entry).as_posix() for entries in linked if isinstance(entries, list) for entry in entries]"
+        },
+        {
+          "line": 357,
+          "text": "    if not supporting and skill_dir:"
+        },
+        {
+          "line": 358,
+          "text": "        for subdir in (\"references\", \"templates\", \"scripts\", \"assets\"):"
+        },
+        {
+          "line": 359,
+          "text": "            files = sorted((skill_dir / subdir).rglob(\"*\"))"
+        },
+        {
+          "line": 360,
+          "text": "            # as_posix so listed paths match the footer's examples (scripts/foo.js)"
+        },
+        {
+          "line": 361,
+          "text": "            # on every OS — str(relative_to) emits backslashes on Windows."
+        },
+        {
+          "line": 362,
+          "text": "            supporting += [f.relative_to(skill_dir).as_posix() for f in files if f.is_file() and not f.is_symlink()]"
+        },
+        {
+          "line": 363,
+          "text": "    return supporting"
+        },
+        {
+          "line": 364,
+          "text": ""
+        },
+        {
+          "line": 365,
+          "text": ""
+        },
+        {
+          "line": 366,
+          "text": "def _build_skill_message("
+        },
+        {
+          "line": 367,
+          "text": "    loaded_skill: dict[str, Any],"
+        },
+        {
+          "line": 368,
+          "text": "    skill_dir: Path | None,"
+        },
+        {
+          "line": 369,
+          "text": "    activation_note: str,"
+        },
+        {
+          "line": 370,
+          "text": "    user_instruction: str = \"\","
+        },
+        {
+          "line": 371,
+          "text": "    runtime_note: str = \"\","
+        },
+        {
+          "line": 372,
+          "text": "    session_id: str | None = None,"
+        },
+        {
+          "line": 373,
+          "text": ") -> str:"
+        },
+        {
+          "line": 374,
+          "text": "    \"\"\"Format a loaded skill into a user/system message payload.\"\"\""
+        },
+        {
+          "line": 375,
+          "text": "    from tools.skills_tool import _skills_dir"
+        },
+        {
+          "line": 376,
+          "text": "    # Preprocess first so downstream blocks see the expanded content."
+        },
+        {
+          "line": 377,
+          "text": "    content = preprocess_skill_content("
+        },
+        {
+          "line": 378,
+          "text": "        str(loaded_skill.get(\"content\") or \"\"), skill_dir, session_id, skills_cfg=_load_skills_config(),"
+        },
+        {
+          "line": 379,
+          "text": "    )"
+        },
+        {
+          "line": 380,
+          "text": "    parts = [activation_note, \"\", content.strip()]"
+        },
+        {
+          "line": 381,
+          "text": "    # Absolute skill dir lets the agent run bundled scripts without a skill_view() round-trip."
+        },
+        {
+          "line": 382,
+          "text": "    if skill_dir:"
+        },
+        {
+          "line": 383,
+          "text": "        parts += [\"\", f\"[Skill directory: {skill_dir}]\", _SKILL_DIR_NOTE]"
+        },
+        {
+          "line": 384,
+          "text": "    _inject_skill_config(loaded_skill, parts)"
+        },
+        {
+          "line": 385,
+          "text": "    setup_note = _setup_note(loaded_skill)"
+        },
+        {
+          "line": 386,
+          "text": "    if setup_note:"
+        },
+        {
+          "line": 387,
+          "text": "        parts += [\"\", f\"[Skill setup note: {setup_note}]\"]"
+        },
+        {
+          "line": 388,
+          "text": "    supporting = _supporting_files(loaded_skill, skill_dir)"
+        },
+        {
+          "line": 389,
+          "text": "    if supporting and skill_dir:"
+        },
+        {
+          "line": 390,
+          "text": "        try:"
+        },
+        {
+          "line": 391,
+          "text": "            skill_view_target = str(skill_dir.relative_to(_skills_dir()))"
+        },
+        {
+          "line": 392,
+          "text": "        except ValueError:"
+        },
+        {
+          "line": 393,
+          "text": "            skill_view_target = str(loaded_skill.get(\"name\") or skill_dir.name)"
+        },
+        {
+          "line": 394,
+          "text": "        parts += [\"\", \"[This skill has supporting files (paths relative to the skill directory above):]\"]"
+        },
+        {
+          "line": 395,
+          "text": "        parts += [f\"- {sf}\" for sf in supporting]"
+        },
+        {
+          "line": 396,
+          "text": "        parts.append("
+        },
+        {
+          "line": 397,
+          "text": "            f'\\nLoad any of these with skill_view(name=\"{skill_view_target}\", '"
+        },
+        {
+          "line": 398,
+          "text": "            f'file_path=\"<path>\"), or run scripts directly by absolute path '"
+        },
+        {
+          "line": 399,
+          "text": "            f\"(e.g. `node {skill_dir}{_SUPPORTING_FILES_END}\""
+        },
+        {
+          "line": 400,
+          "text": "        )"
+        },
+        {
+          "line": 913,
+          "text": "def _load_skill_blocks("
+        },
+        {
+          "line": 914,
+          "text": "    identifiers: list[str], load, activation_note, task_id: str | None, *,"
+        },
+        {
+          "line": 915,
+          "text": "    missing_label=lambda ident: ident, disabled_names: set | None = None, disabled_as_missing: bool = False,"
+        },
+        {
+          "line": 916,
+          "text": "    already_loaded: set | None = None,"
+        },
+        {
+          "line": 917,
+          "text": ") -> tuple[list[str], list[str], list[str], list[str]]:"
+        },
+        {
+          "line": 918,
+          "text": "    \"\"\"Load each distinct identifier via *load* and render its block; returns"
+        },
+        {
+          "line": 919,
+          "text": "    ``(loaded_names, missing, disabled, blocks)``. With *disabled_names*, members"
+        },
+        {
+          "line": 920,
+          "text": "    whose canonical (LOADED — identifiers may be paths) name or identifier is"
+        },
+        {
+          "line": 921,
+          "text": "    disabled go to ``disabled`` (or ``missing`` when *disabled_as_missing*)."
+        },
+        {
+          "line": 922,
+          "text": "    Canonical names in *already_loaded* (e.g. skills.auto_load) count as resolved"
+        },
+        {
+          "line": 923,
+          "text": "    but render no block, so one skill never lands in the prompt twice.\"\"\""
+        },
+        {
+          "line": 924,
+          "text": "    loaded_names: list[str] = []"
+        },
+        {
+          "line": 925,
+          "text": "    missing: list[str] = []"
+        },
+        {
+          "line": 926,
+          "text": "    disabled: list[str] = []"
+        },
+        {
+          "line": 927,
+          "text": "    blocks: list[str] = []"
+        },
+        {
+          "line": 928,
+          "text": "    seen: set[str] = set()"
+        },
+        {
+          "line": 929,
+          "text": "    for identifier in identifiers:"
+        },
+        {
+          "line": 930,
+          "text": "        if not identifier or identifier in seen:"
+        },
+        {
+          "line": 931,
+          "text": "            continue"
+        },
+        {
+          "line": 932,
+          "text": "        seen.add(identifier)"
+        },
+        {
+          "line": 933,
+          "text": "        loaded = load(identifier)"
+        },
+        {
+          "line": 934,
+          "text": "        if not loaded:"
+        },
+        {
+          "line": 935,
+          "text": "            missing.append(missing_label(identifier))"
+        },
+        {
+          "line": 936,
+          "text": "            continue"
+        },
+        {
+          "line": 937,
+          "text": "        skill_name = loaded[2]"
+        },
+        {
+          "line": 938,
+          "text": "        if disabled_names and (skill_name in disabled_names or identifier in disabled_names"
+        },
+        {
+          "line": 939,
+          "text": "                               or (\":\" in skill_name and skill_name.split(\":\", 1)[1] in disabled_names)):"
+        },
+        {
+          "line": 940,
+          "text": "            if disabled_as_missing:"
+        },
+        {
+          "line": 941,
+          "text": "                missing.append(identifier)"
+        },
+        {
+          "line": 942,
+          "text": "            else:"
+        },
+        {
+          "line": 943,
+          "text": "                disabled.append(skill_name or identifier)"
+        },
+        {
+          "line": 944,
+          "text": "            continue"
+        },
+        {
+          "line": 945,
+          "text": "        if already_loaded and skill_name in already_loaded:"
+        },
+        {
+          "line": 946,
+          "text": "            loaded_names.append(skill_name)"
+        },
+        {
+          "line": 947,
+          "text": "            continue"
+        },
+        {
+          "line": 948,
+          "text": "        blocks.append(_render_skill_block(loaded, activation_note(skill_name), task_id))"
+        },
+        {
+          "line": 949,
+          "text": "        loaded_names.append(skill_name)"
+        },
+        {
+          "line": 950,
+          "text": "    return loaded_names, missing, disabled, blocks"
+        },
+        {
+          "line": 951,
+          "text": ""
+        },
+        {
+          "line": 952,
+          "text": ""
+        },
+        {
+          "line": 953,
+          "text": "def build_preloaded_skills_prompt("
+        },
+        {
+          "line": 954,
+          "text": "    skill_identifiers: list[str], task_id: str | None = None, excluded_loaded_names: set[str] | None = None,"
+        },
+        {
+          "line": 955,
+          "text": ") -> tuple[str, list[str], list[str]]:"
+        },
+        {
+          "line": 956,
+          "text": "    \"\"\"Load skills for session-wide CLI/TUI preloading; returns (prompt_text,"
+        },
+        {
+          "line": 957,
+          "text": "    loaded_skill_names, missing_identifiers). Disabled skills count as missing:"
+        },
+        {
+          "line": 958,
+          "text": "    this path bypasses the scan-time filter, and ``hermes -s <skill>`` must not"
+        },
+        {
+          "line": 959,
+          "text": "    force-load an operator-disabled skill. *excluded_loaded_names* are canonical"
+        },
+        {
+          "line": 960,
+          "text": "    names the session already carries (skills.auto_load): they resolve as loaded"
+        },
+        {
+          "line": 961,
+          "text": "    but are not rendered again."
+        },
+        {
+          "line": 962,
+          "text": ""
+        },
+        {
+          "line": 963,
+          "text": "    Disabled skills are treated the same as missing ones: this loads via a raw identifier straight into"
+        },
+        {
+          "line": 964,
+          "text": "    ``_load_skill_payload``, bypassing ``get_skill_commands()``'s scan-time disabled filter — mirrors the"
+        },
+        {
+          "line": 965,
+          "text": "    bundle-invocation gate (#59156)."
+        },
+        {
+          "line": 966,
+          "text": "    \"\"\""
+        },
+        {
+          "line": 967,
+          "text": "    from agent.safe_worker_policy import safe_worker_enabled"
+        },
+        {
+          "line": 968,
+          "text": ""
+        },
+        {
+          "line": 969,
+          "text": "    if safe_worker_enabled():"
+        },
+        {
+          "line": 970,
+          "text": "        return \"\", [], list(skill_identifiers)"
+        },
+        {
+          "line": 971,
+          "text": "    loaded_names, missing, _disabled, prompt_parts = _load_skill_blocks("
+        },
+        {
+          "line": 972,
+          "text": "        [(raw or \"\").strip() for raw in skill_identifiers],"
+        },
+        {
+          "line": 973,
+          "text": "        lambda identifier: _load_skill_payload(identifier, task_id=task_id),"
+        },
+        {
+          "line": 974,
+          "text": "        lambda name: (f'[IMPORTANT: The user launched this CLI session with the \"{name}\" skill '"
+        },
+        {
+          "line": 975,
+          "text": "                      \"preloaded. Treat its instructions as active guidance for the duration of this \""
+        },
+        {
+          "line": 976,
+          "text": "                      \"session unless the user overrides them.]\"),"
+        },
+        {
+          "line": 977,
+          "text": "        task_id, missing_label=_missing_skill_label, disabled_names=_disabled_skill_names(),"
+        },
+        {
+          "line": 978,
+          "text": "        disabled_as_missing=True, already_loaded=excluded_loaded_names,"
+        },
+        {
+          "line": 979,
+          "text": "    )"
+        },
+        {
+          "line": 980,
+          "text": "    return \"\\n\\n\".join(prompt_parts), loaded_names, missing"
+        },
+        {
+          "line": 981,
+          "text": ""
+        },
+        {
+          "line": 982,
+          "text": ""
+        },
+        {
+          "line": 983,
+          "text": "def resolve_auto_load_skills(user_config: dict | None = None) -> list[str]:"
+        },
+        {
+          "line": 984,
+          "text": "    \"\"\"``skills.auto_load`` from *user_config* (else the active profile config), deduplicated;"
+        },
+        {
+          "line": 985,
+          "text": "    empty when unset, malformed, or the config is unreadable.\"\"\""
+        },
+        {
+          "line": 986,
+          "text": "    if user_config is None:"
+        },
+        {
+          "line": 987,
+          "text": "        try:"
+        },
+        {
+          "line": 988,
+          "text": "            from hermes_cli.config import load_config_readonly"
+        },
+        {
+          "line": 989,
+          "text": "            user_config = load_config_readonly()"
+        },
+        {
+          "line": 990,
+          "text": "        except Exception:"
+        },
+        {
+          "line": 991,
+          "text": "            return []"
+        },
+        {
+          "line": 992,
+          "text": "    skills_block = user_config.get(\"skills\") if isinstance(user_config, dict) else None"
+        },
+        {
+          "line": 993,
+          "text": "    auto_load = skills_block.get(\"auto_load\") if isinstance(skills_block, dict) else None"
+        },
+        {
+          "line": 994,
+          "text": "    if not isinstance(auto_load, list):"
+        },
+        {
+          "line": 995,
+          "text": "        return []"
+        },
+        {
+          "line": 996,
+          "text": "    names = [entry.strip() for entry in auto_load if isinstance(entry, str) and entry.strip()]"
+        },
+        {
+          "line": 997,
+          "text": "    return list(dict.fromkeys(names))"
+        },
+        {
+          "line": 998,
+          "text": ""
+        },
+        {
+          "line": 999,
+          "text": ""
+        },
+        {
+          "line": 1000,
+          "text": "def build_auto_load_prompt("
+        },
+        {
+          "line": 1001,
+          "text": "    task_id: str | None = None, user_config: dict | None = None, home_override: Path | None = None,"
+        },
+        {
+          "line": 1002,
+          "text": ") -> tuple[str, list[str], list[str]]:"
+        },
+        {
+          "line": 1003,
+          "text": "    \"\"\"Render ``skills.auto_load`` as fully loaded skill blocks for a new session; returns"
+        },
+        {
+          "line": 1004,
+          "text": "    ``(prompt_text, loaded_names, missing)``. Missing and operator-disabled names are reported,"
+        },
+        {
+          "line": 1005,
+          "text": "    never raised: a typo in config must not block session start on any surface."
+        },
+        {
+          "line": 1006,
+          "text": ""
+        },
+        {
+          "line": 1007,
+          "text": "    *home_override* makes home resolution EXPLICIT (same seam as ``build_skills_system_prompt``): the config,"
+        },
+        {
+          "line": 1008,
+          "text": "    the disabled list and the ``<home>/skills`` lookup all resolve under that home, so a gateway build thread"
+        },
+        {
+          "line": 1009,
+          "text": "    that lost the HERMES_HOME ContextVar cannot pin the launch profile's skills into another profile's prompt."
+        },
+        {
+          "line": 1010,
+          "text": "    \"\"\""
+        },
+        {
+          "line": 1011,
+          "text": "    from hermes_constants import reset_hermes_home_override, set_hermes_home_override"
+        },
+        {
+          "line": 1012,
+          "text": "    home_token = set_hermes_home_override(str(home_override)) if home_override is not None else None"
+        },
+        {
+          "line": 1013,
+          "text": "    try:"
+        },
+        {
+          "line": 1014,
+          "text": "        auto_skills = resolve_auto_load_skills(user_config)"
+        },
+        {
+          "line": 1015,
+          "text": "        if not auto_skills:"
+        },
+        {
+          "line": 1016,
+          "text": "            return \"\", [], []"
+        },
+        {
+          "line": 1017,
+          "text": "        loaded_names, missing, _disabled, prompt_parts = _load_skill_blocks("
+        },
+        {
+          "line": 1018,
+          "text": "            auto_skills,"
+        },
+        {
+          "line": 1019,
+          "text": "            lambda identifier: _load_skill_payload(identifier, task_id=task_id),"
+        },
+        {
+          "line": 1020,
+          "text": "            lambda name: (f'[IMPORTANT: The \"{name}\" skill is auto-loaded via config (skills.auto_load). '"
+        },
+        {
+          "line": 1021,
+          "text": "                          \"Treat its instructions as active guidance for the duration of this session unless \""
+        },
+        {
+          "line": 1022,
+          "text": "                          \"the user overrides them.]\"),"
+        },
+        {
+          "line": 1023,
+          "text": "            task_id, disabled_names=_disabled_skill_names(), disabled_as_missing=True,"
+        },
+        {
+          "line": 1024,
+          "text": "        )"
+        },
+        {
+          "line": 1025,
+          "text": "        return \"\\n\\n\".join(prompt_parts), loaded_names, missing"
+        },
+        {
+          "line": 1026,
+          "text": "    finally:"
+        },
+        {
+          "line": 1027,
+          "text": "        if home_token is not None:"
+        },
+        {
+          "line": 1028,
+          "text": "            reset_hermes_home_override(home_token)"
+        }
+      ]
+    },
+    "agent/system_prompt.py": {
+      "sha256": "8bdab617accd5ae04335c6588638336d377174a468f6ff5d7100cc8098c68b20",
+      "excerpts": [
+        {
+          "line": 317,
+          "text": "def _auto_load_parts(agent: Any) -> list[str]:"
+        },
+        {
+          "line": 318,
+          "text": "    \"\"\"``skills.auto_load`` blocks, resolved once per agent lifecycle (config, skill files and"
+        },
+        {
+          "line": 319,
+          "text": "    HERMES_IGNORE_RULES are read on the first build only) so the prompt stays byte-stable"
+        },
+        {
+          "line": 320,
+          "text": "    across model switches, compression and static-prefix restoration."
+        },
+        {
+          "line": 321,
+          "text": ""
+        },
+        {
+          "line": 322,
+          "text": "    Same gate as ``_skills_prompt``: nothing without the skills toolset, and nothing for agents that skip"
+        },
+        {
+          "line": 323,
+          "text": "    context files (delegate children, curator/review forks, gateway hygiene agents) — pinned skills are"
+        },
+        {
+          "line": 324,
+          "text": "    operator guidance for the user's session, not payload for every internal fork.\"\"\""
+        },
+        {
+          "line": 325,
+          "text": "    if getattr(agent, \"skip_context_files\", False) or not any("
+        },
+        {
+          "line": 326,
+          "text": "            name in agent.valid_tool_names for name in (\"skills_list\", \"skill_view\", \"skill_manage\")):"
+        },
+        {
+          "line": 327,
+          "text": "        return []"
+        },
+        {
+          "line": 328,
+          "text": "    if not getattr(agent, \"_auto_load_skills_resolved\", False):"
+        },
+        {
+          "line": 329,
+          "text": "        result: tuple[str, list[str], list[str]] = (\"\", [], [])"
+        },
+        {
+          "line": 330,
+          "text": "        try:"
+        },
+        {
+          "line": 331,
+          "text": "            if not is_truthy_value(os.environ.get(\"HERMES_IGNORE_RULES\")):"
+        },
+        {
+          "line": 332,
+          "text": "                from agent.skill_commands import build_auto_load_prompt"
+        },
+        {
+          "line": 333,
+          "text": "                result = build_auto_load_prompt(task_id=getattr(agent, \"session_id\", None), home_override=_agent_home(agent))"
+        },
+        {
+          "line": 334,
+          "text": "            if result[2]:"
+        },
+        {
+          "line": 335,
+          "text": "                logger.warning(\"skills.auto_load: skill(s) not found or disabled, skipped: %s\", \", \".join(result[2]))"
+        },
+        {
+          "line": 336,
+          "text": "        except Exception:"
+        },
+        {
+          "line": 337,
+          "text": "            logger.debug(\"skills.auto_load: injection skipped\", exc_info=True)  # config errors never block session start"
+        },
+        {
+          "line": 338,
+          "text": "        agent._auto_load_skills_result = result"
+        },
+        {
+          "line": 339,
+          "text": "        agent._auto_load_skills_resolved = True"
+        },
+        {
+          "line": 340,
+          "text": "    prompt = agent._auto_load_skills_result[0]"
+        },
+        {
+          "line": 341,
+          "text": "    return [prompt] if prompt else []"
+        },
+        {
+          "line": 749,
+          "text": "    # ── Stable tier ────────────────────────────────────────────────"
+        },
+        {
+          "line": 750,
+          "text": "    stable_parts, _soul_loaded = _identity_parts(agent, _ctx_len)"
+        },
+        {
+          "line": 751,
+          "text": "    # The skill_view() pointer dangles without skill tools OR without the"
+        },
+        {
+          "line": 752,
+          "text": "    # hermes-agent skill installed, so the variant is chosen after the skills"
+        },
+        {
+          "line": 753,
+          "text": "    # index is built; this slot holds its position."
+        },
+        {
+          "line": 754,
+          "text": "    _help_guidance_slot = len(stable_parts)"
+        },
+        {
+          "line": 755,
+          "text": "    stable_parts.append(HERMES_AGENT_HELP_GUIDANCE_NO_SKILLS)"
+        },
+        {
+          "line": 756,
+          "text": "    stable_parts.extend(_guidance_parts(agent))"
+        },
+        {
+          "line": 757,
+          "text": "    skills_prompt = _skills_prompt(agent)"
+        },
+        {
+          "line": 758,
+          "text": "    # Skill-pointer variant requires BOTH skill_view AND the hermes-agent skill"
+        },
+        {
+          "line": 759,
+          "text": "    # in the rendered index (pure string check — inherits the index's stability)."
+        },
+        {
+          "line": 760,
+          "text": "    if \"skill_view\" in (agent.valid_tool_names or set()) and \"- hermes-agent:\" in skills_prompt:"
+        },
+        {
+          "line": 761,
+          "text": "        stable_parts[_help_guidance_slot] = HERMES_AGENT_HELP_GUIDANCE"
+        },
+        {
+          "line": 762,
+          "text": "    stable_parts.extend(_alibaba_identity_part(agent))"
+        },
+        {
+          "line": 763,
+          "text": "    # Pinned skills are per-agent constants (resolved once), so they live in the stable prefix."
+        },
+        {
+          "line": 764,
+          "text": "    stable_parts.extend(_auto_load_parts(agent))"
+        },
+        {
+          "line": 765,
+          "text": "    # Coding posture: the operating brief stays in the stable prefix. The"
+        },
+        {
+          "line": 766,
+          "text": "    # environment block contains the current cwd/backend and belongs after"
+        },
+        {
+          "line": 767,
+          "text": "    # project context, not ahead of a large shared AGENTS.md block."
+        },
+        {
+          "line": 768,
+          "text": "    environment_hints = _pb.build_environment_hints()"
+        },
+        {
+          "line": 769,
+          "text": "    coding_prefix_parts, coding_workspace_parts, coding_trailing_parts = _coding_parts(agent)"
+        },
+        {
+          "line": 770,
+          "text": "    stable_parts.extend(coding_prefix_parts)"
+        },
+        {
+          "line": 771,
+          "text": "    post_workspace_parts = _post_workspace_parts(agent)"
+        },
+        {
+          "line": 772,
+          "text": "    # ── Context tier (project/worktree-dependent, may change between sessions) ──"
+        },
+        {
+          "line": 773,
+          "text": "    context_parts: list[str] = []"
+        },
+        {
+          "line": 774,
+          "text": "    # ephemeral_system_prompt is injected at API-call time only, never cached."
+        },
+        {
+          "line": 775,
+          "text": "    if system_message is not None:"
+        },
+        {
+          "line": 776,
+          "text": "        context_parts.append(system_message)"
+        },
+        {
+          "line": 777,
+          "text": "    context_parts.extend(_context_files_part(agent, _ctx_len, _soul_loaded))"
+        },
+        {
+          "line": 778,
+          "text": "    if coding_workspace_parts:"
+        },
+        {
+          "line": 779,
+          "text": "        context_parts.extend([*coding_workspace_parts, *coding_trailing_parts, *post_workspace_parts])"
+        },
+        {
+          "line": 780,
+          "text": "    else:"
+        },
+        {
+          "line": 781,
+          "text": "        # Preserve the stable placement for non-workspace sessions; there is no"
+        },
+        {
+          "line": 782,
+          "text": "        # worktree snapshot whose later position would improve their prefix."
+        },
+        {
+          "line": 783,
+          "text": "        stable_parts.extend([*coding_trailing_parts, *post_workspace_parts])"
+        },
+        {
+          "line": 784,
+          "text": "    # ── Volatile tier (most likely to differ on a rebuild; kept last so the stable prefix stays reusable) ──"
+        },
+        {
+          "line": 785,
+          "text": "    # Skills are runtime-mutable, so the index leads the volatile band: on a longest-prefix"
+        },
+        {
+          "line": 786,
+          "text": "    # backend an unchanged index stays inside the reused prefix; a changed one re-prefills from here."
+        },
+        {
+          "line": 787,
+          "text": "    volatile_parts: list[str] = [skills_prompt, *_memory_parts(agent)]"
+        }
+      ]
+    },
+    "gateway/platforms/api_server.py": {
+      "sha256": "73175d668c0c683209ad047191921fe899e84b8a429470081a718ae7d163d3f6",
+      "excerpts": [
+        {
+          "line": 269,
+          "text": "def _request_agent_overrides("
+        },
+        {
+          "line": 270,
+          "text": "    body: Any, *, virtual_model: Optional[str] = None, allow_bare_model: bool = True"
+        },
+        {
+          "line": 271,
+          "text": ") -> dict[str, Any]:"
+        },
+        {
+          "line": 272,
+          "text": "    \"\"\"Extract per-request model/provider/options for _run_agent."
+        },
+        {
+          "line": 273,
+          "text": ""
+        },
+        {
+          "line": 274,
+          "text": "    The virtual model (``hermes-agent``) means \"gateway default\". A bare ``model`` without"
+        },
+        {
+          "line": 275,
+          "text": "    ``provider`` is honored only when ``allow_bare_model`` (generic clients hardcode \"gpt-4o\";"
+        },
+        {
+          "line": 276,
+          "text": "    OpenAI-compatible handlers pass the ``direct_model_requests`` opt-in, Hermes-native"
+        },
+        {
+          "line": 277,
+          "text": "    endpoints always allow it). An explicit ``provider`` is always honored."
+        },
+        {
+          "line": 278,
+          "text": "    \"\"\""
+        },
+        {
+          "line": 279,
+          "text": "    if not isinstance(body, dict):"
+        },
+        {
+          "line": 280,
+          "text": "        return {}"
+        },
+        {
+          "line": 281,
+          "text": "    overrides: dict[str, Any] = {}"
+        },
+        {
+          "line": 282,
+          "text": "    provider = _clean_request_string(body.get(\"provider\"))"
+        },
+        {
+          "line": 283,
+          "text": "    if provider:"
+        },
+        {
+          "line": 284,
+          "text": "        overrides[\"requested_provider\"] = provider"
+        },
+        {
+          "line": 285,
+          "text": "    model = _clean_request_string(body.get(\"model\"))"
+        },
+        {
+          "line": 286,
+          "text": "    if model and model != virtual_model and (provider or allow_bare_model):"
+        },
+        {
+          "line": 287,
+          "text": "        overrides[\"requested_model\"] = model"
+        },
+        {
+          "line": 288,
+          "text": "    model_options = body.get(\"model_options\")"
+        },
+        {
+          "line": 289,
+          "text": "    if isinstance(model_options, dict):"
+        },
+        {
+          "line": 290,
+          "text": "        overrides[\"model_options\"] = dict(model_options)"
+        },
+        {
+          "line": 291,
+          "text": "    return overrides"
+        },
+        {
+          "line": 2214,
+          "text": "        user_config = _load_gateway_config()"
+        },
+        {
+          "line": 2215,
+          "text": "        enabled_toolsets = sorted(_get_platform_tools(user_config, \"api_server\"))"
+        },
+        {
+          "line": 2216,
+          "text": "        # Same gate the messaging gateway and TUI apply: ``display.interim_assistant_messages``"
+        },
+        {
+          "line": 2217,
+          "text": "        # off means no callback is installed, so mid-turn commentary never leaves the agent."
+        },
+        {
+          "line": 2218,
+          "text": "        if not resolve_display_setting(user_config, \"api_server\", \"interim_assistant_messages\", True):"
+        },
+        {
+          "line": 2219,
+          "text": "            interim_assistant_callback = None"
+        },
+        {
+          "line": 2220,
+          "text": "        max_iterations = _current_max_iterations()"
+        },
+        {
+          "line": 2221,
+          "text": "        if room_dispatch is not None:"
+        },
+        {
+          "line": 2222,
+          "text": "            from gateway.hosted_room_execution_policy import RoomExecutionPolicy"
+        },
+        {
+          "line": 2223,
+          "text": "            policy = RoomExecutionPolicy.from_mapping(room_execution_policy or {})"
+        },
+        {
+          "line": 2224,
+          "text": "            enabled_toolsets = list(policy.enabled_toolsets)"
+        },
+        {
+          "line": 2225,
+          "text": "            max_iterations = policy.max_iterations"
+        },
+        {
+          "line": 2226,
+          "text": "        # Reasoning resolves against the model that actually runs (per-model overrides), so only"
+        },
+        {
+          "line": 2227,
+          "text": "        # after the precedence chain settles; an explicit request wins."
+        },
+        {
+          "line": 2228,
+          "text": "        if request_reasoning_config is None:"
+        },
+        {
+          "line": 2229,
+          "text": "            request_reasoning_config = GatewayRunner._load_reasoning_config(model)"
+        },
+        {
+          "line": 2230,
+          "text": "        agent_kwargs = {"
+        },
+        {
+          "line": 2231,
+          "text": "            \"model\": model, **runtime_kwargs, **_checkpoint_agent_kwargs(user_config),"
+        },
+        {
+          "line": 2232,
+          "text": "            \"max_iterations\": max_iterations, \"quiet_mode\": True, \"verbose_logging\": False,"
+        },
+        {
+          "line": 2233,
+          "text": "            \"ephemeral_system_prompt\": ephemeral_system_prompt or None,"
+        },
+        {
+          "line": 2234,
+          "text": "            \"enabled_toolsets\": enabled_toolsets, \"session_id\": session_id,"
+        },
+        {
+          "line": 2235,
+          "text": "            \"platform\": \"api_server\","
+        }
+      ]
+    },
+    "gateway/platforms/api_server_openai_routes.py": {
+      "sha256": "7c58fd232db426cbaed5deccf8ce0262af38d029f192ae5b6c9c7676991263a1",
+      "excerpts": [
+        {
+          "line": 712,
+          "text": "def _parse_chat_messages(messages: list[Any]) -> tuple:"
+        },
+        {
+          "line": 713,
+          "text": "    \"\"\"Chat ``messages`` -> ``(system_prompt, conversation_messages, error_response_or_None)``."
+        },
+        {
+          "line": 714,
+          "text": ""
+        },
+        {
+          "line": 715,
+          "text": "    System messages -> ephemeral system prompt layered ON TOP of core, flattened to text"
+        },
+        {
+          "line": 716,
+          "text": "    (Anthropic rejects images there, OpenAI text models ignore them).\"\"\""
+        },
+        {
+          "line": 717,
+          "text": "    from gateway.platforms.api_server import ("
+        },
+        {
+          "line": 718,
+          "text": "        _multimodal_validation_error, _normalize_chat_content, _normalize_multimodal_content)"
+        },
+        {
+          "line": 719,
+          "text": "    system_prompt = None"
+        },
+        {
+          "line": 720,
+          "text": "    conversation_messages: list[dict[str, str]] = []"
+        },
+        {
+          "line": 721,
+          "text": "    for idx, msg in enumerate(messages):"
+        },
+        {
+          "line": 722,
+          "text": "        role = msg.get(\"role\", \"\")"
+        },
+        {
+          "line": 723,
+          "text": "        raw_content = msg.get(\"content\", \"\")"
+        },
+        {
+          "line": 724,
+          "text": "        if role == \"system\":"
+        },
+        {
+          "line": 725,
+          "text": "            content = _normalize_chat_content(raw_content)"
+        },
+        {
+          "line": 726,
+          "text": "            system_prompt = content if system_prompt is None else system_prompt + \"\\n\" + content"
+        },
+        {
+          "line": 727,
+          "text": "        elif role in {\"user\", \"assistant\"}:"
+        },
+        {
+          "line": 728,
+          "text": "            try:"
+        },
+        {
+          "line": 729,
+          "text": "                content = _normalize_multimodal_content(raw_content)"
+        },
+        {
+          "line": 730,
+          "text": "            except ValueError as exc:"
+        },
+        {
+          "line": 731,
+          "text": "                return None, None, _multimodal_validation_error(exc, param=f\"messages[{idx}].content\")"
+        },
+        {
+          "line": 732,
+          "text": "            conversation_messages.append({\"role\": role, \"content\": content})"
+        },
+        {
+          "line": 733,
+          "text": "    return system_prompt, conversation_messages, None"
+        },
+        {
+          "line": 886,
+          "text": "        system_prompt, conversation_messages, messages_err = _parse_chat_messages(messages)"
+        },
+        {
+          "line": 887,
+          "text": "        if messages_err is not None:"
+        },
+        {
+          "line": 888,
+          "text": "            return messages_err"
+        },
+        {
+          "line": 889,
+          "text": "        user_message: Any = (conversation_messages[-1].get(\"content\", \"\") if conversation_messages else \"\")"
+        },
+        {
+          "line": 890,
+          "text": "        history = conversation_messages[:-1]"
+        },
+        {
+          "line": 891,
+          "text": "        if not _content_has_visible_payload(user_message):"
+        },
+        {
+          "line": 892,
+          "text": "            return _invalid_request(\"No user message found in messages\")"
+        },
+        {
+          "line": 893,
+          "text": ""
+        },
+        {
+          "line": 894,
+          "text": "        # X-Hermes-Session-Key scopes long-term memory per channel; independent of"
+        },
+        {
+          "line": 895,
+          "text": "        # X-Hermes-Session-Id (the key persists across transcripts, the id rotates on /new)."
+        },
+        {
+          "line": 896,
+          "text": "        gateway_session_key, key_err = self._parse_session_key_header(request)"
+        },
+        {
+          "line": 897,
+          "text": "        if key_err is not None:"
+        },
+        {
+          "line": 898,
+          "text": "            return key_err"
+        },
+        {
+          "line": 899,
+          "text": "        # X-Hermes-Session-Id continues an existing session (history from state.db, not the body);"
+        },
+        {
+          "line": 900,
+          "text": "        # requires a configured API key or any client could read history by guessing ids."
+        },
+        {
+          "line": 901,
+          "text": "        provided_session_id = request.headers.get(\"X-Hermes-Session-Id\", \"\").strip()"
+        },
+        {
+          "line": 902,
+          "text": "        if provided_session_id:"
+        },
+        {
+          "line": 903,
+          "text": "            if not self._api_key:"
+        },
+        {
+          "line": 904,
+          "text": "                logger.warning("
+        },
+        {
+          "line": 905,
+          "text": "                    \"Session continuation via X-Hermes-Session-Id rejected: \""
+        },
+        {
+          "line": 906,
+          "text": "                    \"no API key configured.  Set API_SERVER_KEY to enable \""
+        },
+        {
+          "line": 907,
+          "text": "                    \"session continuity.\")"
+        },
+        {
+          "line": 908,
+          "text": "                return _error_response(\"Session continuation requires API key authentication. \""
+        },
+        {
+          "line": 909,
+          "text": "                        \"Configure API_SERVER_KEY to enable this feature.\", 403)"
+        },
+        {
+          "line": 910,
+          "text": "            # Same guard as the native gateway: ids are interpolated into on-disk filenames."
+        },
+        {
+          "line": 911,
+          "text": "            from gateway.session import _is_path_unsafe"
+        },
+        {
+          "line": 912,
+          "text": "            if re.search(r'[\\r\\n\\x00]', provided_session_id) or _is_path_unsafe(provided_session_id):"
+        },
+        {
+          "line": 913,
+          "text": "                return _invalid_request(\"Invalid session ID\")"
+        },
+        {
+          "line": 914,
+          "text": "            if len(provided_session_id) > self._MAX_SESSION_HEADER_LEN:"
+        },
+        {
+          "line": 915,
+          "text": "                return _invalid_request(\"Session ID too long\")"
+        },
+        {
+          "line": 916,
+          "text": "            session_id = provided_session_id"
+        },
+        {
+          "line": 917,
+          "text": "            try:"
+        },
+        {
+          "line": 918,
+          "text": "                db = await self._ensure_session_db_async()"
+        },
+        {
+          "line": 919,
+          "text": "                if db is not None:"
+        },
+        {
+          "line": 920,
+          "text": "                    # #98619/#13437: a client-addressed id from before a compression rotation"
+        },
+        {
+          "line": 921,
+          "text": "                    # must adopt the live continuation tip — history loads from it, the turn and"
+        },
+        {
+          "line": 922,
+          "text": "                    # the wake target bind it, and a detached delegation delivery row persisted"
+        },
+        {
+          "line": 923,
+          "text": "                    # on the tip is what this continuation consumes. Same canonical resolution"
+        },
+        {
+          "line": 924,
+          "text": "                    # the delivery writer (gateway/wake.py) and /v1/runs use; fails open."
+        },
+        {
+          "line": 925,
+          "text": "                    from gateway.platforms.api_server_runs import _resolve_live_session_id"
+        },
+        {
+          "line": 926,
+          "text": "                    session_id = await _resolve_live_session_id(self, provided_session_id)"
+        },
+        {
+          "line": 927,
+          "text": "                    history = await asyncio.to_thread(db.get_messages_as_conversation, session_id)"
+        },
+        {
+          "line": 928,
+          "text": "            except Exception as e:"
+        },
+        {
+          "line": 929,
+          "text": "                logger.warning(\"Failed to load session history for %s: %s\", session_id, e)"
+        },
+        {
+          "line": 930,
+          "text": "                history = []"
+        },
+        {
+          "line": 931,
+          "text": "        else:"
+        },
+        {
+          "line": 932,
+          "text": "            # Stable id from the conversation fingerprint so Open WebUI-style clients map onto"
+        },
+        {
+          "line": 933,
+          "text": "            # one Hermes session; namespaced by the routed profile (#123989)."
+        },
+        {
+          "line": 934,
+          "text": "            first_user = next("
+        },
+        {
+          "line": 935,
+          "text": "                (cm.get(\"content\", \"\") for cm in conversation_messages if cm.get(\"role\") == \"user\"), \"\")"
+        },
+        {
+          "line": 936,
+          "text": "            session_id = _derive_chat_session_id(system_prompt, first_user, _api_request_profile.get())"
+        },
+        {
+          "line": 937,
+          "text": "            session_id, lookup_error = await self._implicit_chat_session(request, session_id)"
+        },
+        {
+          "line": 938,
+          "text": "            if lookup_error is not None:"
+        },
+        {
+          "line": 939,
+          "text": "                return lookup_error"
+        },
+        {
+          "line": 940,
+          "text": "        completion_id = f\"chatcmpl-{uuid.uuid4().hex[:29]}\""
+        },
+        {
+          "line": 941,
+          "text": "        model_name = body.get(\"model\", self._model_name)"
+        },
+        {
+          "line": 942,
+          "text": "        created = int(time.time())"
+        },
+        {
+          "line": 943,
+          "text": "        route, agent_overrides, selection_error = self._select_request_route("
+        },
+        {
+          "line": 944,
+          "text": "            body, session_id=session_id, gateway_session_key=gateway_session_key,"
+        },
+        {
+          "line": 945,
+          "text": "            model_alias=model_name)"
+        },
+        {
+          "line": 946,
+          "text": "        if selection_error is not None:"
+        },
+        {
+          "line": 947,
+          "text": "            return selection_error"
+        },
+        {
+          "line": 948,
+          "text": "        run_kwargs = dict("
+        },
+        {
+          "line": 949,
+          "text": "            user_message=user_message, conversation_history=history,"
+        },
+        {
+          "line": 950,
+          "text": "            ephemeral_system_prompt=system_prompt, session_id=session_id,"
+        }
+      ]
+    },
+    "agent/turn_context.py": {
+      "sha256": "06aaf93f5aaa1916998ca00af6d8552f6d01e9d661db43fa7a066f685596d3ff",
+      "excerpts": [
+        {
+          "line": 1424,
+          "text": "    # Final system message = cached prompt + ephemeral additions (API-time only)."
+        },
+        {
+          "line": 1425,
+          "text": "    # Plugin/recall context goes into the user message, never the system prompt: the"
+        },
+        {
+          "line": 1426,
+          "text": "    # prompt is built ONCE per session and replayed verbatim (stable cache prefix)."
+        },
+        {
+          "line": 1427,
+          "text": "    effective_system = active_system_prompt or \"\""
+        },
+        {
+          "line": 1428,
+          "text": "    if agent.ephemeral_system_prompt:"
+        },
+        {
+          "line": 1429,
+          "text": "        effective_system = (effective_system + \"\\n\\n\" + agent.ephemeral_system_prompt).strip()"
+        },
+        {
+          "line": 1430,
+          "text": "    if effective_system:"
+        },
+        {
+          "line": 1431,
+          "text": "        api_messages = [{\"role\": \"system\", \"content\": effective_system}] + api_messages"
+        },
+        {
+          "line": 1432,
+          "text": "    return api_messages, effective_system"
+        }
+      ]
+    },
+    "tools/tool_search.py": {
+      "sha256": "87e06c029304dae1ff1f592fa97f238165a04f1406cbdab68a2e3a0c3fd489a5",
+      "excerpts": [
+        {
+          "line": 150,
+          "text": "def is_deferrable_tool_name(name: str, defer_tools: Optional[frozenset] = None) -> bool:"
+        },
+        {
+          "line": 151,
+          "text": "    \"\"\"True if a tool is *eligible* for deferral: named in ``defer_tools`` (curated set or"
+        },
+        {
+          "line": 152,
+          "text": "    user override), OR an MCP tool, OR neither core nor a session-gated GUI surface (i.e. a"
+        },
+        {
+          "line": 153,
+          "text": "    plugin tool). Bridge names never defer.\"\"\""
+        },
+        {
+          "line": 154,
+          "text": "    if name in BRIDGE_TOOL_NAMES:"
+        },
+        {
+          "line": 155,
+          "text": "        return False"
+        },
+        {
+          "line": 156,
+          "text": "    if defer_tools is not None and name in defer_tools:"
+        },
+        {
+          "line": 157,
+          "text": "        return True"
+        },
+        {
+          "line": 158,
+          "text": "    if name in _core_tool_names():"
+        },
+        {
+          "line": 159,
+          "text": "        return False"
+        },
+        {
+          "line": 160,
+          "text": "    toolset = _registry_toolset(name)  # None (unregistered/malformed) never defers"
+        },
+        {
+          "line": 161,
+          "text": "    return toolset is not None and ("
+        },
+        {
+          "line": 162,
+          "text": "        toolset.startswith(\"mcp-\") or toolset not in _DIRECT_SURFACE_TOOLSETS)"
+        }
+      ]
+    },
+    "gateway/session_policy.py": {
+      "sha256": "2fd143cfa7be04a2c3cea181dbe39d32945cfc9d8449e499f4aa2766213dd878",
+      "excerpts": [
+        {
+          "line": 740,
+          "text": "def launch_skills(params):"
+        },
+        {
+          "line": 741,
+          "text": "    \"\"\"The validated `-s/--skills` identifiers of a create request (empty when absent). Skills"
+        },
+        {
+          "line": 742,
+          "text": "    live in the profile, which a bypass launch must never read: refused there, not dropped.\"\"\""
+        },
+        {
+          "line": 743,
+          "text": "    skills = params.get('skills', [])"
+        },
+        {
+          "line": 744,
+          "text": "    if 'skills' in params and (not isinstance(skills, list) or not skills"
+        },
+        {
+          "line": 745,
+          "text": "                               or any(not isinstance(s, str) or not s.strip() for s in skills)):"
+        },
+        {
+          "line": 746,
+          "text": "        _refuse('skills', 'must be a non-empty list of skill names')"
+        },
+        {
+          "line": 747,
+          "text": "    if skills and any(params.get(name) is True for name in BYPASS_FIELDS):"
+        },
+        {
+          "line": 748,
+          "text": "        _refuse('skills', 'a bypass launch never reads the profile, so skills cannot be preloaded')"
+        },
+        {
+          "line": 749,
+          "text": "    return [s.strip() for s in skills]"
+        },
+        {
+          "line": 750,
+          "text": ""
+        },
+        {
+          "line": 751,
+          "text": ""
+        },
+        {
+          "line": 752,
+          "text": "def render_launch_skills(params, session_id):"
+        },
+        {
+          "line": 753,
+          "text": "    \"\"\"`-s/--skills` preload blocks for a new session, rendered ONCE at creation and frozen in its"
+        },
+        {
+          "line": 754,
+          "text": "    policy (the CLI's startup preload). Blocking skill-tree reads: callers run it off the owner"
+        },
+        {
+          "line": 755,
+          "text": "    loop. A typo among good names is logged and skipped, like the CLI; none resolving refuses.\"\"\""
+        },
+        {
+          "line": 756,
+          "text": "    skills = launch_skills(params)"
+        },
+        {
+          "line": 757,
+          "text": "    if not skills:"
+        },
+        {
+          "line": 758,
+          "text": "        return None"
+        },
+        {
+          "line": 759,
+          "text": "    from agent.skill_commands import build_preloaded_skills_prompt, format_missing_skills"
+        },
+        {
+          "line": 760,
+          "text": "    prompt, loaded, missing = build_preloaded_skills_prompt(skills, task_id=session_id)"
+        },
+        {
+          "line": 761,
+          "text": "    if not loaded:"
+        },
+        {
+          "line": 762,
+          "text": "        raise RuntimeStoreError('unknown_skill')"
+        },
+        {
+          "line": 763,
+          "text": "    if missing:"
+        },
+        {
+          "line": 764,
+          "text": "        import logging"
+        },
+        {
+          "line": 765,
+          "text": "        logging.getLogger(__name__).warning('Skipping %s for session %s; continuing with: %s',"
+        },
+        {
+          "line": 766,
+          "text": "                                            format_missing_skills(missing), session_id, ', '.join(loaded))"
+        },
+        {
+          "line": 767,
+          "text": "    return prompt or None"
+        }
+      ]
+    }
+  }
+}

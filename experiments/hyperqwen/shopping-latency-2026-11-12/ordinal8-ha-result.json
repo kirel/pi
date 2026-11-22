@@ -1,0 +1,17 @@
+{
+  "readback_only": true,
+  "native_write_method": "existing-subentry reconfigure; completed earlier, exact persisted readback below",
+  "entry_id": "01KVRPTJ1FPEA837PXKHHD5251",
+  "subentry_id": "01KVRPW602YV1WE2J7WSFJYNP5",
+  "backup": "/var/backups/hermes-local-shopping-preload-ordinal8-20261113/ha-target-entry.json",
+  "prompt_before_chars": 11372,
+  "prompt_after_chars": 6084,
+  "prompt_before_sha256": "2b135ddd7ad552cf753357384207801382c6c04710496f239a1093c500af3b10",
+  "prompt_after_sha256": "7ce7186edf45b0c539b4fadfea16ceb454703441c9419d3c96492206c78bd01e",
+  "only_prompt_changed": true,
+  "other_prompt_guidance_preserved": true,
+  "old_embedded_copy_absent": true,
+  "endpoint_unchanged": true,
+  "prompt_new_shopping_line": "- Einkaufslisten-Anfragen: Hermes Local lädt die kanonischen Skills `einkaufsliste` und `einkaufsliste-patches` nativ vor. Befolge deren bereits geladenen Volltext; nicht erneut mit `skill_view` laden. Nur wenn der jeweilige Volltext fehlt, diesen Skill nachladen. Bestätige Änderungen ausschließlich nach dem vom Skill verlangten verifizierten Werkzeugergebnis; ohne diesen Nachweis keinen Erfolg behaupten.",
+  "entry_modified_at": "2026-11-13T09:01:08.933847+00:00"
+}

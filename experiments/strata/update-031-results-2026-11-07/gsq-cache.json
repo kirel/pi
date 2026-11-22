@@ -1,0 +1,46 @@
+{
+  "model": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+  "passed": false,
+  "cached_tokens": 0,
+  "rows": [
+    {
+      "ttft_s": 16.116562147042714,
+      "elapsed_s": 16.318574300967157,
+      "usage": {
+        "prompt_tokens": 4148,
+        "completion_tokens": 3,
+        "total_tokens": 4151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "answer": "42"
+    },
+    {
+      "ttft_s": 0.6652521869400516,
+      "elapsed_s": 0.7881726999767125,
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 3,
+        "total_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "answer": "42"
+    },
+    {
+      "ttft_s": 10.360935091972351,
+      "elapsed_s": 10.479180235997774,
+      "usage": {
+        "prompt_tokens": 4148,
+        "completion_tokens": 3,
+        "total_tokens": 4151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "answer": "42"
+    }
+  ]
+}

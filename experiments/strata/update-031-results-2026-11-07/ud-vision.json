@@ -1,0 +1,90 @@
+[
+  {
+    "case": "shapes",
+    "model": "Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata",
+    "url": "http://192.168.50.10:9292/upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata",
+    "passed": true,
+    "elapsed_s": 11.680137618910521,
+    "reply": {
+      "id": "chatcmpl-60e763ade8754cc5a1c82f68",
+      "object": "chat.completion",
+      "created": 1794095197,
+      "model": "qwen3.8-flash-next-unsloth-ud-iq3_xxs",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "1. **Form:** Kreis, **Farbe:** Rot, **Position:** Oben links\n2. **Form:** Rechteck, **Farbe:** Blau, **Position:** Unten links\n3. **Form:** Dreieck, **Farbe:** Grün, **Position:** Rechts"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 62,
+        "total_tokens": 504,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 442,
+        "prompt_ms": 8017.0,
+        "prompt_per_token_ms": 18.138,
+        "prompt_per_second": 55.1,
+        "predicted_n": 62,
+        "predicted_ms": 3497.8,
+        "predicted_per_token_ms": 56.416,
+        "predicted_per_second": 17.7,
+        "draft_n": 51,
+        "draft_n_accepted": 41
+      }
+    }
+  },
+  {
+    "case": "ocr",
+    "model": "Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata",
+    "url": "http://192.168.50.10:9292/upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata",
+    "passed": true,
+    "elapsed_s": 8.089680085075088,
+    "reply": {
+      "id": "chatcmpl-ac261b150d2e42378c7fb8a6",
+      "object": "chat.completion",
+      "created": 1794095208,
+      "model": "qwen3.8-flash-next-unsloth-ud-iq3_xxs",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "4827"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 5,
+        "total_tokens": 447,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 442,
+        "prompt_ms": 7740.8,
+        "prompt_per_token_ms": 17.513,
+        "prompt_per_second": 57.1,
+        "predicted_n": 5,
+        "predicted_ms": 328.6,
+        "predicted_per_token_ms": 65.72,
+        "predicted_per_second": 15.2,
+        "draft_n": 3,
+        "draft_n_accepted": 3
+      }
+    }
+  }
+]

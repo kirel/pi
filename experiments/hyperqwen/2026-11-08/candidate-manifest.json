@@ -1,0 +1,68 @@
+{
+  "upstream_commit": "6ab9bd05cb84b538a6595d634f3e337ac8a80856",
+  "image_id": "sha256:e0062715fd48ecee73c9155d9e9c0c5eabce0e257d4dce287b0f22de6023b76d",
+  "model_pins": {
+    "base-model-manifest.json": {
+      "repo": "dbirks/Qwen3.8-27B-W4A16-AutoRound",
+      "revision": "1f05c441c4e64ae0549de44fa9ea5a6d43610314"
+    },
+    "fast-model-manifest.json": {
+      "repo": "syvai/qwen3.8-27b-3090-fast-variant",
+      "revision": "124c14e7e8c7d2f5402933b9af368e772a9fcf0c"
+    },
+    "drafter-manifest.json": {
+      "repo": "syvai/Qwen3.8-27B-DFlash2-W4A16",
+      "revision": "4d30ec736ffc6b8688dc2ae2b502d9b48bdec279"
+    }
+  },
+  "metadata_sha256": {
+    "generation_config.json": "1a450b75a54bf9e6ffdc681d8b764d453061dd2d271df33fcfed46949b67c3de",
+    "quantization_config.json": "2f3122aa57dd2f35fda8e08f3e1c0ca4e16b72a6eda3f26a435455dfe7fd2d50",
+    "chat_template.jinja": "898b57bb1bcd3f14de87e312a162c37e6a763ec995cb85d283dded3a24029d43",
+    "config.json": "5a3e7312dee3a6c5909beb854b05ac818be836683730e4facba81f547b77fd62",
+    "model.safetensors.index.json": "0821f46e4a9888262e8f63d5a3c39e3be93e62fa3acd95febeb9a2c9bd9131a1",
+    "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+    "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+    "tokenizer_config.json": "5f7aa0d810000c4a0940b35c8f16e56c3439260fccc13a321826ebc3ccf2501f",
+    "mtp_draft_vocab_ids.pt": "8af9028616e41932e0c949cd5364d2da0a69d15375af9bb404cab1e4d723f581"
+  },
+  "time": 1794168010.157781,
+  "image_tag": "local/hyperqwen-bench-full:6ab9bd0",
+  "xgrammar_pin": "https://github.com/cpuchip/xgrammar fa893f0cc2d117e51218e55ea5b0d88579741bf7",
+  "superseded_initial_native_profile_plan": {
+    "source": "fast",
+    "edit": "fast",
+    "retrieval": "long"
+  },
+  "tested_variants": {
+    "fast_direct": {
+      "context": 65536,
+      "kv_dtype": "bfloat16",
+      "kv_bytes_per_gpu": 5368709120,
+      "kv_pool_tokens": 129651,
+      "native_api": "Responses direct",
+      "native_tasks": [
+        "source",
+        "edit"
+      ],
+      "native_measured": 12,
+      "native_passed": 8
+    },
+    "long_bridge": {
+      "context": 262136,
+      "kv_dtype": "int8_per_token_head",
+      "kv_bytes_per_gpu": 5905580032,
+      "kv_pool_tokens": 312859,
+      "native_api": "Responses through LiteLLM Chat bridge",
+      "native_tasks": [
+        "source",
+        "edit",
+        "retrieval"
+      ],
+      "native_measured": 18,
+      "native_passed": 18
+    }
+  },
+  "pth_pin": "b0d4f7ee228448ecc3d85a2015db208ed8d21954",
+  "build_integration_note": "Official GHCR pull stalled; source built on identical pinned vLLM 0.32.0 base. Only PTH CPU gate site-packages/dist-packages path acceptance changed."
+}

@@ -1,0 +1,12 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "packages": {
+    "vllm": "0.32.0",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.19.0",
+    "compressed-tensors": "0.17.0",
+    "xgrammar": "0.2.9.dev25+gfa893f0cc",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.2.0"
+  }
+}

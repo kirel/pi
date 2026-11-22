@@ -1,0 +1,4 @@
+{"catalog": ["todoist-add-tasks", "todoist-complete-tasks", "todoist-update-tasks", "todoist-find-tasks", "todoist-find-sections", "todoist-delete-object", "todoist-fetch", "shopping-shopping_apply", "shopping-shopping_snapshot"], "url": "https://litellm-remote.kirelabs.org/mcp/"}
+{"sample": 1, "seconds": 0.8973845141008496, "request_id": "shopping-47883-1794513359772", "complete": true, "bytes": 10240}
+{"sample": 2, "seconds": 0.9193499521352351, "request_id": "shopping-47885-1794513360687", "complete": true, "bytes": 10240}
+{"sample": 3, "seconds": 0.9681028148625046, "request_id": "shopping-47887-1794513361595", "complete": true, "bytes": 10240}

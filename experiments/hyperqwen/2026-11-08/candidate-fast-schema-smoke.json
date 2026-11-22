@@ -1,0 +1,156 @@
+[
+  {
+    "think": false,
+    "passed": true,
+    "response": {
+      "id": "chatcmpl-bd12d2d4c62299d9",
+      "object": "chat.completion",
+      "created": 1794172801,
+      "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"checksum\": 583194,\n  \"route\": \"amber\"\n}",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-8508e892",
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 58,
+        "completion_tokens": 25,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 71.65317004546523,
+        "generation_time_ms": 66.44553097430617,
+        "queue_time_ms": 23.15322996582836,
+        "mean_itl_ms": 2.7685637905960903,
+        "tokens_per_second": 181.0299431883924,
+        "speculative_decoding": {
+          "mean_acceptance_length": 8.0,
+          "draft_acceptance_rate": 1.0,
+          "acceptance_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "num_spec_steps": 3,
+          "num_accepted_draft_tokens": 21,
+          "num_draft_tokens": 21,
+          "num_spec_tokens": 7,
+          "per_step_accepted": null,
+          "per_step_drafted": null
+        }
+      }
+    },
+    "elapsed_s": 0.7229281920008361
+  },
+  {
+    "think": true,
+    "passed": true,
+    "response": {
+      "id": "chatcmpl-964743730233a643",
+      "object": "chat.completion",
+      "created": 1794172802,
+      "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"checksum\": 583194,\n  \"route\": \"amber\"\n}",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "The user is asking me to return two specific fields: a fixture checksum and a route. They've provided the values directly in their request:\n- Fixture checksum: 583194\n- Route: amber\n\nThis is a straightforward request to simply return these two fields as stated.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-8508e892",
+      "usage": {
+        "prompt_tokens": 61,
+        "total_tokens": 148,
+        "completion_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 61
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 79.86295502632856,
+        "generation_time_ms": 474.2617749143392,
+        "queue_time_ms": 0.006135087460279465,
+        "mean_itl_ms": 5.514671801329526,
+        "tokens_per_second": 157.0043625544657,
+        "speculative_decoding": {
+          "mean_acceptance_length": 4.142857142857142,
+          "draft_acceptance_rate": 0.5641025641025641,
+          "acceptance_histogram": [
+            2,
+            5,
+            6,
+            1,
+            0,
+            1,
+            1,
+            5
+          ],
+          "num_spec_steps": 21,
+          "num_accepted_draft_tokens": 66,
+          "num_draft_tokens": 117,
+          "num_spec_tokens": 7,
+          "per_step_accepted": null,
+          "per_step_drafted": null
+        }
+      }
+    },
+    "elapsed_s": 0.5769002200104296
+  }
+]

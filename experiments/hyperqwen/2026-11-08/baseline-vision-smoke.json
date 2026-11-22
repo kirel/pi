@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "answer": "red",
+  "usage": {
+    "prompt_tokens": 93,
+    "total_tokens": 95,
+    "completion_tokens": 2,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "elapsed_s": 0.15944503899663687,
+  "synthetic_image": "96x96 RGB red; no personal data"
+}

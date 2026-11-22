@@ -1,0 +1,15 @@
+{
+  "source": "LiteLLM_SpendLogs; home-hermes; team hermes-ailab; last 14 days",
+  "n": 60,
+  "min": 16,
+  "p25": 16976.75,
+  "median": 21873,
+  "p75": 24866.25,
+  "p95": 29672.649999999998,
+  "max": 31680,
+  "le4k": 9,
+  "le16k": 9,
+  "le32k": 60,
+  "le64k": 60,
+  "failed": 0
+}

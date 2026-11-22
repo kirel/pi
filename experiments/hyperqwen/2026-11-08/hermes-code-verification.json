@@ -1,0 +1,12 @@
+{
+  "image_id": "sha256:f9243aba9969b674a1ebb0753502e60ac3256c24f4b5bef6e66747b738eb67d9",
+  "core_files_byte_identical": true,
+  "sha256": {
+    "run_agent.py": "8f8df32b0a027516c11ec58221d266048d0b76157599aa3934b4348add52a643",
+    "toolsets.py": "9aed91987f1403b02df22997491b90fedcf2516756a0f7ab9b6c245d5f769159",
+    "agent/agent_init.py": "6d3deb12e5b60dd432e474fff4bcd54393d723aaf9b4102ddf99d0e5a25b7109",
+    "agent/conversation_loop.py": "bc1a44a42e254c9500cee099aa0d81590534aecb0ae6986f0f5bce6f24849d49",
+    "agent/tool_executor.py": "c85e239d1d56ad415902db2371e9e28c2216f6fd72e29860cff7f97b2e05a0c2",
+    "agent/codex_responses_adapter.py": "32f9899f4451b7965ceebb3919e503fedf61173a47078c8b8335872e42d1610f"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "marker": "ordinal8-preload-f260b14c42b3",
+  "ha_conversation_id": "01M7A2AV413EVGQX3141AQAT1N",
+  "start_epoch": 1794560584.7439756,
+  "stop_epoch": 1794560590.9186828,
+  "seconds": 6.1747071743011475,
+  "http_status": 200,
+  "response_type": "action_done",
+  "speech": "PRÜFUNG OK"
+}

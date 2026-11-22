@@ -1,0 +1,34 @@
+{
+  "written_at": 1794137512.057037,
+  "reason": "Some Python prompts say value has fields or records without explicitly specifying a dictionary. Plain-dict execution remains the frozen primary score; additionally report the unambiguous input subset without regrading or modifying prompts.",
+  "excluded_python_ids": [
+    "nested_get",
+    "latest_records",
+    "group_totals",
+    "moving_average",
+    "inventory",
+    "topological",
+    "weighted_mean",
+    "chunks",
+    "retry_schedule",
+    "free_slot"
+  ],
+  "included_python_ids": [
+    "stable_unique",
+    "rle",
+    "merge_intervals",
+    "missing_positive",
+    "longest_streak",
+    "brackets",
+    "slug",
+    "csv_totals",
+    "duration",
+    "ports",
+    "cancel_pairs",
+    "word_rank",
+    "median",
+    "normalize_path"
+  ],
+  "rows_at_declaration": 398,
+  "selection_basis": "All record/field-bearing inputs without an explicit dictionary contract; not selected by success rates."
+}

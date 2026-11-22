@@ -1,0 +1,38 @@
+
+PLAY [Apply the qualified Qwen backend without the broad inference deployment] ***
+
+TASK [Prepare only the qualified HyperQwen artifact] ***************************
+included: llm_inference for ailab-ubuntu
+
+TASK [dockerhub : Log into DockerHub] ******************************************
+ok: [ailab-ubuntu]
+
+TASK [llm_inference : Validate the pinned prepared model and qualification receipt] ***
+ok: [ailab-ubuntu]
+
+TASK [llm_inference : Record the owning pinned model sources] ******************
+ok: [ailab-ubuntu]
+
+TASK [Reconcile only Qwen and its two existing gateway routes] *****************
+ok: [ailab-ubuntu]
+
+TASK [Reload the existing local gateway after the scoped route change] *********
+skipping: [ailab-ubuntu]
+
+TASK [Wait for the manager to finish its watched configuration reload] *********
+skipping: [ailab-ubuntu]
+
+TASK [Warm the unchanged audio and embedding models before Qwen] ***************
+ok: [ailab-ubuntu] => (item=qwen3-embedding)
+ok: [ailab-ubuntu] => (item=whisper-large-v3-turbo-q8-crispasr)
+ok: [ailab-ubuntu] => (item=qwen3-tts)
+
+TASK [Trigger the configured Qwen backend through the normal manager] **********
+ok: [ailab-ubuntu]
+
+TASK [Require the manager to report the qualified Qwen configuration] **********
+ok: [ailab-ubuntu]
+
+PLAY RECAP *********************************************************************
+ailab-ubuntu               : ok=8    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+

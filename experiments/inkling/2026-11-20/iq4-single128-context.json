@@ -1,0 +1,15 @@
+{
+  "arm": "iq4-single128",
+  "elapsed_s": 354.61596840200946,
+  "usage": {
+    "completion_tokens": 187,
+    "prompt_tokens": 120041,
+    "total_tokens": 120228,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "passed": true,
+  "answer": "amber; 583194; 47 days",
+  "finish_reason": "stop"
+}

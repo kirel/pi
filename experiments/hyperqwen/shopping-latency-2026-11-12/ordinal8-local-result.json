@@ -1,0 +1,161 @@
+{
+  "captured_utc": "2026-11-13T08:58:57.703711+00:00",
+  "backup": "/var/backups/hermes-local-shopping-preload-ordinal8-20261113",
+  "auto_load_before": [],
+  "auto_load_after": [
+    "einkaufsliste",
+    "einkaufsliste-patches"
+  ],
+  "config_before_sha256": "4926e7ae6f6f5b12ba189308b119facd3051ac4ef793f4439d4ec3b5475b0258",
+  "config_after_sha256": "09787848a946ff24fa437fd05c1c88f70ec3ee505d89355692f2ad0419e6afb1",
+  "outside_config_hash": "c98968a7a5773b01d3c5f8d7103d1a71eb3bdcf928c54e3bc6cf706cf533e9b4",
+  "outside_config_unchanged": true,
+  "user_before_sha256": "1440540d3b56578b7abbc9d9e65deb4b19c8a646293e1188408fba4ecfba6f98",
+  "user_after_sha256": "0c8ec690f73b4c90141983687a9da80519a5229844362abb7b2a6c8d75c399ae",
+  "user_only_exact_rule_changed": true,
+  "native_resolved": [
+    "einkaufsliste",
+    "einkaufsliste-patches"
+  ],
+  "immutable_hashes": {
+    "/home/daniel/projects/agent-skills/skills/family/einkaufsliste/SKILL.md": "0d189b2133e80a7829df87df05c2c4f121bdb9c2050be836d6645ad587f9df5b",
+    "/opt/hermes-agents/local/data/skills/einkaufsliste-patches/SKILL.md": "9cdc32c1971e5188bf4c6d6d00661b33a5f1895b52ec4f938f8f8e020e98972a",
+    "/home/daniel/config/litellm/config.yaml": "bc2428658ddaf130310dcfedc6a84362255ee8e38f8c7d59b84f905ac149b9f7",
+    "/home/daniel/config/llama-swap/config.yaml": "d1ff77508b09a11143793a0d6c889049c4ccb6396abb8d78717096278119fe38"
+  },
+  "containers_before": {
+    "hermes-local": {
+      "id": "b1601e134fbf40d8e48a7366ef84dbdeafb244d05ed1f8524f3ddc2df7423dde",
+      "image": "sha256:f9243aba9969b674a1ebb0753502e60ac3256c24f4b5bef6e66747b738eb67d9",
+      "started": "2026-11-12T19:55:16.308947892Z",
+      "mounts_hash": "cbfed537ad82efa62a74dc4b901f5fa4b7244f64d49937addfd0041a0391acf4"
+    },
+    "comfyui": {
+      "id": "23fd1d5ffaaa2901f7376866370b84f160fb62090234f9dfe5c310dcfbedfc83",
+      "image": "sha256:dea5233fd15394a9e5a01a71c063947a01de9e0ee8c454f82bf2f5f9ad5653f9",
+      "started": "2026-11-10T19:02:13.06668886Z",
+      "mounts_hash": "7e1f4d4f563552b61bae5d8d0c6ce379efb5177d4c2c83411371d130943a6a20"
+    },
+    "wan2gp": {
+      "id": "568ed5cd775a4d1a62d365aa000e65c35ea9dd45bb0eb8d0a64fdedf1867da34",
+      "image": "sha256:174b5a942f55f50f184e74dc47a96f80af6c904967dffcff87f5864a28b8318b",
+      "started": "2026-11-10T18:59:59.506922734Z",
+      "mounts_hash": "e736d0100cd18c0c27f0cf772adf8de707476717344d2d8040e04d54831d0724"
+    },
+    "Qwen3.8-27B-Instruct-AutoRound-vLLM": {
+      "id": "ab481e4ff167bc75d36acd505198bb7e0f1de2014f7d0ad82e1dbeddd6be2f50",
+      "image": "sha256:e0062715fd48ecee73c9155d9e9c0c5eabce0e257d4dce287b0f22de6023b76d",
+      "started": "2026-11-08T23:09:17.964933861Z",
+      "mounts_hash": "b2fe4489f5b7e50b9ad8ef4b60c7756e7c27ad038455e1be7e55127f504dc93c"
+    },
+    "llamaswap-crispasr-tts": {
+      "id": "a6b54ea3eaffc95e057ca8c791ac6082386219b7d2a4eb1492e0d7b7d34a0603",
+      "image": "sha256:2db88b51da1429a89d68b6e6618cc5a1bbbfc02b014de1fdcd84b02e4e5949a6",
+      "started": "2026-11-08T23:09:06.68414526Z",
+      "mounts_hash": "2298471e00945c6892c42eb4786ee8ba9bbe49d7456d7d0b32d13beeadeb5c8e"
+    },
+    "llamaswap-crispasr-asr": {
+      "id": "96e463819fe4d67726415db8ba927244e0245835a4c1ddfc6a2a59e1e013564c",
+      "image": "sha256:2db88b51da1429a89d68b6e6618cc5a1bbbfc02b014de1fdcd84b02e4e5949a6",
+      "started": "2026-11-08T23:09:04.424529907Z",
+      "mounts_hash": "1cde95c7efd041b79d0925d1dea33d536b0677a7a097049c263f5e0d1c547eb7"
+    },
+    "llama-swap": {
+      "id": "685543fb4d792d85262f0b13638ad2dfc913b6a90593b180d656ea94415f7936",
+      "image": "sha256:199462728cb07587114d0cdd428af20269131723636a308d13bbcfdccb0243df",
+      "started": "2026-11-08T18:40:25.784263362Z",
+      "mounts_hash": "2f18b113e6f59ad6b1be391b31e2ecf23f2e3c19bea882eb3d52ebd8f0f80c99"
+    },
+    "litellm-proxy-container": {
+      "id": "ef8d5337c35b2cc96393986b5eac89a553d94b4764dfd9f53ccb554742ebc639",
+      "image": "sha256:8db2589e2be687ba0dba4eb2a9a1a3f18a01bb1af62d66cef134c1d404654d7a",
+      "started": "2026-11-08T23:09:01.25890869Z",
+      "mounts_hash": "40527db96879ea60f8f0341c07d28b482e85e97d39d2ac4704f4fa5cda6f4666"
+    },
+    "ha-mcp": {
+      "id": "d06343a11f153e2fcaafbd08d52fb1a387af0655c9bb438f6adad9bd50843a49",
+      "image": "sha256:660f2b2710f3482220e0950a03102759b9dd28a50a03caf33edc4b912986fcc0",
+      "started": "2026-11-08T11:57:04.132553441Z",
+      "mounts_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "google-workspace-mcp": {
+      "id": "6e2675e614576c4dd802341f03b793c48dc407b198d3a5f5a060fcfecfd4e64b",
+      "image": "sha256:0878c1afd5e36d4f58290984154735631ac1cfdfc8f37591c9d89b8f89a7daf8",
+      "started": "2026-11-08T11:57:04.245360406Z",
+      "mounts_hash": "1a98efe42667046c3b16a8371ff707d4a0586174e171ec6cf903a6bb1079ad3e"
+    },
+    "litellm-postgres": {
+      "id": "c7948a83e6d2938023e38c90f9a5df9b2fdb97ef8a313468ace42fee91ed9072",
+      "image": "sha256:81bd698b4594e751a3269e4dcd3e03a4a0ec0daf7b72e7aa1abd43cce9887542",
+      "started": "2026-11-08T11:57:04.006177467Z",
+      "mounts_hash": "37749bc8b346978c7d740ff405cf4851aab055087f8834d245d0ca71dc68500e"
+    },
+    "litellm-redis": {
+      "id": "f5348f8f441a6186cc0e85198ab5772827ca220547408fb9a6a7a340e4970d73",
+      "image": "sha256:f84b0c4678011602b9b98c227a4dcd5468bf8b088b02fdd4165cb7758bad8058",
+      "started": "2026-11-08T11:57:03.886883656Z",
+      "mounts_hash": "fea8e6d6be3227b94ab55c51aeb6dbbcb10eb01e7f6f9c096a2fe46912b7051a"
+    },
+    "tessera-build": {
+      "id": "147aedb958daa6e4d2c1a12965b624d83df030fbc08164a3dc2d12b9c34b6f33",
+      "image": "sha256:d8e7f40bea6e6d6c032265971e61acaceb7b2fa6e8c70874723f6460826b0004",
+      "started": "2026-11-06T10:59:39.475749124Z",
+      "mounts_hash": "ff7f74db59e6959c6a590708f858425e1b78e73d703ace35c1614770d07f52b0"
+    },
+    "ts-tessera-build": {
+      "id": "7575f84b7ef22afd129bc06111f8ffa800345a50f0ffda004902ef7aad8f9364",
+      "image": "sha256:1e26d7400ae5dd99fb62f0d7706908d5a9dd8ee9fed3a5100611521cfccbd645",
+      "started": "2026-11-06T10:59:21.094201466Z",
+      "mounts_hash": "9e819062bb903985fe2287e800b45b8a8d360ffe9206d1e3e4b91fc7656e673c"
+    },
+    "t3-code": {
+      "id": "9f93e9d4ab232bc427d49a7107fe9141c26acd8f0e97172bead4ea35bfca5212",
+      "image": "sha256:af87820a4e40a14adb0e29878421ebd913ec69d3f3f27ec15184e8b47745834b",
+      "started": "2026-11-02T21:18:44.377478519Z",
+      "mounts_hash": "4cc719a75d4f40b7038678f754c089a752329e587b5665817ede5f97cfe501f0"
+    },
+    "immich_machine_learning": {
+      "id": "7294adfd4a768ec63d3900ac6a883464c71b65ebfe6ebc320f3db29d01a32def",
+      "image": "sha256:49298b63af7d7049732036bccdef98a6268b4df72e312532d33159f99e83f7ab",
+      "started": "2026-11-01T22:39:51.372514814Z",
+      "mounts_hash": "71c1c26e2cce1c65778fb3b30a7731b358de68444a747b6955c0a1a506f8a68e"
+    },
+    "hermes-dashboard-ingress": {
+      "id": "a6cfb795562ade02184d9848026877e504f4fc5f4ab17f9df4da90cc7cc274c4",
+      "image": "sha256:6dd0b9bb2fd32f38065fe25d35026db2ae5573bdd8cf14cc778f9e25d1e1efe1",
+      "started": "2026-11-01T22:14:32.267221105Z",
+      "mounts_hash": "36ebdda1b98ec7b77156554deefd0274fc8d2e3126a26f275d1390579c2822a0"
+    },
+    "wolf-wolf-1": {
+      "id": "e394a228259a1c892a3eb9e69d768cc19f028aec49bc05fff43ca349ba438643",
+      "image": "sha256:a204d803973f5d5dc1f4039988b0d9c3aec6c931897f9a3752d172550230a942",
+      "started": "2026-10-28T11:26:44.36941849Z",
+      "mounts_hash": "5cddbcf286eacd99930c9085335f0203cd259de399e47d60ad1329b8d4231975"
+    },
+    "wyoming-openai": {
+      "id": "32296380a48f1f59a66b401cc5d45619c75214b013583997d91cae29112fc94d",
+      "image": "sha256:880ff55a667fd926b5616b38509d2f0237748243bc44e7e2883b9b925cf65490",
+      "started": "2026-10-28T11:26:44.341467642Z",
+      "mounts_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "beszel-agent": {
+      "id": "1ffef5f0487d85a3c0f2cd92ba79700ddf359eeee09d34ff60d30d568224698a",
+      "image": "sha256:42f365a996269d507d07c795279986424050032fb30e4330688564c1f0a80b44",
+      "started": "2026-10-28T11:26:44.344297312Z",
+      "mounts_hash": "1415bb5617698d2ff5fe0978be02213d0d1d49a1e318ff647bc25d0279700895"
+    },
+    "dozzle-agent": {
+      "id": "32737e8e6fa3163e398a7c3a178151b41b5d5075c9eefcd2f621c8c200bc8432",
+      "image": "sha256:7d2a071a019463fc852ab01ff42a9025dac4d76f6257a06bc879435ef28289b9",
+      "started": "2026-10-28T11:26:44.323962257Z",
+      "mounts_hash": "a09d24f2c8991e7d0ddf3aa95745b65fe46a17170ab6076cbddeec451b1a1130"
+    },
+    "dockerproxy": {
+      "id": "747f3f02034d6575ef4bbb2d138b0f4eb06013ab1ddf59aba4a4a171866b74be",
+      "image": "sha256:16bbd1209742dc156656caf35b18e51edfab62c24d29bf4c8d2353b785cefa1f",
+      "started": "2026-10-28T11:26:44.338064654Z",
+      "mounts_hash": "a09d24f2c8991e7d0ddf3aa95745b65fe46a17170ab6076cbddeec451b1a1130"
+    }
+  },
+  "containers_unchanged": true
+}

@@ -1,0 +1,17 @@
+Qwen3.8-Flash-Next-IQ3_XXS-Strata 6f305c6b4cc2 ghcr.io/niko1221/strata
+llamaswap-crispasr-tts a8cc540232a9 ghcr.io/crispstrobe/crispasr
+llamaswap-crispasr-asr d9d11f786f20 ghcr.io/crispstrobe/crispasr
+tessera-build 147aedb958da ghcr.io/esphome/esphome:2026.10.2
+ts-tessera-build 7575f84b7ef2 tailscale/tailscale:v1.98.8
+hermes-local 3b30489ebed6 hermes-agent-supervisor:latest
+t3-code 9f93e9d4ab23 local/t3-code:0.1.7-nightly.20261031.3991
+immich_machine_learning 7294adfd4a76 49298b63af7d
+hermes-dashboard-ingress a6cfb795562a hermes-agent-caddy:2.11.4
+wan2gp b509430c61b5 local/wan2gp:latest
+wolf-wolf-1 e394a228259a ghcr.io/games-on-whales/wolf:stable
+wyoming-openai 32296380a48f ghcr.io/roryeckel/wyoming_openai:latest
+llama-swap 87d0d7bee4db kirelabs/llama-swap:cuda-b10353
+comfyui 635b06d99f5d yanwk/comfyui-boot:cu130-slim
+beszel-agent 1ffef5f0487d henrygd/beszel-agent-nvidia:0.18.7
+dozzle-agent 32737e8e6fa3 amir20/dozzle:latest
+dockerproxy 747f3f02034d ghcr.io/tecnativa/docker-socket-proxy:latest

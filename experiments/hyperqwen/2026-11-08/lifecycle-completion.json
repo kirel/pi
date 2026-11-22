@@ -1,0 +1,12 @@
+{
+  "time": 1794176642.4930818,
+  "watchdog_stopped": true,
+  "helper_removed": true,
+  "benchmark_containers_remaining": [],
+  "memory": {
+    "MemTotal": "49183104 kB",
+    "MemAvailable": "23358764 kB",
+    "SwapFree": "25467900 kB"
+  },
+  "disk_available_bytes": 163817537536
+}

@@ -1,0 +1,5 @@
+1841cfaa3faf60a50d01247c055a0c470b87bb6716f622f346d47f0c4485e05a  /home/daniel/config/llama-swap/strata-data/config/strata-iq3_s.json
+1841cfaa3faf60a50d01247c055a0c470b87bb6716f622f346d47f0c4485e05a  /home/daniel/config/llama-swap/strata-data/config/strata-iq3_s-vision-gpu.json
+32ccb933a62ae72a8c9ccf45774da94e105c60a75ab1f8cab1cbeabf8a03a164  /home/daniel/config/llama-swap/strata-data/config/strata-iq3_xxs.json
+285538011720f61546c7f0b55fd7821bf7ecbda3ec3b17a7978e0e6ff3468863  /home/daniel/config/llama-swap/strata-data/config/strata-iq3_xxs-vision-gpu.json
+OOM=false Image=ghcr.io/niko1221/strata@sha256:c3a853420670f4c0f5a948c2d9e9904af4cedf52b11bc8cf167602dc5c578bcc

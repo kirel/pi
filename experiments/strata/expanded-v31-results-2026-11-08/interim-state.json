@@ -1,0 +1,25 @@
+{
+  "at": 1794139724.29402,
+  "running": [
+    {
+      "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "state": "ready"
+    },
+    {
+      "model": "qwen3-embedding",
+      "state": "ready"
+    },
+    {
+      "model": "qwen3-tts",
+      "state": "ready"
+    },
+    {
+      "model": "whisper-large-v3-turbo-q8-crispasr",
+      "state": "ready"
+    }
+  ],
+  "prepared_profiles_unchanged": true,
+  "controller_stopped": true,
+  "production_configuration_changed_by_benchmark": false,
+  "sandbox_containers_remaining": 0
+}

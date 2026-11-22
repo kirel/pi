@@ -1,0 +1,52 @@
+---
+# defaults file for llm_inference
+
+# --- llama-swap Settings ---
+llamaswap_enabled: true
+llamaswap_container_name: "llama-swap"
+llamaswap_base_image: "ghcr.io/mostlygeek/llama-swap:cuda@sha256:aee58b4df2bb948f2bc82cd9c6a15bcd568c791288efe0a9a4b4dd3532fd4f74"
+llamaswap_llama_cpp_version: "b12211"
+llamaswap_image: "kirelabs/llama-swap:cuda-{{ llamaswap_llama_cpp_version }}"
+llamaswap_build_path: "{{ llamaswap_config_path }}/image-build"
+# Official 0.2.12-cuda13 release, pinned to the verified registry artifact (engine 0.1.58).
+llamaswap_strata_image: "ghcr.io/niko1221/strata@sha256:c3a853420670f4c0f5a948c2d9e9904af4cedf52b11bc8cf167602dc5c578bcc"
+llamaswap_strata_data_path: "{{ llamaswap_config_path }}/strata-data"
+llamaswap_port: "8080"
+llamaswap_config_path: "{{ llamaswap_host_path }}"
+llamaswap_backend_network: "llamaswap-backends"
+llamaswap_crispasr_image: "ghcr.io/crispstrobe/crispasr@sha256:6291f7e1ba6f3389e7730131e997d7b14a4f773c81c03fa20604c2bbf9552646"
+llamaswap_crispasr_container_name: "llamaswap-crispasr-asr"
+llamaswap_crispasr_internal_port: 8080
+llamaswap_crispasr_wyoming_port: 10302
+# JSON Realtime WebSocket is --ws-port + 1; raw PCM socket stays container-local.
+llamaswap_crispasr_ws_port: 8081
+llamaswap_crispasr_cache_path: "{{ llamaswap_config_path }}/crispasr-cache"
+llamaswap_crispasr_cache_container_path: "/cache"
+llamaswap_crispasr_model_repo: "ggerganov/whisper.cpp"
+llamaswap_crispasr_model_file: "ggml-large-v3-turbo-q8_0.bin"
+# A single Whisper large-v3-turbo Q8 worker reached ~96x realtime with a
+# 1.3 GiB process peak on the RTX 5060 Ti. Start with one serialized worker;
+# additional workers multiply model memory and are unnecessary for voice notes.
+llamaswap_crispasr_workers: 1
+# Keep ASR on the same RTX 3090 (GPU0) previously used by Parakeet.
+llamaswap_crispasr_gpu_uuid: "{{ gpu_3090_0_uuid }}"
+# CrispASR Qwen3-TTS runs as a sibling container managed by llama-swap.
+llamaswap_crispasr_tts_container_name: "llamaswap-crispasr-tts"
+llamaswap_crispasr_tts_design_container_name: "llamaswap-crispasr-tts-design"
+llamaswap_crispasr_tts_internal_port: 8080
+llamaswap_crispasr_tts_cache_path: "{{ llamaswap_config_path }}/crispasr-tts-cache"
+llamaswap_crispasr_tts_cache_container_path: "/cache"
+llamaswap_crispasr_tts_voices_path: "{{ llamaswap_config_path }}/crispasr-tts-voices"
+llamaswap_crispasr_tts_voices_container_path: "/voices"
+llamaswap_crispasr_tts_backend: "qwen3-tts-1.7b-base"
+llamaswap_crispasr_tts_design_backend: "qwen3-tts-1.7b-voicedesign"
+llamaswap_crispasr_tts_gpu_uuid: "{{ gpu_3090_1_uuid }}"
+llamaswap_crispasr_tts_voice: "de-host"
+# Existing faster-qwen3-tts references remain the migration source. The newest
+# completed entry (identified by its speaker embedding) is copied to CrispASR.
+llamaswap_qwen3_tts_voices_path: "{{ llamaswap_config_path }}/qwen3-tts"
+# seconds llama-swap waits for a subprocess to become healthy before killing it.
+# Generous default to allow first-time HF downloads (vLLM AWQ weights ~20GB).
+llamaswap_health_check_timeout: 1800
+llamaswap_preload: []
+llamaswap_qwen3_tts_voice_cache_path: "{{ llamaswap_qwen3_tts_voices_path }}/voice-cache"

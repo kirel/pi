@@ -1,0 +1,71 @@
+[
+  {
+    "passed": false,
+    "expected": {
+      "code": "583194",
+      "left": "red",
+      "right": "blue"
+    },
+    "answer": {
+      "code": "5214",
+      "left": "red",
+      "right": "blue"
+    },
+    "usage": {
+      "prompt_tokens": 178,
+      "total_tokens": 200,
+      "completion_tokens": 22,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "elapsed_s": 1.0779586409917101
+  },
+  {
+    "passed": true,
+    "expected": {
+      "code": "271828",
+      "left": "green",
+      "right": "orange"
+    },
+    "answer": {
+      "code": "271828",
+      "left": "green",
+      "right": "orange"
+    },
+    "usage": {
+      "prompt_tokens": 178,
+      "total_tokens": 211,
+      "completion_tokens": 33,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "elapsed_s": 0.6157866209978238
+  },
+  {
+    "passed": false,
+    "expected": {
+      "code": "314159",
+      "left": "purple",
+      "right": "yellow"
+    },
+    "answer": {
+      "code": "3456",
+      "left": "purple",
+      "right": "yellow"
+    },
+    "usage": {
+      "prompt_tokens": 178,
+      "total_tokens": 200,
+      "completion_tokens": 22,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "elapsed_s": 0.44708746299147606
+  }
+]

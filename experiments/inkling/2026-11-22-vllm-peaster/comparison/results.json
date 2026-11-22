@@ -1,0 +1,380 @@
+{
+  "q": {
+    "hermes": [
+      {
+        "task": "edit",
+        "rep": 0,
+        "seconds": 21.724349403753877,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "edit",
+        "rep": 1,
+        "seconds": 15.557269899174571,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "edit",
+        "rep": 2,
+        "seconds": 17.284679121803492,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "retrieval",
+        "rep": 0,
+        "seconds": 10.859363422961906,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      },
+      {
+        "task": "retrieval",
+        "rep": 1,
+        "seconds": 12.633357062702999,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      },
+      {
+        "task": "retrieval",
+        "rep": 2,
+        "seconds": 26.84617891605012,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      }
+    ],
+    "fresh": [
+      {
+        "task": "Linde-17",
+        "expected": 3250,
+        "tool_ok": true,
+        "answer": "\n\n3250",
+        "seconds": 0.8338891989551485,
+        "correct": true
+      },
+      {
+        "task": "Birke-43",
+        "expected": 7440,
+        "tool_ok": true,
+        "answer": "\n\n7440",
+        "seconds": 1.1645946642383933,
+        "correct": true
+      },
+      {
+        "task": "Ahorn-29",
+        "expected": 4860,
+        "tool_ok": true,
+        "answer": "\n\n4860",
+        "seconds": 0.8344323229975998,
+        "correct": true
+      },
+      {
+        "pp": 2248.5449667466273,
+        "tg": 161.49871356167836,
+        "n": 2436,
+        "generated": 128,
+        "cached": 0
+      },
+      {
+        "pp": 2247.414828409288,
+        "tg": 166.06883367409847,
+        "n": 2436,
+        "generated": 128,
+        "cached": 0
+      },
+      {
+        "pp": 2246.9560800492195,
+        "tg": 148.78347083352145,
+        "n": 2436,
+        "generated": 128,
+        "cached": 0
+      }
+    ]
+  },
+  "n": {
+    "hermes": [
+      {
+        "task": "edit",
+        "rep": 0,
+        "seconds": 16.1996028481517,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "edit",
+        "rep": 1,
+        "seconds": 6.587124353041872,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "edit",
+        "rep": 2,
+        "seconds": 7.026776426937431,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "retrieval",
+        "rep": 0,
+        "seconds": 13.208544254070148,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      },
+      {
+        "task": "retrieval",
+        "rep": 1,
+        "seconds": 23.12262212787755,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      },
+      {
+        "task": "retrieval",
+        "rep": 2,
+        "seconds": 4.552941140951589,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      }
+    ],
+    "fresh": [
+      {
+        "task": "Linde-17",
+        "expected": 3250,
+        "tool_ok": true,
+        "answer": "3250",
+        "seconds": 1.3282488188706338,
+        "correct": true
+      },
+      {
+        "task": "Birke-43",
+        "expected": 7440,
+        "tool_ok": true,
+        "answer": "7440",
+        "seconds": 1.370118882972747,
+        "correct": true
+      },
+      {
+        "task": "Ahorn-29",
+        "expected": 4860,
+        "tool_ok": true,
+        "answer": "4860",
+        "seconds": 1.283305246848613,
+        "correct": true
+      },
+      {
+        "pp": 2122.752410347713,
+        "tg": 165.80897881549157,
+        "n": 2213,
+        "generated": 128,
+        "cached": 0
+      },
+      {
+        "pp": 2081.9149268730953,
+        "tg": 162.7103864674935,
+        "n": 2213,
+        "generated": 128,
+        "cached": 0
+      },
+      {
+        "pp": 2073.042580877274,
+        "tg": 162.32777974806493,
+        "n": 2213,
+        "generated": 128,
+        "cached": 0
+      }
+    ]
+  },
+  "v": {
+    "hermes": [
+      {
+        "task": "edit",
+        "rep": 0,
+        "seconds": 16.772619044873863,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "edit",
+        "rep": 1,
+        "seconds": 16.399205872789025,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "edit",
+        "rep": 2,
+        "seconds": 16.05779315624386,
+        "checks": {
+          "four_tests_ok": true,
+          "answer_51": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "85663e14ee156533f0d21c23b23973a39dc1c23ffe9272a1175ee03884cff6ac"
+      },
+      {
+        "task": "retrieval",
+        "rep": 0,
+        "seconds": 12.437772043049335,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      },
+      {
+        "task": "retrieval",
+        "rep": 1,
+        "seconds": 16.052950808312744,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      },
+      {
+        "task": "retrieval",
+        "rep": 2,
+        "seconds": 15.205036039929837,
+        "checks": {
+          "exact_quote": true,
+          "line_1801": true,
+          "difference_17": true
+        },
+        "schemas": [],
+        "passed": true,
+        "prompt_sha": "bb3eaf8795e83955b33f50c8e0b52fd9e109080bb7c2d94ced9d77f17a3aafe8"
+      }
+    ],
+    "fresh": [
+      {
+        "task": "Linde-17",
+        "expected": 3250,
+        "tool_ok": true,
+        "answer": "3250",
+        "seconds": 9.540670074056834,
+        "correct": true
+      },
+      {
+        "task": "Birke-43",
+        "expected": 7440,
+        "tool_ok": true,
+        "answer": "7440",
+        "seconds": 0.815256510861218,
+        "correct": true
+      },
+      {
+        "task": "Ahorn-29",
+        "expected": 4860,
+        "tool_ok": true,
+        "answer": "4860",
+        "seconds": 0.7835009368136525,
+        "correct": true
+      },
+      {
+        "pp": 4679.000423056198,
+        "tg": 336.89063744708795,
+        "n": 2213,
+        "generated": 128,
+        "cached": 0
+      },
+      {
+        "pp": 4660.805791510785,
+        "tg": 366.52307633192527,
+        "n": 2213,
+        "generated": 128,
+        "cached": 0
+      },
+      {
+        "pp": 4636.933407261639,
+        "tg": 351.2775677223987,
+        "n": 2213,
+        "generated": 128,
+        "cached": 0
+      }
+    ]
+  }
+}

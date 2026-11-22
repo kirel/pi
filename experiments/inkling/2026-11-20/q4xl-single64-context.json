@@ -1,0 +1,15 @@
+{
+  "arm": "q4xl-single64",
+  "elapsed_s": 125.3522886368446,
+  "usage": {
+    "completion_tokens": 163,
+    "prompt_tokens": 58042,
+    "total_tokens": 58205,
+    "prompt_tokens_details": {
+      "cached_tokens": 8204
+    }
+  },
+  "passed": true,
+  "answer": "route=amber; checksum=583194; retention=47 days",
+  "finish_reason": "stop"
+}

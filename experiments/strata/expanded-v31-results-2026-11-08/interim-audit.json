@@ -1,0 +1,25 @@
+{
+  "quality_trials": 344,
+  "speed_trials": 8,
+  "frozen_runtime_inputs_unchanged": true,
+  "frozen_postprocessing_policy_unchanged": true,
+  "ha_error_classes": {
+    "Unknown or missing argument": 7,
+    "Unrequested action": 9
+  },
+  "reviewed_unique_ha_texts": 86,
+  "interrupted_blocks_excluded_rows": [
+    59,
+    42
+  ],
+  "primary_comparison_seeds": 1,
+  "holdout_truncations": {
+    "gsq": 0,
+    "ud": 0
+  },
+  "unfinished_ha_dialogues": {
+    "gsq": 0,
+    "ud": 0
+  },
+  "selected_raw_sha256": "da2cbec097ef88752e086b45464ed559614b11b0766e1a0a46a08f9b24470061"
+}

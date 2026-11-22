@@ -1,0 +1,100 @@
+[
+  {
+    "file": "corpus-4096-0.json",
+    "sha256": "4058b349c9149baafd5bfae2d8839828be95c64ddaab336be7091c7500eb02c6",
+    "target": 4096,
+    "actual_nothink": 4096,
+    "rep": 0
+  },
+  {
+    "file": "corpus-4096-1.json",
+    "sha256": "7dccc18cb77636abc801ec5cc12de5494fbea338e6a595b786dc743b59b7f530",
+    "target": 4096,
+    "actual_nothink": 4096,
+    "rep": 1
+  },
+  {
+    "file": "corpus-4096-2.json",
+    "sha256": "2c1c7b835687995d86b4979600c0400e8090fae179c5bb626edc392a629c949a",
+    "target": 4096,
+    "actual_nothink": 4096,
+    "rep": 2
+  },
+  {
+    "file": "corpus-16384-0.json",
+    "sha256": "784955332b196b1a6909d7150520fba05dadefed2c1e0243ffed14d1e0ad124c",
+    "target": 16384,
+    "actual_nothink": 16385,
+    "rep": 0
+  },
+  {
+    "file": "corpus-16384-1.json",
+    "sha256": "97d87a60c8bc28d24e4eae903c01e43e3e6b2553f30c6d7e555b8d12cd7953f4",
+    "target": 16384,
+    "actual_nothink": 16385,
+    "rep": 1
+  },
+  {
+    "file": "corpus-16384-2.json",
+    "sha256": "77b65a353c3090c91b03aa3de6d7b9effba09ce31c4a52e4abbbc8f533fab1ef",
+    "target": 16384,
+    "actual_nothink": 16385,
+    "rep": 2
+  },
+  {
+    "file": "corpus-32768-0.json",
+    "sha256": "e5d82db178985bc95d539748adb154bc7d30e7d7f53ea76200ea99bb3cdb5680",
+    "target": 32768,
+    "actual_nothink": 32769,
+    "rep": 0
+  },
+  {
+    "file": "corpus-32768-1.json",
+    "sha256": "4460806cf981947b98512f29be45c4cf0bc57f8bbed9e1af1d6b927ff0ecfdee",
+    "target": 32768,
+    "actual_nothink": 32769,
+    "rep": 1
+  },
+  {
+    "file": "corpus-32768-2.json",
+    "sha256": "f2216830b0f7bb540ce4600d596a8398737f2711248170a8bfebcfb4203e4713",
+    "target": 32768,
+    "actual_nothink": 32769,
+    "rep": 2
+  },
+  {
+    "file": "corpus-65536-0.json",
+    "sha256": "96ff4cd527e3e1db8a780233ccbc735e6843578718d396ecc596a79bf757aa70",
+    "target": 65536,
+    "actual_nothink": 65536,
+    "rep": 0
+  },
+  {
+    "file": "corpus-65536-1.json",
+    "sha256": "4ae5131c2e020487c886ab0d217504643817c922616b27380f90c842c0103b76",
+    "target": 65536,
+    "actual_nothink": 65536,
+    "rep": 1
+  },
+  {
+    "file": "corpus-65536-2.json",
+    "sha256": "55e7d994bec69676e8db9faf958bc11c9f3740f975fe42b0044d879a8ab569ab",
+    "target": 65536,
+    "actual_nothink": 65536,
+    "rep": 2
+  },
+  {
+    "file": "corpus-131072-0.json",
+    "sha256": "7891bc6ca8b01bf224f6b09176822942c82b58ca8a72a1e6c3f85824e07a7deb",
+    "target": 131072,
+    "actual_nothink": 131073,
+    "rep": 0
+  },
+  {
+    "file": "corpus-245760-0.json",
+    "sha256": "45bc68e1e427cbbcb6d45ceedd0b446f9db62c75c54a122c3807991a953dcb7b",
+    "target": 245760,
+    "actual_nothink": 245761,
+    "rep": 0
+  }
+]

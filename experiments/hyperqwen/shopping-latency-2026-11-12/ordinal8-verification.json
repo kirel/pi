@@ -1,0 +1,88 @@
+{
+  "session_id": "api-477d0c39b2ea7b15",
+  "message_ids": [
+    46829,
+    46830,
+    46831
+  ],
+  "api_call_count": 1,
+  "full_prefix_chars": 18457,
+  "full_prefix_sha256": "c864f683fb7f88a60675639025806626d91a0a70b08e11ece2c1888c64be458c",
+  "canonical_full_skill_occurrences": {
+    "einkaufsliste": 1,
+    "einkaufsliste-patches": 1
+  },
+  "new_local_rule_in_actual_prefix": true,
+  "old_reload_rule_absent": true,
+  "tool_calls": [],
+  "assistant_exact_noop_response": true,
+  "autoload": [
+    "einkaufsliste",
+    "einkaufsliste-patches"
+  ],
+  "all_other_local_config_values_unchanged": true,
+  "model_gateway_and_canonical_hashes_unchanged": true,
+  "containers_and_mounts_unchanged": true,
+  "container_count": 22,
+  "health": {
+    "status": "ok",
+    "platform": "hermes-agent",
+    "version": "0.23.0"
+  },
+  "llm": [
+    {
+      "request_id": "chatcmpl-b3ef05d9e02003ca",
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "status": "success",
+      "prompt_tokens": 14117,
+      "completion_tokens": 67,
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 59,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      },
+      "seconds": 4.914
+    }
+  ],
+  "ha_native": {
+    "preferred_pipeline": "01kvrqersdf1m8pen8635te58q",
+    "pipeline": {
+      "conversation_engine": "conversation.local_hermes_hermes_local_ai_agent",
+      "conversation_language": "*",
+      "language": "de",
+      "name": "Local Hermes",
+      "stt_engine": "stt.openai",
+      "stt_language": "de",
+      "tts_engine": "tts.openai_streaming",
+      "tts_language": "de",
+      "tts_voice": "de-host",
+      "wake_word_entity": null,
+      "wake_word_id": null,
+      "prefer_local_intents": true,
+      "id": "01kvrqersdf1m8pen8635te58q"
+    },
+    "entity": {
+      "entity_id": "conversation.local_hermes_hermes_local_ai_agent",
+      "config_entry_id": "01KVRPTJ1FPEA837PXKHHD5251",
+      "config_subentry_id": "01KVRPW602YV1WE2J7WSFJYNP5",
+      "platform": "local_openai",
+      "options": {
+        "cloud.google_assistant": {
+          "should_expose": false
+        },
+        "conversation": {
+          "should_expose": false
+        }
+      },
+      "disabled_by": null,
+      "hidden_by": null
+    }
+  },
+  "ha_pipeline_agent_and_exposure_unchanged": true
+}

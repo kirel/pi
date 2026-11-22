@@ -1,0 +1,16 @@
+{
+  "available": true,
+  "event_type": "initial_state",
+  "roles": [
+    "system",
+    "user",
+    "assistant"
+  ],
+  "actual_ha_system_chars": 6138,
+  "actual_ha_system_sha256": "3f4a7a93e7416054d05cb427e96a310dcb755c02fed96cd62afd4cd512a146ba",
+  "canonical_preload_guidance_present": true,
+  "stale_embedded_skill_absent": true,
+  "rendered_time": [
+    "Current time is 10:03:04. Today's date is 2026-11-13."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "normal_route_passed": true,
+  "backend_prompt_token_increase": 44.0,
+  "server_max_model_len": 262136,
+  "independent_of_benchmark_paths": true,
+  "production_mounts": [
+    "/home/daniel/config/llama-swap/hyperqwen/cache",
+    "/home/daniel/config/llama-swap/hyperqwen/drafter",
+    "/home/daniel/config/llama-swap/hyperqwen/target"
+  ],
+  "kv_startup_lines": [
+    "(EngineCore pid=126) INFO 11-08 23:10:15 [kv_cache_utils.py:2527] GPU KV cache size: 312,859 tokens, Maximum concurrency for 262,136 tokens per request: 1.19x"
+  ],
+  "time": 1794180024.3666167
+}

@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-08T12:37:28.138579+00:00",
+  "deleted_paths": [
+    "/home/daniel/config/llama-swap/strata-data/models/unsloth-UD-IQ3_XXS",
+    "/home/daniel/config/llama-swap/strata-data/packs/unsloth-ud-iq3_xxs"
+  ],
+  "deleted_files": 18,
+  "deleted_apparent_bytes": 85122261094,
+  "deleted_allocated_bytes": 85122441216,
+  "filesystem_available_before_bytes": 138490953728,
+  "filesystem_available_after_bytes": 223613386752,
+  "filesystem_available_delta_bytes": 85122433024,
+  "archived_launch_profiles": [
+    "/home/daniel/config/llama-swap/strata-unsloth-cleanup-20261108T123727Z/config/strata-unsloth-ud-iq3_xxs.json",
+    "/home/daniel/config/llama-swap/strata-unsloth-cleanup-20261108T123727Z/install/strata-unsloth-ud-iq3_xxs.json",
+    "/home/daniel/config/llama-swap/strata-unsloth-cleanup-20261108T123727Z/install/run-unsloth-ud-iq3_xxs.sh"
+  ],
+  "metadata_archive": "/home/daniel/config/llama-swap/strata-unsloth-cleanup-20261108T123727Z",
+  "gsq_vision_mtp_preserved": true,
+  "container_identities_preserved": true,
+  "running_before": [
+    {
+      "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "state": "ready"
+    },
+    {
+      "model": "qwen3-embedding",
+      "state": "ready"
+    },
+    {
+      "model": "qwen3-tts",
+      "state": "ready"
+    },
+    {
+      "model": "whisper-large-v3-turbo-q8-crispasr",
+      "state": "ready"
+    }
+  ],
+  "running_after": [
+    {
+      "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "state": "ready"
+    },
+    {
+      "model": "qwen3-embedding",
+      "state": "ready"
+    },
+    {
+      "model": "qwen3-tts",
+      "state": "ready"
+    },
+    {
+      "model": "whisper-large-v3-turbo-q8-crispasr",
+      "state": "ready"
+    }
+  ],
+  "serving_configuration_changed": false,
+  "benchmark_remains_paused": true
+}

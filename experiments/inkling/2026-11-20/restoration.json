@@ -1,0 +1,12 @@
+{
+  "config_byte_identical": true,
+  "qwen_http": 200,
+  "qwen_reply_ready": true,
+  "qwen3-embedding": 200,
+  "whisper-large-v3-turbo-q8-crispasr": 200,
+  "qwen3-tts": 200,
+  "temporary_backend_absent": true,
+  "hermes_running": true,
+  "qwen_image": "kirelabs/hyperqwen:6ab9bd0",
+  "timestamp": 1795217019.459174
+}

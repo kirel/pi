@@ -1,0 +1,287 @@
+{
+  "before": {
+    "comfyui": {
+      "id": "23fd1d5ffaaa2901f7376866370b84f160fb62090234f9dfe5c310dcfbedfc83",
+      "image": "sha256:dea5233fd15394a9e5a01a71c063947a01de9e0ee8c454f82bf2f5f9ad5653f9",
+      "started": "2026-11-10T19:02:13.06668886Z",
+      "restarts": 0
+    },
+    "wan2gp": {
+      "id": "568ed5cd775a4d1a62d365aa000e65c35ea9dd45bb0eb8d0a64fdedf1867da34",
+      "image": "sha256:174b5a942f55f50f184e74dc47a96f80af6c904967dffcff87f5864a28b8318b",
+      "started": "2026-11-10T18:59:59.506922734Z",
+      "restarts": 0
+    },
+    "Qwen3.8-27B-Instruct-AutoRound-vLLM": {
+      "id": "ab481e4ff167bc75d36acd505198bb7e0f1de2014f7d0ad82e1dbeddd6be2f50",
+      "image": "sha256:e0062715fd48ecee73c9155d9e9c0c5eabce0e257d4dce287b0f22de6023b76d",
+      "started": "2026-11-08T23:09:17.964933861Z",
+      "restarts": 0
+    },
+    "llamaswap-crispasr-tts": {
+      "id": "a6b54ea3eaffc95e057ca8c791ac6082386219b7d2a4eb1492e0d7b7d34a0603",
+      "image": "sha256:2db88b51da1429a89d68b6e6618cc5a1bbbfc02b014de1fdcd84b02e4e5949a6",
+      "started": "2026-11-08T23:09:06.68414526Z",
+      "restarts": 0
+    },
+    "llamaswap-crispasr-asr": {
+      "id": "96e463819fe4d67726415db8ba927244e0245835a4c1ddfc6a2a59e1e013564c",
+      "image": "sha256:2db88b51da1429a89d68b6e6618cc5a1bbbfc02b014de1fdcd84b02e4e5949a6",
+      "started": "2026-11-08T23:09:04.424529907Z",
+      "restarts": 0
+    },
+    "llama-swap": {
+      "id": "685543fb4d792d85262f0b13638ad2dfc913b6a90593b180d656ea94415f7936",
+      "image": "sha256:199462728cb07587114d0cdd428af20269131723636a308d13bbcfdccb0243df",
+      "started": "2026-11-08T18:40:25.784263362Z",
+      "restarts": 0
+    },
+    "litellm-proxy-container": {
+      "id": "ef8d5337c35b2cc96393986b5eac89a553d94b4764dfd9f53ccb554742ebc639",
+      "image": "sha256:8db2589e2be687ba0dba4eb2a9a1a3f18a01bb1af62d66cef134c1d404654d7a",
+      "started": "2026-11-08T23:09:01.25890869Z",
+      "restarts": 0
+    },
+    "ha-mcp": {
+      "id": "d06343a11f153e2fcaafbd08d52fb1a387af0655c9bb438f6adad9bd50843a49",
+      "image": "sha256:660f2b2710f3482220e0950a03102759b9dd28a50a03caf33edc4b912986fcc0",
+      "started": "2026-11-08T11:57:04.132553441Z",
+      "restarts": 0
+    },
+    "google-workspace-mcp": {
+      "id": "6e2675e614576c4dd802341f03b793c48dc407b198d3a5f5a060fcfecfd4e64b",
+      "image": "sha256:0878c1afd5e36d4f58290984154735631ac1cfdfc8f37591c9d89b8f89a7daf8",
+      "started": "2026-11-08T11:57:04.245360406Z",
+      "restarts": 0
+    },
+    "litellm-postgres": {
+      "id": "c7948a83e6d2938023e38c90f9a5df9b2fdb97ef8a313468ace42fee91ed9072",
+      "image": "sha256:81bd698b4594e751a3269e4dcd3e03a4a0ec0daf7b72e7aa1abd43cce9887542",
+      "started": "2026-11-08T11:57:04.006177467Z",
+      "restarts": 0
+    },
+    "litellm-redis": {
+      "id": "f5348f8f441a6186cc0e85198ab5772827ca220547408fb9a6a7a340e4970d73",
+      "image": "sha256:f84b0c4678011602b9b98c227a4dcd5468bf8b088b02fdd4165cb7758bad8058",
+      "started": "2026-11-08T11:57:03.886883656Z",
+      "restarts": 0
+    },
+    "tessera-build": {
+      "id": "147aedb958daa6e4d2c1a12965b624d83df030fbc08164a3dc2d12b9c34b6f33",
+      "image": "sha256:d8e7f40bea6e6d6c032265971e61acaceb7b2fa6e8c70874723f6460826b0004",
+      "started": "2026-11-06T10:59:39.475749124Z",
+      "restarts": 0
+    },
+    "ts-tessera-build": {
+      "id": "7575f84b7ef22afd129bc06111f8ffa800345a50f0ffda004902ef7aad8f9364",
+      "image": "sha256:1e26d7400ae5dd99fb62f0d7706908d5a9dd8ee9fed3a5100611521cfccbd645",
+      "started": "2026-11-06T10:59:21.094201466Z",
+      "restarts": 0
+    },
+    "hermes-local": {
+      "id": "3b30489ebed61114e37e50defcf7dbe6275f498ed7a61db3c6dff0d9f84da737",
+      "image": "sha256:f9243aba9969b674a1ebb0753502e60ac3256c24f4b5bef6e66747b738eb67d9",
+      "started": "2026-11-06T10:37:26.431053848Z",
+      "restarts": 0
+    },
+    "t3-code": {
+      "id": "9f93e9d4ab232bc427d49a7107fe9141c26acd8f0e97172bead4ea35bfca5212",
+      "image": "sha256:af87820a4e40a14adb0e29878421ebd913ec69d3f3f27ec15184e8b47745834b",
+      "started": "2026-11-02T21:18:44.377478519Z",
+      "restarts": 0
+    },
+    "immich_machine_learning": {
+      "id": "7294adfd4a768ec63d3900ac6a883464c71b65ebfe6ebc320f3db29d01a32def",
+      "image": "sha256:49298b63af7d7049732036bccdef98a6268b4df72e312532d33159f99e83f7ab",
+      "started": "2026-11-01T22:39:51.372514814Z",
+      "restarts": 0
+    },
+    "hermes-dashboard-ingress": {
+      "id": "a6cfb795562ade02184d9848026877e504f4fc5f4ab17f9df4da90cc7cc274c4",
+      "image": "sha256:6dd0b9bb2fd32f38065fe25d35026db2ae5573bdd8cf14cc778f9e25d1e1efe1",
+      "started": "2026-11-01T22:14:32.267221105Z",
+      "restarts": 0
+    },
+    "wolf-wolf-1": {
+      "id": "e394a228259a1c892a3eb9e69d768cc19f028aec49bc05fff43ca349ba438643",
+      "image": "sha256:a204d803973f5d5dc1f4039988b0d9c3aec6c931897f9a3752d172550230a942",
+      "started": "2026-10-28T11:26:44.36941849Z",
+      "restarts": 0
+    },
+    "wyoming-openai": {
+      "id": "32296380a48f1f59a66b401cc5d45619c75214b013583997d91cae29112fc94d",
+      "image": "sha256:880ff55a667fd926b5616b38509d2f0237748243bc44e7e2883b9b925cf65490",
+      "started": "2026-10-28T11:26:44.341467642Z",
+      "restarts": 0
+    },
+    "beszel-agent": {
+      "id": "1ffef5f0487d85a3c0f2cd92ba79700ddf359eeee09d34ff60d30d568224698a",
+      "image": "sha256:42f365a996269d507d07c795279986424050032fb30e4330688564c1f0a80b44",
+      "started": "2026-10-28T11:26:44.344297312Z",
+      "restarts": 0
+    },
+    "dozzle-agent": {
+      "id": "32737e8e6fa3163e398a7c3a178151b41b5d5075c9eefcd2f621c8c200bc8432",
+      "image": "sha256:7d2a071a019463fc852ab01ff42a9025dac4d76f6257a06bc879435ef28289b9",
+      "started": "2026-10-28T11:26:44.323962257Z",
+      "restarts": 0
+    },
+    "dockerproxy": {
+      "id": "747f3f02034d6575ef4bbb2d138b0f4eb06013ab1ddf59aba4a4a171866b74be",
+      "image": "sha256:16bbd1209742dc156656caf35b18e51edfab62c24d29bf4c8d2353b785cefa1f",
+      "started": "2026-10-28T11:26:44.338064654Z",
+      "restarts": 0
+    }
+  },
+  "after": {
+    "hermes-local": {
+      "id": "b1601e134fbf40d8e48a7366ef84dbdeafb244d05ed1f8524f3ddc2df7423dde",
+      "image": "sha256:f9243aba9969b674a1ebb0753502e60ac3256c24f4b5bef6e66747b738eb67d9",
+      "started": "2026-11-12T19:55:16.308947892Z",
+      "restarts": 0
+    },
+    "comfyui": {
+      "id": "23fd1d5ffaaa2901f7376866370b84f160fb62090234f9dfe5c310dcfbedfc83",
+      "image": "sha256:dea5233fd15394a9e5a01a71c063947a01de9e0ee8c454f82bf2f5f9ad5653f9",
+      "started": "2026-11-10T19:02:13.06668886Z",
+      "restarts": 0
+    },
+    "wan2gp": {
+      "id": "568ed5cd775a4d1a62d365aa000e65c35ea9dd45bb0eb8d0a64fdedf1867da34",
+      "image": "sha256:174b5a942f55f50f184e74dc47a96f80af6c904967dffcff87f5864a28b8318b",
+      "started": "2026-11-10T18:59:59.506922734Z",
+      "restarts": 0
+    },
+    "Qwen3.8-27B-Instruct-AutoRound-vLLM": {
+      "id": "ab481e4ff167bc75d36acd505198bb7e0f1de2014f7d0ad82e1dbeddd6be2f50",
+      "image": "sha256:e0062715fd48ecee73c9155d9e9c0c5eabce0e257d4dce287b0f22de6023b76d",
+      "started": "2026-11-08T23:09:17.964933861Z",
+      "restarts": 0
+    },
+    "llamaswap-crispasr-tts": {
+      "id": "a6b54ea3eaffc95e057ca8c791ac6082386219b7d2a4eb1492e0d7b7d34a0603",
+      "image": "sha256:2db88b51da1429a89d68b6e6618cc5a1bbbfc02b014de1fdcd84b02e4e5949a6",
+      "started": "2026-11-08T23:09:06.68414526Z",
+      "restarts": 0
+    },
+    "llamaswap-crispasr-asr": {
+      "id": "96e463819fe4d67726415db8ba927244e0245835a4c1ddfc6a2a59e1e013564c",
+      "image": "sha256:2db88b51da1429a89d68b6e6618cc5a1bbbfc02b014de1fdcd84b02e4e5949a6",
+      "started": "2026-11-08T23:09:04.424529907Z",
+      "restarts": 0
+    },
+    "llama-swap": {
+      "id": "685543fb4d792d85262f0b13638ad2dfc913b6a90593b180d656ea94415f7936",
+      "image": "sha256:199462728cb07587114d0cdd428af20269131723636a308d13bbcfdccb0243df",
+      "started": "2026-11-08T18:40:25.784263362Z",
+      "restarts": 0
+    },
+    "litellm-proxy-container": {
+      "id": "ef8d5337c35b2cc96393986b5eac89a553d94b4764dfd9f53ccb554742ebc639",
+      "image": "sha256:8db2589e2be687ba0dba4eb2a9a1a3f18a01bb1af62d66cef134c1d404654d7a",
+      "started": "2026-11-08T23:09:01.25890869Z",
+      "restarts": 0
+    },
+    "ha-mcp": {
+      "id": "d06343a11f153e2fcaafbd08d52fb1a387af0655c9bb438f6adad9bd50843a49",
+      "image": "sha256:660f2b2710f3482220e0950a03102759b9dd28a50a03caf33edc4b912986fcc0",
+      "started": "2026-11-08T11:57:04.132553441Z",
+      "restarts": 0
+    },
+    "google-workspace-mcp": {
+      "id": "6e2675e614576c4dd802341f03b793c48dc407b198d3a5f5a060fcfecfd4e64b",
+      "image": "sha256:0878c1afd5e36d4f58290984154735631ac1cfdfc8f37591c9d89b8f89a7daf8",
+      "started": "2026-11-08T11:57:04.245360406Z",
+      "restarts": 0
+    },
+    "litellm-postgres": {
+      "id": "c7948a83e6d2938023e38c90f9a5df9b2fdb97ef8a313468ace42fee91ed9072",
+      "image": "sha256:81bd698b4594e751a3269e4dcd3e03a4a0ec0daf7b72e7aa1abd43cce9887542",
+      "started": "2026-11-08T11:57:04.006177467Z",
+      "restarts": 0
+    },
+    "litellm-redis": {
+      "id": "f5348f8f441a6186cc0e85198ab5772827ca220547408fb9a6a7a340e4970d73",
+      "image": "sha256:f84b0c4678011602b9b98c227a4dcd5468bf8b088b02fdd4165cb7758bad8058",
+      "started": "2026-11-08T11:57:03.886883656Z",
+      "restarts": 0
+    },
+    "tessera-build": {
+      "id": "147aedb958daa6e4d2c1a12965b624d83df030fbc08164a3dc2d12b9c34b6f33",
+      "image": "sha256:d8e7f40bea6e6d6c032265971e61acaceb7b2fa6e8c70874723f6460826b0004",
+      "started": "2026-11-06T10:59:39.475749124Z",
+      "restarts": 0
+    },
+    "ts-tessera-build": {
+      "id": "7575f84b7ef22afd129bc06111f8ffa800345a50f0ffda004902ef7aad8f9364",
+      "image": "sha256:1e26d7400ae5dd99fb62f0d7706908d5a9dd8ee9fed3a5100611521cfccbd645",
+      "started": "2026-11-06T10:59:21.094201466Z",
+      "restarts": 0
+    },
+    "t3-code": {
+      "id": "9f93e9d4ab232bc427d49a7107fe9141c26acd8f0e97172bead4ea35bfca5212",
+      "image": "sha256:af87820a4e40a14adb0e29878421ebd913ec69d3f3f27ec15184e8b47745834b",
+      "started": "2026-11-02T21:18:44.377478519Z",
+      "restarts": 0
+    },
+    "immich_machine_learning": {
+      "id": "7294adfd4a768ec63d3900ac6a883464c71b65ebfe6ebc320f3db29d01a32def",
+      "image": "sha256:49298b63af7d7049732036bccdef98a6268b4df72e312532d33159f99e83f7ab",
+      "started": "2026-11-01T22:39:51.372514814Z",
+      "restarts": 0
+    },
+    "hermes-dashboard-ingress": {
+      "id": "a6cfb795562ade02184d9848026877e504f4fc5f4ab17f9df4da90cc7cc274c4",
+      "image": "sha256:6dd0b9bb2fd32f38065fe25d35026db2ae5573bdd8cf14cc778f9e25d1e1efe1",
+      "started": "2026-11-01T22:14:32.267221105Z",
+      "restarts": 0
+    },
+    "wolf-wolf-1": {
+      "id": "e394a228259a1c892a3eb9e69d768cc19f028aec49bc05fff43ca349ba438643",
+      "image": "sha256:a204d803973f5d5dc1f4039988b0d9c3aec6c931897f9a3752d172550230a942",
+      "started": "2026-10-28T11:26:44.36941849Z",
+      "restarts": 0
+    },
+    "wyoming-openai": {
+      "id": "32296380a48f1f59a66b401cc5d45619c75214b013583997d91cae29112fc94d",
+      "image": "sha256:880ff55a667fd926b5616b38509d2f0237748243bc44e7e2883b9b925cf65490",
+      "started": "2026-10-28T11:26:44.341467642Z",
+      "restarts": 0
+    },
+    "beszel-agent": {
+      "id": "1ffef5f0487d85a3c0f2cd92ba79700ddf359eeee09d34ff60d30d568224698a",
+      "image": "sha256:42f365a996269d507d07c795279986424050032fb30e4330688564c1f0a80b44",
+      "started": "2026-10-28T11:26:44.344297312Z",
+      "restarts": 0
+    },
+    "dozzle-agent": {
+      "id": "32737e8e6fa3163e398a7c3a178151b41b5d5075c9eefcd2f621c8c200bc8432",
+      "image": "sha256:7d2a071a019463fc852ab01ff42a9025dac4d76f6257a06bc879435ef28289b9",
+      "started": "2026-10-28T11:26:44.323962257Z",
+      "restarts": 0
+    },
+    "dockerproxy": {
+      "id": "747f3f02034d6575ef4bbb2d138b0f4eb06013ab1ddf59aba4a4a171866b74be",
+      "image": "sha256:16bbd1209742dc156656caf35b18e51edfab62c24d29bf4c8d2353b785cefa1f",
+      "started": "2026-10-28T11:26:44.338064654Z",
+      "restarts": 0
+    }
+  },
+  "neighbors_unchanged": true,
+  "dns": [
+    "192.168.50.5",
+    "192.168.50.4",
+    "100.100.100.100",
+    "1.1.1.1"
+  ],
+  "model_default": "home-hermes",
+  "mcp_routes": {
+    "litellm": "https://litellm.kirelabs.org/mcp/",
+    "litellm_remote": "https://litellm-remote.kirelabs.org/mcp/"
+  },
+  "session_db_preserved_old_message_count": true,
+  "state_db_same_inode": true,
+  "trace_nuc_queried": true,
+  "trace_pi_queried": false,
+  "dns_trace": "1794513408.408617 vethf560dbd P   IP 172.30.50.2.60879 > 192.168.50.5.53: 11269+ [1au] A? litellm-remote.kirelabs.org. (56)\n1794513408.408617 br-544d7bc0a36a In  IP 172.30.50.2.60879 > 192.168.50.5.53: 11269+ [1au] A? litellm-remote.kirelabs.org. (56)\n1794513408.408637 eth0  Out IP 192.168.50.10.60879 > 192.168.50.5.53: 11269+ [1au] A? litellm-remote.kirelabs.org. (56)\n1794513408.409129 eth0  In  IP 192.168.50.5.53 > 192.168.50.10.60879: 11269* 2/0/1 CNAME dashserv-m-1.lan., (102)\n1794513408.409136 br-544d7bc0a36a Out IP 192.168.50.5.53 > 172.30.50.2.60879: 11269* 2/0/1 CNAME dashserv-m-1.lan., (102)\n1794513408.409139 vethf560dbd Out IP 192.168.50.5.53 > 172.30.50.2.60879: 11269* 2/0/1 CNAME dashserv-m-1.lan., (102)\n1794513408.409377 vethf560dbd P   IP 172.30.50.2.57087 > 192.168.50.5.53: 61727+ [1au] A? n8n.kirelabs.org. (45)\n1794513408.409377 br-544d7bc0a36a In  IP 172.30.50.2.57087 > 192.168.50.5.53: 61727+ [1au] A? n8n.kirelabs.org. (45)\n1794513408.409390 eth0  Out IP 192.168.50.10.57087 > 192.168.50.5.53: 61727+ [1au] A? n8n.kirelabs.org. (45)\n1794513408.409664 eth0  In  IP 192.168.50.5.53 > 192.168.50.10.57087: 61727* 2/0/1 CNAME dashserv-m-1.lan., A 100.121.44.75 (91)\n1794513408.409666 br-544d7bc0a36a Out IP 192.168.50.5.53 > 172.30.50.2.57087: 61727* 2/0/1 CNAME dashserv-m-1.lan., A 100.121.44.75 (91)\n1794513408.409667 vethf560dbd Out IP 192.168.50.5.53 > 172.30.50.2.57087: 61727* 2/0/1 CNAME dashserv-m-1.lan., A 100.121.44.75 (91)\n\n"
+}

@@ -1,0 +1,478 @@
+{
+  "session": {
+    "id": "shopping-e2e-20261112-16e6ca313004",
+    "source": "api_server",
+    "model": "home-hermes",
+    "input_tokens": 26737,
+    "output_tokens": 1285,
+    "cache_read_tokens": 107136,
+    "reasoning_tokens": 606,
+    "api_call_count": 8
+  },
+  "messages": [
+    {
+      "id": 46776,
+      "role": "user",
+      "timestamp": 1794519305.776154,
+      "tool_name": null,
+      "finish_reason": null,
+      "content_chars": 416,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46777,
+      "role": "assistant",
+      "timestamp": 1794519310.0505683,
+      "tool_name": null,
+      "finish_reason": "tool_calls",
+      "content_chars": 0,
+      "reasoning_present": true,
+      "tool_names": [
+        "skill_view",
+        "skill_view"
+      ]
+    },
+    {
+      "id": 46778,
+      "role": "tool",
+      "timestamp": 1794519310.3684146,
+      "tool_name": "skill_view",
+      "finish_reason": null,
+      "content_chars": 7188,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46779,
+      "role": "tool",
+      "timestamp": 1794519310.3731153,
+      "tool_name": "skill_view",
+      "finish_reason": null,
+      "content_chars": 1300,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46780,
+      "role": "assistant",
+      "timestamp": 1794519313.4940233,
+      "tool_name": null,
+      "finish_reason": "tool_calls",
+      "content_chars": 0,
+      "reasoning_present": true,
+      "tool_names": [
+        "tool_search"
+      ]
+    },
+    {
+      "id": 46781,
+      "role": "tool",
+      "timestamp": 1794519313.5418742,
+      "tool_name": "tool_search",
+      "finish_reason": null,
+      "content_chars": 2277,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46782,
+      "role": "assistant",
+      "timestamp": 1794519315.1236098,
+      "tool_name": null,
+      "finish_reason": "tool_calls",
+      "content_chars": 0,
+      "reasoning_present": true,
+      "tool_names": [
+        "tool_call"
+      ]
+    },
+    {
+      "id": 46783,
+      "role": "tool",
+      "timestamp": 1794519318.323204,
+      "tool_name": "mcp__litellm_remote__shopping_shopping_snapshot",
+      "finish_reason": null,
+      "content_chars": 10469,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46784,
+      "role": "assistant",
+      "timestamp": 1794519322.4815645,
+      "tool_name": null,
+      "finish_reason": "tool_calls",
+      "content_chars": 0,
+      "reasoning_present": true,
+      "tool_names": [
+        "tool_call"
+      ]
+    },
+    {
+      "id": 46785,
+      "role": "tool",
+      "timestamp": 1794519325.294715,
+      "tool_name": "mcp__litellm_remote__shopping_shopping_apply",
+      "finish_reason": null,
+      "content_chars": 865,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46786,
+      "role": "assistant",
+      "timestamp": 1794519327.056093,
+      "tool_name": null,
+      "finish_reason": "stop",
+      "content_chars": 145,
+      "reasoning_present": true,
+      "tool_names": []
+    },
+    {
+      "id": 46787,
+      "role": "session_meta",
+      "timestamp": 1794519327.0934236,
+      "tool_name": null,
+      "finish_reason": null,
+      "content_chars": 0,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46788,
+      "role": "user",
+      "timestamp": 1794519331.41433,
+      "tool_name": null,
+      "finish_reason": null,
+      "content_chars": 212,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46789,
+      "role": "assistant",
+      "timestamp": 1794519333.163875,
+      "tool_name": null,
+      "finish_reason": "tool_calls",
+      "content_chars": 0,
+      "reasoning_present": true,
+      "tool_names": [
+        "tool_call"
+      ]
+    },
+    {
+      "id": 46790,
+      "role": "tool",
+      "timestamp": 1794519334.0831058,
+      "tool_name": "mcp__litellm_remote__shopping_shopping_snapshot",
+      "finish_reason": null,
+      "content_chars": 10848,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46791,
+      "role": "assistant",
+      "timestamp": 1794519338.1366942,
+      "tool_name": null,
+      "finish_reason": "tool_calls",
+      "content_chars": 0,
+      "reasoning_present": true,
+      "tool_names": [
+        "tool_call"
+      ]
+    },
+    {
+      "id": 46792,
+      "role": "tool",
+      "timestamp": 1794519342.4366503,
+      "tool_name": "mcp__litellm_remote__shopping_shopping_apply",
+      "finish_reason": null,
+      "content_chars": 622,
+      "reasoning_present": false,
+      "tool_names": []
+    },
+    {
+      "id": 46793,
+      "role": "assistant",
+      "timestamp": 1794519343.6689324,
+      "tool_name": null,
+      "finish_reason": "stop",
+      "content_chars": 114,
+      "reasoning_present": true,
+      "tool_names": []
+    }
+  ],
+  "llm": [
+    {
+      "request_id": "chatcmpl-9b4b945dfb488855",
+      "start": 1794519306.644,
+      "stop": 1794519310.006,
+      "completion_start": 1794519309.444,
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "session_id": "01a1d1af8ede7d60b835beb7444b3e28",
+      "status": "success",
+      "prompt_tokens": 10778,
+      "completion_tokens": 147,
+      "retries": "0",
+      "fallbacks": "0",
+      "prompt_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "cached_tokens": 5184,
+        "created_cache_tokens": 4320,
+        "initial_prompt_tokens": null
+      },
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 85,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      }
+    },
+    {
+      "request_id": "chatcmpl-94470168e120673a",
+      "start": 1794519310.394,
+      "stop": 1794519313.471,
+      "completion_start": 1794519312.085,
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "session_id": "01a1d1af8ede7d60b835beb7444b3e28",
+      "status": "success",
+      "prompt_tokens": 12887,
+      "completion_tokens": 250,
+      "retries": "0",
+      "fallbacks": "0",
+      "prompt_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "cached_tokens": 9504,
+        "created_cache_tokens": 1728,
+        "initial_prompt_tokens": null
+      },
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 210,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      }
+    },
+    {
+      "request_id": "chatcmpl-8bd710c263375219",
+      "start": 1794519313.563,
+      "stop": 1794519315.104,
+      "completion_start": 1794519314.731,
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "session_id": "01a1d1af8ede7d60b835beb7444b3e28",
+      "status": "success",
+      "prompt_tokens": 13487,
+      "completion_tokens": 81,
+      "retries": "0",
+      "fallbacks": "0",
+      "prompt_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "cached_tokens": 11232,
+        "created_cache_tokens": 864,
+        "initial_prompt_tokens": null
+      },
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 29,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      }
+    },
+    {
+      "request_id": "chatcmpl-bd9fd48183fbac08",
+      "start": 1794519318.391,
+      "stop": 1794519322.462,
+      "completion_start": 1794519321.029,
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "session_id": "01a1d1af8ede7d60b835beb7444b3e28",
+      "status": "success",
+      "prompt_tokens": 17259,
+      "completion_tokens": 302,
+      "retries": "0",
+      "fallbacks": "0",
+      "prompt_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "cached_tokens": 12096,
+        "created_cache_tokens": 3456,
+        "initial_prompt_tokens": null
+      },
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 159,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      }
+    },
+    {
+      "request_id": "chatcmpl-ac8e5c9258e6ef57",
+      "start": 1794519325.347,
+      "stop": 1794519327.032,
+      "completion_start": 1794519326.555,
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "session_id": "01a1d1af8ede7d60b835beb7444b3e28",
+      "status": "success",
+      "prompt_tokens": 17700,
+      "completion_tokens": 67,
+      "retries": "0",
+      "fallbacks": "0",
+      "prompt_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "cached_tokens": 15552,
+        "created_cache_tokens": 864,
+        "initial_prompt_tokens": null
+      },
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 10,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      }
+    },
+    {
+      "request_id": "chatcmpl-9f0b6a9904a9ffee",
+      "start": 1794519331.491,
+      "stop": 1794519333.134,
+      "completion_start": 1794519332.273,
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "session_id": "01a1d1af8ede7d60b835beb7444b3e28",
+      "status": "success",
+      "prompt_tokens": 17838,
+      "completion_tokens": 135,
+      "retries": "0",
+      "fallbacks": "0",
+      "prompt_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "cached_tokens": 16416,
+        "created_cache_tokens": 0,
+        "initial_prompt_tokens": null
+      },
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 83,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      }
+    },
+    {
+      "request_id": "chatcmpl-8f157bc00fe89509",
+      "start": 1794519334.111,
+      "stop": 1794519338.096,
+      "completion_start": 1794519336.953,
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "session_id": "01a1d1af8ede7d60b835beb7444b3e28",
+      "status": "success",
+      "prompt_tokens": 21750,
+      "completion_tokens": 250,
+      "retries": "0",
+      "fallbacks": "0",
+      "prompt_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "cached_tokens": 16416,
+        "created_cache_tokens": 4320,
+        "initial_prompt_tokens": null
+      },
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 24,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      }
+    },
+    {
+      "request_id": "chatcmpl-aab66882a17cb5c5",
+      "start": 1794519342.488,
+      "stop": 1794519343.645,
+      "completion_start": 1794519343.308,
+      "model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "model_group": "home-hermes",
+      "api_base": "http://ailab-ubuntu.lan:9292/v1",
+      "session_id": "01a1d1af8ede7d60b835beb7444b3e28",
+      "status": "success",
+      "prompt_tokens": 22174,
+      "completion_tokens": 53,
+      "retries": "0",
+      "fallbacks": "0",
+      "prompt_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "cached_tokens": 20736,
+        "created_cache_tokens": 0,
+        "initial_prompt_tokens": null
+      },
+      "completion_details": {
+        "text_tokens": null,
+        "audio_tokens": null,
+        "image_tokens": null,
+        "video_tokens": null,
+        "reasoning_tokens": 6,
+        "accepted_prediction_tokens": null,
+        "rejected_prediction_tokens": null
+      }
+    }
+  ],
+  "backend": {
+    "image": "kirelabs/hyperqwen:6ab9bd0",
+    "id": "ab481e4ff167bc75d36acd505198bb7e0f1de2014f7d0ad82e1dbeddd6be2f50",
+    "started": "2026-11-08T23:09:17.964933861Z"
+  }
+}

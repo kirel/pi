@@ -1,0 +1,30 @@
+{
+  "fast_direct_responses": {
+    "native_success": 8,
+    "native_runs": 12,
+    "max_context": 65536,
+    "kv_bytes_per_gpu": 5368709120,
+    "kv_pool_tokens_confirmed": 129651,
+    "observed_failures": [
+      "context_overflow",
+      "Responses FunctionToolCallItem.name None causes incomplete SSE"
+    ]
+  },
+  "long_bridge_attempt": {
+    "max_context": 262144,
+    "kv_bytes_per_gpu": 5905580032,
+    "why": "TP2 capacity/headroom; baseline resident GPU usage ~21-22GiB versus candidate ~18-19GiB. Explicit extra 0.5GiB KV preserves greater reserve than baseline. Test full context and native Responses-to-chat bridge as a separate compound variant."
+  },
+  "long_exact_262144": {
+    "result": "startup validation refusal",
+    "reason": "target context + 8 lookahead exceeds drafter capacity 262144",
+    "restoration": "original image/args verified; direct READY succeeded"
+  },
+  "long_safe_context_attempt": {
+    "max_model_len": 262136,
+    "lookahead": 8,
+    "drafter_capacity": 262144,
+    "kv_bytes_per_gpu": 5905580032,
+    "bridge": true
+  }
+}

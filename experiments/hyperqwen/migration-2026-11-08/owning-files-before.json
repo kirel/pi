@@ -1,0 +1,6 @@
+{
+  "group_vars/all/llms.yml": "40700813cdd006acf427d8d8f82328536314b9e253dd33a136888648fc674d40",
+  "roles/llm_inference/defaults/main.yml": "a65cd50e8e0ef19a84b717ba27d28d4df9b2d41684ad9da292d940929b680eeb",
+  "roles/llm_inference/tasks/main.yml": "898c57ff01d4498199d110114c6ac8ca08a74a8ad1117ed84a96b8389710c746",
+  "roles/llm_tools/templates/litellm_config.yaml.j2": "c3e314f8bef76f8bd8cb2ebec7b042676234ea4afb3892a82c6c301c268de874"
+}

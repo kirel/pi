@@ -1,0 +1,148 @@
+{
+  "session_id": "shopping-e2e-20261112-16e6ca313004",
+  "created_task": {
+    "id": "6j23hfgvVrHhj2j7",
+    "project_id": "6Jhc7FCRmrMQPgW7",
+    "content": "Hermes-Latenztest-16e6ca313004",
+    "description": "TEST, NICHT KAUFEN. Synthetischer Latenztest.",
+    "section_id": "66q7gqf4JJQmRWvf"
+  },
+  "cleanup_verified": true,
+  "non_test_unchanged": true,
+  "baseline_and_final_count": 22,
+  "rows": [
+    {
+      "phase": "add",
+      "run_id": "run_314bcdf0e1524a22a9fe763b98e2b707",
+      "e2e_s": 21.461582163814455,
+      "llm_calls": 5,
+      "llm_wait_s": 13.736000061035156,
+      "llm_share_percent": 64.00273733869861,
+      "tool_rounds": 4,
+      "tool_calls": 5,
+      "tool_union_s": 6.3074705600738525,
+      "shopping_tool_s": 5.982375860214233,
+      "other_s": 1.4181115427054465,
+      "prompt_tokens": 72111,
+      "cached_prompt_tokens": 53568,
+      "output_tokens": 847,
+      "reasoning_tokens": 493,
+      "prompt_min": 10778,
+      "prompt_max": 17700
+    },
+    {
+      "phase": "cleanup",
+      "run_id": "run_1430fe0c06f34538908c80051990fd11",
+      "e2e_s": 12.343824750045314,
+      "llm_calls": 3,
+      "llm_wait_s": 6.7850000858306885,
+      "llm_share_percent": 54.96675644075213,
+      "tool_rounds": 2,
+      "tool_calls": 2,
+      "tool_union_s": 5.204324960708618,
+      "shopping_tool_s": 5.204324960708618,
+      "other_s": 0.3544997035060078,
+      "prompt_tokens": 61762,
+      "cached_prompt_tokens": 53568,
+      "output_tokens": 438,
+      "reasoning_tokens": 113,
+      "prompt_min": 17838,
+      "prompt_max": 22174
+    }
+  ],
+  "details": {
+    "add": {
+      "tools": [
+        {
+          "tool": "skill_view",
+          "start": 1794519310.0949483,
+          "stop": 1794519310.372685,
+          "seconds": 0.2777366638183594,
+          "call_id": "call_55cde4a0d74d"
+        },
+        {
+          "tool": "skill_view",
+          "start": 1794519310.096592,
+          "stop": 1794519310.3761086,
+          "seconds": 0.27951669692993164,
+          "call_id": "call_3a85a4e0770c"
+        },
+        {
+          "tool": "tool_search",
+          "start": 1794519313.501742,
+          "stop": 1794519313.5456762,
+          "seconds": 0.04393434524536133,
+          "call_id": "chatcmpl-tool-98fc75ef69a3fa62"
+        },
+        {
+          "tool": "mcp__litellm_remote__shopping_shopping_snapshot",
+          "start": 1794519315.1796334,
+          "stop": 1794519318.3450372,
+          "seconds": 3.1654038429260254,
+          "call_id": "chatcmpl-tool-8b33dc17df90c287"
+        },
+        {
+          "tool": "mcp__litellm_remote__shopping_shopping_apply",
+          "start": 1794519322.4921224,
+          "stop": 1794519325.3090944,
+          "seconds": 2.816972017288208,
+          "call_id": "chatcmpl-tool-8ef531b8fdac72d5"
+        }
+      ],
+      "request_ids": [
+        "chatcmpl-9b4b945dfb488855",
+        "chatcmpl-94470168e120673a",
+        "chatcmpl-8bd710c263375219",
+        "chatcmpl-bd9fd48183fbac08",
+        "chatcmpl-ac8e5c9258e6ef57"
+      ],
+      "message_ids": [
+        46776,
+        46777,
+        46778,
+        46779,
+        46780,
+        46781,
+        46782,
+        46783,
+        46784,
+        46785,
+        46786
+      ]
+    },
+    "cleanup": {
+      "tools": [
+        {
+          "tool": "mcp__litellm_remote__shopping_shopping_snapshot",
+          "start": 1794519333.1775835,
+          "stop": 1794519334.0905871,
+          "seconds": 0.91300368309021,
+          "call_id": "chatcmpl-tool-b6a19b9b9d627717"
+        },
+        {
+          "tool": "mcp__litellm_remote__shopping_shopping_apply",
+          "start": 1794519338.1598053,
+          "stop": 1794519342.4511266,
+          "seconds": 4.291321277618408,
+          "call_id": "chatcmpl-tool-b2b6ecae31ddfe5c"
+        }
+      ],
+      "request_ids": [
+        "chatcmpl-9f0b6a9904a9ffee",
+        "chatcmpl-8f157bc00fe89509",
+        "chatcmpl-aab66882a17cb5c5"
+      ],
+      "message_ids": [
+        46788,
+        46789,
+        46790,
+        46791,
+        46792,
+        46793
+      ]
+    }
+  },
+  "two_native_turns_s": 33.80540691385977,
+  "first_request_to_cleanup_final_s": 38.045778036117554,
+  "first_request_to_independent_cleanup_verification_s": 44.73978066444397
+}

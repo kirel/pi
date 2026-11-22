@@ -1,0 +1,76 @@
+2026-11-08T21:30:43.207510524Z entrypoint: first-boot stages: [1/3] docker/prepare.sh [2/3] verify.sh --no-server [3/3] start_qwen.sh (single)
+2026-11-08T21:30:43.207543728Z entrypoint: stage 1 is minutes on first boot (download + requantize), seconds once prepared
+2026-11-08T21:30:43.207547017Z entrypoint: use log timestamps as the elapsed timer; total first boot can exceed 30 min
+2026-11-08T21:30:43.252780860Z resolve_config: WARNING: EXTRA_ARGS carries --served-model-name which overrides the launcher's own flag (EXTRA_ARGS expands last)
+2026-11-08T21:30:43.252803227Z [effective-config] MODE=single
+2026-11-08T21:30:43.252805404Z [effective-config] CTX=long SPEC=dflash2 FA2_FP8KV=0 (PTH_FA=1 overrides the 8.6 default)
+2026-11-08T21:30:43.252848561Z [effective-config] PTH_FA=1 (explicit; int8_per_token_head KV on the CUSTOM backend, pthfa/: target and DFlash2 drafter)
+2026-11-08T21:30:43.252855640Z [effective-config] MODEL=/model PORT=18020
+2026-11-08T21:30:43.252857027Z [effective-config] MAX_LEN=262144 MAX_SEQS=3
+2026-11-08T21:30:43.252858004Z [effective-config] VLLM_API_KEY=unset api_key.txt=absent
+2026-11-08T21:30:43.253115471Z prefix caching: on (PREFIX_CACHE=1)
+2026-11-08T21:30:43.271817539Z [start_qwen] PTH_FA=1: int8_per_token_head KV on the CUSTOM backend (pth-flash-attn), target and DFlash2
+2026-11-08T21:30:43.271840376Z   drafter on CUSTOM: the drafter's sliding-window, non-causal layers run the kernel's windowed path (head size 128)
+2026-11-08T21:30:43.271842673Z [start_qwen] PTH_FA=1: FA2_FP8KV=0, PTH_FA=1 overrides the 8.6 default (fp8 KV on the FA2 plugin)
+2026-11-08T21:30:43.280182173Z [start_qwen] WARNING: KV_MEM=5905580032 is above the profile default 5583457484. The extra pool is taken from the headroom prefill and the first concurrent batch allocate from, and the floor is close: +150 MiB ran, +200 MiB killed the engine at CTX=huge MAX_SEQS=8 (gotcha 39 has the ladder). On Linux the miss is a loud OutOfMemoryError; on WSL2 it is SILENT: no error, prefill 5-10x slower. Ladder 4k/16k TTFT against known-good rates before trusting it.
+2026-11-08T21:30:43.281905061Z WARNING: no API key and HOST=0.0.0.0: anything that can reach this port can use the server. Set VLLM_API_KEY or api_key.txt (openssl rand -hex 24).
+2026-11-08T21:30:49.817496671Z Found duplicate keys --served-model-name
+2026-11-08T21:30:49.829810071Z (APIServer pid=1) INFO 11-08 21:30:49 [api_utils.py:347] 
+2026-11-08T21:30:49.829822940Z (APIServer pid=1) INFO 11-08 21:30:49 [api_utils.py:347]        █     █     █▄   ▄█
+2026-11-08T21:30:49.829825302Z (APIServer pid=1) INFO 11-08 21:30:49 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.32.0
+2026-11-08T21:30:49.829826833Z (APIServer pid=1) INFO 11-08 21:30:49 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /model
+2026-11-08T21:30:49.829828178Z (APIServer pid=1) INFO 11-08 21:30:49 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+2026-11-08T21:30:49.829829536Z (APIServer pid=1) INFO 11-08 21:30:49 [api_utils.py:347] 
+2026-11-08T21:30:49.835134387Z (APIServer pid=1) INFO 11-08 21:30:49 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen3_coder', 'tool_strict_level': 'parameter', 'enable_prompt_tokens_details': True, 'enable_per_request_metrics': True, 'enable_force_include_usage': True, 'sse_keep_alive_interval': 30, 'host': '0.0.0.0', 'port': 18020, 'model': '/model', 'dtype': 'bfloat16', 'max_model_len': 262144, 'served_model_name': ['Qwen3.8-27B-Instruct-AutoRound-vLLM'], 'attention_backend': 'CUSTOM', 'reasoning_parser': 'qwen3', 'tensor_parallel_size': 2, 'disable_custom_all_reduce': True, 'gpu_memory_utilization': 0.755, 'kv_cache_memory_bytes': 5905580032, 'kv_cache_dtype': 'int8_per_token_head', 'enable_prefix_caching': True, 'prefix_cache_retention_interval': None, 'mamba_ssm_cache_dtype': 'float16', 'mamba_cache_mode': 'align', 'limit_mm_per_prompt': {'image': {'count': 1}}, 'mm_processor_kwargs': {'size': {'shortest_edge': 65536, 'longest_edge': 2097152}}, 'per_request_spec_decode_metrics': 'summary', 'max_num_batched_tokens': 2048, 'max_num_seqs': 3, 'async_scheduling': True, 'speculative_config': {'method': 'dflash', 'model': '/drafter', 'num_speculative_tokens': 7, 'draft_sample_method': 'probabilistic', 'attention_backend': 'CUSTOM'}, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+rms_norm', '+silu_and_mul'], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': 24, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}}
+2026-11-08T21:30:49.848370264Z (APIServer pid=1) INFO 11-08 21:30:49 [model.py:733] Resolved architecture: Qwen3_5ForConditionalGeneration
+2026-11-08T21:30:49.848457694Z (APIServer pid=1) INFO 11-08 21:30:49 [model.py:2152] Using max model len 262144
+2026-11-08T21:30:52.111916200Z (APIServer pid=1) INFO 11-08 21:30:52 [cache.py:358] Using int8_per_token_head data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Dynamic per-token-head scales will be computed at runtime.
+2026-11-08T21:30:52.116134025Z (APIServer pid=1) INFO 11-08 21:30:52 [model.py:733] Resolved architecture: DFlash2DraftModel
+2026-11-08T21:30:52.116189493Z (APIServer pid=1) INFO 11-08 21:30:52 [model.py:2152] Using max model len 262144
+2026-11-08T21:30:52.119022424Z Traceback (most recent call last):
+2026-11-08T21:30:52.119025575Z   File "/app/venv/bin/vllm", line 10, in <module>
+2026-11-08T21:30:52.119040008Z     sys.exit(main())
+2026-11-08T21:30:52.119056848Z              ^^^^^^
+2026-11-08T21:30:52.119058291Z   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/main.py", line 120, in main
+2026-11-08T21:30:52.119107889Z     args.dispatch_function(args)
+2026-11-08T21:30:52.119126786Z   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 156, in cmd
+2026-11-08T21:30:52.119294563Z     uvloop.run(run_server(args))
+2026-11-08T21:30:52.119315865Z   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 96, in run
+2026-11-08T21:30:52.119436916Z     return __asyncio.run(
+2026-11-08T21:30:52.119439157Z            ^^^^^^^^^^^^^^
+2026-11-08T21:30:52.119449931Z   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+2026-11-08T21:30:52.119580141Z     return runner.run(main)
+2026-11-08T21:30:52.119588382Z            ^^^^^^^^^^^^^^^^
+2026-11-08T21:30:52.119589689Z   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+2026-11-08T21:30:52.119613496Z     return self._loop.run_until_complete(task)
+2026-11-08T21:30:52.119628884Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-08T21:30:52.119631513Z   File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+2026-11-08T21:30:52.119754115Z   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 48, in wrapper
+2026-11-08T21:30:52.119775177Z     return await main
+2026-11-08T21:30:52.119782290Z            ^^^^^^^^^^
+2026-11-08T21:30:52.119785086Z   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 177, in run_server
+2026-11-08T21:30:52.119933297Z     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+2026-11-08T21:30:52.119948629Z   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 195, in run_server_worker
+2026-11-08T21:30:52.119980097Z     async with build_async_engine_client(
+2026-11-08T21:30:52.119982627Z   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+2026-11-08T21:30:52.120022984Z     return await anext(self.gen)
+2026-11-08T21:30:52.120034904Z            ^^^^^^^^^^^^^^^^^^^^^
+2026-11-08T21:30:52.120036664Z   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 61, in build_async_engine_client
+2026-11-08T21:30:52.120068139Z     async with build_async_engine_client_from_engine_args(
+2026-11-08T21:30:52.120071674Z   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+2026-11-08T21:30:52.120094263Z     return await anext(self.gen)
+2026-11-08T21:30:52.120107355Z            ^^^^^^^^^^^^^^^^^^^^^
+2026-11-08T21:30:52.120108397Z   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 83, in build_async_engine_client_from_engine_args
+2026-11-08T21:30:52.120134247Z     vllm_config = engine_args.create_engine_config(usage_context=usage_context)
+2026-11-08T21:30:52.120158955Z                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-08T21:30:52.120170381Z   File "/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py", line 2594, in create_engine_config
+2026-11-08T21:30:52.120388900Z     speculative_config = self.create_speculative_config(
+2026-11-08T21:30:52.120405641Z                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-08T21:30:52.120410651Z   File "/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py", line 2099, in create_speculative_config
+2026-11-08T21:30:52.120580463Z     return SpeculativeConfig(**self.speculative_config)
+2026-11-08T21:30:52.120588457Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-08T21:30:52.120589880Z   File "/usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+2026-11-08T21:30:52.120747284Z     s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+2026-11-08T21:30:52.126777150Z pydantic_core._pydantic_core.ValidationError: 1 validation error for SpeculativeConfig
+2026-11-08T21:30:52.126784146Z   Value error, DFlash target max_model_len=262144 plus 8 lookahead positions exceeds the drafter's context capacity 262144. Lower --max-model-len to at most 262136 or select a drafter configured for the requested context. The drafter's positional configuration is not extended automatically. [type=value_error, input_value=ArgsKwargs((), {'method':...very_timeout_sec=120))}), input_type=ArgsKwargs]
+2026-11-08T21:30:52.126785688Z     For further information visit https://errors.pydantic.dev/2.14/v/value_error

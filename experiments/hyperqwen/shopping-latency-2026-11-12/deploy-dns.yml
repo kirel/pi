@@ -1,0 +1,43 @@
+---
+- name: Reconcile only AI Lab Local Hermes DNS and its exact egress rules
+  hosts: ailab-ubuntu
+  gather_facts: false
+  become: true
+  vars:
+    repo_root: "{{ playbook_dir }}/../../.."
+    dns_mode: check
+  tasks:
+    - name: Load defaults without executing the role
+      ansible.builtin.include_vars:
+        file: "{{ repo_root }}/roles/hermes_docker/defaults/main.yml"
+        name: role_defaults
+    - name: Reconcile bounded files and target service only
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - "{{ lookup('ansible.builtin.file', playbook_dir ~ '/reconcile_dns.py') }}"
+          - "{{ dns_mode }}"
+        stdin: >-
+          {{ {'dns': hermes_docker_dns_servers,
+              'source': lookup('ansible.builtin.file', playbook_dir ~ '/reconcile_dns.py'),
+              'firewall': lookup('ansible.builtin.template', repo_root ~ '/roles/hermes_docker/templates/hermes-docker-firewall.sh.j2', template_vars={
+                'hermes_docker_block_host_access': role_defaults.hermes_docker_block_host_access,
+                'hermes_docker_allowed_proxy_ip': role_defaults.hermes_docker_allowed_proxy_ip,
+                'hermes_docker_allowed_proxy_ports': role_defaults.hermes_docker_allowed_proxy_ports,
+                'hermes_docker_agent_tailnet_ips': role_defaults.hermes_docker_agent_tailnet_ips,
+                'hermes_docker_allowed_tailnet_ports': role_defaults.hermes_docker_allowed_tailnet_ports,
+                'hermes_docker_blocked_private_cidrs': role_defaults.hermes_docker_blocked_private_cidrs,
+                'hermes_docker_dns_servers': hermes_docker_dns_servers,
+                'hermes_docker_effective_agent_names': ['local'],
+                'hermes_docker_agent_networks': {'local': {'subnet': role_defaults.hermes_docker_network_prefix ~ '.' ~ (role_defaults.hermes_docker_network_base_octet | string) ~ '.0/' ~ (role_defaults.hermes_docker_network_cidr_suffix | string)}},
+                'hermes_docker_additional_proxy_ips': hermes_docker_additional_proxy_ips
+              }) } | to_json }}
+      register: reconciliation
+      check_mode: false
+      changed_when: (reconciliation.stdout | from_json).changed
+      no_log: true
+      diff: false
+    - name: Report sanitized scope and verification
+      ansible.builtin.debug:
+        msg: "{{ reconciliation.stdout | from_json }}"

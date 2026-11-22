@@ -1,0 +1,441 @@
+--- group_vars/all/llms.yml (before migration)
++++ group_vars/all/llms.yml
+@@ -21,7 +21,7 @@
+ llama_parallel_slots: 3
+ llama_prompt_cache_ram_mib: 8192
+ llama_native_context_qwen36: 262144
+-llama_native_context_qwen38: 262144
++llama_native_context_qwen38: 262136
+ # The dense 27B has a substantially larger KV footprint per token. The 35B
+ # uses the same conservative pool so GPU1 keeps its reserve after TTS JIT.
+ llama_ctx_size_qwen35_3090: 376832
+@@ -438,58 +438,33 @@
+             enable_thinking: false
+ 
+   - alias: Qwen3.8-27B-Instruct-AutoRound-vLLM
+-    # Production winner from the club-3090 comparison: vLLM 0.27.1 with its
+-    # pinned W4A8 AutoRound patch, no MTP, three sequences, and the existing
+-    # 0.755 per-GPU budget. On real 16K Phoenix/Home Assistant requests this kept
+-    # the 73.5% prefix-cache hit ratio while improving warm TTFT to 0.32-0.34s;
+-    # MTP4 reduced cache hits to 45.5%, took 2.8-3.8s warm, and lost a tool call.
+-    # A cache-empty 64927-64933-token single-request sweep kept the 8192-token
+-    # scheduler budget and compared long-prefill chunks 2048/4096/6144/8192.
+-    # First-run times were 34.41s, 33.17-34.18s, 33.49s, and 33.58s. The larger
+-    # chunks showed no gain beyond run variance and reduced transient free VRAM,
+-    # so retain the 4096-token production threshold.
+-    cmd: >-
+-      docker run --rm --init --name ${MODEL_ID}
++    # Keep this public ID stable for existing keys and aliases. The qualified
++    # HyperQwen Long/DFlash2 stack replaces Frozenlock; see the migration evidence.
++    cmd: >-
++      docker run --rm --init --pull never --name ${MODEL_ID}
+       --runtime nvidia
+       --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+       --network container:llama-swap
+-      -v {{ llamaswap_config_path }}/cache:/root/.cache
+-      -v {{ llamaswap_config_path }}/vllm-club3090:/etc/club3090:ro
+-      --ipc=host
+-      -e HF_HOME=/root/.cache/huggingface
+-      -e VLLM_MARLIN_INPUT_DTYPE=int8
+-      -e VLLM_WORKER_MULTIPROC_METHOD=spawn
+-      -e NCCL_CUMEM_ENABLE=0
+-      -e NCCL_P2P_DISABLE=1
+-      -e VLLM_NO_USAGE_STATS=1
+-      -e VLLM_USE_FLASHINFER_SAMPLER=0
+-      -e OMP_NUM_THREADS=1
+-      -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+-      --entrypoint /bin/bash
+-      vllm/vllm-openai:v0.32.0
+-      /etc/club3090/run-vllm.sh
+-      Frozenlock/Qwen3.8-27B-int4-AutoRound
+-      --served-model-name ${MODEL_ID}
+-      --host 0.0.0.0
+-      --port ${PORT}
+-      --quantization auto_round
+-      --dtype bfloat16
+-      --tensor-parallel-size 2
+-      --gpu-memory-utilization 0.755
+-      --max-model-len {{ llama_native_context_qwen38 }}
+-      --max-num-seqs {{ llama_parallel_slots }}
+-      --max-num-batched-tokens 8192
+-      --long-prefill-token-threshold 4096
+-      --kv-cache-dtype fp8_e4m3
+-      --enable-prefix-caching
+-      --enable-chunked-prefill
+-      --disable-custom-all-reduce
+-      --reasoning-parser qwen3
+-      --enable-auto-tool-choice
+-      --tool-call-parser qwen3_coder
+-      --default-chat-template-kwargs '{"enable_thinking":false,"reasoning_effort":"low"}'
+-      --override-generation-config '{"temperature":0.7,"top_p":0.8,"top_k":20,"min_p":0.0,"presence_penalty":1.5}'
++      --ipc=host --memory 24g --memory-swap 24g
++      --log-driver local --log-opt max-size=10m --log-opt max-file=3
++      -v {{ llamaswap_hyperqwen_data_path }}/target:/model:ro
++      -v {{ llamaswap_hyperqwen_data_path }}/drafter:/drafter:ro
++      -v {{ llamaswap_hyperqwen_data_path }}/cache:/cache
++      -e HOME=/cache -e PREPARE=0 -e VERIFY=0
++      -e MODEL=/model -e DRAFT=/drafter
++      -e SPEC=dflash2 -e CTX=long -e DFLASH_TOKENS=7
++      -e GPU_UTIL=0.755 -e MAX_SEQS=3
++      -e KV_MEM=5905580032 -e MAX_LEN={{ llama_native_context_qwen38 }}
++      -e PTH_FA=1 -e INT8_ACT=int8 -e PREFIX_CACHE=1
++      -e VISION=1 -e VISION_OFFLOAD=0
++      -e NCCL_P2P_DISABLE=1 -e NCCL_CUMEM_ENABLE=0
++      -e VLLM_WORKER_MULTIPROC_METHOD=spawn -e OMP_NUM_THREADS=1
++      -e VLLM_NO_USAGE_STATS=1 -e REQ_METRICS=1
++      -e PORT=${PORT} -e HOST=0.0.0.0
++      -e EXTRA_ARGS='--tensor-parallel-size 2 --disable-custom-all-reduce --served-model-name ${MODEL_ID} --dtype bfloat16'
++      {{ llamaswap_hyperqwen_image }} single
+     cmd_stop: docker stop --timeout 15 ${MODEL_ID}
++    use_chat_completions_api: true
+     litellm_params:
+       temperature: 1.0
+       top_p: 0.95
+--- roles/llm_inference/defaults/main.yml (before migration)
++++ roles/llm_inference/defaults/main.yml
+@@ -11,6 +11,19 @@
+ # Official 0.2.12-cuda13 release, pinned to the verified registry artifact (engine 0.1.58).
+ llamaswap_strata_image: "ghcr.io/niko1221/strata@sha256:c3a853420670f4c0f5a948c2d9e9904af4cedf52b11bc8cf167602dc5c578bcc"
+ llamaswap_strata_data_path: "{{ llamaswap_config_path }}/strata-data"
++# Qualified HyperQwen artifact; keep the tested local image ID immutable.
++llamaswap_hyperqwen_image: "kirelabs/hyperqwen:6ab9bd0"
++llamaswap_hyperqwen_image_id: "sha256:e0062715fd48ecee73c9155d9e9c0c5eabce0e257d4dce287b0f22de6023b76d"
++llamaswap_hyperqwen_revision: "6ab9bd05cb84b538a6595d634f3e337ac8a80856"
++llamaswap_hyperqwen_data_path: "{{ llamaswap_config_path }}/hyperqwen"
++llamaswap_hyperqwen_config_hashes:
++  target/config.json: "5a3e7312dee3a6c5909beb854b05ac818be836683730e4facba81f547b77fd62"
++  target/model.safetensors.index.json: "0821f46e4a9888262e8f63d5a3c39e3be93e62fa3acd95febeb9a2c9bd9131a1"
++  drafter/config.json: "61d6276fe8d76295232cb02d26cbb0d29c25565911f50441e779c88c9220c556"
++llamaswap_hyperqwen_model_sources:
++  base: "dbirks/Qwen3.8-27B-W4A16-AutoRound@1f05c441c4e64ae0549de44fa9ea5a6d43610314"
++  head: "syvai/qwen3.8-27b-3090-fast-variant@124c14e7e8c7d2f5402933b9af368e772a9fcf0c"
++  drafter: "syvai/Qwen3.8-27B-DFlash2-W4A16@4d30ec736ffc6b8688dc2ae2b502d9b48bdec279"
+ llamaswap_port: "8080"
+ llamaswap_config_path: "{{ llamaswap_host_path }}"
+ llamaswap_backend_network: "llamaswap-backends"
+--- roles/llm_inference/tasks/main.yml (before migration)
++++ roles/llm_inference/tasks/main.yml
+@@ -1,5 +1,9 @@
+ ---
+ # tasks file for llm_inference
++
++- name: Validate the qualified HyperQwen production artifact
++  ansible.builtin.import_tasks: hyperqwen.yml
++  when: llamaswap_enabled | bool
+ 
+ - name: Stop llama-swap container when disabled
+   community.docker.docker_container:
+--- /dev/null
++++ llm-hyperqwen.yml
+@@ -0,0 +1,97 @@
++---
++- name: Apply the qualified Qwen backend without the broad inference deployment
++  hosts: ailab_ubuntus
++  gather_facts: false
++  become: true
++  tasks:
++    - name: Prepare only the qualified HyperQwen artifact
++      ansible.builtin.include_role:
++        name: llm_inference
++        tasks_from: hyperqwen
++        public: true
++
++    - name: Reconcile only Qwen and its two existing gateway routes
++      ansible.builtin.command:
++        argv:
++          - python3
++          - -c
++          - "{{ lookup('ansible.builtin.file', 'roles/llm_inference/files/reconcile-qwen.py') }}"
++        stdin: >-
++          {{ {'swap_config': llamaswap_config_path ~ '/config.yaml',
++          'gateway_config': config_root ~ '/litellm/config.yaml',
++          'model': (llamaswap_models | selectattr('alias', 'equalto', 'Qwen3.8-27B-Instruct-AutoRound-vLLM') | first),
++          'apply': not ansible_check_mode} | to_json }}
++      register: qwen_reconcile
++      changed_when: (qwen_reconcile.stdout | from_json).changed
++      check_mode: false
++      no_log: true
++      diff: false
++
++    - name: Reload the existing local gateway after the scoped route change
++      ansible.builtin.include_tasks: roles/llm_tools/tasks/reload-proxy.yml
++      when:
++        - not ansible_check_mode
++        - (qwen_reconcile.stdout | from_json).gateway_changed
++
++    - name: Wait for the manager to finish its watched configuration reload
++      ansible.builtin.command:
++        argv:
++          - python3
++          - -c
++          - |
++            import subprocess, sys
++            p = subprocess.run(['docker', 'logs', '--since', sys.argv[1], 'llama-swap'], capture_output=True, text=True)
++            raise SystemExit(0 if 'configuration reloaded' in p.stdout + p.stderr else 1)
++          - "{{ (qwen_reconcile.stdout | from_json).applied_at | string }}"
++      register: qwen_reload
++      until: qwen_reload.rc == 0
++      retries: 24
++      delay: 2
++      changed_when: false
++      when:
++        - not ansible_check_mode
++        - (qwen_reconcile.stdout | from_json).swap_changed
++      no_log: true
++
++    - name: Warm the unchanged audio and embedding models before Qwen
++      ansible.builtin.uri:
++        url: "http://127.0.0.1:{{ llamaswap_port }}/upstream/{{ item }}/health"
++        timeout: 900
++        status_code: 200
++      loop:
++        - "{{ model_group_alias['home-embed'] }}"
++        - "{{ model_group_alias['home-asr'] }}"
++        - "{{ model_group_alias['home-tts'] }}"
++      when: not ansible_check_mode
++      changed_when: false
++
++    - name: Trigger the configured Qwen backend through the normal manager
++      ansible.builtin.uri:
++        url: "http://127.0.0.1:{{ llamaswap_port }}/v1/chat/completions"
++        method: POST
++        body_format: json
++        body:
++          model: Qwen3.8-27B-Instruct-AutoRound-vLLM
++          messages: [{role: user, content: "Reply exactly READY."}]
++          max_tokens: 16
++          temperature: 0
++          chat_template_kwargs: {enable_thinking: false}
++        timeout: 900
++        status_code: 200
++      when: not ansible_check_mode
++      changed_when: false
++      no_log: true
++
++    - name: Require the manager to report the qualified Qwen configuration
++      ansible.builtin.uri:
++        url: "http://127.0.0.1:{{ llamaswap_port }}/running"
++        return_content: true
++      register: qwen_running
++      until: >-
++        (qwen_running.json.running | selectattr('model', 'equalto', 'Qwen3.8-27B-Instruct-AutoRound-vLLM')
++        | selectattr('state', 'equalto', 'ready')
++        | selectattr('cmd', 'search', llamaswap_hyperqwen_image) | list | length == 1)
++      retries: 24
++      delay: 5
++      when: not ansible_check_mode
++      no_log: true
+--- /dev/null
++++ roles/llm_inference/tasks/hyperqwen.yml
+@@ -0,0 +1,42 @@
++---
++- name: Validate the pinned prepared model and qualification receipt
++  ansible.builtin.command:
++    argv:
++      - python3
++      - -c
++      - |
++        import hashlib, json, pathlib, subprocess, sys
++        spec = json.load(sys.stdin)
++        root = pathlib.Path(spec['path'])
++        receipt = json.loads((root / 'qualification.json').read_text())
++        assert receipt['passed'] and receipt['image_id'] == spec['image_id'], 'Unqualified HyperQwen artifact'
++        for relative, expected in spec['hashes'].items():
++            assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == expected, 'Prepared model metadata changed'
++        actual = json.loads(subprocess.check_output(['docker', 'image', 'inspect', spec['image_id']]))[0]
++        assert actual['Id'] == spec['image_id'], 'Load or rebuild the pinned qualified image before deployment'
++        tagged = subprocess.run(['docker', 'image', 'inspect', spec['image']], capture_output=True, text=True)
++        changed = tagged.returncode != 0
++        if not changed:
++            assert json.loads(tagged.stdout)[0]['Id'] == spec['image_id'], 'Production image tag drift'
++        elif spec['apply']:
++            subprocess.run(['docker', 'tag', spec['image_id'], spec['image']], check=True)
++        print(json.dumps({'changed': changed, 'qualified': True}))
++    stdin: >-
++      {{ {'path': llamaswap_hyperqwen_data_path, 'image': llamaswap_hyperqwen_image,
++      'image_id': llamaswap_hyperqwen_image_id, 'hashes': llamaswap_hyperqwen_config_hashes,
++      'apply': not ansible_check_mode} | to_json }}
++  register: hyperqwen_artifact
++  changed_when: (hyperqwen_artifact.stdout | from_json).changed
++  check_mode: false
++
++- name: Record the owning pinned model sources
++  ansible.builtin.copy:
++    content: >-
++      {{ {'source_revision': llamaswap_hyperqwen_revision,
++      'image': llamaswap_hyperqwen_image, 'image_id': llamaswap_hyperqwen_image_id,
++      'sources': llamaswap_hyperqwen_model_sources,
++      'metadata_hashes': llamaswap_hyperqwen_config_hashes} | to_nice_json }}
++    dest: "{{ llamaswap_hyperqwen_data_path }}/manifest.json"
++    owner: root
++    group: root
++    mode: "0644"
+--- /dev/null
++++ roles/llm_inference/files/reconcile-qwen.py
+@@ -0,0 +1,56 @@
++"""Reconcile one Qwen backend and its existing gateway variants; preserve all other state."""
++import copy
++
++def reconcile(swap, gateway, model):
++    new_swap, new_gateway = copy.deepcopy(swap), copy.deepcopy(gateway)
++    name = model['alias']
++    assert name in swap['models'], 'Expected existing Qwen backend'
++    new_swap['models'][name]['cmd'] = model['cmd'] + '\n'
++    new_swap['models'][name]['cmdStop'] = model['cmd_stop'] + '\n'
++    expected = {name} | {name + '-' + v for v in model.get('variants', {})}
++    found = []
++    for item in new_gateway['model_list']:
++        if item['model_name'] not in expected:
++            continue
++        found.append(item['model_name'])
++        item['litellm_params']['use_chat_completions_api'] = model['use_chat_completions_api']
++        info = item.setdefault('model_info', {})
++        for field in ('context_window', 'max_context_tokens', 'max_input_tokens'):
++            info[field] = int(model['context_window'])
++    assert set(found) == expected and len(found) == len(expected), 'Expected one existing route per variant'
++    return new_swap, new_gateway
++
++def main():
++    import hashlib, json, os, pathlib, sys, tempfile, time
++    import yaml
++    args = json.load(sys.stdin)
++    paths = [pathlib.Path(args['swap_config']), pathlib.Path(args['gateway_config'])]
++    originals = [p.read_bytes() for p in paths]
++    configs = [yaml.safe_load(x) for x in originals]
++    desired = reconcile(*configs, args['model'])
++    changed = [old != new for old, new in zip(configs, desired)]
++    report = {'changed': any(changed), 'swap_changed': changed[0], 'gateway_changed': changed[1], 'backups': []}
++    if args['apply']:
++        report['applied_at'] = time.time()
++        rendered = [yaml.safe_dump(x, sort_keys=False, width=1000).encode() for x in desired]
++        assert all(yaml.safe_load(b) == d for b, d in zip(rendered, desired))
++        assert all(p.read_bytes() == b for p, b in zip(paths, originals)), 'Concurrent configuration edit'
++        # Gateway first. The in-place swap write preserves its existing Docker file bind mount.
++        for i in [1, 0]:
++            if not changed[i]:
++                continue
++            path = paths[i]
++            fd, backup = tempfile.mkstemp(prefix=path.name + '.before-hyperqwen-', dir=path.parent)
++            with os.fdopen(fd, 'wb') as out:
++                out.write(originals[i])
++            report['backups'].append(backup)
++            fd = os.open(path, os.O_WRONLY)
++            try:
++                assert os.write(fd, rendered[i]) == len(rendered[i])
++                os.ftruncate(fd, len(rendered[i])); os.fsync(fd)
++            finally:
++                os.close(fd)
++    print(json.dumps(report))
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ tests/test_hyperqwen_reconcile.py
+@@ -0,0 +1,38 @@
++"""Preserve unrelated routes, credentials, permissions, and behavioral settings."""
++import copy
++import importlib.util
++from pathlib import Path
++import unittest
++
++spec = importlib.util.spec_from_file_location('reconcile_qwen', Path(__file__).parents[1] / 'roles/llm_inference/files/reconcile-qwen.py')
++module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
++
++class ReconcileTests(unittest.TestCase):
++    def setUp(self):
++        self.swap = {'models': {'qwen': {'cmd': 'old\n', 'cmdStop': 'stop\n'}, 'embedding': {'cmd': 'embed'}}, 'hooks': {'preload': ['embedding', 'qwen']}}
++        self.gateway = {'model_list': [{'model_name': name, 'litellm_params': {'api_key': 'private-fixture', 'temperature': temp}, 'model_info': {'id': name, 'max_input_tokens': 262144}} for name, temp in [('qwen', 1), ('qwen-nothink', .7), ('embedding', 0)]], 'router_settings': {'model_group_alias': {'home': 'qwen'}}, 'mcp_servers': {'preserve': {'url': 'fixture'}}, 'general_settings': {'master_key': 'private-fixture'}}
++        self.model = {'alias': 'qwen', 'cmd': 'new', 'cmd_stop': 'stop', 'variants': {'nothink': {}}, 'use_chat_completions_api': True, 'context_window': 262136}
++
++    def test_scoped_update_and_idempotence(self):
++        before = copy.deepcopy((self.swap, self.gateway))
++        swap, gateway = module.reconcile(self.swap, self.gateway, self.model)
++        self.assertEqual((self.swap, self.gateway), before)
++        self.assertEqual(swap['models']['embedding'], self.swap['models']['embedding'])
++        self.assertEqual(swap['hooks'], self.swap['hooks'])
++        self.assertEqual(gateway['model_list'][2], self.gateway['model_list'][2])
++        for field in ['router_settings', 'mcp_servers', 'general_settings']:
++            self.assertEqual(gateway[field], self.gateway[field])
++        for old, new in zip(self.gateway['model_list'][:2], gateway['model_list'][:2]):
++            self.assertEqual(old['litellm_params']['api_key'], new['litellm_params']['api_key'])
++            self.assertEqual(old['litellm_params']['temperature'], new['litellm_params']['temperature'])
++            self.assertEqual(old['model_info']['id'], new['model_info']['id'])
++            self.assertTrue(new['litellm_params']['use_chat_completions_api'])
++            self.assertEqual(new['model_info']['max_input_tokens'], 262136)
++        self.assertEqual((swap, gateway), module.reconcile(swap, gateway, self.model))
++
++    def test_missing_or_duplicate_route_refused(self):
++        for rows in [self.gateway['model_list'][1:], self.gateway['model_list'] + [self.gateway['model_list'][0]]]:
++            gateway = copy.deepcopy(self.gateway); gateway['model_list'] = rows
++            with self.assertRaises(AssertionError): module.reconcile(self.swap, gateway, self.model)
++
++if __name__ == '__main__': unittest.main()
+--- /dev/null
++++ docs/llm-hyperqwen.md
+@@ -0,0 +1,66 @@
++# HyperQwen Qwen backend
++
++The public Qwen model ID remains stable for existing aliases, virtual-key grants and
++clients. Its serving command and behavioral variants are owned by
++[group_vars/all/llms.yml](../group_vars/all/llms.yml). The qualified image ID, source
++revision, prepared-data path and metadata hashes are owned by
++[inference defaults](../roles/llm_inference/defaults/main.yml).
++
++HyperQwen is a patched vLLM stack. Its prepared quantized checkpoint differs from
++the previous Frozenlock checkpoint. The migration evidence and original benchmark
++are under [experiments/hyperqwen](../experiments/hyperqwen/).
++
++## Targeted deployment
++
++```bash
++uv run ansible-playbook llm-hyperqwen.yml --check --limit ailab-ubuntu
++uv run ansible-playbook llm-hyperqwen.yml --limit ailab-ubuntu
++```
++
++The targeted playbook validates the locally prepared image/model artifact and its
++qualification receipt before changing service configuration. It reconciles only
++the existing Qwen entry and its LiteLLM variants, preserving other models, routing,
++credentials and permissions. It does not run the full inference/tools roles or
++change the parent images. A second run must report `changed=0`.
++
++The existing LlamaSwap file watcher reloads its managed models after the Qwen
++command changes; embedding, ASR and TTS are briefly reloaded with their unchanged
++images and GPU assignments. The local LiteLLM container is restarted only when
++its Qwen route metadata changes. Hermes gateways are not restarted.
++
++The qualified prepared weights, drafter, compilation cache, manifest and receipt
++live below the owning HyperQwen data path. Serving has no dependency on the
++benchmark directories. Missing artifacts or a different image/metadata hash stop
++deployment; acquisition/build and qualification must precede any pin update. The
++qualified local image is not published to a registry by this playbook.
++
++## Compatibility and validation
++
++Responses clients use LiteLLM's per-model `use_chat_completions_api` bridge. Direct
++Responses tool streaming against the backend was not qualified; normal Chat
++Completions and bridged Responses were tested. Thinking and NoThink are request
++variants of the same process and retain reusable prefixes.
++
++Vision uses the limits in the qualified upstream launch profile; these are not a
++claim of arbitrary multiimage or OCR parity. Check the dated migration evidence
++for the actual image/task matrix and observed shared OCR limitations. Likewise,
++the configured number of slots is not a qualification of simultaneous maximum
++context requests.
++
++Require the expected live Docker image, model/drafter mounts and flags, normal
++Hermes provider and HA frontend calls, structured output/streamed tool arguments,
++real embedding/ASR/TTS responses and unchanged unrelated containers. Readiness
++alone is insufficient. The migration scripts use synthetic fixtures and execute
++no Home Assistant device actions.
++
++## Rollback
++
++The migration report records its private host rollback directory and scoped
++rollback command. That helper restores only the owned Qwen command and gateway
++bridge/context fields, retaining unrelated concurrent configuration. It then
++reloads the related inference dependencies and checks the previous image/args.
++The original vLLM image and Frozenlock cache remain available.
++
++Runtime rollback does not change Ansible's desired state. Restore the migration's
++owned source changes before deploying again; use the saved scoped diff and
++pre-migration files, not a whole-file checkout that would discard unrelated work.

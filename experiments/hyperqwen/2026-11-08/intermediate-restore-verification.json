@@ -1,0 +1,23 @@
+{
+  "image_matches": true,
+  "args_match": true,
+  "gpu_requests_match": true,
+  "neighbors_unchanged": true,
+  "neighbor_changes": [],
+  "neighbor_count": 21,
+  "llamaswap_config_byte_identical": true,
+  "cached_model_revision": "b4c61732c4f2d8af323d75ba5702b5c7f3361539",
+  "model_revision_matches": true,
+  "candidate_absent": true,
+  "private_routes_removed": true,
+  "Qwen3.8-27B-Instruct-AutoRound-vLLM_health": 200,
+  "qwen3-tts_health": 200,
+  "whisper-large-v3-turbo-q8-crispasr_health": 200,
+  "embedding_dimensions": 1024,
+  "gpus": [
+    "0, NVIDIA GeForce RTX 3090, 20038 MiB, 250.00 W",
+    "1, NVIDIA GeForce RTX 3090, 20655 MiB, 250.00 W",
+    "2, NVIDIA GeForce RTX 5060 Ti, 671 MiB, 180.00 W"
+  ],
+  "time": 1794173611.3047547
+}

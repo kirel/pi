@@ -1,0 +1,52 @@
+{
+  "candidate-long-bridge-agent-raw": {
+    "requested_tool_calls": {
+      "search_files": 29,
+      "read_file": 44,
+      "execute_code": 1,
+      "terminal": 18,
+      "write_file": 5,
+      "patch": 1
+    },
+    "execute_code_attempts": [
+      {
+        "task": "source",
+        "think": false,
+        "rep": 2,
+        "scope_blocked": true
+      }
+    ]
+  },
+  "baseline-agent-raw": {
+    "requested_tool_calls": {
+      "search_files": 12,
+      "read_file": 46,
+      "terminal": 19,
+      "write_file": 6,
+      "execute_code": 2
+    },
+    "execute_code_attempts": [
+      {
+        "task": "edit",
+        "think": true,
+        "rep": 1,
+        "scope_blocked": true
+      },
+      {
+        "task": "edit",
+        "think": true,
+        "rep": 2,
+        "scope_blocked": true
+      }
+    ]
+  },
+  "candidate-agent-raw": {
+    "requested_tool_calls": {
+      "search_files": 16,
+      "read_file": 31,
+      "terminal": 17,
+      "write_file": 6
+    },
+    "execute_code_attempts": []
+  }
+}

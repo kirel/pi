@@ -1,0 +1,50 @@
+{
+  "exe": "/opt/strata/components/engine/0.1.58-linux-x86_64-cuda-cuda13/strata",
+  "args": [
+    "--pack",
+    "/data/packs/iq3_xxs",
+    "--native",
+    "/data/models/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "--ple-gguf",
+    "/data/models/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf",
+    "--expert-profile",
+    "/opt/strata/terminal/data/expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto",
+    "--spec",
+    "4",
+    "--spec-min-p",
+    "0.5",
+    "--mtp",
+    "/data/mtp/rt",
+    "--max-context",
+    "131072",
+    "--kv",
+    "int8",
+    "--mmap-experts",
+    "--vision",
+    "--vram-reserve-mib",
+    "4608",
+    "--conversation-cache-mib",
+    "2048",
+    "--conversation-cache-slots",
+    "4",
+    "--conversation-cache-min-free-mib",
+    "6144"
+  ],
+  "gpu": [
+    0,
+    1
+  ],
+  "layer_split": "auto",
+  "vision": {
+    "exe": "/opt/strata/components/engine/0.1.58-linux-x86_64-cuda-cuda13/strata-vision",
+    "mmproj": "/data/models/mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+    "model": "/data/models/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "gpu": true,
+    "max_tokens": 1024
+  },
+  "env": null
+}

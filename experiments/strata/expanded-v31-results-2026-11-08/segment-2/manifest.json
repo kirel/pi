@@ -1,0 +1,24 @@
+{
+  "started_at": 1794138708.2849467,
+  "blocks": [
+    [
+      "ud",
+      1
+    ],
+    [
+      "gsq",
+      1
+    ],
+    [
+      "gsq",
+      2
+    ],
+    [
+      "ud",
+      2
+    ]
+  ],
+  "frozen_benchmark_sha256": "4bc586a8a0e49f65329aa26c208ab2b3977a1651333c04cb72e4791a2fd3ef71",
+  "reason": "Repeat the externally interrupted block in full, then finish the remaining blocks.",
+  "deviation": "UD seed-2 now starts from a fresh model load instead of a consecutive warm block."
+}

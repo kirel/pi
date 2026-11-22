@@ -1,0 +1,174 @@
+{
+  "gsq": {
+    "general": {
+      "passed": 112,
+      "total": 147
+    },
+    "categories": {
+      "arithmetic_de": {
+        "passed": 12,
+        "total": 16
+      },
+      "logic_de": {
+        "passed": 15,
+        "total": 16
+      },
+      "extraction_de": {
+        "passed": 16,
+        "total": 16
+      },
+      "code_reading_de": {
+        "passed": 12,
+        "total": 12
+      },
+      "instruction_de": {
+        "passed": 9,
+        "total": 12
+      },
+      "tool_selection_de": {
+        "passed": 12,
+        "total": 16
+      },
+      "tool_loop_de": {
+        "passed": 7,
+        "total": 8
+      },
+      "multiturn_de": {
+        "passed": 4,
+        "total": 4
+      },
+      "gsm8k": {
+        "passed": 18,
+        "total": 40
+      },
+      "schema_api": {
+        "passed": 2,
+        "total": 2
+      },
+      "long_retrieval": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "ha": {
+      "passed": 49,
+      "total": 52,
+      "dialog_median_s": 2.681034938956145,
+      "cached_input_fraction": 0.9795424846610109,
+      "native_decode_tok_s": 107.61503345814398,
+      "mtp_acceptance": 0.7080587459988703,
+      "completion_tokens": 11801
+    },
+    "prefill": {
+      "4096": {
+        "n": 2,
+        "ttft_s": 14.7041760404245
+      },
+      "16384": {
+        "n": 2,
+        "ttft_s": 30.29038796405075
+      },
+      "65536": {
+        "n": 1,
+        "ttft_s": 112.70260317402426
+      }
+    },
+    "decode": {
+      "n": 2,
+      "median_tok_s": 69.0175495248661,
+      "min_tok_s": 53.79137528263708,
+      "max_tok_s": 84.24372376709512
+    },
+    "cache": false,
+    "vision": [
+      true,
+      true
+    ]
+  },
+  "ud": {
+    "general": {
+      "passed": 109,
+      "total": 147
+    },
+    "categories": {
+      "arithmetic_de": {
+        "passed": 12,
+        "total": 16
+      },
+      "logic_de": {
+        "passed": 16,
+        "total": 16
+      },
+      "extraction_de": {
+        "passed": 16,
+        "total": 16
+      },
+      "code_reading_de": {
+        "passed": 10,
+        "total": 12
+      },
+      "instruction_de": {
+        "passed": 10,
+        "total": 12
+      },
+      "tool_selection_de": {
+        "passed": 10,
+        "total": 16
+      },
+      "tool_loop_de": {
+        "passed": 4,
+        "total": 8
+      },
+      "multiturn_de": {
+        "passed": 4,
+        "total": 4
+      },
+      "gsm8k": {
+        "passed": 20,
+        "total": 40
+      },
+      "schema_api": {
+        "passed": 2,
+        "total": 2
+      },
+      "long_retrieval": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "ha": {
+      "passed": 48,
+      "total": 52,
+      "dialog_median_s": 6.174129561462905,
+      "cached_input_fraction": 0.9805782629404401,
+      "native_decode_tok_s": 46.14650830027569,
+      "mtp_acceptance": 0.7101072840203275,
+      "completion_tokens": 9917
+    },
+    "prefill": {
+      "4096": {
+        "n": 2,
+        "ttft_s": 16.05006822553696
+      },
+      "16384": {
+        "n": 2,
+        "ttft_s": 37.222618696512654
+      },
+      "65536": {
+        "n": 1,
+        "ttft_s": 95.10203485598322
+      }
+    },
+    "decode": {
+      "n": 2,
+      "median_tok_s": 35.261512064583066,
+      "min_tok_s": 29.021564199501935,
+      "max_tok_s": 41.5014599296642
+    },
+    "cache": false,
+    "vision": [
+      true,
+      true
+    ]
+  }
+}

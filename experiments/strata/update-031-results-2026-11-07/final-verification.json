@@ -1,0 +1,15 @@
+{
+  "active_model": "qwen3.8-flash-next-iq3_xxs",
+  "engine": "0.1.58",
+  "https_health": true,
+  "original_profiles_byte_identical": true,
+  "unrelated_container_identities_preserved": true,
+  "changed_container_identities": [
+    "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+    "llamaswap-crispasr-tts",
+    "llamaswap-crispasr-asr"
+  ],
+  "companion_apis": true,
+  "idempotence_changed": 0,
+  "idempotence_failed": 0
+}

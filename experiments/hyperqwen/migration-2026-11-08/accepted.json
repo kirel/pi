@@ -1,0 +1,8 @@
+{
+  "accepted": true,
+  "time": 1794180162.6877956,
+  "independent_rollback_deactivated": true,
+  "manual_rollback_retained": true,
+  "normal_client_checks": 7,
+  "idempotent": true
+}

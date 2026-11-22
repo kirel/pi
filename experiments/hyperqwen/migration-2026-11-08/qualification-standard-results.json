@@ -1,0 +1,467 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "passed": true,
+      "answer": {
+        "code": "583194",
+        "left": "red",
+        "right": "blue"
+      },
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 178,
+        "total_tokens": 202,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 128
+          }
+        }
+      },
+      "image_sha256": "bfcae53649162e605755ef65da2f2a71070d0867888efd15bcc544d7af0d142e",
+      "endpoint": "chat",
+      "response_model": "hqmigrate-20261108-nothink",
+      "name": "vision-ocr-colors-chat-0",
+      "elapsed_s": 0.8556616109563038
+    },
+    {
+      "passed": true,
+      "answer": {
+        "code": "583194",
+        "left": "red",
+        "right": "blue"
+      },
+      "usage": {
+        "input_tokens": 178,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null
+        },
+        "output_tokens": 24,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 202,
+        "cost": null
+      },
+      "image_sha256": "bfcae53649162e605755ef65da2f2a71070d0867888efd15bcc544d7af0d142e",
+      "endpoint": "responses",
+      "response_model": "hqmigrate-20261108-nothink",
+      "name": "vision-ocr-colors-responses-0",
+      "elapsed_s": 0.2301564000081271
+    },
+    {
+      "passed": true,
+      "answer": {
+        "code": "271828",
+        "left": "green",
+        "right": "orange"
+      },
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 178,
+        "total_tokens": 202,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 128
+          }
+        }
+      },
+      "image_sha256": "0247b614a2863dc41620bca0f6faeaed8b13bebb469051880b81c9f6d8cf8960",
+      "endpoint": "chat",
+      "response_model": "hqmigrate-20261108-nothink",
+      "name": "vision-ocr-colors-chat-1",
+      "elapsed_s": 0.23550791793968529
+    },
+    {
+      "passed": true,
+      "answer": {
+        "code": "271828",
+        "left": "green",
+        "right": "orange"
+      },
+      "usage": {
+        "input_tokens": 178,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null
+        },
+        "output_tokens": 24,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 202,
+        "cost": null
+      },
+      "image_sha256": "0247b614a2863dc41620bca0f6faeaed8b13bebb469051880b81c9f6d8cf8960",
+      "endpoint": "responses",
+      "response_model": "hqmigrate-20261108-nothink",
+      "name": "vision-ocr-colors-responses-1",
+      "elapsed_s": 0.2181007800390944
+    },
+    {
+      "passed": true,
+      "answer": {
+        "code": "314159",
+        "left": "purple",
+        "right": "yellow"
+      },
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 178,
+        "total_tokens": 202,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 128
+          }
+        }
+      },
+      "image_sha256": "010a84f3f848a8ff437d9a87aec903c45837466adc8a4bec1562b60a851e8d46",
+      "endpoint": "chat",
+      "response_model": "hqmigrate-20261108-nothink",
+      "name": "vision-ocr-colors-chat-2",
+      "elapsed_s": 0.2445611859438941
+    },
+    {
+      "passed": true,
+      "answer": {
+        "code": "314159",
+        "left": "purple",
+        "right": "yellow"
+      },
+      "usage": {
+        "input_tokens": 178,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null
+        },
+        "output_tokens": 24,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 202,
+        "cost": null
+      },
+      "image_sha256": "010a84f3f848a8ff437d9a87aec903c45837466adc8a4bec1562b60a851e8d46",
+      "endpoint": "responses",
+      "response_model": "hqmigrate-20261108-nothink",
+      "name": "vision-ocr-colors-responses-2",
+      "elapsed_s": 0.22269836405757815
+    },
+    {
+      "passed": true,
+      "answer": {
+        "temperature_c": 21.5,
+        "open_windows": 2
+      },
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 45,
+        "total_tokens": 69,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "endpoint": "chat",
+      "name": "ha-structured-False-0",
+      "elapsed_s": 0.17199977696873248
+    },
+    {
+      "passed": true,
+      "tool_name": "HassTurnOn",
+      "arguments": {
+        "name": "Pr\u00fcflampe",
+        "area": "Testlabor",
+        "domain": "light"
+      },
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 372,
+        "total_tokens": 428,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "tool_execution": "none; fixture contract only",
+      "name": "ha-tool-contract-False-0",
+      "elapsed_s": 0.43526784202549607
+    },
+    {
+      "passed": true,
+      "answer": {
+        "temperature_c": 21.5,
+        "open_windows": 2
+      },
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 45,
+        "total_tokens": 69,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "endpoint": "chat",
+      "name": "ha-structured-False-1",
+      "elapsed_s": 0.1711423989618197
+    },
+    {
+      "passed": true,
+      "tool_name": "HassTurnOn",
+      "arguments": {
+        "name": "Pr\u00fcflampe",
+        "area": "Testlabor",
+        "domain": "light"
+      },
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 372,
+        "total_tokens": 428,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "tool_execution": "none; fixture contract only",
+      "name": "ha-tool-contract-False-1",
+      "elapsed_s": 0.40577818697784096
+    },
+    {
+      "passed": true,
+      "answer": {
+        "temperature_c": 21.5,
+        "open_windows": 2
+      },
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 45,
+        "total_tokens": 69,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "endpoint": "chat",
+      "name": "ha-structured-False-2",
+      "elapsed_s": 0.16863550595007837
+    },
+    {
+      "passed": true,
+      "tool_name": "HassTurnOn",
+      "arguments": {
+        "name": "Pr\u00fcflampe",
+        "area": "Testlabor",
+        "domain": "light"
+      },
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 372,
+        "total_tokens": 428,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "tool_execution": "none; fixture contract only",
+      "name": "ha-tool-contract-False-2",
+      "elapsed_s": 0.43184094096068293
+    },
+    {
+      "passed": true,
+      "answer": {
+        "temperature_c": 21.5,
+        "open_windows": 2
+      },
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 73,
+        "total_tokens": 159,
+        "completion_tokens_details": {
+          "reasoning_tokens": 67
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "endpoint": "chat",
+      "name": "ha-structured-True-0",
+      "elapsed_s": 0.5391337550245225
+    },
+    {
+      "passed": true,
+      "tool_name": "HassTurnOn",
+      "arguments": {
+        "name": "Pr\u00fcflampe",
+        "area": "Testlabor",
+        "domain": "light"
+      },
+      "usage": {
+        "completion_tokens": 122,
+        "prompt_tokens": 396,
+        "total_tokens": 518,
+        "completion_tokens_details": {
+          "reasoning_tokens": 65
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "tool_execution": "none; fixture contract only",
+      "name": "ha-tool-contract-True-0",
+      "elapsed_s": 0.7326046809321269
+    },
+    {
+      "passed": true,
+      "answer": {
+        "temperature_c": 21.5,
+        "open_windows": 2
+      },
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 73,
+        "total_tokens": 144,
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "endpoint": "chat",
+      "name": "ha-structured-True-1",
+      "elapsed_s": 0.5559024380054325
+    },
+    {
+      "passed": true,
+      "tool_name": "HassTurnOn",
+      "arguments": {
+        "name": "Pr\u00fcflampe",
+        "area": "Testlabor",
+        "domain": "light"
+      },
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 396,
+        "total_tokens": 514,
+        "completion_tokens_details": {
+          "reasoning_tokens": 61
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "tool_execution": "none; fixture contract only",
+      "name": "ha-tool-contract-True-1",
+      "elapsed_s": 0.6943551700096577
+    },
+    {
+      "passed": true,
+      "answer": {
+        "temperature_c": 21.5,
+        "open_windows": 2
+      },
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 73,
+        "total_tokens": 156,
+        "completion_tokens_details": {
+          "reasoning_tokens": 58
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "endpoint": "chat",
+      "name": "ha-structured-True-2",
+      "elapsed_s": 0.4925602850271389
+    },
+    {
+      "passed": true,
+      "tool_name": "HassTurnOn",
+      "arguments": {
+        "name": "Pr\u00fcflampe",
+        "area": "Testlabor",
+        "domain": "light"
+      },
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 396,
+        "total_tokens": 505,
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "tool_execution": "none; fixture contract only",
+      "name": "ha-tool-contract-True-2",
+      "elapsed_s": 0.6860396879492328
+    }
+  ],
+  "time": 1794178885.247719,
+  "live_device_actions": 0,
+  "image_id": "sha256:e0062715fd48ecee73c9155d9e9c0c5eabce0e257d4dce287b0f22de6023b76d",
+  "source_revision": "6ab9bd05cb84b538a6595d634f3e337ac8a80856",
+  "shared_pixel_ocr_limitation": true,
+  "target_config_sha256": "5a3e7312dee3a6c5909beb854b05ac818be836683730e4facba81f547b77fd62"
+}

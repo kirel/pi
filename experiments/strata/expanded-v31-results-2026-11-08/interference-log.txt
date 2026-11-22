@@ -1,0 +1,95 @@
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 4682 "Python-urllib/3.11" 35.277649802s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 930 "Python-urllib/3.11" 7.141322751s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1195 "Python-urllib/3.11" 9.10028515s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 686 "Python-urllib/3.11" 5.409924266s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1150 "Python-urllib/3.11" 7.926228875s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 975 "Python-urllib/3.11" 6.372406598s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 875 "Python-urllib/3.11" 4.669149788s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1204 "Python-urllib/3.11" 29.819036755s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1034 "Python-urllib/3.11" 6.448887512s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 652 "Python-urllib/3.11" 4.216529219s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 2436 "Python-urllib/3.11" 17.140353339s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 2059 "Python-urllib/3.11" 16.947638823s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 970 "Python-urllib/3.11" 5.979391324s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1085 "Python-urllib/3.11" 26.214350239s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1208 "Python-urllib/3.11" 4.94313617s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1042 "Python-urllib/3.11" 7.332837592s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1600 "Python-urllib/3.11" 7.41039353s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1011 "Python-urllib/3.11" 5.350874501s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 660 "Python-urllib/3.11" 4.316954694s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1296 "Python-urllib/3.11" 11.852865935s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1038 "Python-urllib/3.11" 26.162871583s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 810 "Python-urllib/3.11" 4.97484416s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 651 "Python-urllib/3.11" 3.431874623s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1029 "Python-urllib/3.11" 7.278101528s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 705 "Python-urllib/3.11" 5.177267944s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1037 "Python-urllib/3.11" 25.167328753s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 832 "Python-urllib/3.11" 3.914117424s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1040 "Python-urllib/3.11" 2.577676234s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 965 "Python-urllib/3.11" 6.661138134s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1804 "Python-urllib/3.11" 15.819394448s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 665 "Python-urllib/3.11" 5.507188694s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 970 "Python-urllib/3.11" 24.617492758s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 845 "Python-urllib/3.11" 2.332465718s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1205 "Python-urllib/3.11" 11.577974098s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 661 "Python-urllib/3.11" 4.730253946s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 999 "Python-urllib/3.11" 8.162445717s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 996 "Python-urllib/3.11" 24.064689683s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 816 "Python-urllib/3.11" 2.32779884s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1558 "Python-urllib/3.11" 12.982230687s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1934 "Python-urllib/3.11" 15.208841052s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1172 "Python-urllib/3.11" 29.358599737s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1080 "Python-urllib/3.11" 6.353692459s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1203 "Python-urllib/3.11" 8.305938779s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 984 "Python-urllib/3.11" 4.153698609s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1024 "Python-urllib/3.11" 7.167618674s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 928 "Python-urllib/3.11" 3.247104263s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1060 "Python-urllib/3.11" 8.533764538s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 694 "Python-urllib/3.11" 5.052344715s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1090 "Python-urllib/3.11" 26.302555702s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 828 "Python-urllib/3.11" 3.58245241s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 653 "Python-urllib/3.11" 4.225722047s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 676 "Python-urllib/3.11" 3.629716947s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 663 "Python-urllib/3.11" 3.548258138s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1709 "Python-urllib/3.11" 16.094021751s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1066 "Python-urllib/3.11" 28.26456239s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 966 "Python-urllib/3.11" 5.745984161s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1169 "Python-urllib/3.11" 6.188118696s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1010 "Python-urllib/3.11" 6.703938369s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 769 "Python-urllib/3.11" 3.649353213s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1110 "Python-urllib/3.11" 8.344522986s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 5876 "Python-urllib/3.11" 47.953328003s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1076 "Python-urllib/3.11" 28.163379049s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1108 "Python-urllib/3.11" 7.788548734s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1863 "Python-urllib/3.11" 9.575313576s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1243 "Python-urllib/3.11" 11.969801642s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1849 "Python-urllib/3.11" 15.510383406s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1918 "Python-urllib/3.11" 13.648712601s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 781 "Python-urllib/3.11" 5.051641501s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 648 "Python-urllib/3.11" 4.397294094s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 2059 "Python-urllib/3.11" 15.215864086s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1095 "Python-urllib/3.11" 27.341073803s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1011 "Python-urllib/3.11" 6.706049725s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 791 "Python-urllib/3.11" 3.307752809s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1089 "Python-urllib/3.11" 7.150683565s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 1087 "Python-urllib/3.11" 12.06475982s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1233 "Python-urllib/3.11" 28.341999072s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1093 "Python-urllib/3.11" 3.837902949s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1170 "Python-urllib/3.11" 4.282389385s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 913 "Python-urllib/3.11" 4.178456833s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 997 "Python-urllib/3.11" 2.27093581s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 862 "Python-urllib/3.11" 1.92609801s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 3445 "Python-urllib/3.11" 30.234679319s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 683 "Python-urllib/3.11" 5.930740317s
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 675 "Python-urllib/3.11" 5.294806146s
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 1077 "Python-urllib/3.11" 25.951772888s
+[INFO] <Qwen3.8-27B-Instruct-AutoRound-vLLM> Health check passed on http://localhost:5801/health
+[INFO] Request 172.24.0.1 "POST /v1/chat/completions HTTP/1.1" 200 679 "curl/8.5.0" 2m11.934347878s
+[INFO] Request 192.168.50.5 "POST /v1/chat/completions HTTP/1.1" 200 776 "AsyncOpenAI/Python 2.33.0" 3m2.113406916s
+[INFO] <Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata> Health check passed on http://localhost:5804/health
+[INFO] Request 172.24.0.1 "POST /upstream/Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata/v1/chat/completions HTTP/1.1" 200 816 "Python-urllib/3.11" 4m15.176006049s
+[INFO] <Qwen3.8-27B-Instruct-AutoRound-vLLM> Health check passed on http://localhost:5801/health
+[INFO] Request 192.168.50.5 "POST /v1/chat/completions HTTP/1.1" 200 742 "AsyncOpenAI/Python 2.33.0" 3m53.376329535s
+[INFO] Request 192.168.50.5 "POST /v1/chat/completions HTTP/1.1" 200 837 "AsyncOpenAI/Python 2.33.0" 4m4.615147307s
+[INFO] Request 192.168.50.5 "POST /v1/chat/completions HTTP/1.1" 200 788 "AsyncOpenAI/Python 2.33.0" 4m13.616208709s
+[INFO] <Qwen3.8-Flash-Next-UD-IQ3_XXS-Strata> Health check passed on http://localhost:5804/health

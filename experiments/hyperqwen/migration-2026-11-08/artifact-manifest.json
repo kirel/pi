@@ -1,0 +1,204 @@
+{
+  "files": [
+    {
+      "path": "STATUS.md",
+      "sha256": "bfe6906f98f59ed2477ace18be959a60b605d27f4274fd34ead38feb1420b643",
+      "bytes": 427
+    },
+    {
+      "path": "accepted.json",
+      "sha256": "6d9d3316f86fce34073ce860328975e4c2c1215bce8a40deb60684dbd7f32262",
+      "bytes": 183
+    },
+    {
+      "path": "ansible-apply.log",
+      "sha256": "66590888077b30f33ce980d3be95f0c2017e05fd9cdf24f533b2c338379f1d34",
+      "bytes": 1998
+    },
+    {
+      "path": "ansible-check.log",
+      "sha256": "70d8fa9a763d7a822cf30f0b5295f4413d52573e8ac8d8ccdece6188219ae91c",
+      "bytes": 1431
+    },
+    {
+      "path": "ansible-idempotence.log",
+      "sha256": "211e7c13328a5abf7640b7e1877ebc230e71a069368e767c0ceea1bdbc1a8263",
+      "bytes": 1465
+    },
+    {
+      "path": "baseline-pixel-font-results.json",
+      "sha256": "ca924c943481ec6a7c8d6103655d902e433df3e83a9eb0a3839895fdd1f2cd2f",
+      "bytes": 1420
+    },
+    {
+      "path": "baseline-vision-paired.json",
+      "sha256": "02f60e4922d39687855acdf6dd9601537dd1a8acfd786e5bfabd4c82b602756a",
+      "bytes": 1421
+    },
+    {
+      "path": "baseline_vision.py",
+      "sha256": "c9e017ef043676f952de1e868a0f3d151e422570474ff53f97009a89db029ee5",
+      "bytes": 2100
+    },
+    {
+      "path": "candidate.py",
+      "sha256": "565819acd37bbb88fa0ef241fcfbe7af3f6d0226e2c7c791c3519abeee7c0d66",
+      "bytes": 4667
+    },
+    {
+      "path": "cleanup-verification.json",
+      "sha256": "402d833d2e6a8d65ff100be8cc19c66d860ea9625a99ea72e81a1c99c13ab4ba",
+      "bytes": 100
+    },
+    {
+      "path": "deploy.py",
+      "sha256": "1dff78cbe8ab4ebb6826b8def7c098a3e5139d5101bfc863014ae94453ffbd81",
+      "bytes": 1110
+    },
+    {
+      "path": "final-backend-proof.json",
+      "sha256": "7ffa8dfb81f6d7c4e22e5ee930ada63926c44c2ea2086071152c60d533b68e2c",
+      "bytes": 568
+    },
+    {
+      "path": "gateway-runtime-info.jsonl",
+      "sha256": "ec7283b1a6e38fe4aa87e6c0e071e0e427a779491958e529811282ead14cdb58",
+      "bytes": 458
+    },
+    {
+      "path": "group_vars__all__llms.yml.before",
+      "sha256": "40700813cdd006acf427d8d8f82328536314b9e253dd33a136888648fc674d40",
+      "bytes": 30757
+    },
+    {
+      "path": "ha-frontend-session-proof.json",
+      "sha256": "850e5aa30eb17febbc2e2a67c5bd885181a36b1e0059bef2c780886775ed745d",
+      "bytes": 235
+    },
+    {
+      "path": "hqmigrate-vision/271828.png",
+      "sha256": "0247b614a2863dc41620bca0f6faeaed8b13bebb469051880b81c9f6d8cf8960",
+      "bytes": 5286
+    },
+    {
+      "path": "hqmigrate-vision/314159.png",
+      "sha256": "010a84f3f848a8ff437d9a87aec903c45837466adc8a4bec1562b60a851e8d46",
+      "bytes": 5927
+    },
+    {
+      "path": "hqmigrate-vision/583194.png",
+      "sha256": "bfcae53649162e605755ef65da2f2a71070d0867888efd15bcc544d7af0d142e",
+      "bytes": 6496
+    },
+    {
+      "path": "make_vision_fixtures.py",
+      "sha256": "038c899b0ca97d03262bb34b24a23521c9ef3aed385add1527b26c6da299523e",
+      "bytes": 1109
+    },
+    {
+      "path": "normal-client-results.json",
+      "sha256": "f430376f196a5a9d56f6db3a120fa61c9e9630fac83f7c10abd804bb51c5fce6",
+      "bytes": 2944
+    },
+    {
+      "path": "normal_client_checks.py",
+      "sha256": "bf3780e619e6e0dbe9627f4f0314d879585dca23c8c15133937c4321d358a4fa",
+      "bytes": 5608
+    },
+    {
+      "path": "own-changes.diff",
+      "sha256": "b5833fe384f32c5d960625b6301252ced3405cf65a3a5187dd91346ebb6b1b3e",
+      "bytes": 21861
+    },
+    {
+      "path": "owning-files-before.json",
+      "sha256": "bee411a9d47b35d745466732136751bb0317f190f9f8ad5046dccab77c5e1100",
+      "bytes": 440
+    },
+    {
+      "path": "production-verification.json",
+      "sha256": "567c9f341674b3825799c20c268a9f28056fe0b689179c84c657d9fa9fb1eb15",
+      "bytes": 1051
+    },
+    {
+      "path": "qualification-pixel-font-results.json",
+      "sha256": "b27281c6644a1509e2ef4853769de2646f1aefc5a5ed8d8f797f628e6d7cb9fe",
+      "bytes": 12147
+    },
+    {
+      "path": "qualification-standard-font.py",
+      "sha256": "92d3308c5a3dcc4d8f05d8fad3669b10ceede68a1f6f0d7941ff365a4063d593",
+      "bytes": 6000
+    },
+    {
+      "path": "qualification-standard-results.json",
+      "sha256": "ca493e361223aff184d63da0e92aee71c6ea4a41ed110c6144cdfbdc1e83a04e",
+      "bytes": 12434
+    },
+    {
+      "path": "qualification.py",
+      "sha256": "5f6ec07503cf20d20762b8d7b1131baae8d9e0054c1da23b5f457a03df2ee357",
+      "bytes": 6545
+    },
+    {
+      "path": "qualify_job.py",
+      "sha256": "3b7d08ef821e98fe4d514c72c9f61ed62362ebbb6307ca5b3073d7d875167081",
+      "bytes": 2335
+    },
+    {
+      "path": "report.md",
+      "sha256": "1e8a0f9f800c6e27bdf1a38e480899b6549b1a972cd38ff4537e1173b1751a9b",
+      "bytes": 6029
+    },
+    {
+      "path": "restore.py",
+      "sha256": "636a4a0d1d824eb5bb9680ea5f4e021215fdfee0c555e53567673bc78688c38f",
+      "bytes": 3004
+    },
+    {
+      "path": "roles__llm_inference__defaults__main.yml.before",
+      "sha256": "a65cd50e8e0ef19a84b717ba27d28d4df9b2d41684ad9da292d940929b680eeb",
+      "bytes": 3150
+    },
+    {
+      "path": "roles__llm_inference__tasks__main.yml.before",
+      "sha256": "898c57ff01d4498199d110114c6ac8ca08a74a8ad1117ed84a96b8389710c746",
+      "bytes": 10990
+    },
+    {
+      "path": "roles__llm_tools__templates__litellm_config.yaml.j2.before",
+      "sha256": "c3e314f8bef76f8bd8cb2ebec7b042676234ea4afb3892a82c6c301c268de874",
+      "bytes": 6175
+    },
+    {
+      "path": "rollback.py",
+      "sha256": "50fe664eafa982f08e7bb8dfaefedff91973a655f568ae1ba69d121f40153e31",
+      "bytes": 3779
+    },
+    {
+      "path": "routes.py",
+      "sha256": "032a893bb16044d4e4bb13de0db45a9100233d05db12970d8858bd174be13e62",
+      "bytes": 2729
+    },
+    {
+      "path": "source-preservation.json",
+      "sha256": "f8b017b594dfdad8c0493edc109e268e884f0610dc88a88bfc345408b2ea525e",
+      "bytes": 139
+    },
+    {
+      "path": "stage.py",
+      "sha256": "7978d290796455827c375f966ffd2c0ff9667fd8f87a517fa2cf690bad527801",
+      "bytes": 2960
+    },
+    {
+      "path": "verify_production.py",
+      "sha256": "5c12c221b443ca5a45e547d6e2f2d4f5d4f533e0778ade9d313173d0eb673899",
+      "bytes": 5836
+    },
+    {
+      "path": "vision-583194.png",
+      "sha256": "f5419517b080eb83413fd43a26011fffb56a3ede881259bd71e3398c81654034",
+      "bytes": 2731
+    }
+  ]
+}

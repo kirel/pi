@@ -1,0 +1,23 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "packages": {
+    "vllm": "0.32.0",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.19.0",
+    "triton": "3.7.1",
+    "compressed-tensors": "0.17.0",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.2.0"
+  },
+  "image_id": "sha256:bd8a5d7a8774800c92d714c0c226b32c1863f929150f36efd610aebcd12a335d",
+  "image_tag": "vllm/vllm-openai:v0.32.0",
+  "repo_digests": [
+    "vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34"
+  ],
+  "model": {
+    "repo": "Frozenlock/Qwen3.8-27B-int4-AutoRound",
+    "cached_revision": "b4c61732c4f2d8af323d75ba5702b5c7f3361539",
+    "requested_revision": "main"
+  },
+  "patch_commit": "87ce4b3dd4aa1ef772f5882ea87b95c9183f0450"
+}

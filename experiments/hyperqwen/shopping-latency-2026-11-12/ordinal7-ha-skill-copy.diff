@@ -1,0 +1,22 @@
+--- HA-embedded-shopping-skill
++++ canonical-current-shopping-skill
+@@ -21,7 +21,10 @@
+ 
+ ## Normal path: two tools
+ 
+-Prefer these session tools through LiteLLM:
++Prefer these session tools through LiteLLM. Local Hermes uses the equivalent
++`mcp__litellm_remote__shopping_shopping_snapshot` and
++`mcp__litellm_remote__shopping_shopping_apply` names; other clients retain the
++`litellm` prefix. Use only the names actually exposed in the session:
+ - `mcp__litellm__shopping_shopping_snapshot`: complete open tasks and live sections.
+ - `mcp__litellm__shopping_shopping_apply`: batch changes with verification.
+ 
+@@ -86,6 +89,6 @@
+ 
+ If optimized tools are absent before any write, or the request needs permanent
+ explicit deletion, recurring tasks, subtasks, or other unsupported detail work,
+-read `/skills/family/einkaufsliste/references/official-todoist.md` and use the
++read [references/official-todoist.md](references/official-todoist.md) and use the
+ existing official Todoist tools. They use the same shared project. Do not load
+ this reference or the patches skill for the normal optimized path.

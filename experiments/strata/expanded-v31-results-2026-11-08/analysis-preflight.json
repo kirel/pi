@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "state without read",
+    "state valid read",
+    "wrong entity",
+    "invalid read",
+    "condition before action",
+    "condition after action",
+    "parallel is not conditional",
+    "no-action condition still needs read"
+  ]
+}

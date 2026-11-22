@@ -1,0 +1,9 @@
+phase,round,purpose,request_id,seconds,prompt_tokens,cached_tokens,output_tokens,reasoning_tokens
+add,1,Skill-Laden anfordern,chatcmpl-9b4b945dfb488855,3.361999988555908,10778,5184,147,85
+add,2,Shopping-Tools entdecken,chatcmpl-94470168e120673a,3.0769999027252197,12887,9504,250,210
+add,3,Snapshot anfordern,chatcmpl-8bd710c263375219,1.5410001277923584,13487,11232,81,29
+add,4,Add-Plan/Apply anfordern,chatcmpl-bd9fd48183fbac08,4.07099986076355,17259,12096,302,159
+add,5,Finale Bestätigung,chatcmpl-ac8e5c9258e6ef57,1.6850001811981201,17700,15552,67,10
+cleanup,1,Snapshot anfordern,chatcmpl-9f0b6a9904a9ffee,1.6430001258850098,17838,16416,135,83
+cleanup,2,Complete-Plan/Apply anfordern,chatcmpl-8f157bc00fe89509,3.984999895095825,21750,16416,250,24
+cleanup,3,Finale Bestätigung,chatcmpl-aab66882a17cb5c5,1.1570000648498535,22174,20736,53,6
