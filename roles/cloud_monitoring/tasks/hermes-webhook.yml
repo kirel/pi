@@ -1,0 +1,8 @@
+---
+- name: Update cloud Kuma Hermes notification
+  ansible.builtin.copy:
+    content: "{{ cloud_monitoring_entities['hermes-projects'] | to_nice_json }}\n"
+    dest: "{{ cloud_monitoring_root }}/static/hermes-projects.json"
+    mode: '0600'
+  no_log: true
+  diff: false

@@ -78,6 +78,7 @@
     - { role: dozzle, become: true, tags: [dozzle, monitoring] }
     - { role: cloud_security, become: true, tags: [security, cloud-security] }
     - { role: split_dns, become: true, tags: [internal-dns] }
+    - { role: cloud_monitoring, become: true, tags: [cloud-monitoring] }
     - { role: beszel, become: true, tags: [beszel, monitoring] }
 
 - name: Setup nameserver

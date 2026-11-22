@@ -1,0 +1,74 @@
+---
+# Dedicated tag avoids unrelated compose pulls and monitoring changes.
+- name: Install the uplink quality probe
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/scripts/uplink-probe.sh"
+    dest: "{{ monitoring_uplink_probe_script_file }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install local Kuma push configuration helper
+  ansible.builtin.copy:
+    src: uplink-push-config.cjs
+    dest: "{{ uptime_kuma_data_folder }}/uplink-push-config.cjs"
+    mode: "0644"
+
+- name: Obtain the existing push credential without returning it to the controller
+  when: not ansible_check_mode
+  block:
+    - name: Stage push configuration through the local Kuma API
+      ansible.builtin.command:
+        argv: [docker, exec, -i, uptime_kuma, node, /app/data/uplink-push-config.cjs]
+        stdin: "{{ {'token': uptime_kuma_auth_token | trim} | to_json }}"
+      changed_when: false
+      no_log: true
+      diff: false
+      register: monitoring_uplink_token_result
+      until: monitoring_uplink_token_result.rc == 0
+      retries: 3
+      delay: 5
+
+    - name: Install root-only push credential on the probe host
+      ansible.builtin.copy:
+        remote_src: true
+        src: "{{ uptime_kuma_data_folder }}/uplink-probe.curl"
+        dest: "{{ monitoring_uplink_push_config }}"
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true
+      diff: false
+  always:
+    - name: Remove staged push credential
+      ansible.builtin.file:
+        path: "{{ uptime_kuma_data_folder }}/uplink-probe.curl"
+        state: absent
+      changed_when: false
+      no_log: true
+      diff: false
+
+- name: Install uplink probe systemd units
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "/etc/systemd/system/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - src: uplink-probe.service.j2
+      dest: "{{ monitoring_uplink_probe_service_name }}"
+    - src: uplink-probe.timer.j2
+      dest: "{{ monitoring_uplink_probe_timer_name }}"
+  register: monitoring_uplink_probe_units
+
+- name: Reload systemd for the uplink probe units
+  ansible.builtin.systemd:
+    daemon_reload: true
+  when: monitoring_uplink_probe_units is changed
+
+- name: Enable and start the uplink probe timer
+  ansible.builtin.systemd:
+    name: "{{ monitoring_uplink_probe_timer_name }}"
+    enabled: true
+    state: "{{ 'restarted' if monitoring_uplink_probe_units is changed else 'started' }}"

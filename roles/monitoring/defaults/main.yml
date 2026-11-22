@@ -1,4 +1,12 @@
 ---
+monitoring_pull_policy: missing
+monitoring_pi_maintenance: true
+monitoring_pi_monitor_names:
+  - Pihole Nameserver Web
+  - Pihole Nameserver Container
+  - Pihole Nameserver DHCP Helper Container
+  - Pihole Nameserver DNS
+
 # 2.1.0-rc.1 contains the latest reconnect work. It can still retain a dead
 # Socket.IO session after a Kuma restart, so the role also installs a watchdog.
 monitoring_autokuma_image: ghcr.io/bigboot/autokuma:2.1.0-rc.1
@@ -10,6 +18,22 @@ monitoring_autokuma_sync_interval: 30
 monitoring_autokuma_delete_grace_period: 600
 monitoring_autokuma_migrate: false
 
+# Bounded dual-stack loss, latency and HTTPS sample-rate probe on the NUC.
+monitoring_uplink_probe_script_file: /usr/local/bin/uplink-probe.sh
+monitoring_uplink_probe_service_name: uplink-probe.service
+monitoring_uplink_probe_timer_name: uplink-probe.timer
+monitoring_uplink_probe_interval: 10min
+# 256 KiB per family: ~75 MiB/day payload at 10 min, plus protocol overhead.
+monitoring_uplink_probe_bytes: 262144
+monitoring_uplink_probe_max_time_seconds: 15
+# Small manual samples measure completion/latency, not line speed. The deployed
+# sample is large enough to also check a conservative minimum effective rate.
+monitoring_uplink_probe_degraded_kbps: 512
+monitoring_uplink_probe_max_latency_seconds: 10
+monitoring_uplink_probe_loss_pct: 10
+# Obtained locally from the existing Kuma monitor; never put its token in a unit.
+monitoring_uplink_push_config: /etc/uplink-probe.curl
+
 # CPA credential identity, not an OAuth token. Update after replacing the account.
 monitoring_cpa_codex_auth_index: 72a03c912a94d53f
 monitoring_cpa_google_auth_index: 4d4e5b6c86217448
@@ -17,7 +41,6 @@ monitoring_cpa_google_project_id: keen-theory-lf3h4
 monitoring_cpa_quota_min_remaining: 20
 # Existing Kuma notification IDs: Home Assistant Alarm and Mein Telegram Alarm.
 monitoring_cpa_quota_notifications:
-  "1": true
   "3": true
 
 # CPA wraps the upstream JSON in a string. Fail closed for upstream errors,
@@ -57,16 +80,71 @@ monitoring_cpa_google_quota_json_query: >-
 
 # AutoKuma scans the same restricted Docker API endpoints already used by
 # Homepage. The Hetzner endpoint is bound to its Tailnet address.
-monitoring_autokuma_docker_hosts:
-  - unix:///var/run/docker.sock
-  - "tcp://{{ nameserver_pi_ip }}:2375"
-  - "tcp://{{ ailab_ubuntu_ip }}:2375"
-  - "tcp://{{ hostvars[groups.hetzner | first].ansible_host }}:2375"
+monitoring_autokuma_docker_hosts: >-
+  {{ ['unix:///var/run/docker.sock',
+      'tcp://' ~ ailab_ubuntu_ip ~ ':2375',
+      'tcp://' ~ hostvars[groups.hetzner | first].ansible_host ~ ':2375']
+     + ([] if monitoring_pi_maintenance else ['tcp://' ~ nameserver_pi_ip ~ ':2375']) }}
+
+# Preserve existing label IDs/history while the offline Pi cannot supply labels.
+monitoring_pi_static_entities:
+  pihole-nameserver-web:
+    type: http
+    name: Pihole Nameserver Web
+    url: "https://{{ services['pihole-nameserver-pi'].domain }}/admin"
+    interval: 60
+  pihole-nameserver-container:
+    type: docker
+    name: Pihole Nameserver Container
+    docker_container: pihole
+    docker_host_name: nameserver
+    interval: 60
+  pihole-nameserver-dns:
+    type: dns
+    name: Pihole Nameserver DNS
+    hostname: homelab-nuc.lan
+    dns_resolve_server: "{{ nameserver_pi_ip }}"
+    dns_resolve_type: A
+    port: 53
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+  pihole-nameserver-dhcp-container:
+    type: docker
+    name: Pihole Nameserver DHCP Helper Container
+    docker_container: dhcphelper
+    docker_host_name: nameserver
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
 
 # IDs are the file names and are globally stable within AutoKuma. Container-
 # owned monitors live on their Docker services as labels. Infrastructure checks,
 # Docker-host objects and checks containing secrets use protected files here.
 monitoring_autokuma_static_entities:
+  cpa-container:
+    type: http
+    name: CLIProxyAPI
+    url: "https://{{ services.cpa.domain }}/"
+    interval: 60
+    max_retries: 2
+  cpa-usage-container:
+    type: http
+    name: CPA Usage Keeper
+    url: "https://{{ services['cpa-usage'].domain }}/"
+    interval: 60
+    max_retries: 2
+  # n8n keeps its NUC ingress after its runtime moves to Dashserv.
+  n8n-http:
+    type: http
+    name: n8n HTTP
+    url: "https://{{ services['n8n'].domain }}/healthz/readiness"
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+    timeout: 10
+    max_redirects: 0
+    accepted_statuscodes: ["200-299"]
   hermes-projects:
     type: notification
     name: "{{ monitoring_hermes_notification_name }}"
@@ -88,6 +166,7 @@ monitoring_autokuma_static_entities:
       webhookCustomBody: !unsafe |
         {% raw %}
         {
+          "source": "home",
           "monitor_name": {{ name | json }},
           "monitor_id": {{ monitorJSON.id | default: 0 | json }},
           "status": {{ status | json }},
@@ -102,7 +181,7 @@ monitoring_autokuma_static_entities:
       Niedrigste Restquote aller gelieferten OpenAI-Zeitfenster in Prozent.
       Alarm unter {{ monitoring_cpa_quota_min_remaining }} Prozent;
       -1 bedeutet ungueltige/veraltete Daten oder gesperrtes Kontingent.
-    url: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v0/management/api-call"
+    url: "https://{{ services.cpa.domain }}/v0/management/api-call"
     method: POST
     http_body_encoding: json
     headers: >-
@@ -128,7 +207,7 @@ monitoring_autokuma_static_entities:
       Niedrigste Restquote aller Google-Antigravity-Modellgruppen (Weekly und 5h).
       Alarm unter {{ monitoring_cpa_quota_min_remaining }} Prozent;
       -1 bedeutet ungueltige/veraltete Daten oder fehlende Zeitfenster.
-    url: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v0/management/api-call"
+    url: "https://{{ services.cpa.domain }}/v0/management/api-call"
     method: POST
     http_body_encoding: json
     headers: >-
@@ -170,18 +249,20 @@ monitoring_autokuma_static_entities:
     name: Hetzner
     connection_type: tcp
     host: "http://{{ hostvars[groups.hetzner | first].ansible_host }}:2375"
+  reolink-doorbell:
+    type: port
+    name: Reolink Türklingel
+    hostname: "{{ static_dhcp['reolink-doorbell'].ip }}"
+    port: 443
+    interval: 60
+    retry_interval: 60
+    max_retries: 2
+    resend_interval: 0
   smb:
     type: port
     name: SMB
     hostname: "{{ homelab_nuc_ip }}"
     port: 445
-    interval: 60
-    retry_interval: 60
-    max_retries: 0
-  keller:
-    type: ping
-    name: Keller
-    hostname: 192.168.50.2
     interval: 60
     retry_interval: 60
     max_retries: 0
@@ -197,15 +278,28 @@ monitoring_autokuma_static_entities:
     name: Claw Caddy
     url: https://clawd.lan/health
     interval: 60
-    retry_interval: 60
-    max_retries: 0
+    retry_interval: 30
+    max_retries: 2
+    timeout: 10
   online:
     type: ping
-    name: Online?
+    name: Internet IPv4 (diagnostic)
     hostname: 8.8.8.8
     interval: 60
-    retry_interval: 60
+    retry_interval: 30
+    max_retries: 2
+    notification_name_list: '[]'
+    notification_id_list: '{"3": false, "5": false}'
+  # Complements ping with bounded HTTPS samples. Heartbeat text distinguishes
+  # degraded (reachable but impaired) from down. Push stays local; the
+  # samples do consume uplink volume (budget documented with probe defaults).
+  uplink-throughput:
+    type: push
+    name: Uplink Throughput Probe
+    interval: 900
+    retry_interval: 300
     max_retries: 0
+    notification_id_list: '{"3": true}'
   syncthing-ailab-http:
     type: http
     name: "{{ services['syncthing-ailab'].name }} HTTP"
@@ -215,3 +309,42 @@ monitoring_autokuma_static_entities:
     max_retries: 2
     timeout: 10
     max_redirects: 0
+  internet-dns:
+    type: dns
+    name: Internet DNS (Cloudflare)
+    hostname: example.com
+    dns_resolve_server: 1.1.1.1
+    dns_resolve_type: A
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+  internet-ipv4-https:
+    type: http
+    name: Internet IPv4 HTTPS (LAN)
+    # Literal IPv4 prevents IPv6 fallback; Cloudflare's certificate covers this IP.
+    # Keep TLS verification enabled and reject redirects.
+    url: https://1.1.1.1/cdn-cgi/trace
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+    timeout: 10
+    max_redirects: 0
+    accepted_statuscodes: ["200"]
+    notification_id_list: '{"3": true}'
+  internet-https:
+    type: http
+    name: Internet HTTPS
+    url: https://example.com/
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+    timeout: 10
+    notification_id_list: '{"3": true}'
+  litellm-remote:
+    type: http
+    name: Remote LiteLLM from home
+    url: https://litellm-remote.kirelabs.org/health/readiness
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+    timeout: 10

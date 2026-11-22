@@ -1,0 +1,5 @@
+default_settings = '''
+*.notification_name_list: ["hermes-projects", "telegram"]
+'''
+[kuma]
+auth_token = "{{ (cloud_monitoring_credentials.content | b64decode | from_json).token }}"

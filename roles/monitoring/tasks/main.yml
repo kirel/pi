@@ -38,13 +38,19 @@
     mode: "0750"
   register: monitoring_autokuma_watchdog_result
 
+- name: Include offline Pi definitions while retaining their existing monitor IDs
+  ansible.builtin.set_fact:
+    monitoring_effective_static_entities: >-
+      {{ monitoring_autokuma_static_entities | combine(monitoring_pi_static_entities if monitoring_pi_maintenance else {}) }}
+  tags: [monitoring-config]
+
 - name: Render AutoKuma static entities
   ansible.builtin.copy:
     content: "{{ item.value | to_nice_json }}\n"
     dest: "{{ monitoring_autokuma_static_monitors_folder }}/{{ item.key }}.json"
     owner: "{{ username }}"
     mode: "0600"
-  loop: "{{ monitoring_autokuma_static_entities | dict2items }}"
+  loop: "{{ monitoring_effective_static_entities | dict2items }}"
   loop_control:
     label: "{{ item.key }}"
   no_log: true
@@ -67,18 +73,28 @@
     label: "{{ item.path | basename }}"
   when: >-
     (item.path | basename | splitext | first)
-    not in monitoring_autokuma_static_entities
+    not in monitoring_effective_static_entities
+
+- name: Install scoped Kuma scheduler compatibility helper before container creation
+  ansible.builtin.copy:
+    src: uplink-scheduler-fix.cjs
+    dest: "{{ uptime_kuma_data_folder }}/uplink-scheduler-fix.cjs"
+    mode: "0644"
+  tags: [kuma-scheduler]
 
 - name: Start monitoring
   community.docker.docker_compose_v2:
     project_name: monitoring
-    pull: always # Set to "always", "missing", "never", or "policy" based on your needs
+    pull: "{{ 'never' if 'kuma-scheduler' in ansible_run_tags else monitoring_pull_policy }}"
+    services: "{{ ['uptime_kuma'] if 'kuma-scheduler' in ansible_run_tags else omit }}"
+    dependencies: "{{ 'kuma-scheduler' not in ansible_run_tags }}"
     state: present # Ensure the services are started
     definition:
       services:
         uptime_kuma:
           image: louislam/uptime-kuma:2
           container_name: uptime_kuma
+          command: [sh, -ec, "node /app/data/uplink-scheduler-fix.cjs && exec node server/server.js"]
           ports:
             - "{{ uptime_kuma_http_port }}:3001"
           restart: always
@@ -87,9 +103,8 @@
             - /var/run/docker.sock:/var/run/docker.sock
             - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro # Mount host CA bundle
             - /usr/local/share/ca-certificates/caddy_local_root.crt:/etc/ssl/certs/caddy_local_root.crt:ro
-          dns:
-            - "{{ nameserver_pi_ip }}"
-            - "{{ homelab_nuc_ip }}"
+          dns: "{{ internal_dns_resolvers | map(attribute='lan') | list }}"
+          dns_opt: ["timeout:1", "attempts:2"]
           environment:
             NODE_EXTRA_CA_CERTS: /etc/ssl/certs/caddy_local_root.crt
           network_mode: bridge
@@ -148,6 +163,7 @@
                } | combine(services['dockhand'] | autokuma_labels('dockhand', 'dockhand')) }}
 
   register: monitoring_compose_result
+  tags: [kuma-scheduler]
 
 - name: Restart AutoKuma after authentication or watchdog changes
   community.docker.docker_container:
@@ -182,3 +198,25 @@
 
 - name: Configure Dockhand native Pocket ID login
   ansible.builtin.import_tasks: pocket-id.yml
+
+- name: Install Kuma maintenance reconciler
+  ansible.builtin.copy:
+    src: maintenance.cjs
+    dest: "{{ uptime_kuma_data_folder }}/maintenance.cjs"
+    mode: "0644"
+
+- name: Configure the uplink quality probe and local Kuma push
+  ansible.builtin.import_tasks: uplink-probe.yml
+  tags: [uplink-probe]
+
+- name: Reconcile planned Pi maintenance without deleting monitor history
+  ansible.builtin.command:
+    argv: [docker, exec, -i, uptime_kuma, node, /app/data/maintenance.cjs]
+    stdin: "{{ {'token': uptime_kuma_auth_token | trim, 'enabled': monitoring_pi_maintenance, 'names': monitoring_pi_monitor_names} | to_json }}"
+  register: monitoring_maintenance_result
+  until: monitoring_maintenance_result.rc == 0
+  retries: 3
+  delay: 5
+  changed_when: "'changed=true' in monitoring_maintenance_result.stdout"
+  no_log: true
+  diff: false

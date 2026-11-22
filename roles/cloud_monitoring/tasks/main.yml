@@ -1,0 +1,122 @@
+---
+- name: Create private cloud monitoring directories
+  ansible.builtin.file:
+    path: "{{ cloud_monitoring_root }}/{{ item }}"
+    state: directory
+    mode: "0700"
+  loop: [data, autokuma, static]
+
+- name: Install private Kuma bootstrap helper
+  ansible.builtin.copy:
+    src: bootstrap.cjs
+    dest: "{{ cloud_monitoring_root }}/data/bootstrap.cjs"
+    mode: "0600"
+
+- name: Start independent cloud Kuma on Tailnet only
+  community.docker.docker_container:
+    name: uptime-kuma-cloud
+    image: "{{ cloud_monitoring_image }}"
+    restart_policy: unless-stopped
+    network_mode: host
+    env:
+      UPTIME_KUMA_DB_TYPE: sqlite
+      UPTIME_KUMA_HOST: "{{ cloud_monitoring_bind }}"
+      UPTIME_KUMA_PORT: "{{ cloud_monitoring_port | string }}"
+    dns_servers: ["127.0.0.1"]
+    volumes:
+      - "{{ cloud_monitoring_root }}/data:/app/data"
+    state: started
+
+- name: Allow the cloud Kuma UI only from the Tailnet
+  community.general.ufw:
+    rule: allow
+    interface: tailscale0
+    direction: in
+    port: "{{ cloud_monitoring_port | string }}"
+    proto: tcp
+
+- name: Wait for cloud Kuma HTTP listener
+  ansible.builtin.uri:
+    url: "http://{{ cloud_monitoring_bind }}:{{ cloud_monitoring_port }}/"
+    status_code: 200
+  register: cloud_monitoring_ready
+  until: cloud_monitoring_ready.status | default(0) == 200
+  retries: 20
+  delay: 3
+
+- name: Initialize and authenticate cloud automation account locally
+  ansible.builtin.command:
+    argv: [docker, exec, uptime-kuma-cloud, node, /app/data/bootstrap.cjs]
+  register: cloud_monitoring_bootstrap
+  until: cloud_monitoring_bootstrap.rc == 0
+  retries: 3
+  delay: 5
+  changed_when: "'changed=true' in cloud_monitoring_bootstrap.stdout"
+  no_log: true
+
+- name: Read cloud automation credential for protected AutoKuma configuration
+  ansible.builtin.slurp:
+    src: "{{ cloud_monitoring_root }}/data/ansible-credentials.json"
+  register: cloud_monitoring_credentials
+  no_log: true
+
+- name: Write protected cloud AutoKuma authentication
+  ansible.builtin.template:
+    src: autokuma.toml.j2
+    dest: "{{ cloud_monitoring_root }}/autokuma.toml"
+    mode: "0600"
+  register: cloud_monitoring_auth
+  no_log: true
+  diff: false
+
+- name: Read only the existing Telegram alert configuration for independent cloud delivery
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import json, sqlite3, subprocess
+        container = json.loads(subprocess.check_output(['docker', 'inspect', 'uptime_kuma']))[0]
+        root = next(m['Source'] for m in container['Mounts'] if m['Destination'] == '/app/data')
+        db = sqlite3.connect('file:' + root + '/kuma.db?mode=ro', uri=True)
+        rows = db.execute('SELECT config FROM notification WHERE name = ?', ('Mein Telegram Alarm',)).fetchall()
+        assert len(rows) == 1, 'Expected exactly one existing Telegram notification'
+        config = json.loads(rows[0][0])
+        assert config['type'] == 'telegram'
+        print(json.dumps({'type': 'notification', 'name': 'Telegram (Cloud)', 'active': True, 'is_default': True, 'config': config}))
+  delegate_to: "{{ groups['homelab'] | first }}"
+  register: cloud_monitoring_telegram
+  changed_when: false
+  no_log: true
+
+- name: Render protected cloud monitoring definitions
+  ansible.builtin.copy:
+    content: "{{ item.value | to_nice_json }}\n"
+    dest: "{{ cloud_monitoring_root }}/static/{{ item.key }}.json"
+    mode: "0600"
+  loop: "{{ (cloud_monitoring_entities | combine({'telegram': cloud_monitoring_telegram.stdout | from_json})) | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+  no_log: true
+  diff: false
+
+- name: Start cloud AutoKuma without dependence on home Docker APIs
+  community.docker.docker_container:
+    name: autokuma-cloud
+    image: "{{ cloud_monitoring_autokuma_image }}"
+    restart_policy: unless-stopped
+    network_mode: host
+    env:
+      AUTOKUMA__KUMA__URL: "http://{{ cloud_monitoring_bind }}:{{ cloud_monitoring_port }}"
+      AUTOKUMA__DOCKER__ENABLED: 'false'
+      AUTOKUMA__FILES__ENABLED: 'true'
+      AUTOKUMA__STATIC_MONITORS: /data/static-monitors
+      AUTOKUMA__SYNC_INTERVAL: '30'
+      AUTOKUMA__ON_DELETE: delete
+      AUTOKUMA__DELETE_GRACE_PERIOD: '600'
+    volumes:
+      - "{{ cloud_monitoring_root }}/autokuma:/data"
+      - "{{ cloud_monitoring_root }}/static:/data/static-monitors:ro"
+      - "{{ cloud_monitoring_root }}/autokuma.toml:/autokuma.toml:ro"
+    state: started
+    restart: "{{ cloud_monitoring_auth.changed }}"

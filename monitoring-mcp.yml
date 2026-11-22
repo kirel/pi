@@ -1,0 +1,10 @@
+---
+- name: Configure monitoring MCP in the remote LiteLLM snapshot
+  hosts: dashserv
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Reconcile the central monitoring MCP definition
+      ansible.builtin.import_role:
+        name: litellm_remote
+        tasks_from: monitoring-mcp

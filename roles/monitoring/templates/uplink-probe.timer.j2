@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the homelab uplink quality probe periodically
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec={{ monitoring_uplink_probe_interval }}
+AccuracySec=1min
+Unit={{ monitoring_uplink_probe_service_name }}
+
+[Install]
+WantedBy=timers.target

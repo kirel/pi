@@ -61,13 +61,27 @@ Gluetun receives its own container monitor to catch VPN health failures.
 CPA quota remains a separate authenticated static check.
 
 AI Lab runs 24/7. Its obsolete Wake-on-LAN service entries have been removed.
-LlamaSwap, ComfyUI, T3 Code and Hermes Local WebUI have HTTP checks; Hermes
+LlamaSwap, ComfyUI and T3 Code have HTTP checks; Hermes
 Local and Wan2GP have Docker checks. Bare-metal Syncthing AI Lab uses a static
 HTTP monitor backed by its service-catalog path. No AI Lab sleep schedule is
 assumed. The filter still rejects any future `wol` routes and SSO `auth` routes.
 Dynamic inference and gaming containers intentionally have no always-on monitors.
 No credentials belong in monitoring labels. Sensitive checks stay in protected
 static files. `homepage.source` has no effect on monitoring.
+
+## Uplink quality versus reachability
+
+The **Uplink Throughput Probe** push monitor distinguishes `ok`, `degraded`
+(reachable but impaired) and `down` (neither family answered
+ping or completed HTTPS) in its heartbeat message. Kuma itself is binary: both
+impaired states are red on this quality monitor. Existing ping monitors remain
+separate. The probe cannot conclusively attribute low throughput to a carrier cap.
+
+Thresholds, sample size and timer interval belong to
+`roles/monitoring/defaults/main.yml`; the probe and secret-safe local push can be
+updated with `--tags uplink-probe --limit homelab` once the AutoKuma monitor exists.
+See [the incident/recovery report](uplink-throttled-2026-10-31.md) for the bounded
+transfer budget, credential handling and verification procedure.
 
 ## Deployment and verification
 
@@ -92,3 +106,120 @@ new definitions had been discovered, stopping AutoKuma, restarting Kuma, waiting
 for Kuma health and starting AutoKuma again restored fresh successful samples.
 No database rows were edited or deleted. Check heartbeat timestamps as well as
 status after bulk discovery; a stale green or pending result is not validation.
+
+## Local and independent monitoring
+
+Run `uv run ansible-playbook monitoring-stability.yml` for local and independent
+Dashserv monitoring. Local Kuma uses only `internal_dns_resolvers`, with bounded
+DNS retries. Service notifications go to Hermes Projects; HTTPS connectivity
+and CPA quota also retain direct Telegram alerts. Internet DNS, Internet HTTPS,
+and Remote LiteLLM from home have separate checks with two retries.
+
+`monitoring_pi_maintenance: true` puts the four Pi monitors in native manual
+maintenance without deleting their history. While offline, their existing label
+IDs are supplied as static definitions and the Pi Docker source is omitted:
+AutoKuma 2.1.0-rc.1 otherwise aborts the entire sync on that unreachable source.
+After the Pi is verified online, set this variable to false and redeploy. The
+Keller/Powerline monitor was removed at Daniel's request.
+
+### LAN IPv4 egress
+
+`internet-ipv4-https` in `roles/monitoring/defaults/main.yml` checks HTTPS to a
+literal IPv4 address from the local Kuma container. TLS verification remains
+on and redirects are rejected, so IPv6 or a login redirect cannot hide broken
+IPv4 forwarding/NAT on Beryl. It complements the existing IPv4 ping and generic
+HTTPS checks and retains direct Telegram plus the default Hermes notification.
+Deploy static definitions only with `setup.yml --tags monitoring-config --limit
+homelab`; verify fresh successful heartbeats after discovery.
+
+This checks the NUC container's LAN egress, not AI Lab specifically, T3 relay authentication. A failure may also be the probe
+target failing. A total home outage can prevent local alerts; independent Cloud
+Kuma remains necessary. Do not disable router NAT to fault-test during normal use.
+
+### Independent Cloud Kuma
+
+Cloud Kuma is managed by `roles/cloud_monitoring`, included in both `setup.yml`
+and `monitoring-stability.yml`. Its image, listener and monitor definitions live
+in `roles/cloud_monitoring/defaults/main.yml`. To deploy only this instance:
+
+```bash
+uv run ansible-playbook setup.yml --tags cloud-monitoring --limit dashserv
+```
+
+Cloud Kuma is bound only to `http://100.121.44.75:3001`, under `/opt/cloud-monitoring`.
+It checks remote LiteLLM readiness, Hetzner's Hermes HTTPS TCP port, and one
+combined home-uplink/HA HTTP endpoint. The Hetzner port check establishes listener
+reachability, not application/login functionality. Cloud notifications go to the
+existing Telegram destination and Hermes webhook; Telegram remains independent
+of both home and Hetzner availability. The bootstrap account and token remain
+in the root-only cloud data directory, never in repository files or task output.
+The existing Telegram configuration is consumed privately on deployment; runtime
+alerting does not need the NUC. Cloud configuration updates currently require the
+NUC to be reachable to retrieve that notification configuration.
+
+### Homepage entry
+
+Homepage shows **Monitoring → Uptime Kuma Cloud** using
+`homepage_static_services` in `group_vars/all/homepage.yml`. This is rendered by
+Ansible into Homepage's `services.yaml`; it is not a manual dashboard edit.
+Dashserv is not a Homepage Docker discovery source.
+
+The shared `group_vars/all/services.yml` catalog creates home Caddy routes and
+Pi-hole records for every entry. The cloud link intentionally uses its direct
+Tailnet address instead, preserving access without home proxy/DNS. The browser
+must have a route to that address; Homepage itself is still hosted at home.
+For services already in the proxy catalog, `homepage.source: static` is the
+supported way to render their Homepage entry without Docker discovery.
+
+Deploy changes to these links without pulling a new Homepage image:
+
+```bash
+uv run ansible-playbook setup.yml --tags homepage-config --limit homelab
+```
+
+Verify the entry in Homepage's `/api/services` response and follow the target
+URL. On 2026-10-28, the entry was present and the cloud URL redirected to
+`/dashboard` with HTTP 200. This verifies the link and HTTP availability, not
+authenticated access or monitor health.
+
+### Operational limitations and router stabilization
+
+AutoKuma 2.1.0-rc.1 can cause duplicate statistic writers when creating monitors.
+After this rollout, AutoKuma was stopped, Kuma restarted, then AutoKuma started;
+verify fresh heartbeat timestamps, not only a green status. This is an upstream
+limitation retained here; a future AutoKuma update must also replace the existing
+shell watchdog because rc.2 uses a distroless image.
+
+Home internet uses Beryl behind Vodafone cable (DS-Lite), directly. LTE is
+disconnected. The former Dashserv exit, native IPv6 exit bypass and NUC MTU
+clamps are retired; do not restore them. Dated incident reports retain historical
+topology only.
+
+IPv4 ping remains diagnostic, with both Telegram and Hermes explicitly disabled.
+IPv4 HTTPS retains TLS verification and both notifications.
+
+The 256 KiB per-family sample includes TCP/TLS startup, so its effective rate is
+not line capacity; the conservative 512 kbps threshold is unchanged.
+
+On 2026-11-02 the installed Kuma push scheduler was found to emit “No heartbeat
+in the time window” solely because the previous push was DOWN, regardless of
+its age. The scoped uplink scheduler correction uses heartbeat age for this
+monitor, preserving degraded/down pushes and the missing-execution timeout.
+The monitoring role installs the helper before Compose creates Kuma. Its command
+runs the helper before starting the server on every start/recreation. Version
+2.5.3 and full SHA-256 hashes of both original and corrected monitor.js are
+allowlisted; unknown code fails closed before the server starts. There is no
+configuration switch in the installed predicate to correct this behavior.
+The original source is backed up in /app/data/monitor.js.before-uplink-fix.
+
+Deploy only this integration without image pulls or dependency restarts:
+`uv run ansible-playbook setup.yml --tags kuma-scheduler --limit homelab`.
+The normal monitoring deployment uses the same command and ordering.
+The uplink-probe tag alone manages the probe, not the container startup contract.
+
+Ownership: roles/monitoring/files/uplink-scheduler-fix.cjs and the Kuma Compose
+command in roles/monitoring/tasks/main.yml. Remove both once a reviewed upstream
+version passes the fresh DOWN, expired push and unrelated monitor regression
+cases. Before changing the image, review its scheduler and update or remove the
+compatibility guard. Rollback requires removing the Compose command and recreating
+Kuma from its original image; the data volume and monitor history are retained.

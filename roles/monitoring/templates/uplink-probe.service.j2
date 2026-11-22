@@ -1,0 +1,18 @@
+[Unit]
+Description=Measure homelab uplink loss, latency and throughput
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=UPLINK_PROBE_BYTES={{ monitoring_uplink_probe_bytes }}
+Environment=UPLINK_PROBE_MAX_TIME_SECONDS={{ monitoring_uplink_probe_max_time_seconds }}
+Environment=UPLINK_PROBE_DEGRADED_KBPS={{ monitoring_uplink_probe_degraded_kbps }}
+Environment=UPLINK_PROBE_LOSS_PCT={{ monitoring_uplink_probe_loss_pct }}
+Environment=UPLINK_PROBE_MAX_LATENCY_SECONDS={{ monitoring_uplink_probe_max_latency_seconds }}
+Environment=UPLINK_PROBE_PUSH_CONFIG={{ monitoring_uplink_push_config }}
+TimeoutStartSec=120
+ExecStart={{ monitoring_uplink_probe_script_file }}
+# The probe reports degraded links through its exit code and the Kuma push monitor;
+# a systemd failure state would only add restart noise.
+SuccessExitStatus=0 1 2

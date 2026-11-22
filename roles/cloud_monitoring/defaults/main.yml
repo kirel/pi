@@ -1,0 +1,61 @@
+---
+cloud_monitoring_root: /opt/cloud-monitoring
+# Match the currently deployed home Kuma version; no unrelated version upgrade.
+cloud_monitoring_image: louislam/uptime-kuma@sha256:3e24e96c89efff0e3a4b0698cbdd36c15ad3022371db57166e5588853002ee5c
+cloud_monitoring_bind: 100.121.44.75
+cloud_monitoring_port: 3001
+cloud_monitoring_autokuma_image: ghcr.io/bigboot/autokuma:2.1.0-rc.1
+cloud_monitoring_entities:
+  hermes-projects:
+    type: notification
+    name: Hermes Projects (Cloud)
+    active: true
+    is_default: true
+    config:
+      type: webhook
+      name: Hermes Projects (Cloud)
+      isDefault: true
+      webhookURL: "{{ monitoring_hermes_webhook_url }}"
+      httpMethod: post
+      webhookContentType: custom
+      webhookAdditionalHeaders: >-
+        {{ {'Content-Type': 'application/json',
+            'X-Gitlab-Token': vault_monitoring_hermes_webhook_secret | trim} | to_json }}
+      webhookCustomBody: !unsafe |
+        {% raw %}
+        {
+          "source": "dashserv",
+          "monitor_name": {{ name | json }},
+          "monitor_id": {{ monitorJSON.id | default: 0 | json }},
+          "status": {{ status | json }},
+          "time": {{ heartbeatJSON.time | default: "" | json }},
+          "message": {{ msg | json }}
+        }
+        {% endraw %}
+  remote-litellm:
+    type: http
+    name: 'Cloud: Remote LiteLLM readiness'
+    url: https://litellm-remote.kirelabs.org/health/readiness
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+    timeout: 10
+    max_redirects: 0
+  hermes-hetzner:
+    type: port
+    name: 'Cloud: Hetzner Hermes HTTPS port'
+    hostname: 100.82.91.51
+    port: 9119
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+    timeout: 10
+  home-reachability:
+    type: http
+    name: 'Cloud: Home uplink and HA'
+    url: http://100.124.155.112:8123/
+    interval: 60
+    retry_interval: 30
+    max_retries: 2
+    timeout: 10
+    max_redirects: 0

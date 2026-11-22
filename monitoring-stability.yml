@@ -1,0 +1,12 @@
+---
+- name: Stabilize local monitoring over the mobile uplink
+  hosts: homelab
+  become: true
+  roles:
+    - monitoring
+
+- name: Observe cloud services independently of the home uplink
+  hosts: dashserv
+  become: true
+  roles:
+    - cloud_monitoring
