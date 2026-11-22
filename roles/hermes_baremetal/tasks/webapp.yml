@@ -1,0 +1,34 @@
+---
+# Only this opt-in runtime listener is managed; personal configuration stays intact.
+# Restart is deliberately separate so a conversation can stage it safely.
+- name: Configure only the native Webapp listener
+  ansible.builtin.command:
+    argv:
+      - "/home/{{ item }}/.hermes/hermes-agent/.venv/bin/python"
+      - -c
+      - |
+        import sys
+        from pathlib import Path
+        from ruamel.yaml import YAML
+        yaml = YAML()
+        yaml.preserve_quotes = True
+        path = Path.home() / '.hermes/config.yaml'
+        config = yaml.load(path.read_text())
+        desired = dict(enabled=True, host='127.0.0.1', port=int(sys.argv[1]), public_url=sys.argv[2])
+        if config.get('webapp') != desired:
+            config['webapp'] = desired
+            yaml.dump(config, path)
+            print('changed')
+        else:
+            print('ok')
+      - "{{ hermes_baremetal_webapp_port | string }}"
+      - "{{ hermes_baremetal_webapp_public_url }}"
+  become: true
+  become_user: "{{ item }}"
+  environment:
+    HOME: "/home/{{ item }}"
+  loop: "{{ hermes_baremetal_users }}"
+  register: hermes_baremetal_webapp_config
+  changed_when: "'changed' in hermes_baremetal_webapp_config.stdout"
+  no_log: true
+  when: hermes_baremetal_webapp_public_url | length > 0

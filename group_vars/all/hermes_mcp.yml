@@ -1,76 +1,6 @@
 ---
-hermes_litellm_model_profiles:
-  local_hermes:
-    - gpt-image-2.5-flare
-    - gpt-image-2.5-flare-cpa
-    - gpt-6-astra-cpa
-    - gemini-3.8-flash-high-cpa
-    - glm-5.3-flash
-    - glm-5.3-flash-openrouter
-    - home-hermes
-    - Qwen3.8-27B-Instruct-AutoRound-vLLM
-    - Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink
-    - gpt-5.6-sol-cpa
-    - gpt-5.6-terra-cpa
-    - gpt-5.6-luna-cpa
-    - gpt-5.5-cpa
-    - grok-4.5-cpa
-    - home-asr
-    - home-asr-stream
-    - home-tts
-    - home-tts-design
-  voice_only:
-    - home-asr
-    - home-asr-stream
-    - home-tts
-    - home-tts-design
-  all_models:
-    # This sentinel preserves explicit team models when LiteLLM expands the
-    # public model catalog; all-proxy-models would hide glm-5.3 in /v1/models.
-    - all-team-models
-    - claude-opus-5-5-high-cpa
-    - claude-sonnet-5-5-high-cpa
-    - glm-5.3
-    - home-asr-stream
-  docker_chat:
-    - gpt-image-2.5-flare
-    - gpt-image-2.5-flare-cpa
-    - gpt-6-astra-cpa
-    - gpt-6-sol-cpa
-    - gpt-6.1-sol-cpa
-    - gpt-6-luna-cpa
-    - gemini-3.8-flash-high-cpa
-    - glm-5.3-flash-openrouter
-    - glm-5.3-flash
-    - gpt-5.6-sol-cpa
-    - gpt-5.6-terra-cpa
-    - gpt-5.6-luna-cpa
-    - gpt-5.5-cpa
-    - grok-4.5-cpa
-    - gpt-image-2
-    - gpt-image-2-cpa
-    - gemini-3.1-flash-image-cpa
-    - grok-imagine-image-cpa
-    - grok-imagine-image-quality-cpa
-    - home-asr
-    - home-asr-stream
-    - home-tts
-    - home-tts-design
-
-hermes_mcp_tool_profiles:
-  shopping:
-    shopping:
-      - shopping_snapshot
-      - shopping_apply
-    todoist:
-      - find-sections
-      - find-tasks
-      - fetch
-      - add-tasks
-      - update-tasks
-      - complete-tasks
-      - delete-object
-
+hermes_litellm_model_profiles: "{{ access_model_profiles }}"
+hermes_mcp_tool_profiles: "{{ access_tool_profiles }}"
 litellm_managed_virtual_keys:
   baremetal_daniel:
     key: "{{ vault_hermes_baremetal_litellm_api_key | trim }}"
@@ -93,87 +23,53 @@ litellm_managed_virtual_keys:
       - /management/v1/spend_logs/users
       - /management/v1/spend_logs/end_users
     user_id: "{{ litellm_family_users.daniel.id }}"
-    team_id: hermes-baremetal
-    models: "{{ hermes_litellm_model_profiles.all_models }}"
-    mcp_access_groups:
-      - web
-      - maps
-      - home_admin
-      - shopping
-      - photos
-      - notes
-      - workflow_admin
-      - code
-      - media_generation
-      - comfyui
-      - craft_family
-      - craft_personal_pilot
-    mcp_tool_permissions:
-      todoist: "{{ hermes_mcp_tool_profiles.shopping.todoist }}"
-
+    team_id: "{{ access_policy.clients['hermes'].team_id }}"
+    models: "{{ (access_policy | access_grants('hermes')).models }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes')).mcp_access_groups }}"
+    mcp_tool_permissions: "{{ (access_policy | access_grants('hermes')).mcp_tool_permissions }}"
 litellm_managed_virtual_key_teams:
   baremetal:
-    team_id: hermes-baremetal
+    team_id: "{{ access_policy.clients['hermes'].team_id }}"
     metadata:
       allowed_passthrough_routes: [/v1/audio/speech/stream]
     members_with_roles:
       - user_id: "{{ litellm_family_users.daniel.id }}"
         role: user
     team_alias: Hermes Bare Metal
-    models: "{{ hermes_litellm_model_profiles.all_models }}"
+    models: "{{ (access_policy | access_grants('hermes')).models }}"
     object_permission:
-      mcp_servers:
-        - todoist
-        - craft_family
-        - craft
-      mcp_access_groups:
-        - web
-        - maps
-        - home_admin
-        - shopping
-        - photos
-        - notes
-        - workflow_admin
-        - code
-        - media_generation
-        - comfyui
-        - craft_personal_pilot
-        - craft_family
-
+      mcp_servers: "{{ access_policy.team_explicit_servers['hermes-baremetal'] }}"
+      mcp_access_groups: "{{ (access_policy | access_grants('hermes')).mcp_access_groups }}"
   hausfee:
-    team_id: hermes-hausfee
+    team_id: "{{ access_policy.clients['hermes-multipurpose'].team_id }}"
     metadata:
       allowed_passthrough_routes: [/v1/audio/speech/stream]
     team_alias: Hausfee Hermes
     members_with_roles:
       - user_id: "{{ litellm_family_users.hausfee.id }}"
         role: user
-    models: "{{ hermes_litellm_model_profiles.docker_chat }}"
+    models: "{{ (access_policy | access_grants('hermes-multipurpose')).models }}"
     object_permission:
-      mcp_servers: [todoist, craft_family]
-      mcp_access_groups: [web, maps, home_control, shopping, craft_family]
-      mcp_tool_permissions:
-        todoist: "{{ hermes_mcp_tool_profiles.shopping.todoist }}"
-
+      mcp_servers: "{{ access_policy.team_explicit_servers['hermes-hausfee'] }}"
+      mcp_access_groups: "{{ (access_policy | access_grants('hermes-multipurpose')).mcp_access_groups }}"
+      mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-multipurpose')).mcp_tool_permissions }}"
   sabine_personal:
-    team_id: hermes-sabine-personal
+    team_id: "{{ access_policy.clients['hermes-sabine'].team_id }}"
     metadata:
       allowed_passthrough_routes: [/v1/audio/speech/stream]
     team_alias: Sabine Hermes
     members_with_roles:
       - user_id: "{{ litellm_family_users.sabine.id }}"
         role: user
-    models: "{{ hermes_litellm_model_profiles.docker_chat }}"
+    models: "{{ (access_policy | access_grants('hermes-sabine')).models }}"
     object_permission:
-      mcp_servers: [todoist, craft_family]
-      mcp_access_groups: [web, maps, home_control, shopping, photos, notes, craft_family]
-      mcp_tool_permissions:
-        todoist: "{{ hermes_mcp_tool_profiles.shopping.todoist }}"
-
+      mcp_servers: "{{ access_policy.team_explicit_servers['hermes-sabine-personal'] }}"
+      mcp_access_groups: "{{ (access_policy | access_grants('hermes-sabine')).mcp_access_groups }}"
+      mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-sabine')).mcp_tool_permissions }}"
 # Shared routing defaults; session /reasoning takes precedence in Hermes.
-hermes_litellm_cloud_default_model: gpt-6.1-sol-cpa
+hermes_litellm_cloud_default_model: gpt-6.2-sol-cpa
 hermes_litellm_cloud_delegation:
-  model: gpt-6.1-sol-cpa
+  model: gpt-6.2-sol-cpa
   provider: custom:kirelabs-litellm
   reasoning_effort: low
   request_overrides:

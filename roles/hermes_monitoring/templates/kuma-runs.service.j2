@@ -1,0 +1,12 @@
+[Unit]
+Description=Kuma events into the shared Hermes monitoring session
+After=network-online.target hermes-gateway.service
+
+[Service]
+ExecStart=/home/daniel/.hermes/hermes-agent/venv/bin/python /home/daniel/.hermes/scripts/kuma_runs.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

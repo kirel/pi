@@ -104,6 +104,9 @@ services:
 {% if not (hermes_docker_tailscale_enabled | bool) %}
     ports:
       - "{{ (hermes_dashboard_bind_address | default('') | string | length > 0) | ternary((hermes_dashboard_bind_address | string) ~ ':', '') }}{{ hermes_dashboard_base_port | int + agent_index }}:{{ hermes_dashboard_container_port }}"
+{% if hermes_docker_agents_config_overrides.get(agent_name, {}).get('webapp', {}).get('enabled', false) | bool %}
+      - "127.0.0.1:{{ hermes_docker_webapp_host_port | int + agent_index }}:{{ hermes_docker_webapp_container_port }}"
+{% endif %}
 {% if hermes_publish_gateway_api | bool %}
       - "{{ (hermes_gateway_bind_address | default('') | string | length > 0) | ternary((hermes_gateway_bind_address | string) ~ ':', '') }}{{ hermes_gateway_base_port | int + agent_index }}:{{ hermes_gateway_container_port }}"
 {% endif %}

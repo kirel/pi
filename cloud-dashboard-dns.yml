@@ -1,0 +1,17 @@
+---
+- name: Reconcile direct cloud Hermes UI public records
+  hosts: homelab
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Select the central dashboard service and the one new explicit agent record
+      ansible.builtin.set_fact:
+        cloud_dashboard_service: "{{ services['hermes-baremetal-daniel'] }}"
+        cloud_dashboard_records: "{{ regfish_dns_zones['kirelabs.org'] | selectattr('name','in',['dashboard.nele', 'webapp.nele']) | list }}"
+    - name: Reconcile selected DNS declarations only
+      ansible.builtin.include_role:
+        name: regfish_dns
+      vars:
+        services: "{{ {'hermes-baremetal-daniel': cloud_dashboard_service} }}"
+        regfish_dns_zones:
+          kirelabs.org: "{{ cloud_dashboard_records }}"

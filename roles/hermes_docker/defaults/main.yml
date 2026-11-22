@@ -35,12 +35,13 @@ hermes_docker_ensure_running: true
 hermes_docker_restart_policy: unless-stopped
 hermes_docker_network_name: hermes-agents
 hermes_docker_shm_size: 1g
+hermes_docker_webapp_container_port: 9120
+hermes_docker_webapp_host_port: 18081
 
 # Optional Hermes WebUI containers. Each enabled agent gets a WebUI sidecar
 # sharing the agent's Hermes home. Non-Tailscale agents publish host ports at
 # hermes_docker_webui_base_port + agent index; Tailscale agents share the
 # per-agent Tailscale namespace and can be routed by per-agent Caddy.
-hermes_docker_webui_enabled: false
 hermes_docker_webui_agents_enabled: {}
 hermes_docker_webui_image: ghcr.io/nesquena/hermes-webui:latest
 hermes_docker_webui_container_port: 8787
@@ -100,6 +101,8 @@ hermes_docker_tailscale_tag_prefix: hermes
 hermes_docker_tailscale_hostname_prefix: hermes
 hermes_docker_tailscale_state_dir: /var/lib/tailscale
 hermes_docker_tailscale_extra_args: ""
+# Optional site-specific userspace netstack MTU; zero preserves Tailscale defaults.
+hermes_docker_tailscale_mtu: 0
 hermes_docker_tailscale_healthcheck_enabled: true
 hermes_docker_tailscale_healthcheck_interval: 30s
 hermes_docker_tailscale_healthcheck_timeout: 10s
@@ -129,7 +132,7 @@ hermes_docker_log_max_files: 3
 # the Hermes container.
 hermes_docker_agent_caddy_enabled: true
 hermes_docker_agent_domain_suffix: kirelabs.org
-hermes_docker_agent_caddy_email: danishkirel@gmail.com
+hermes_docker_agent_caddy_email: "{{ vault_access_identity_emails.daniel }}"
 hermes_docker_agent_caddy_version: 2.11.4
 hermes_docker_agent_caddy_image: "hermes-agent-caddy:{{ hermes_docker_agent_caddy_version }}"
 hermes_docker_agent_caddy_admin: 127.0.0.1:2019
@@ -223,7 +226,7 @@ hermes_docker_config_overrides:
   image_gen:
     provider: openai
     openai:
-      model: gpt-image-2.5-flare
+      model: gpt-image-2.6-sunburst
       base_url: "{{ hermes_litellm_base_url }}/v1"
   tts:
     enabled: true
@@ -248,6 +251,7 @@ hermes_docker_config_delete_marker: "__HERMES_ANSIBLE_DELETE__"
 
 # MCP servers managed as named entries in each agent's config.yaml. The task
 # upserts only these names and leaves user-added MCP servers untouched.
+hermes_docker_agents_managed_mcp_servers: {}
 hermes_docker_managed_mcp_servers:
   litellm:
     url: "{{ hermes_litellm_base_url }}/mcp/"

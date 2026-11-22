@@ -390,14 +390,16 @@
   when: hermes_baremetal_publish_enabled | bool
 
 - name: Render bare-metal Hermes wildcard Caddy site
+  tags: [hermes-publish-config]
   ansible.builtin.template:
     src: hermes-wildcard.caddy.j2
     dest: "{{ hermes_baremetal_caddy_site_file }}"
     owner: root
     group: root
     mode: '0644'
+    backup: true
   when: hermes_baremetal_publish_enabled | bool
-  notify: Restart bare-metal Hermes Caddy
+  notify: Reload bare-metal Hermes Caddy routes
 
 - name: Ensure host Caddy imports managed drop-ins
   ansible.builtin.lineinfile:
@@ -464,3 +466,7 @@
   ansible.builtin.import_tasks: oauth-header.yml
   when: hermes_baremetal_manage_litellm_oauth_header | default(false) | bool
   tags: [hermes-oauth]
+
+- name: Configure native Webapp on the existing bare-metal gateway
+  ansible.builtin.import_tasks: webapp.yml
+  tags: [hermes-webapp]

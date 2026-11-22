@@ -65,11 +65,35 @@ beszel_agent_smart_devices:
 
 # Local Hermes dashboard on ailab. This uses the host-published dashboard port
 # and the central homelab Caddy service, not per-agent Caddy/Tailscale sidecars.
-hermes_docker_base_image: nousresearch/hermes-agent:v0.21.6
+hermes_docker_base_image: nousresearch/hermes-agent:v0.23.1
 hermes_docker_tailscale_enabled: false
 hermes_docker_agent_caddy_enabled: false
 hermes_dashboard_base_port: 18080
-hermes_docker_webui_enabled: false
+# NUC primary; retain the temporarily offline Pi as the secondary resolver.
+# This list also supplies the agent's exact UDP/TCP DNS egress allow-rules.
+hermes_docker_dns_servers:
+  - "{{ homelab_nuc_ip }}"
+  - "{{ nameserver_pi_ip }}"
+  - "{{ tailscale_dns_ip }}"
+  - "1.1.1.1"
+# Local Hermes may reach the second existing gateway, on HTTPS only.
+hermes_docker_additional_proxy_ips: ["100.121.44.75"]
+# Keep LAN tools local and Internet tools on the existing remote gateway.
+hermes_docker_managed_mcp_servers:
+  litellm:
+    url: "{{ hermes_litellm_base_url }}/mcp/"
+    headers:
+      x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
+      x-mcp-servers: "{{ access_policy | access_selection('hermes-ailab-local', access_mcp_site_owners, 'local') }}"
+    timeout: 180
+    connect_timeout: 60
+  litellm_remote:
+    url: https://litellm-remote.kirelabs.org/mcp/
+    headers:
+      x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
+      x-mcp-servers: "{{ access_policy | access_selection('hermes-ailab-local', access_mcp_site_owners, 'remote') }}"
+    timeout: 180
+    connect_timeout: 60
 hermes_external_skills_repo_url: "https://x-access-token:{{ hermes_github_token }}@github.com/kirel/agent-skills.git"
 
 hermes_docker_agent_order:
@@ -91,32 +115,20 @@ hermes_docker_agents_env_secret:
 
 hermes_docker_litellm_manage_keys: true
 hermes_docker_litellm_team:
-  team_id: hermes-ailab
+  team_id: "{{ access_policy.clients['hermes-ailab-local'].team_id }}"
   metadata:
     allowed_passthrough_routes: [/v1/audio/speech/stream]
   team_alias: Hermes Ailab
-  models: "{{ hermes_litellm_model_profiles.local_hermes }}"
+  models: "{{ (access_policy | access_grants('hermes-ailab-local')).models }}"
   object_permission:
-    mcp_servers:
-      - todoist
-    mcp_access_groups:
-      - web
-      - maps
-      - home_control
-      - shopping
-
+    mcp_servers: "{{ access_policy.team_explicit_servers['hermes-ailab'] }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes-ailab-local')).mcp_access_groups }}"
 hermes_docker_litellm_keys:
   local:
     key_alias: hermes-ailab-local
-    models: "{{ hermes_litellm_model_profiles.local_hermes }}"
-    mcp_access_groups:
-      - web
-      - maps
-      - home_control
-      - shopping
-    mcp_tool_permissions:
-      todoist: "{{ hermes_mcp_tool_profiles.shopping.todoist }}"
-
+    models: "{{ (access_policy | access_grants('hermes-ailab-local')).models }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes-ailab-local')).mcp_access_groups }}"
+    mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-ailab-local')).mcp_tool_permissions }}"
 hermes_docker_agents_external_skill_dirs:
   local:
     - host_dir: /home/daniel/projects/agent-skills/skills/global
@@ -126,14 +138,34 @@ hermes_docker_agents_external_skill_dirs:
 
 hermes_docker_agents_config_overrides:
   local:
+    webapp:
+      enabled: true
+      host: 0.0.0.0
+      port: 9120
+      public_url: https://hermes-local-webapp.kirelabs.org
     model:
       default: home-hermes
       provider: custom:kirelabs-litellm
       base_url: "{{ hermes_docker_config_delete_marker }}"
       api_key: "{{ hermes_docker_config_delete_marker }}"
       context_length: 131072  # Multimodal Strata Q3 test profile.
-    providers: "{{ hermes_litellm_providers }}"
+    providers: >-
+      {{ hermes_litellm_providers | combine({
+        'kirelabs-litellm-remote': {
+          'name': 'KireLabs LiteLLM Remote',
+          'api': 'https://litellm-remote.kirelabs.org/v1',
+          'key_env': 'LITELLM_API_KEY',
+          'transport': 'codex_responses',
+          'discover_models': true
+        }
+      }, recursive=True) }}
     fallback_providers: []
+    image_gen:
+      provider: openai
+      openai:
+        model: gpt-image-2.6-sunburst
+        base_url: https://litellm-remote.kirelabs.org/v1
+        key_env: LITELLM_API_KEY
     auxiliary:
       title_generation:
         # Keep instant titles; background LLM titles compete with voice requests.
@@ -146,6 +178,9 @@ hermes_docker_agents_config_overrides:
             hermes-bench-qwen-nothink:
               model: Qwen3.8-27B-Instruct-nothink
     skills:
+      auto_load:
+        - einkaufsliste
+        - einkaufsliste-patches
       external_dirs:
         - /skills/global
         - /skills/family

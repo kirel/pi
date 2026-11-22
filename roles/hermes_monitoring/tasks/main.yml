@@ -1,0 +1,61 @@
+---
+- name: Create monitoring skill directory
+  ansible.builtin.file:
+    path: /home/daniel/.agents/skills/homelab-monitoring
+    state: directory
+    mode: '0755'
+
+- name: Install monitoring skill
+  ansible.builtin.copy:
+    src: SKILL.md
+    dest: /home/daniel/.agents/skills/homelab-monitoring/SKILL.md
+    mode: '0644'
+
+- name: Install private monitoring credentials
+  ansible.builtin.copy:
+    content: >-
+      {{ {'beszel_url': 'http://100.124.155.112:8090',
+          'beszel_email': 'hermes-monitoring@kirelabs.org',
+          'beszel_password': vault_hermes_monitoring_beszel_password} | to_nice_json }}
+    dest: /home/daniel/.hermes/homelab-monitoring.json
+    mode: '0600'
+  no_log: true
+  diff: false
+
+- name: Install Kuma forwarding script
+  ansible.builtin.copy:
+    src: kuma_runs.py
+    dest: /home/daniel/.hermes/scripts/kuma_runs.py
+    mode: '0600'
+  register: monitoring_script
+
+- name: Configure Kuma forwarding
+  ansible.builtin.copy:
+    content: >-
+      {{ {'api_url': 'http://100.82.91.51:8642',
+          'webhook_secret': vault_monitoring_hermes_webhook_secret | trim,
+          'delivery_url': 'http://100.82.91.51:8644/webhooks/uptime-kuma-result',
+          'state_db': '/home/daniel/.hermes/state.db',
+          'session_scope': '/home/daniel/.hermes/sessions',
+          'session_key': 'agent:main:telegram:group:-1003552388158:10983',
+          'prompt': monitoring_hermes_prompt} | to_nice_json }}
+    dest: /home/daniel/.hermes/kuma-runs.json
+    mode: '0600'
+  no_log: true
+  diff: false
+  register: monitoring_config
+
+- name: Install Kuma forwarding service
+  ansible.builtin.template:
+    src: kuma-runs.service.j2
+    dest: /home/daniel/.config/systemd/user/kuma-runs.service
+    mode: '0644'
+  register: monitoring_unit
+
+- name: Start Kuma forwarding service
+  ansible.builtin.systemd_service:
+    name: kuma-runs.service
+    scope: user
+    enabled: true
+    daemon_reload: "{{ monitoring_unit.changed }}"
+    state: "{{ 'restarted' if monitoring_script.changed or monitoring_config.changed or monitoring_unit.changed else 'started' }}"

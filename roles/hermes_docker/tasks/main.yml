@@ -15,7 +15,7 @@
       changed_when: false
 
 - name: Build effective Hermes environment and agent maps
-  tags: [hermes-tools, hermes-skills, hermes-config, hermes-network]
+  tags: [hermes-tools, hermes-skills, hermes-config, hermes-network, hermes-env]
   ansible.builtin.set_fact:
     hermes_docker_effective_global_env: >-
       {{
@@ -46,13 +46,11 @@
   ansible.builtin.set_fact:
     hermes_docker_webui_agent_names: >-
       {%- set agents = [] -%}
-      {%- if hermes_docker_webui_enabled | bool -%}
-        {%- for agent_name in hermes_docker_effective_agent_names -%}
-          {%- if hermes_docker_webui_agents_enabled.get(agent_name, false) | bool -%}
-            {%- set _ = agents.append(agent_name) -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endif -%}
+      {%- for agent_name in hermes_docker_effective_agent_names -%}
+        {%- if hermes_docker_webui_agents_enabled.get(agent_name, false) | bool -%}
+          {%- set _ = agents.append(agent_name) -%}
+        {%- endif -%}
+      {%- endfor -%}
       {{ agents }}
 
 - name: Build effective Hermes WebUI workspace directory map
@@ -717,6 +715,7 @@
   when: hermes_docker_tailscale_enabled | bool
 
 - name: Render per-agent Hermes env files
+  tags: [hermes-env]
   ansible.builtin.template:
     src: agent.env.j2
     dest: "{{ hermes_docker_base_dir }}/{{ agent_name }}/data/.env"
@@ -728,6 +727,7 @@
     loop_var: agent_name
     label: "{{ agent_name }}"
   no_log: true
+  diff: false
   notify: Recreate Hermes Docker agents
 
 - name: Render per-agent Hermes WebUI env files
@@ -987,7 +987,7 @@
             print('changed')
         else:
             print('ok')
-      - "{{ hermes_docker_managed_mcp_servers | to_json }}"
+      - "{{ hermes_docker_managed_mcp_servers | combine(hermes_docker_agents_managed_mcp_servers.get(agent_name, {}), recursive=True) | to_json }}"
   loop: >-
     {{
       (

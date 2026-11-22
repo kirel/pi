@@ -1,0 +1,87 @@
+---
+- name: Provision read-only Beszel identity
+  hosts: homelab
+  gather_facts: false
+  tasks:
+    - name: Authenticate Beszel administrator for provisioning
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8090/api/collections/_superusers/auth-with-password
+        method: POST
+        body_format: json
+        body:
+          identity: "{{ beszel_superuser_email }}"
+          password: "{{ vault_beszel_superuser_password }}"
+      register: beszel_admin
+      no_log: true
+      vars:
+        beszel_superuser_email: "{{ vault_access_identity_emails.daniel }}"
+
+    - name: Find monitoring user
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8090/api/collections/users/records?filter=email%3D%27hermes-monitoring%40kirelabs.org%27"
+        headers:
+          Authorization: "Bearer {{ beszel_admin.json.token }}"
+      register: beszel_monitor_user
+      no_log: true
+
+    - name: Create read-only monitoring user
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8090/api/collections/users/records
+        method: POST
+        headers:
+          Authorization: "Bearer {{ beszel_admin.json.token }}"
+        body_format: json
+        body:
+          email: hermes-monitoring@kirelabs.org
+          password: "{{ vault_hermes_monitoring_beszel_password }}"
+          passwordConfirm: "{{ vault_hermes_monitoring_beszel_password }}"
+          name: Hermes Monitoring
+          role: readonly
+          verified: true
+      when: beszel_monitor_user.json.totalItems == 0
+      register: beszel_created_user
+      no_log: true
+
+    - name: Remember monitoring user ID
+      ansible.builtin.set_fact:
+        monitoring_beszel_user_id: >-
+          {{ (beszel_monitor_user.json['items'] | first).id
+             if beszel_monitor_user.json.totalItems else beszel_created_user.json.id }}
+      no_log: true
+
+    - name: Ensure monitoring user is verified and read-only
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8090/api/collections/users/records/{{ monitoring_beszel_user_id }}"
+        method: PATCH
+        headers:
+          Authorization: "Bearer {{ beszel_admin.json.token }}"
+        body_format: json
+        body:
+          verified: true
+          role: readonly
+      when: >-
+        beszel_monitor_user.json.totalItems > 0 and
+        (not (beszel_monitor_user.json['items'] | first).verified or
+         (beszel_monitor_user.json['items'] | first).role != 'readonly')
+      no_log: true
+
+    - name: List systems for monitoring access
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8090/api/collections/systems/records?perPage=100
+        headers:
+          Authorization: "Bearer {{ beszel_admin.json.token }}"
+      register: beszel_systems
+      no_log: true
+
+    - name: Grant monitoring user access preserving existing users
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8090/api/collections/systems/records/{{ item.id }}"
+        method: PATCH
+        headers:
+          Authorization: "Bearer {{ beszel_admin.json.token }}"
+        body_format: json
+        body:
+          users: "{{ item.users + [monitoring_beszel_user_id] }}"
+      loop: "{{ beszel_systems.json['items'] }}"
+      when: monitoring_beszel_user_id not in item.users
+      no_log: true

@@ -1,0 +1,7 @@
+---
+# Existing domain and application authentication; no Hermes runtime/config changes.
+- name: Direct Hermes dashboard ingress
+  hosts: hetzner:ailab_ubuntus
+  become: true
+  roles:
+    - hermes_dashboard_ingress

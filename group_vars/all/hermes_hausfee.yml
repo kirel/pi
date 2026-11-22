@@ -28,7 +28,7 @@ hermes_hausfee_daniel_telegram: !vault |
           62316339303334303762343437393038313530353333323538363661366265303666656230353636
           6266653466313731360a386230656632343239653533356334313832366139366264386439663736
           6639
-hermes_hausfee_google_account: hausfee.kirsch@gmail.com
+hermes_hausfee_google_account: "{{ vault_access_identity_emails.hausfee }}"
 hermes_hausfee_shopping_project: "6Jhc7FCRmrMQPgW7"
 
 hermes_hausfee_transport_env:

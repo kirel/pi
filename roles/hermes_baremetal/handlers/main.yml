@@ -19,7 +19,15 @@
   changed_when: false
   no_log: true
   when: not ansible_check_mode
-  listen: Restart bare-metal Hermes Caddy
+  listen:
+    - Restart bare-metal Hermes Caddy
+    - Reload bare-metal Hermes Caddy routes
+
+- name: Reload bare-metal Hermes Caddy routes
+  ansible.builtin.systemd:
+    name: caddy.service
+    state: reloaded
+  when: not ansible_check_mode
 
 - name: Restart bare-metal Hermes Caddy service
   ansible.builtin.systemd:

@@ -62,7 +62,7 @@ directory. No named profile or profile routing remains active.
 
 ## Google login deferred
 
-Use `gws` with **hausfee.kirsch@gmail.com** and Drive resources shared with that
+Use `gws` with **private hausfee email** and Drive resources shared with that
 account. `gws 0.22.5` is installed at `/opt/data/npm-global/bin/gws`.
 `GOOGLE_WORKSPACE_CLI_CONFIG_DIR=/opt/data/.config/gws` also applies in the agent shell.
 

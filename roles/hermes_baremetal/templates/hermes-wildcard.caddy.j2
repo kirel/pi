@@ -1,4 +1,5 @@
 *.{{ hermes_baremetal_publish_domain_suffix }} {
+    bind {{ hermes_baremetal_caddy_bind_address }}
     tls {
         dns regfish {env.REGFISH_TOKEN}
     }

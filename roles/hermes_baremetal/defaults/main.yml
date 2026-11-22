@@ -4,6 +4,8 @@ hermes_baremetal_install_url: https://raw.githubusercontent.com/NousResearch/her
 hermes_baremetal_env: {}
 hermes_baremetal_static_hosts: {}
 hermes_baremetal_update_check: true
+hermes_baremetal_webapp_public_url: ""
+hermes_baremetal_webapp_port: 9120
 
 hermes_baremetal_publish_enabled: true
 hermes_baremetal_publish_domain_suffix: hermes.kirelabs.org
@@ -25,7 +27,8 @@ hermes_baremetal_caddy_sites_dir: /etc/caddy/hermes-sites
 hermes_baremetal_caddy_static_dir: /var/lib/hermes-service/static
 hermes_baremetal_caddy_systemd_dropin_dir: /etc/systemd/system/caddy.service.d
 hermes_baremetal_caddy_systemd_dropin: "{{ hermes_baremetal_caddy_systemd_dropin_dir }}/20-hermes-custom.conf"
-hermes_baremetal_caddy_email: danishkirel@gmail.com
+hermes_baremetal_caddy_email: "{{ vault_access_identity_emails.daniel }}"
+hermes_baremetal_caddy_bind_address: "{{ ansible_host }}"
 hermes_baremetal_caddy_allowed_client_cidrs:
   - 100.64.0.0/10
   - 192.168.0.0/16

@@ -1,0 +1,76 @@
+---
+- name: Select dashboard owned by this host
+  ansible.builtin.set_fact:
+    hermes_dashboard_service: "{{ 'hermes-baremetal-daniel' if 'hetzner' in group_names else 'hermes-local' }}"
+    hermes_dashboard_ingress_address: "{{ '100.82.91.51' if 'hetzner' in group_names else '192.168.50.10' }}"
+    hermes_dashboard_upstream: "{{ 'http://127.0.0.1:9119' if 'hetzner' in group_names else 'http://127.0.0.1:18080' }}"
+    hermes_dashboard_ingress_file: "{{ '/etc/caddy/Caddyfile.d/91-hermes-dashboard.caddy' if 'hetzner' in group_names else '/opt/hermes-dashboard-ingress/Caddyfile' }}"
+
+- name: Require the existing local Caddy image without pulling
+  ansible.builtin.command: docker image inspect hermes-agent-caddy:2.11.4
+  changed_when: false
+  no_log: true
+  when: "'ailab_ubuntus' in group_names"
+
+- name: Ensure private local dashboard ingress directory
+  ansible.builtin.file:
+    path: /opt/hermes-dashboard-ingress
+    state: directory
+    mode: '0700'
+  when: "'ailab_ubuntus' in group_names"
+
+- name: Keep DNS credential private to the local Caddy runtime
+  ansible.builtin.copy:
+    dest: /opt/hermes-dashboard-ingress/caddy.env
+    content: "REGFISH_TOKEN={{ regfish_token }}\n"
+    mode: '0600'
+  no_log: true
+  diff: false
+  when: "'ailab_ubuntus' in group_names"
+
+- name: Render candidate dashboard route before live activation
+  ansible.builtin.template:
+    src: dashboard.caddy.j2
+    dest: "{{ hermes_dashboard_ingress_file }}.candidate"
+    mode: '0600'
+
+- name: Validate candidate route using existing Caddy binary
+  ansible.builtin.shell: |
+    set -eu
+    if [ '{{ 'hetzner' in group_names }}' = 'True' ]; then
+      set -a
+      . /etc/caddy/hermes-regfish.env
+      set +a
+      /usr/local/bin/caddy-hermes validate --config '{{ hermes_dashboard_ingress_file }}.candidate' --adapter caddyfile
+    else
+      docker run --rm --pull never --network host --env-file /opt/hermes-dashboard-ingress/caddy.env -v /opt/hermes-dashboard-ingress:/etc/caddy:ro hermes-agent-caddy:2.11.4 caddy validate --config /etc/caddy/Caddyfile.candidate --adapter caddyfile
+    fi
+  changed_when: false
+  no_log: true
+
+- name: Activate validated route with private backup
+  ansible.builtin.copy:
+    src: "{{ hermes_dashboard_ingress_file }}.candidate"
+    dest: "{{ hermes_dashboard_ingress_file }}"
+    remote_src: true
+    backup: true
+    group: "{{ 'caddy' if 'hetzner' in group_names else 'root' }}"
+    mode: '0640'
+  register: dashboard_route
+  when: not ansible_check_mode
+
+- name: Reload existing Hetzner Caddy
+  ansible.builtin.systemd_service:
+    name: caddy
+    state: reloaded
+  when: "'hetzner' in group_names and not ansible_check_mode and dashboard_route.changed"
+
+- name: Start or reload local dashboard Caddy without pulling images
+  ansible.builtin.shell: |
+    set -eu
+    if docker container inspect hermes-dashboard-ingress >/dev/null 2>&1; then
+      docker exec hermes-dashboard-ingress caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+    else
+      docker run -d --pull never --name hermes-dashboard-ingress --restart unless-stopped --network host --env-file /opt/hermes-dashboard-ingress/caddy.env -v /opt/hermes-dashboard-ingress:/etc/caddy:ro -v hermes-dashboard-caddy-data:/data -v hermes-dashboard-caddy-config:/config hermes-agent-caddy:2.11.4 caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    fi
+  when: "'ailab_ubuntus' in group_names"

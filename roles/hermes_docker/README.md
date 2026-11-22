@@ -121,6 +121,12 @@ Because Caddy uses DNS-01 via Regfish, these hostnames do not need to be publicl
 
 `hermes_docker_dns_servers` is the single resolver list for both Docker Compose `dns:` entries and DNS egress allow-rules in `hermes-docker-firewall.sh.j2`.
 
+AI Lab overrides this list in `group_vars/ailab_ubuntus.yml`: NUC primary,
+Pi secondary (retained for its return), then the existing Tailnet/public fallbacks.
+Reconcile DNS egress rules together with Compose; changing a container's Docker
+DNS settings requires recreating that affected service, without pulling/building
+or restarting the rest of the stack.
+
 Current default priority:
 
 1. `{{ nameserver_pi_ip }}` — local Pi-hole for LAN records and ad-blocking

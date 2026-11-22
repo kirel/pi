@@ -1,0 +1,33 @@
+---
+- name: Set only the native image model in existing managed Docker Hermes agents
+  hosts: hetzner:ailab_ubuntus
+  gather_facts: false
+  tasks:
+    - name: Read Docker Hermes defaults without running the role
+      ansible.builtin.include_vars:
+        file: roles/hermes_docker/defaults/main.yml
+        name: docker_defaults
+    - name: Apply the native config command with backup and resolver verification
+      ansible.builtin.command:
+        argv:
+          - docker
+          - exec
+          - -i
+          - "hermes-{{ item }}"
+          - python
+          - -c
+          - "{{ lookup('ansible.builtin.file', 'roles/hermes_docker/files/set-image-model.py') }}"
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+          - "{{ hermes_docker_agents_config_overrides.get(item, {}).get('image_gen', {}).get('openai', {}).get('model', docker_defaults.hermes_docker_config_overrides.image_gen.openai.model) }}"
+      loop: "{{ (hermes_docker_agents_env.keys() | list + hermes_docker_agents_env_secret.keys() | list) | unique | sort }}"
+      register: native_image_model
+      changed_when: (native_image_model.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+      diff: false
+    - name: Report agent names and safe native resolver results
+      ansible.builtin.debug:
+        msg: "{{ {'agent': item.item, 'result': item.stdout | from_json} }}"
+      loop: "{{ native_image_model.results }}"
+      loop_control:
+        label: "hermes-{{ item.item }}"

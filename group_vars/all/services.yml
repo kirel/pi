@@ -456,8 +456,22 @@ services:
     target: ailab-ubuntu.lan
     http_port: 18080
     domain: hermes-local.kirelabs.org
+    proxy_host: ailab-ubuntu
+    dns_target: ailab-ubuntu.lan
     homepage:
       source: static
+      group: Hermes
+      name: Hermes Local
+      description: AI Lab · LAN
+    group: AI
+    icon: hermes-icon.png
+  hermes-local-webapp:
+    name: Hermes Local Webapp
+    target: ailab-ubuntu.lan
+    http_port: 18081
+    domain: hermes-local-webapp.kirelabs.org
+    proxy_host: ailab-ubuntu
+    dns_target: ailab-ubuntu.lan
     group: AI
     icon: hermes-icon.png
   hermes-baremetal-daniel:
@@ -468,8 +482,17 @@ services:
     upstream_host_header: 127.0.0.1:9119
     upstream_origin: http://127.0.0.1:9119
     domain: hermes-baremetal.kirelabs.org
+    dns:
+      type: A
+      data: "100.82.91.51"
+      ttl: 300
+    proxy_host: ubuntu-8gb-fsn1-1
+    dns_target: ubuntu-8gb-fsn1-1.lan
     homepage:
       source: static
+      group: Hermes
+      name: Hermes Daniel
+      description: Main · Hetzner · Tailnet
     group: AI
     icon: hermes-icon.png
   syncthing-ailab:

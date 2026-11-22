@@ -1,0 +1,38 @@
+{{ services[hermes_dashboard_service].domain }} {
+    bind {{ hermes_dashboard_ingress_address }}
+    @external not remote_ip 192.168.0.0/16 172.16.0.0/12 10.0.0.0/8 100.64.0.0/10 127.0.0.1 ::1
+    abort @external
+    tls {
+        dns regfish {env.REGFISH_TOKEN}
+    }
+    reverse_proxy {{ hermes_dashboard_upstream }} {
+{% if services[hermes_dashboard_service].upstream_host_header is defined %}
+        header_up Host "{{ services[hermes_dashboard_service].upstream_host_header }}"
+        header_up Origin "{{ services[hermes_dashboard_service].upstream_origin }}"
+{% endif %}
+    }
+}
+{% if 'ailab_ubuntus' in group_names %}
+
+{{ services['hermes-local-webapp'].domain }} {
+    bind {{ hermes_dashboard_ingress_address }}
+    @external not remote_ip 192.168.0.0/16 172.16.0.0/12 10.0.0.0/8 100.64.0.0/10 127.0.0.1 ::1
+    abort @external
+    tls {
+        dns regfish {env.REGFISH_TOKEN}
+    }
+    reverse_proxy 127.0.0.1:{{ services['hermes-local-webapp'].http_port }}
+}
+{% endif %}
+
+{% if 'ailab_ubuntus' in group_names and services.jitsi is defined %}
+{{ services.jitsi.domain }} {
+    bind {{ hermes_dashboard_ingress_address }}
+    @external not remote_ip 192.168.0.0/16 172.16.0.0/12 10.0.0.0/8 100.64.0.0/10 127.0.0.1 ::1
+    abort @external
+    tls {
+        dns regfish {env.REGFISH_TOKEN}
+    }
+    reverse_proxy 127.0.0.1:{{ services.jitsi.http_port }}
+}
+{% endif %}
