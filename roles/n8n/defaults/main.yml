@@ -1,0 +1,11 @@
+---
+n8n_enabled: true
+n8n_build_image: false
+n8n_image: sha256:3a2d9139c7c7889f2eaf6293b122944a8c0dc5dad2da7971e436c6a92b664084
+n8n_uid: 1000
+n8n_gid: 1000
+n8n_bind_address: "127.0.0.1"
+n8n_ca_folder: "{{ caddy_data_folder }}/caddy/pki/authorities/local"
+n8n_tmp_folder: n8n_tmp_data
+n8n_dns_servers: []
+n8n_backup_enabled: false

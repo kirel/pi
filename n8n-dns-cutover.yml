@@ -1,0 +1,34 @@
+---
+# Only n8n: the two phases intentionally reconcile the CNAME removal before A creation.
+- name: Remove the superseded public n8n CNAME
+  hosts: homelab
+  connection: local
+  gather_facts: false
+  tags: [remove-cname]
+  roles:
+    - role: regfish_dns
+      vars:
+        services: {}
+        regfish_dns_zones:
+          kirelabs.org:
+            - name: n8n
+              type: CNAME
+              data: "{{ regfish_dns_home_target }}"
+              state: absent
+
+- name: Publish only the n8n service destination
+  hosts: homelab
+  connection: local
+  gather_facts: false
+  tags: [destination]
+  tasks:
+    - name: Select the central n8n service declaration
+      ansible.builtin.set_fact:
+        n8n_cutover_service: "{{ services.n8n }}"
+    - name: Reconcile selected n8n record
+      ansible.builtin.include_role:
+        name: regfish_dns
+      vars:
+        services: "{{ {'n8n': n8n_cutover_service} }}"
+        regfish_dns_zones:
+          kirelabs.org: []

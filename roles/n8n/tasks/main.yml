@@ -1,72 +1,37 @@
 ---
-# tasks file for n8n
+- name: Keep retired source stopped without removing its data
+  when: not n8n_enabled | bool
+  block:
+    - name: Inspect retained source
+      community.docker.docker_container_info:
+        name: n8n
+      register: n8n_retained
+    - name: Disable source autostart
+      ansible.builtin.command: docker update --restart=no n8n
+      when: n8n_retained.exists and n8n_retained.container.HostConfig.RestartPolicy.Name != 'no'
+    - name: Stop retained source
+      ansible.builtin.command: docker stop --time 120 n8n
+      when: n8n_retained.exists and n8n_retained.container.State.Running
 
-- name: Ensure n8n config directory exists
-  ansible.builtin.file:
-    path: "{{ n8n_config_folder }}"
-    state: directory
-    owner: "{{ username }}"
-    group: "{{ username }}"
-    mode: "0755"
-  become: true
+- name: Manage active n8n
+  ansible.builtin.include_tasks: active.yml
+  when: n8n_enabled | bool
 
-- name: Create temporary directory for Dockerfile
-  ansible.builtin.tempfile:
-    state: directory
-    suffix: n8n_dockerfile
-  register: dockerfile_temp_dir
-  become: true
 
-- name: Copy Dockerfile to remote host
+- name: Keep the existing n8n HTTP monitor independently of its retired container
+  when: not n8n_enabled | bool and inventory_hostname in groups['homelab']
   ansible.builtin.copy:
-    src: Dockerfile
-    dest: "{{ dockerfile_temp_dir.path }}/Dockerfile"
-    mode: "0644"
-  become: true
+    dest: "{{ config_root }}/autokuma/static-monitors/n8n-http.json"
+    mode: "0600"
+    content: |
+      {
+        "type": "http", "name": "n8n HTTP",
+        "url": "https://{{ services['n8n'].domain }}/healthz/readiness",
+        "interval": 60, "retry_interval": 30, "max_retries": 2,
+        "timeout": 10, "max_redirects": 0,
+        "accepted_statuscodes": ["200-299"]
+      }
 
-- name: Build custom n8n image with poppler-utils
-  community.docker.docker_image:
-    name: custom/n8n
-    tag: latest
-    source: build
-    force_source: true
-    build:
-      path: "{{ dockerfile_temp_dir.path }}"
-      pull: true
-    state: present
-  become: true
-
-- name: Start n8n container
-  community.docker.docker_container:
-    name: n8n
-    image: custom/n8n:latest
-    pull: false
-    image_name_mismatch: recreate
-    restart_policy: unless-stopped
-    user: "{{ uid }}:{{ uid }}"
-    ports:
-      - "{{ n8n_http_port }}:5678"
-    volumes:
-      - "{{ n8n_config_folder }}:/home/node/.n8n"
-      - "{{ caddy_data_folder }}/caddy/pki/authorities/local:/opt/custom-certificates:ro"
-      - n8n_tmp_data:/tmp/data
-    env:
-      GENERIC_TIMEZONE: "{{ system_timezone }}"
-      TZ: "{{ system_timezone }}"
-      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
-      N8N_RUNNERS_ENABLED: "true"
-      WEBHOOK_URL: "https://{{ services['n8n'].domain }}"
-      N8N_PROXY_HOPS: "1"
-      NODE_TLS_REJECT_UNAUTHORIZED: "0"  # Allow self-signed certs for webhooks for now - fix later
-      NODES_EXCLUDE: "[]"
-      N8N_RESTRICT_FILE_ACCESS_TO: "/tmp/data"
-    labels: >-
-      {{ {
-          'homepage.group': (services['n8n'].group),
-          'homepage.name': (services['n8n'].name),
-          'homepage.href': 'https://' ~ (services['n8n'].domain),
-          'homepage.icon': (services['n8n'].icon),
-          'homepage.server': (inventory_hostname),
-          'homepage.container': 'n8n'
-         } | combine(services['n8n'] | autokuma_labels('n8n', 'n8n')) }}
-  become: true
+- name: Reconcile the retained NUC ingress without restarting Caddy
+  ansible.builtin.include_tasks: routing.yml
+  when: not n8n_enabled | bool and inventory_hostname in groups['homelab']

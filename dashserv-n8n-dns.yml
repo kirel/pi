@@ -1,0 +1,39 @@
+---
+- name: Reuse the existing Dashserv resolver for n8n
+  hosts: dashserv
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Reconcile only existing resolver configuration and DNS access
+      ansible.builtin.include_role:
+        name: split_dns
+        tasks_from: config_only
+    - name: Verify the existing n8n network can use the local resolver before recreation
+      ansible.builtin.command:
+        argv:
+          - docker
+          - exec
+          - n8n
+          - node
+          - -e
+          - |
+            const dns = require('dns').promises;
+            const r = new dns.Resolver({timeout:3000,tries:1});
+            r.setServers({{ n8n_dns_servers | to_json }});
+            Promise.all(['api.todoist.com','n8n.kirelabs.org'].map(async host => {
+              console.log(host, (await r.resolve4(host)).join(','));
+            })).catch(e=>{console.error(e.code);process.exit(1)});
+      changed_when: false
+    - name: Stage the narrow n8n DNS updater
+      ansible.builtin.copy:
+        src: scripts/n8n_dns_update.py
+        dest: /tmp/n8n_dns_update.py
+        mode: '0700'
+    - name: Recreate only n8n with the declared resolver and unchanged image
+      ansible.builtin.command:
+        argv: "{{ ['python3', '/tmp/n8n_dns_update.py', '--apply'] + n8n_dns_servers | map('regex_replace', '^(.*)$', '--dns=\\1') | list }}"
+      register: n8n_dns_update
+      changed_when: "'Applied;' in n8n_dns_update.stdout"
+    - name: Show scoped DNS update result
+      ansible.builtin.debug:
+        var: n8n_dns_update.stdout_lines

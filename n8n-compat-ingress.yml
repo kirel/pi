@@ -1,0 +1,44 @@
+---
+- name: Keep the retained NUC n8n compatibility route private
+  hosts: homelab
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Reconcile only n8n access policy and reload existing Caddy
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import datetime,os,pathlib,re,subprocess
+            path=pathlib.Path('{{ caddy_folder }}/Caddyfile')
+            old=path.read_text()
+            matches=list(re.finditer(r'(?ms)^n8n\.kirelabs\.org\s*\{.*?^}',old))
+            assert len(matches)==1
+            m=matches[0]; block=m.group()
+            public={{ services.n8n.public | bool | ternary('True','False') }}
+            assert not public, 'This scoped compatibility task only restricts access'
+            if 'import internal_only' in block:
+                print('unchanged'); raise SystemExit(0)
+            block=block[:-1]+'        import internal_only\n}'
+            new=old[:m.start()]+block+old[m.end():]
+            check=subprocess.run(['docker','exec','-i','caddy','caddy','validate','--config','/dev/stdin','--adapter','caddyfile'],input=new.encode(),capture_output=True)
+            assert check.returncode==0, 'Candidate rejected'
+            backup=pathlib.Path('/var/backups/n8n-compat-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+            backup.mkdir(mode=0o700)
+            (backup/'Caddyfile').write_text(old); (backup/'Caddyfile').chmod(0o600)
+            def write(text):
+                with path.open('r+') as f:
+                    f.write(text); f.truncate(); f.flush(); os.fsync(f.fileno())
+            def reload():
+                return subprocess.run(['docker','exec','caddy','caddy','reload','--config','/etc/caddy/Caddyfile','--adapter','caddyfile'],capture_output=True).returncode
+            write(new)
+            if reload():
+                write(old); assert reload()==0
+                raise RuntimeError('Candidate reload failed; restored')
+            print('changed; private backup',backup)
+      register: compat_reload
+      changed_when: "'changed;' in compat_reload.stdout"
+      no_log: true
+    - ansible.builtin.debug:
+        var: compat_reload.stdout

@@ -68,6 +68,7 @@
   hosts: dashserv
   roles:
     - { role: basic, become: true, tags: [basic] }
+    - { role: n8n, become: true, tags: [n8n] }
     - { role: geerlingguy.pip, become: true, tags: [docker] }
     - { role: geerlingguy.docker, become: true, tags: [docker], vars: { docker_install_compose: true } }
     - { role: tailscale_apt_cleanup, become: true, tags: [tailscale] }

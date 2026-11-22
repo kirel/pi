@@ -1,0 +1,130 @@
+---
+- name: Install full n8n backup
+  ansible.builtin.copy:
+    src: backup.py
+    dest: /usr/local/sbin/n8n-backup
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Install n8n backup service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/n8n-backup.service
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=Full consistent n8n backup
+      After=docker.service
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/n8n-backup
+      ExecStopPost=-/usr/bin/docker unpause n8n
+      TimeoutStartSec=15min
+      UMask=0077
+
+- name: Install n8n backup timer
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/n8n-backup.timer
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=Nightly full n8n backup
+      [Timer]
+      OnCalendar=*-*-* 04:15:00 UTC
+      RandomizedDelaySec=300
+      Persistent=true
+      [Install]
+      WantedBy=timers.target
+
+- name: Enable nightly full n8n backup
+  ansible.builtin.systemd:
+    name: n8n-backup.timer
+    daemon_reload: true
+    enabled: true
+    state: started
+
+- name: Install restricted backup exporter
+  ansible.builtin.copy:
+    src: backup-export.py
+    dest: /usr/local/sbin/n8n-backup-export
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Create dedicated NUC backup transport key
+  ansible.builtin.command:
+    argv: [ssh-keygen, -q, -t, ed25519, -N, "", -f, /root/.ssh/n8n_backup_dashserv]
+    creates: /root/.ssh/n8n_backup_dashserv
+  delegate_to: "{{ groups['homelab'] | first }}"
+
+- name: Read only the backup transport public key
+  ansible.builtin.slurp:
+    src: /root/.ssh/n8n_backup_dashserv.pub
+  delegate_to: "{{ groups['homelab'] | first }}"
+  register: n8n_backup_public_key
+  no_log: true
+
+- name: Authorize only the completed archive export
+  ansible.posix.authorized_key:
+    user: daniel
+    key: "{{ n8n_backup_public_key.content | b64decode | trim }}"
+    key_options: 'restrict,command="sudo -n /usr/local/sbin/n8n-backup-export"'
+
+- name: Read authenticated destination host public key
+  ansible.builtin.slurp:
+    src: /etc/ssh/ssh_host_ed25519_key.pub
+  register: n8n_backup_host_key
+
+- name: Pin backup destination host key on NUC
+  ansible.builtin.known_hosts:
+    path: /root/.ssh/known_hosts
+    name: n8n-backup-dashserv
+    key: "n8n-backup-dashserv {{ n8n_backup_host_key.content | b64decode | trim }}"
+  delegate_to: "{{ groups['homelab'] | first }}"
+
+- name: Install verified backup fetch into the existing Borg source
+  ansible.builtin.copy:
+    src: backup-fetch.sh
+    dest: /usr/local/sbin/n8n-backup-fetch
+    owner: root
+    group: root
+    mode: "0700"
+  delegate_to: "{{ groups['homelab'] | first }}"
+
+- name: Install NUC fetch service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/n8n-backup-fetch.service
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=Fetch n8n archive into existing encrypted Borg backups
+      After=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/n8n-backup-fetch
+      TimeoutStartSec=20min
+      UMask=0077
+  delegate_to: "{{ groups['homelab'] | first }}"
+
+- name: Install NUC fetch timer
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/n8n-backup-fetch.timer
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=Fetch completed n8n archive nightly
+      [Timer]
+      OnCalendar=*-*-* 05:15:00 UTC
+      RandomizedDelaySec=300
+      Persistent=true
+      [Install]
+      WantedBy=timers.target
+  delegate_to: "{{ groups['homelab'] | first }}"
+
+- name: Enable NUC backup fetch timer
+  ansible.builtin.systemd:
+    name: n8n-backup-fetch.timer
+    daemon_reload: true
+    enabled: true
+    state: started
+  delegate_to: "{{ groups['homelab'] | first }}"

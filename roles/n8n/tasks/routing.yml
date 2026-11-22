@@ -1,0 +1,61 @@
+---
+- name: Verify the new n8n upstream before changing ingress
+  ansible.builtin.uri:
+    url: "http://{{ services.n8n.target }}:{{ n8n_http_port }}/healthz/readiness"
+    status_code: 200
+    return_content: false
+  register: n8n_target_readiness
+  until: n8n_target_readiness.status | default(0) == 200
+  retries: 10
+  delay: 3
+
+- name: Change only the n8n Caddy upstream and reload without restarting Caddy
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import os, pathlib, re, subprocess
+        path = pathlib.Path("{{ caddy_folder }}/Caddyfile")
+        old = path.read_text()
+        match = re.search(r"(?ms)^n8n\.kirelabs\.org\s*\{.*?^}", old)
+        assert match, "Expected exactly one n8n site"
+        block, count = re.subn(r"reverse_proxy\s+[^\s{]+:5678",
+                              "reverse_proxy {{ services.n8n.target }}:{{ n8n_http_port }}",
+                              match.group())
+        assert count == 1, "Unexpected n8n upstream count"
+        new = old[:match.start()] + block + old[match.end():]
+        if new == old:
+            print("unchanged")
+            raise SystemExit(0)
+        result = subprocess.run(
+            ["docker", "exec", "-i", "caddy", "caddy", "validate",
+             "--config", "/dev/stdin", "--adapter", "caddyfile"],
+            input=new.encode(), capture_output=True)
+        assert result.returncode == 0, "Caddy candidate validation failed"
+        backup = pathlib.Path("/var/backups/n8n-migration-20261030/Caddyfile.before")
+        assert backup.parent.is_dir()
+        if not backup.exists():
+            backup.write_text(old)
+            backup.chmod(0o600)
+        def write(text):
+            # Preserve the bind-mounted inode.
+            with path.open("r+") as stream:
+                stream.write(text)
+                stream.truncate()
+                stream.flush()
+                os.fsync(stream.fileno())
+        def reload():
+            return subprocess.run(
+                ["docker", "exec", "caddy", "caddy", "reload",
+                 "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"],
+                capture_output=True).returncode
+        write(new)
+        if reload() != 0:
+            write(old)
+            assert reload() == 0, "Previous Caddy configuration reload failed"
+            raise RuntimeError("New Caddy configuration rejected; previous restored")
+        print("changed")
+  register: n8n_ingress_reload
+  changed_when: n8n_ingress_reload.stdout == 'changed'
+  no_log: true
