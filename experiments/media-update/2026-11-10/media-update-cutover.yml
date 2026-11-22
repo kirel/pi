@@ -1,0 +1,95 @@
+- name: Cut over wan2gp only
+  hosts: ailab_ubuntus
+  become: true
+  vars_files:
+  - /home/daniel/code/pi/roles/wan2gp/defaults/main.yml
+  - /home/daniel/code/pi/group_vars/ailab_ubuntus.yml
+  tasks:
+  - ansible.builtin.getent:
+      database: passwd
+      key: daniel
+  - name: Ensure Wan2GP container is running
+    tags:
+    - autokuma-labels
+    community.docker.docker_container:
+      name: '{{ wan2gp_container_name }}'
+      image: '{{ wan2gp_image }}'
+      image_name_mismatch: recreate
+      state: started
+      recreate: '{{ (wan2gp_image_build_result | default({})).changed | default(false)
+        }}'
+      restart_policy: unless-stopped
+      device_requests:
+      - driver: nvidia
+        count: 0
+        device_ids:
+        - '{{ gpu_5060ti_uuid }}'
+        capabilities:
+        - - gpu
+      ports:
+      - '{{ wan2gp_port }}:{{ wan2gp_mcp_port }}'
+      volumes:
+      - '{{ wan2gp_app_path }}:/workspace'
+      - '{{ wan2gp_generated_root }}:/generated'
+      - '{{ wan2gp_ai_media_bin }}:{{ wan2gp_ai_media_container_bin }}:ro'
+      - '{{ wan2gp_cache_root }}/numba:/home/user/.cache/numba'
+      - '{{ wan2gp_cache_root }}/matplotlib:/home/user/.cache/matplotlib'
+      - '{{ wan2gp_cache_root }}/huggingface:/home/user/.cache/huggingface'
+      - '{{ wan2gp_cache_root }}/torch:/home/user/.cache/torch'
+      env:
+        NVIDIA_VISIBLE_DEVICES: '{{ gpu_5060ti_uuid }}'
+        NVIDIA_DRIVER_CAPABILITIES: all
+        AI_MEDIA_ROOT: /generated
+        AI_MEDIA_ALLOWED_SOURCE_ROOTS: '{{ wan2gp_ai_media_source_roots | join('':'')
+          }}'
+        AI_MEDIA_OWNER_UID: '{{ ansible_facts.getent_passwd[username_personal][1]
+          }}'
+        AI_MEDIA_OWNER_GID: '{{ ansible_facts.getent_passwd[username_personal][2]
+          }}'
+      command: '{{ wan2gp_container_command }}'
+      labels: "{{ {\n    'homepage.group': (services.wan2gp.group),\n    'homepage.name':\
+        \ (services.wan2gp.name),\n    'homepage.href': 'https://' ~ (services.wan2gp.domain),\n\
+        \    'homepage.icon': (services.wan2gp.icon),\n    'homepage.server': (inventory_hostname),\n\
+        \    'homepage.container': (wan2gp_container_name)\n   } | combine(services['wan2gp']\
+        \ | autokuma_labels('wan2gp', wan2gp_container_name, 'ailab')) }}"
+      security_opts:
+      - label=type:nvidia_container_t
+- name: Cut over comfyui only
+  hosts: ailab_ubuntus
+  become: true
+  vars_files:
+  - /home/daniel/code/pi/roles/comfyui/defaults/main.yml
+  - /home/daniel/code/pi/group_vars/ailab_ubuntus.yml
+  tasks:
+  - name: Ensure ComfyUI container is running
+    tags:
+    - autokuma-labels
+    community.docker.docker_container:
+      name: '{{ comfyui_container_name }}'
+      image: '{{ comfyui_image }}'
+      image_name_mismatch: recreate
+      pull: never
+      state: started
+      restart_policy: unless-stopped
+      device_requests:
+      - driver: nvidia
+        count: 0
+        device_ids:
+        - '{{ gpu_5060ti_uuid }}'
+        capabilities:
+        - - gpu
+      ports:
+      - '{{ comfyui_port }}:8188'
+      volumes:
+      - '{{ comfyui_storage_path }}:/root'
+      env:
+        CLI_ARGS: '{{ comfyui_cli_args }}'
+        HOME: /root
+      labels: "{{ {\n    'homepage.group': (services.comfyui.group),\n    'homepage.name':\
+        \ (services.comfyui.name),\n    'homepage.href': 'https://' ~ (services.comfyui.domain),\n\
+        \    'homepage.icon': (services.comfyui.icon),\n    'homepage.server': (inventory_hostname),\n\
+        \    'homepage.container': (comfyui_container_name)\n   } | combine(services['comfyui']\
+        \ | autokuma_labels('comfyui', comfyui_container_name, 'ailab')) }}"
+      security_opts:
+      - label=type:nvidia_container_t
+    become: true

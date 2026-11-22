@@ -1,0 +1,120 @@
+
+PLAY [Stage WanGP update only] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ailab-ubuntu]
+
+TASK [Ensure Wan2GP directories exist] *****************************************
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data', 'mode': '0755'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/cache', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/cache/numba', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/cache/matplotlib', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/cache/huggingface', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/cache/torch', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/bin', 'mode': '0755'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/generated', 'mode': '0755'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/generated/.staging', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/generated/.stversions', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/generated/.stversions/visuals', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/generated/.stversions/music', 'mode': '0700'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/generated/visuals', 'mode': '0775'})
+changed: [ailab-ubuntu] => (item={'path': '/home/daniel/media-update-20261110/staging-data/generated/music', 'mode': '0775'})
+
+TASK [Checkout Wan2GP] *********************************************************
+changed: [ailab-ubuntu]
+
+TASK [Ensure Wan2GP checkpoint directory is writable by container user] ********
+changed: [ailab-ubuntu]
+
+TASK [Ensure Wan2GP Docker helper directory exists] ****************************
+changed: [ailab-ubuntu]
+
+TASK [Write Wan2GP SageAttention setup patch helper] ***************************
+changed: [ailab-ubuntu]
+
+TASK [Restrict Wan2GP Docker build context] ************************************
+changed: [ailab-ubuntu]
+
+TASK [Configure Wan2GP CUDA base image] ****************************************
+changed: [ailab-ubuntu]
+
+TASK [Enable the BuildKit Dockerfile frontend] *********************************
+changed: [ailab-ubuntu]
+
+TASK [Make Wan2GP apt downloads resilient in Docker builds] ********************
+changed: [ailab-ubuntu]
+
+TASK [Remove distribution Python from Wan2GP system dependencies] **************
+changed: [ailab-ubuntu]
+
+TASK [Install uv and managed Python in Wan2GP image] ***************************
+changed: [ailab-ubuntu]
+
+TASK [Use uv for Wan2GP Python packaging] **************************************
+changed: [ailab-ubuntu]
+
+TASK [Configure Wan2GP PyTorch CUDA wheels] ************************************
+changed: [ailab-ubuntu]
+
+TASK [Install Wan2GP requirements with uv] *************************************
+changed: [ailab-ubuntu]
+
+TASK [Install LightX2V CUDA 13 kernels] ****************************************
+changed: [ailab-ubuntu]
+
+TASK [Install LightX2V CUDA 12 compatibility libraries] ************************
+changed: [ailab-ubuntu]
+
+TASK [Expose LightX2V CUDA 12 compatibility libraries] *************************
+changed: [ailab-ubuntu]
+
+TASK [Install GGUF CUDA 13 kernels] ********************************************
+changed: [ailab-ubuntu]
+
+TASK [Build SageAttention with uv] *********************************************
+changed: [ailab-ubuntu]
+
+TASK [Mount the persistent BuildKit cache for uv commands] *********************
+changed: [ailab-ubuntu]
+
+TASK [Mount the persistent uv cache while building SageAttention] **************
+changed: [ailab-ubuntu]
+
+TASK [Reuse the Ubuntu base image UID for Wan2GP] ******************************
+changed: [ailab-ubuntu]
+
+TASK [Run Wan2GP with the uv-managed Python] ***********************************
+changed: [ailab-ubuntu]
+
+TASK [Make Wan2GP Dockerfile compatible with classic Docker builder] ***********
+changed: [ailab-ubuntu]
+
+TASK [Detect Wan2GP GPU name] **************************************************
+ok: [ailab-ubuntu]
+
+TASK [Detect Wan2GP GPU VRAM] **************************************************
+ok: [ailab-ubuntu]
+
+TASK [Configure Wan2GP GPU build settings] *************************************
+ok: [ailab-ubuntu]
+
+TASK [Configure Wan2GP runtime arguments] **************************************
+ok: [ailab-ubuntu]
+
+TASK [Configure Wan2GP container command] **************************************
+ok: [ailab-ubuntu]
+
+TASK [Build Wan2GP image with BuildKit] ****************************************
+[ERROR]: Task failed: Module failed: Building local/wan2gp:update-20261110 failed
+Origin: /home/daniel/code/pi/media-update-stage.tmp.yml:321:5
+
+319         \ if wan2gp_mcp_async | bool else [])\n  + wan2gp_runtime_args\n  if wan2gp_mode\
+320         \ == 'mcp'\n  else wan2gp_runtime_args\n}}"
+321   - name: Build Wan2GP image with BuildKit
+        ^ column 5
+
+fatal: [ailab-ubuntu]: FAILED! => {"changed": false, "command": ["buildx", "build", "--progress", "plain", "--build-arg", "CUDA_ARCHITECTURES=12.0", "--output", "type=docker", "--output", "type=image,name=local/wan2gp:update-20261110", "--", "/home/daniel/media-update-20261110/wan-stage"], "msg": "Building local/wan2gp:update-20261110 failed", "stderr": "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 4.14kB done\n#1 DONE 0.0s\n\n#2 resolve image config for docker-image://docker.io/docker/dockerfile:1\n#2 DONE 0.5s\n\n#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e\n#3 CACHED\n\n#4 [internal] load metadata for docker.io/nvidia/cuda:13.1.1-cudnn-devel-ubuntu24.04\n#4 ...\n\n#5 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.1\n#5 DONE 0.4s\n\n#4 [internal] load metadata for docker.io/nvidia/cuda:13.1.1-cudnn-devel-ubuntu24.04\n#4 DONE 0.5s\n\n#6 [internal] load .dockerignore\n#6 transferring context: 120B done\n#6 DONE 0.0s\n\n#7 [stage-0  1/18] FROM docker.io/nvidia/cuda:13.1.1-cudnn-devel-ubuntu24.04@sha256:ef8a68702fdc93f3acb12919cde4468b9df0aeea214c1c97bf57598dad558967\n#7 DONE 0.0s\n\n#8 FROM ghcr.io/astral-sh/uv:0.12.1@sha256:cf4eedcaa81655197f625739489effcbe71b61ceb1506f332c3facae5deceded\n#8 DONE 0.0s\n\n#9 [internal] load build context\n#9 transferring context: 9.58kB done\n#9 DONE 0.0s\n\n#10 [stage-0  4/18] RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv python install 3.11.14 &&     uv venv --python 3.11.14 /opt/venv\n#10 CACHED\n\n#11 [stage-0  2/18] RUN sed -i 's|http://archive.ubuntu.com/ubuntu/|http://de.archive.ubuntu.com/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|http://de.archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources && apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update &&     apt install -y     git wget curl cmake ninja-build     libgl1 libglib2.0-0 ffmpeg &&     apt clean && rm -rf /var/lib/apt/lists/*\n#11 CACHED\n\n#12 [stage-0  3/18] COPY --from=ghcr.io/astral-sh/uv:0.12.1 /uv /uvx /bin/\n#12 CACHED\n\n#13 [stage-0  5/18] WORKDIR /workspace\n#13 CACHED\n\n#14 [stage-0  6/18] COPY requirements.txt .\n#14 DONE 0.0s\n\n#15 [stage-0  7/18] RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install --upgrade pip \"setuptools<=75.8.2\" wheel\n#15 0.376 Using Python 3.11.14 environment at: /opt/venv\n#15 1.088 Resolved 4 packages in 704ms\n#15 1.237 Downloading pip (1.9MiB)\n#15 1.237 Downloading setuptools (1.2MiB)\n#15 1.726  Downloaded setuptools\n#15 1.737  Downloaded pip\n#15 1.738 Prepared 4 packages in 649ms\n#15 1.739 warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n#15 1.739          If the cache and target directories are on different filesystems, hardlinking may not be supported.\n#15 1.739          If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.\n#15 1.773 Installed 4 packages in 35ms\n#15 1.773  + packaging==26.3\n#15 1.773  + pip==26.3\n#15 1.773  + setuptools==75.8.2\n#15 1.773  + wheel==0.48.0\n#15 DONE 1.8s\n\n#16 [stage-0  8/18] RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install torch==2.10.0+cu130 torchvision==0.25.0+cu130 torchaudio==2.10.0+cu130 --index-url https://download.pytorch.org/whl/cu130\n#16 0.269 Using Python 3.11.14 environment at: /opt/venv\n#16 1.527 Resolved 31 packages in 1.25s\n#16 1.554 Downloading nvidia-nvshmem-cu13 (57.6MiB)\n#16 1.556 Downloading nvidia-cufile (1.2MiB)\n#16 1.556 Downloading nvidia-cuda-runtime (2.1MiB)\n#16 1.629 Downloading triton (179.5MiB)\n#16 1.650 Downloading nvidia-cufft (204.2MiB)\n#16 1.655 Downloading torch (611.9MiB)\n#16 1.662 Downloading nvidia-cusolver (191.6MiB)\n#16 1.671 Downloading nvidia-nvjitlink (38.8MiB)\n#16 1.674 Downloading sympy (6.0MiB)\n#16 1.674 Downloading networkx (2.0MiB)\n#16 1.676 Downloading pillow (6.8MiB)\n#16 1.676 Downloading numpy (16.1MiB)\n#16 1.677 Downloading nvidia-nccl-cu13 (187.4MiB)\n#16 1.677 Downloading cuda-bindings (11.6MiB)\n#16 1.697  Downloaded nvidia-cuda-runtime\n#16 1.770  Downloaded nvidia-cufile\n#16 1.808 Downloading torchvision (7.2MiB)\n#16 1.827 Downloading torchaudio (1.8MiB)\n#16 2.719  Downloaded torchaudio\n#16 3.166 Downloading nvidia-cuda-cupti (10.2MiB)\n#16 3.196 Downloading nvidia-curand (56.8MiB)\n#16 3.207 Downloading nvidia-cudnn-cu13 (335.0MiB)\n#16 3.220 Downloading nvidia-cusparse (139.2MiB)\n#16 3.231 Downloading nvidia-cublas (403.5MiB)\n#16 3.261 Downloading nvidia-cusparselt-cu13 (162.0MiB)\n#16 3.271 Downloading nvidia-cuda-nvrtc (86.0MiB)\n#16 4.142  Downloaded torchvision\n#16 23.84  Downloaded nvidia-cufft\n#16 25.50  Downloaded networkx\n#16 33.05  Downloaded sympy\n#16 34.14  Downloaded pillow\n#16 34.74  Downloaded nvidia-cusolver\n#16 34.76  Downloaded nvidia-cuda-cupti\n#16 35.02  Downloaded nvidia-nvjitlink\n#16 39.39  Downloaded nvidia-curand\n#16 40.10  Downloaded cuda-bindings\n#16 44.19  Downloaded numpy\n#16 45.24  Downloaded triton\n#16 64.35  Downloaded nvidia-cudnn-cu13\n#16 70.18  Downloaded nvidia-cusparse\n#16 91.33  Downloaded nvidia-nvshmem-cu13\n#16 97.65  Downloaded nvidia-cublas\n#16 106.3  Downloaded nvidia-cusparselt-cu13\n#16 108.4  Downloaded nvidia-nccl-cu13\n#16 109.6  Downloaded nvidia-cuda-nvrtc\n#16 CANCELED\nERROR: failed to build: failed to solve: Canceled: context canceled\n", "stderr_lines": ["#0 building with \"default\" instance using docker driver", "", "#1 [internal] load build definition from Dockerfile", "#1 transferring dockerfile: 4.14kB done", "#1 DONE 0.0s", "", "#2 resolve image config for docker-image://docker.io/docker/dockerfile:1", "#2 DONE 0.5s", "", "#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e", "#3 CACHED", "", "#4 [internal] load metadata for docker.io/nvidia/cuda:13.1.1-cudnn-devel-ubuntu24.04", "#4 ...", "", "#5 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.1", "#5 DONE 0.4s", "", "#4 [internal] load metadata for docker.io/nvidia/cuda:13.1.1-cudnn-devel-ubuntu24.04", "#4 DONE 0.5s", "", "#6 [internal] load .dockerignore", "#6 transferring context: 120B done", "#6 DONE 0.0s", "", "#7 [stage-0  1/18] FROM docker.io/nvidia/cuda:13.1.1-cudnn-devel-ubuntu24.04@sha256:ef8a68702fdc93f3acb12919cde4468b9df0aeea214c1c97bf57598dad558967", "#7 DONE 0.0s", "", "#8 FROM ghcr.io/astral-sh/uv:0.12.1@sha256:cf4eedcaa81655197f625739489effcbe71b61ceb1506f332c3facae5deceded", "#8 DONE 0.0s", "", "#9 [internal] load build context", "#9 transferring context: 9.58kB done", "#9 DONE 0.0s", "", "#10 [stage-0  4/18] RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv python install 3.11.14 &&     uv venv --python 3.11.14 /opt/venv", "#10 CACHED", "", "#11 [stage-0  2/18] RUN sed -i 's|http://archive.ubuntu.com/ubuntu/|http://de.archive.ubuntu.com/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|http://de.archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources && apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update &&     apt install -y     git wget curl cmake ninja-build     libgl1 libglib2.0-0 ffmpeg &&     apt clean && rm -rf /var/lib/apt/lists/*", "#11 CACHED", "", "#12 [stage-0  3/18] COPY --from=ghcr.io/astral-sh/uv:0.12.1 /uv /uvx /bin/", "#12 CACHED", "", "#13 [stage-0  5/18] WORKDIR /workspace", "#13 CACHED", "", "#14 [stage-0  6/18] COPY requirements.txt .", "#14 DONE 0.0s", "", "#15 [stage-0  7/18] RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install --upgrade pip \"setuptools<=75.8.2\" wheel", "#15 0.376 Using Python 3.11.14 environment at: /opt/venv", "#15 1.088 Resolved 4 packages in 704ms", "#15 1.237 Downloading pip (1.9MiB)", "#15 1.237 Downloading setuptools (1.2MiB)", "#15 1.726  Downloaded setuptools", "#15 1.737  Downloaded pip", "#15 1.738 Prepared 4 packages in 649ms", "#15 1.739 warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.", "#15 1.739          If the cache and target directories are on different filesystems, hardlinking may not be supported.", "#15 1.739          If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.", "#15 1.773 Installed 4 packages in 35ms", "#15 1.773  + packaging==26.3", "#15 1.773  + pip==26.3", "#15 1.773  + setuptools==75.8.2", "#15 1.773  + wheel==0.48.0", "#15 DONE 1.8s", "", "#16 [stage-0  8/18] RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install torch==2.10.0+cu130 torchvision==0.25.0+cu130 torchaudio==2.10.0+cu130 --index-url https://download.pytorch.org/whl/cu130", "#16 0.269 Using Python 3.11.14 environment at: /opt/venv", "#16 1.527 Resolved 31 packages in 1.25s", "#16 1.554 Downloading nvidia-nvshmem-cu13 (57.6MiB)", "#16 1.556 Downloading nvidia-cufile (1.2MiB)", "#16 1.556 Downloading nvidia-cuda-runtime (2.1MiB)", "#16 1.629 Downloading triton (179.5MiB)", "#16 1.650 Downloading nvidia-cufft (204.2MiB)", "#16 1.655 Downloading torch (611.9MiB)", "#16 1.662 Downloading nvidia-cusolver (191.6MiB)", "#16 1.671 Downloading nvidia-nvjitlink (38.8MiB)", "#16 1.674 Downloading sympy (6.0MiB)", "#16 1.674 Downloading networkx (2.0MiB)", "#16 1.676 Downloading pillow (6.8MiB)", "#16 1.676 Downloading numpy (16.1MiB)", "#16 1.677 Downloading nvidia-nccl-cu13 (187.4MiB)", "#16 1.677 Downloading cuda-bindings (11.6MiB)", "#16 1.697  Downloaded nvidia-cuda-runtime", "#16 1.770  Downloaded nvidia-cufile", "#16 1.808 Downloading torchvision (7.2MiB)", "#16 1.827 Downloading torchaudio (1.8MiB)", "#16 2.719  Downloaded torchaudio", "#16 3.166 Downloading nvidia-cuda-cupti (10.2MiB)", "#16 3.196 Downloading nvidia-curand (56.8MiB)", "#16 3.207 Downloading nvidia-cudnn-cu13 (335.0MiB)", "#16 3.220 Downloading nvidia-cusparse (139.2MiB)", "#16 3.231 Downloading nvidia-cublas (403.5MiB)", "#16 3.261 Downloading nvidia-cusparselt-cu13 (162.0MiB)", "#16 3.271 Downloading nvidia-cuda-nvrtc (86.0MiB)", "#16 4.142  Downloaded torchvision", "#16 23.84  Downloaded nvidia-cufft", "#16 25.50  Downloaded networkx", "#16 33.05  Downloaded sympy", "#16 34.14  Downloaded pillow", "#16 34.74  Downloaded nvidia-cusolver", "#16 34.76  Downloaded nvidia-cuda-cupti", "#16 35.02  Downloaded nvidia-nvjitlink", "#16 39.39  Downloaded nvidia-curand", "#16 40.10  Downloaded cuda-bindings", "#16 44.19  Downloaded numpy", "#16 45.24  Downloaded triton", "#16 64.35  Downloaded nvidia-cudnn-cu13", "#16 70.18  Downloaded nvidia-cusparse", "#16 91.33  Downloaded nvidia-nvshmem-cu13", "#16 97.65  Downloaded nvidia-cublas", "#16 106.3  Downloaded nvidia-cusparselt-cu13", "#16 108.4  Downloaded nvidia-nccl-cu13", "#16 109.6  Downloaded nvidia-cuda-nvrtc", "#16 CANCELED", "ERROR: failed to build: failed to solve: Canceled: context canceled"], "stdout": "", "stdout_lines": []}
+
+PLAY RECAP *********************************************************************
+ailab-ubuntu               : ok=30   changed=24   unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,18 @@
+{
+  "whistle": {
+    "calls": 36,
+    "median_ms": 84.98368982691318,
+    "p95_ms": 440.41259214282036,
+    "realtime_factor": 29.06021610795388,
+    "normalized_wer_percent": 9.523809523809524,
+    "raw_wer_percent": 15.079365079365079
+  },
+  "whisper": {
+    "calls": 36,
+    "median_ms": 87.86994637921453,
+    "p95_ms": 113.20206895470619,
+    "realtime_factor": 49.1859350288392,
+    "normalized_wer_percent": 3.1746031746031744,
+    "raw_wer_percent": 10.317460317460318
+  }
+}

@@ -1,0 +1,4 @@
+[WARNING]: Could not match supplied host pattern, ignoring: virtualhere
+[WARNING]: Could not match supplied host pattern, ignoring: mic_satellites
+
+playbook: setup.yml

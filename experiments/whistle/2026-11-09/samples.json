@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "reference": "Schalte bitte das Licht in der Küche ein.",
+    "duration": 2.56
+  },
+  {
+    "id": 1,
+    "reference": "Dimme die Lampe im Wohnzimmer auf dreißig Prozent.",
+    "duration": 3.2
+  },
+  {
+    "id": 2,
+    "reference": "Schalte das Licht im Schlafzimmer nicht aus.",
+    "duration": 3.28
+  },
+  {
+    "id": 3,
+    "reference": "Stelle die Heizung im Badezimmer auf zweiundzwanzig Grad.",
+    "duration": 3.36
+  },
+  {
+    "id": 4,
+    "reference": "Wie viel Strom erzeugt die Solaranlage gerade?",
+    "duration": 3.36
+  },
+  {
+    "id": 5,
+    "reference": "Erinnere mich morgen um Viertel nach sieben an den Müll.",
+    "duration": 3.6
+  },
+  {
+    "id": 6,
+    "reference": "Setze Milch, Äpfel und Vollkornbrot auf die Einkaufsliste.",
+    "duration": 4.24
+  },
+  {
+    "id": 7,
+    "reference": "Spiele Musik im Wohnzimmer und stelle die Lautstärke auf zwanzig Prozent.",
+    "duration": 4.4
+  },
+  {
+    "id": 8,
+    "reference": "Anna und Daniel treffen Marian und Nele am Samstag in Düsseldorf.",
+    "duration": 5.2
+  },
+  {
+    "id": 9,
+    "reference": "Öffne Home Assistant und prüfe den Status von Hermes und LiteLLM.",
+    "duration": 4.8
+  },
+  {
+    "id": 10,
+    "reference": "Der Batteriespeicher ist zu achtundsechzig Prozent geladen und das Auto lädt mit elf Kilowatt.",
+    "duration": 6.88
+  },
+  {
+    "id": 11,
+    "reference": "Ich komme heute etwas später nach Hause. Bitte lass das Licht im Flur eingeschaltet und schalte die Heizung erst um halb acht herunter.",
+    "duration": 8.0
+  }
+]

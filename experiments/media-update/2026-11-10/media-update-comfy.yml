@@ -1,0 +1,39 @@
+- name: Cut over comfyui only
+  hosts: ailab_ubuntus
+  become: true
+  vars_files:
+  - /home/daniel/code/pi/roles/comfyui/defaults/main.yml
+  - /home/daniel/code/pi/group_vars/ailab_ubuntus.yml
+  tasks:
+  - name: Ensure ComfyUI container is running
+    tags:
+    - autokuma-labels
+    community.docker.docker_container:
+      name: '{{ comfyui_container_name }}'
+      image: '{{ comfyui_image }}'
+      image_name_mismatch: recreate
+      pull: never
+      state: started
+      restart_policy: unless-stopped
+      device_requests:
+      - driver: nvidia
+        count: 0
+        device_ids:
+        - '{{ gpu_5060ti_uuid }}'
+        capabilities:
+        - - gpu
+      ports:
+      - '{{ comfyui_port }}:8188'
+      volumes:
+      - '{{ comfyui_storage_path }}:/root'
+      env:
+        CLI_ARGS: '{{ comfyui_cli_args }}'
+        HOME: /root
+      labels: "{{ {\n    'homepage.group': (services.comfyui.group),\n    'homepage.name':\
+        \ (services.comfyui.name),\n    'homepage.href': 'https://' ~ (services.comfyui.domain),\n\
+        \    'homepage.icon': (services.comfyui.icon),\n    'homepage.server': (inventory_hostname),\n\
+        \    'homepage.container': (comfyui_container_name)\n   } | combine(services['comfyui']\
+        \ | autokuma_labels('comfyui', comfyui_container_name, 'ailab')) }}"
+      security_opts:
+      - label=type:nvidia_container_t
+    become: true

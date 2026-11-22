@@ -1,0 +1,83 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 422B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/local/comfyui:rollback-20261110
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/local/comfyui:rollback-20261110
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 38B done
+#5 DONE 0.0s
+
+#6 [2/4] COPY requirements.txt /tmp/comfy-update-requirements.txt
+#6 CACHED
+
+#7 [3/4] RUN PIP_USER=false python3 -m pip install --no-cache-dir --disable-pip-version-check --no-input -r /tmp/comfy-update-requirements.txt
+#7 CACHED
+
+#8 [4/4] RUN PIP_USER=false python3 -m pip install --no-cache-dir --disable-pip-version-check --no-input pywavelets "rotary-embedding-torch>=0.5.3" "kornia==0.8.2"
+#8 0.452 Requirement already satisfied: pywavelets in /usr/local/lib64/python3.13/site-packages (1.10.0)
+#8 0.763 Collecting rotary-embedding-torch>=0.5.3
+#8 1.245   Downloading rotary_embedding_torch-0.9.2-py3-none-any.whl.metadata (8.6 kB)
+#8 1.332 Collecting kornia==0.8.2
+#8 1.483   Downloading kornia-0.8.2-py2.py3-none-any.whl.metadata (18 kB)
+#8 1.534 Requirement already satisfied: kornia_rs>=0.1.9 in /usr/local/lib64/python3.13/site-packages (from kornia==0.8.2) (0.1.14)
+#8 1.534 Requirement already satisfied: packaging in /usr/lib/python3.13/site-packages (from kornia==0.8.2) (26.2)
+#8 1.535 Requirement already satisfied: torch>=2.0.0 in /usr/local/lib64/python3.13/site-packages (from kornia==0.8.2) (2.13.0+cu130)
+#8 1.535 Requirement already satisfied: numpy<3,>=1.26.4 in /usr/lib64/python3.13/site-packages (from pywavelets) (2.4.6)
+#8 1.536 Requirement already satisfied: einops>=0.8 in /usr/local/lib/python3.13/site-packages (from rotary-embedding-torch>=0.5.3) (0.8.2)
+#8 1.540 Requirement already satisfied: filelock in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (3.29.0)
+#8 1.541 Requirement already satisfied: typing-extensions>=4.10.0 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (4.15.0)
+#8 1.541 Requirement already satisfied: setuptools>=77.0.3 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (84.0.0)
+#8 1.541 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (1.14.0)
+#8 1.541 Requirement already satisfied: networkx>=2.5.1 in /usr/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (3.6.1)
+#8 1.542 Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (3.1.6)
+#8 1.542 Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (2026.4.0)
+#8 1.542 Requirement already satisfied: cuda-toolkit==13.0.3 in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (13.0.3.0)
+#8 1.543 Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib64/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (13.0.3)
+#8 1.543 Requirement already satisfied: nvidia-cudnn-cu13==9.20.0.48 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (9.20.0.48)
+#8 1.544 Requirement already satisfied: nvidia-cusparselt-cu13==0.8.1 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (0.8.1)
+#8 1.544 Requirement already satisfied: nvidia-nccl-cu13==2.29.7 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (2.29.7)
+#8 1.544 Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (3.4.5)
+#8 1.545 Requirement already satisfied: triton==3.7.1 in /usr/local/lib64/python3.13/site-packages (from torch>=2.0.0->kornia==0.8.2) (3.7.1)
+#8 1.554 Requirement already satisfied: nvidia-cublas==13.1.1.3.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (13.1.1.3)
+#8 1.555 Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (13.0.88)
+#8 1.556 Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (13.0.96)
+#8 1.556 Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (12.0.0.61)
+#8 1.557 Requirement already satisfied: nvidia-nvjitlink<14,>=13.0.88 in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (13.2.78)
+#8 1.558 Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (1.15.1.6)
+#8 1.558 Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (13.0.85)
+#8 1.559 Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (10.4.0.35)
+#8 1.561 Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (12.0.4.66)
+#8 1.562 Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (12.6.3.3)
+#8 1.564 Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->kornia==0.8.2) (13.0.85)
+#8 1.571 Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/site-packages (from cuda-bindings<14,>=13.0.3->torch>=2.0.0->kornia==0.8.2) (1.6.0)
+#8 1.589 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/lib/python3.13/site-packages (from sympy>=1.13.3->torch>=2.0.0->kornia==0.8.2) (1.3.0)
+#8 1.592 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib64/python3.13/site-packages (from jinja2->torch>=2.0.0->kornia==0.8.2) (3.0.3)
+#8 1.738 Downloading kornia-0.8.2-py2.py3-none-any.whl (1.1 MB)
+#8 11.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 100.3 kB/s  0:00:09
+#8 11.22 Downloading rotary_embedding_torch-0.9.2-py3-none-any.whl (17 kB)
+#8 11.69 Installing collected packages: rotary-embedding-torch, kornia
+#8 11.71   Attempting uninstall: kornia
+#8 11.72     Found existing installation: kornia 0.8.3
+#8 11.75     Uninstalling kornia-0.8.3:
+#8 11.92       Successfully uninstalled kornia-0.8.3
+#8 12.40 
+#8 12.41 Successfully installed kornia-0.8.2 rotary-embedding-torch-0.9.2
+#8 12.41 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 DONE 12.5s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 writing image sha256:dea5233fd15394a9e5a01a71c063947a01de9e0ee8c454f82bf2f5f9ad5653f9 done
+#9 naming to docker.io/local/comfyui:update-20261110 done
+#9 DONE 0.1s

@@ -1,0 +1,176 @@
+41:    "inspect_media": "Answer a required question about images via media_id/media_ids or exact video frames via media_inputs, with optional crops; no frame extraction needed.",
+49:def action_def(description, properties=None, required=()):
+61:    private = {"gallery_media_ids", "deepy_media_id", "deepy_media_fingerprint", "deepy_session_id"}
+94:def invocation(actions, action, arguments):
+95:    if action == "":  # an empty action is an omitted one; with empty arguments the call is discovery
+96:        action, arguments = None, None if arguments == {} else arguments
+97:    if action is None:
+99:            raise ValueError('arguments requires an action at the top level, beside arguments: {"action":"<action>","arguments":{...}}. Omit both to discover actions.')
+100:        compact = {name: value.get("_summary", value["description"].split(". ", 1)[0].rstrip(".") + ".") for name, value in actions.items()}
+101:        for name, value in actions.items():
+104:        return {"status": "discovery", "actions": compact, "usage": "Describe: action + arguments=null. Execute: action + arguments={...}."}
+105:    if action not in actions:
+106:        close = sorted(difflib.get_close_matches(action, actions, n=3, cutoff=0.6) or [name for name in actions if action in name][:3])
+107:        raise ValueError(f"Unknown or unavailable action: {action}. " + (f"Did you mean {' or '.join(close)}? Omit action to discover available actions." if close else f"Available actions: {', '.join(actions)}."))
+108:    definition = actions[action]
+110:        return {"status": "schema", "action": {"name": action, **action_contract(definition)}}
+115:        if action == "inspect_media" and error.validator == "oneOf":
+117:        if action == "inspect_media" and "bbox" in error.path:
+123:        raise ValueError(f"{path}: {error.message}. {expected} To read the contract, repeat this call with action={action!r} and arguments=null (the entire object, not a nested value).")
+127:def action_contract(definition):
+136:def register_v2(mcp, session, operations, jobs, policy, get_toolbox, *, downloads=False, allow_async=False, defer_wait=False, deepy_help=False):
+157:        if session.get_model_metadata(model_type) is None:
+164:    search_def = paginated(action_def("Find models by name, strict capabilities or specialities, ranked by speed/size preferences. query is a literal case-insensitive substring of name, ID, family or description; filters stay strict. specialities matches all named strengths or aliases, ignoring plural forms; only when no exact matches exist, returns partial matches with missing, word-match or substring evidence. Results sort by speciality relevance, then models dedicated to the filtered main_output, then matching speed/size preferences (both, one, neither). Without query or specialities, results are compact rows; read details with wangp_model. Prime inherits its live preferences; standalone MCP is neutral. Override preferences for this request only, using 'any' for no preference. accelerated='native' uses defaults; 'profiles' offers accelerator profiles; 'none' has none. size='lighter'/'large' is relative, not GB or a quality score.", {"query": {"type": "string", "default": ""}, "filters": filter_schema, "specialities": {"type": "array", "items": {"type": "string", "minLength": 1}}, "preferences": {"type": "object", "properties": {"speed": {"type": "string", "enum": ["fast", "standard", "any"]}, "size": {"type": "string", "enum": ["smaller", "larger", "any"]}}, "additionalProperties": False}}))
+165:    specialities_def = paginated(action_def("List declared model specialities and aliases, optionally filtered by model capabilities. Use returned names in search.specialities. Search directly first: plurals and aliases already match, so list the catalog only if a search finds nothing.", {"filters": filter_schema}))
+168:    def wangp_models(action: str | None = None, arguments: dict[str, Any] | None = None, query: str | None = None) -> dict[str, Any]:
+169:        """Find models by name (query alone), or discover search filters, speciality matching and speed/size preferences. Search specialities directly (plurals and aliases already match); action='specialities', arguments={} lists declared strengths only if a search finds nothing."""
+171:            if action is not None or arguments is not None:
+172:                raise ValueError("Pass query alone, or use action='search' with query inside arguments alongside advanced filters.")
+173:            action, arguments = "search", {"query": query}
+174:        if action in {"search", "specialities"} and arguments is None:  # read-only actions without required arguments run directly
+176:        response = invocation({"search": search_def, "specialities": specialities_def}, action, arguments)
+186:            settings = normalize_assistant_tool_ui_settings(**get_toolbox().session.tool_ui_settings)
+191:            records = session.list_model_metadata(include_selection=True, **filters)
+193:            if action == "specialities":
+207:        result = collection(["models", action, filters, required, specialities, arguments.get("preferences", {})], records, arguments, "specialities" if action == "specialities" else "models", metadata=metadata)
+209:            result["next_call"] = {"action": action, "arguments": {**arguments, "cursor": result["next_cursor"]}}
+212:    model_actions = {
+213:        "capabilities": action_def("Read the model's capabilities, parameter usage and generation limits."),
+214:        "definition": action_def("Read model declarations: property='infos' explains inputs and their combinations; 'prompt_infos' explains prompting. Shared setting meanings: wangp://docs/settings. Omit property only to explore declarations. Root strings longer than 256 characters are previews; request the indicated property for its full value.", {"property": {"type": "string"}}),
+215:        "defaults": action_def("Read pristine generation defaults for this model; saved UI settings are separate."),
+216:        "profiles": action_def("List accelerator profiles by descending profile_priority, with the recommended profile's settings included: apply them over model defaults for fast generation on accelerated='profiles'. Read another profile by setting_id. Without a recommended profile, consult model help rather than filename order. Native acceleration needs no profile.", {"setting_id": {"type": "string"}}),
+217:        "presets": paginated(action_def("List the model's built-in presets, or read one by setting_id.", {"setting_id": {"type": "string"}})),
+218:        "user_settings": paginated(action_def("List the user's saved settings for this model, or read one by setting_id. Use only when the user refers to their saved settings.", {"setting_id": {"type": "string"}})),
+219:        "loras": paginated(action_def("Find locally available LoRAs for this model. name accepts case-insensitive * and ? globs; returned identifiers go in activated_loras with loras_multipliers.", {"name": {"type": "string"}})),
+222:    legacy_model_actions = {"saved_settings": paginated(action_def("List saved settings, accelerator profiles and presets, or read one by setting_id.", {"setting_id": {"type": "string"}}))}
+223:    setting_actions = {"profiles", "presets", "user_settings", "saved_settings"}
+227:    def wangp_model(model_type: str, action: str | None = None, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
+228:        """Explore a chosen model's capabilities, limits, definition, defaults, accelerator profiles, presets, user settings and LoRAs."""
+230:        actions = {**model_actions, **legacy_model_actions} if action in legacy_model_actions else model_actions
+231:        if action in actions and arguments is None:  # read-only actions without required arguments run directly
+233:        if action in setting_actions and isinstance(arguments, dict) and "id" in arguments:
+237:                raise ValueError(f"{action}: id and setting_id must not specify different values.")
+238:        if action == "definition" and isinstance(arguments, dict) and arguments.get("property") == "profiles" and "profiles" not in session.get_model_def(model_type):
+239:            action, arguments = "profiles", {}  # like the defaults/capabilities properties, a request for the action of that name
+240:        response = invocation(actions, action, arguments)
+243:        if action in {"capabilities", "definition", "defaults"}:
+244:            if action == "definition":
+246:                    return core._mcp_model_definition(session.get_model_def(model_type), property_name=arguments.get("property"), string_limit=256, deepy_help=deepy_help)
+248:                    if arguments.get("property") in {"defaults", "capabilities"}:
+249:                        action = arguments["property"]
+251:                        call = {"model_type": model_type, "action": "definition", "arguments": {}}
+253:            result = operations["wangp_model"](model_type, view="schema" if action == "capabilities" else action)
+254:            if action == "capabilities":
+255:                result["metadata"].update(session.get_model_selection_metadata(model_type))
+256:                model_def = session.get_model_def(model_type)
+absl-py==2.5.0
+accelerate==1.15.0
+addict==2.4.0
+aiofiles==24.1.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.4
+aiosignal==1.4.0
+albucore==0.0.24
+albumentations==2.0.8
+alembic==1.20.0
+/Qwen3.8-27B-Instruct-AutoRound-vLLM ab481e4ff167bc75d36acd505198bb7e0f1de2014f7d0ad82e1dbeddd6be2f50 2026-11-08T23:09:17.964933861Z
+/llamaswap-crispasr-tts a6b54ea3eaffc95e057ca8c791ac6082386219b7d2a4eb1492e0d7b7d34a0603 2026-11-08T23:09:06.68414526Z
+/llamaswap-crispasr-asr 96e463819fe4d67726415db8ba927244e0245835a4c1ddfc6a2a59e1e013564c 2026-11-08T23:09:04.424529907Z
+/llama-swap 685543fb4d792d85262f0b13638ad2dfc913b6a90593b180d656ea94415f7936 2026-11-08T18:40:25.784263362Z
+/litellm-proxy-container ef8d5337c35b2cc96393986b5eac89a553d94b4764dfd9f53ccb554742ebc639 2026-11-08T23:09:01.25890869Z
+/ha-mcp d06343a11f153e2fcaafbd08d52fb1a387af0655c9bb438f6adad9bd50843a49 2026-11-08T11:57:04.132553441Z
+/google-workspace-mcp 6e2675e614576c4dd802341f03b793c48dc407b198d3a5f5a060fcfecfd4e64b 2026-11-08T11:57:04.245360406Z
+/litellm-postgres c7948a83e6d2938023e38c90f9a5df9b2fdb97ef8a313468ace42fee91ed9072 2026-11-08T11:57:04.006177467Z
+/litellm-redis f5348f8f441a6186cc0e85198ab5772827ca220547408fb9a6a7a340e4970d73 2026-11-08T11:57:03.886883656Z
+/tessera-build 147aedb958daa6e4d2c1a12965b624d83df030fbc08164a3dc2d12b9c34b6f33 2026-11-06T10:59:39.475749124Z
+/ts-tessera-build 7575f84b7ef22afd129bc06111f8ffa800345a50f0ffda004902ef7aad8f9364 2026-11-06T10:59:21.094201466Z
+/hermes-local 3b30489ebed61114e37e50defcf7dbe6275f498ed7a61db3c6dff0d9f84da737 2026-11-06T10:37:26.431053848Z
+/t3-code 9f93e9d4ab232bc427d49a7107fe9141c26acd8f0e97172bead4ea35bfca5212 2026-11-02T21:18:44.377478519Z
+/immich_machine_learning 7294adfd4a768ec63d3900ac6a883464c71b65ebfe6ebc320f3db29d01a32def 2026-11-01T22:39:51.372514814Z
+/hermes-dashboard-ingress a6cfb795562ade02184d9848026877e504f4fc5f4ab17f9df4da90cc7cc274c4 2026-11-01T22:14:32.267221105Z
+/wan2gp b509430c61b5ce99822787bdac0a715aeb3ba9cd8dcb1cbab601bbe12e397eb9 2026-10-28T12:57:55.696879626Z
+/wolf-wolf-1 e394a228259a1c892a3eb9e69d768cc19f028aec49bc05fff43ca349ba438643 2026-10-28T11:26:44.36941849Z
+/wyoming-openai 32296380a48f1f59a66b401cc5d45619c75214b013583997d91cae29112fc94d 2026-10-28T11:26:44.341467642Z
+/comfyui 635b06d99f5d8608d563626e5a526ccae09bd40c4d9c5fe7937dbd53b54c233e 2026-10-28T11:26:44.380126209Z
+/beszel-agent 1ffef5f0487d85a3c0f2cd92ba79700ddf359eeee09d34ff60d30d568224698a 2026-10-28T11:26:44.344297312Z
+/dozzle-agent 32737e8e6fa3163e398a7c3a178151b41b5d5075c9eefcd2f621c8c200bc8432 2026-10-28T11:26:44.323962257Z
+/dockerproxy 747f3f02034d6575ef4bbb2d138b0f4eb06013ab1ddf59aba4a4a171866b74be 2026-10-28T11:26:44.338064654Z
+origin	https://github.com/comfyanonymous/ComfyUI.git (fetch)
+origin	https://github.com/comfyanonymous/ComfyUI.git (push)
+# syntax=docker/dockerfile:1
+FROM nvidia/cuda:13.1.1-cudnn-devel-ubuntu24.04
+# Build arg for GPU architectures - specify which CUDA compute capabilities to compile for
+# Common values:
+#   7.0  - Tesla V100
+#   7.5  - RTX 2060, 2070, 2080, Titan RTX
+#   8.0  - A100, A800 (Ampere data center)
+#   8.6  - RTX 3060, 3070, 3080, 3090 (Ampere consumer)
+#   8.9  - RTX 4070, 4080, 4090 (Ada Lovelace)
+#   9.0  - H100, H800 (Hopper data center)
+#   12.0 - RTX 5070, 5080, 5090 (Blackwell) - Note: sm_120 architecture
+#
+# Examples:
+#   RTX 3060: --build-arg CUDA_ARCHITECTURES="8.6"
+#   RTX 4090: --build-arg CUDA_ARCHITECTURES="8.9"
+#   Multiple: --build-arg CUDA_ARCHITECTURES="8.0;8.6;8.9"
+#
+# Note: Including 8.9 or 9.0 may cause compilation issues on some setups
+# Default includes 8.0 and 8.6 for broad Ampere compatibility
+ARG CUDA_ARCHITECTURES="8.0;8.6"
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install system dependencies
+RUN sed -i 's|http://archive.ubuntu.com/ubuntu/|http://de.archive.ubuntu.com/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|http://de.archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources && apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update && \
+    apt install -y \
+    git wget curl cmake ninja-build \
+    libgl1 libglib2.0-0 ffmpeg && \
+    apt clean && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/astral-sh/uv:0.12.1 /uv /uvx /bin/
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python \
+    UV_PYTHON_PREFERENCE=only-managed \
+    VIRTUAL_ENV=/opt/venv \
+    PATH="/opt/venv/bin:$PATH"
+RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv python install 3.11.14 && \
+    uv venv --python 3.11.14 /opt/venv
+
+WORKDIR /workspace
+
+COPY requirements.txt .
+
+# Upgrade pip first
+RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install --upgrade pip "setuptools<=75.8.2" wheel
+
+# First install torch with the versions we want, so that stuff in requirements.txt doesn't pull in the generic versions
+# If you change CUDA 12.8 here, you also need to change the FROM docker image at the top
+RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install torch==2.10.0+cu130 torchvision==0.25.0+cu130 torchaudio==2.10.0+cu130 --index-url https://download.pytorch.org/whl/cu130
+# Install requirements if exists
+RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install -r requirements.txt
+RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install "https://github.com/deepbeepmeep/kernels/releases/download/Light2xv/lightx2v_kernel-0.0.2+torch2.10.0-cp311-abi3-linux_x86_64.whl"
+RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install "https://github.com/deepbeepmeep/kernels/releases/download/GGUF_Kernels/llamacpp_gguf_cuda-1.0.2+torch210cu13py311-cp311-cp311-linux_x86_64.whl"
+RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv uv pip install nvidia-cublas-cu12==12.9.2.10 nvidia-cuda-runtime-cu12==12.9.79
+ENV LD_LIBRARY_PATH=/opt/venv/lib/python3.11/site-packages/nvidia/cublas/lib:/opt/venv/lib/python3.11/site-packages/nvidia/cuda_runtime/lib:${LD_LIBRARY_PATH}
+
+# Install SageAttention from git (patch GPU detection)
+ENV TORCH_CUDA_ARCH_LIST="${CUDA_ARCHITECTURES}"
+ENV FORCE_CUDA="1"
+ENV MAX_JOBS="8"
+
+COPY docker/patch_setup.py /tmp/patch_setup.py
+
+RUN --mount=type=cache,id=wan2gp-uv,target=/root/.cache/uv git clone https://github.com/thu-ml/SageAttention.git /tmp/sageattention && \
+    cd /tmp/sageattention && \
+    python3 /tmp/patch_setup.py && \
+    uv pip install --no-build-isolation .
+
+RUN existing_user="$(getent passwd 1000 | cut -d: -f1)"; existing_group="$(getent group 1000 | cut -d: -f1)"; if [ -n "$existing_user" ]; then [ "$existing_group" = user ] || groupmod -n user "$existing_group"; usermod -l user -d /home/user -m "$existing_user"; else useradd -u 1000 -ms /bin/bash user; fi
+
+RUN chown -R user:user /workspace
+
+RUN mkdir /home/user/.cache && \
+    chown -R user:user /home/user/.cache
+
+COPY entrypoint.sh /workspace/entrypoint.sh
+
+ENTRYPOINT ["/workspace/entrypoint.sh"]

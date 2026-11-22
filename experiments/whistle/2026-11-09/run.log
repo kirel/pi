@@ -1,0 +1,86 @@
+audio 0 2.56
+audio 1 3.2
+audio 2 3.28
+audio 3 3.36
+audio 4 3.36
+audio 5 3.6
+audio 6 4.24
+audio 7 4.4
+audio 8 5.2
+audio 9 4.8
+audio 10 6.88
+audio 11 8.0
+load 4.211304038995877
+whistle 0 0 0.063 Schalte bitte das Licht in der Küche ein.
+whisper 0 0 0.087  Schalte bitte das Licht in der Küche ein.
+whistle 0 1 0.067 Dime die Lampe im Wohnzimmer auf 30%.
+whisper 0 1 0.082  Dimme die Lampe im Wohnzimmer auf 30%.
+whistle 0 2 0.059 Schalte das Licht im Schlafzimmer nicht aus.
+whisper 0 2 0.081  Schaltet das Licht im Schlafzimmer nicht aus,
+whistle 0 3 0.065 Stelle die Heizung im Badezimmer auf 22 Grad.
+whisper 0 3 0.084  Stelle die Heizung im Badezimmer auf 22 Grad.
+whistle 0 4 0.066 Wie viel Strom erzeugt die Solaranlage gerade?
+whisper 0 4 0.081  Wie viel Strom erzeugt die Solaranlage gerade?
+whistle 0 5 0.084 Er innere mich morgen um Viertel nach sieben an den Müll.
+whisper 0 5 0.087  Erinnere mich morgen um Viertel nach sieben an den Müll.
+whistle 0 6 0.077 Setze Milch, Apple und Volkonbrot auf die Einkaufsliste.
+whisper 0 6 0.093  Setze Milch, Äpfel und Vollkornbrot auf die Einkaufsliste.
+whistle 0 7 0.086 Spiele Musik im Wohnzimmer und Stelle die Lautstärke auf 20%.
+whisper 0 7 0.089  Spiele Musik im Wohnzimmer und stelle die Lautstärke auf 20%.
+whistle 0 8 0.276 Anna und Daniel treffen Marianne und Nähe am Samstag in Düsseldorf.
+whisper 0 8 0.088  Anna und Daniel treffen Marian und Nele am Samstag in Düsseldorf.
+whistle 0 9 0.117 Öffne Home Assistant und prüfe den Status von Hermes und Little M.
+whisper 0 9 0.089  Öffne Home Assistant und prüfe den Status von Hermes und Little M.
+whistle 0 10 0.406 Der Batteriespeicher ist zu 68% geladen und das Auto lebt mit elf Kilowatt.
+whisper 0 10 0.094  Der Batteriespeicher ist zu 68% geladen und das Auto lädt mit 11 kW.
+whistle 0 11 0.479 Ich komme heute etwas später nach Hause. Bitte lass das Licht im Flur eingeschaltet und schalte die Heizung erst um Halbach herunter.
+whisper 0 11 0.124  Ich komme heute etwas später nach Hause. Bitte lasst das Licht im Flur eingeschaltet und schalte die Heizung erst um halb acht herunter.
+whisper 1 0 0.082  Schalte bitte das Licht in der Küche ein.
+whistle 1 0 0.057 Schalte bitte das Licht in der Küche ein.
+whisper 1 1 0.08  Dimme die Lampe im Wohnzimmer auf 30%.
+whistle 1 1 0.079 Dime die Lampe im Wohnzimmer auf 30%.
+whisper 1 2 0.081  Schaltet das Licht im Schlafzimmer nicht aus,
+whistle 1 2 0.059 Schalte das Licht im Schlafzimmer nicht aus.
+whisper 1 3 0.084  Stelle die Heizung im Badezimmer auf 22 Grad.
+whistle 1 3 0.062 Stelle die Heizung im Badezimmer auf 22 Grad.
+whisper 1 4 0.081  Wie viel Strom erzeugt die Solaranlage gerade?
+whistle 1 4 0.058 Wie viel Strom erzeugt die Solaranlage gerade?
+whisper 1 5 0.087  Erinnere mich morgen um Viertel nach sieben an den Müll.
+whistle 1 5 0.105 Er innere mich morgen um Viertel nach sieben an den Müll.
+whisper 1 6 0.095  Setze Milch, Äpfel und Vollkornbrot auf die Einkaufsliste.
+whistle 1 6 0.129 Setze Milch, Apple und Volkonbrot auf die Einkaufsliste.
+whisper 1 7 0.089  Spiele Musik im Wohnzimmer und stelle die Lautstärke auf 20%.
+whistle 1 7 0.135 Spiele Musik im Wohnzimmer und Stelle die Lautstärke auf 20%.
+whisper 1 8 0.089  Anna und Daniel treffen Marian und Nele am Samstag in Düsseldorf.
+whistle 1 8 0.284 Anna und Daniel treffen Marianne und Nähe am Samstag in Düsseldorf.
+whisper 1 9 0.09  Öffne Home Assistant und prüfe den Status von Hermes und Little M.
+whistle 1 9 0.093 Öffne Home Assistant und prüfe den Status von Hermes und Little M.
+whisper 1 10 0.098  Der Batteriespeicher ist zu 68% geladen und das Auto lädt mit 11 kW.
+whistle 1 10 0.359 Der Batteriespeicher ist zu 68% geladen und das Auto lebt mit elf Kilowatt.
+whisper 1 11 0.113  Ich komme heute etwas später nach Hause. Bitte lasst das Licht im Flur eingeschaltet und schalte die Heizung erst um halb acht herunter.
+whistle 1 11 0.447 Ich komme heute etwas später nach Hause. Bitte lass das Licht im Flur eingeschaltet und schalte die Heizung erst um Halbach herunter.
+whistle 2 0 0.053 Schalte bitte das Licht in der Küche ein.
+whisper 2 0 0.082  Schalte bitte das Licht in der Küche ein.
+whistle 2 1 0.068 Dime die Lampe im Wohnzimmer auf 30%.
+whisper 2 1 0.082  Dimme die Lampe im Wohnzimmer auf 30%.
+whistle 2 2 0.061 Schalte das Licht im Schlafzimmer nicht aus.
+whisper 2 2 0.081  Schaltet das Licht im Schlafzimmer nicht aus,
+whistle 2 3 0.063 Stelle die Heizung im Badezimmer auf 22 Grad.
+whisper 2 3 0.083  Stelle die Heizung im Badezimmer auf 22 Grad.
+whistle 2 4 0.061 Wie viel Strom erzeugt die Solaranlage gerade?
+whisper 2 4 0.081  Wie viel Strom erzeugt die Solaranlage gerade?
+whistle 2 5 0.08 Er innere mich morgen um Viertel nach sieben an den Müll.
+whisper 2 5 0.087  Erinnere mich morgen um Viertel nach sieben an den Müll.
+whistle 2 6 0.104 Setze Milch, Apple und Volkonbrot auf die Einkaufsliste.
+whisper 2 6 0.094  Setze Milch, Äpfel und Vollkornbrot auf die Einkaufsliste.
+whistle 2 7 0.089 Spiele Musik im Wohnzimmer und Stelle die Lautstärke auf 20%.
+whisper 2 7 0.089  Spiele Musik im Wohnzimmer und stelle die Lautstärke auf 20%.
+whistle 2 8 0.278 Anna und Daniel treffen Marianne und Nähe am Samstag in Düsseldorf.
+whisper 2 8 0.098  Anna und Daniel treffen Marian und Nele am Samstag in Düsseldorf.
+whistle 2 9 0.086 Öffne Home Assistant und prüfe den Status von Hermes und Little M.
+whisper 2 9 0.091  Öffne Home Assistant und prüfe den Status von Hermes und Little M.
+whistle 2 10 0.363 Der Batteriespeicher ist zu 68% geladen und das Auto lebt mit elf Kilowatt.
+whisper 2 10 0.095  Der Batteriespeicher ist zu 68% geladen und das Auto lädt mit 11 kW.
+whistle 2 11 0.44 Ich komme heute etwas später nach Hause. Bitte lass das Licht im Flur eingeschaltet und schalte die Heizung erst um Halbach herunter.
+whisper 2 11 0.115  Ich komme heute etwas später nach Hause. Bitte lasst das Licht im Flur eingeschaltet und schalte die Heizung erst um halb acht herunter.
+rss_peak_kib 188880

@@ -1,0 +1,223 @@
+{
+  "garage_assist_intern": {
+    "alias": "Garage Assist intern",
+    "description": "Gemeinsame Sperre. Nur interne feste Auf-/Zu-Skripte. Keine direkte Assist-Freigabe.",
+    "mode": "single",
+    "max_exceeded": "silent",
+    "fields": {
+      "direction": {
+        "required": true,
+        "selector": {
+          "select": {
+            "options": [
+              "open",
+              "closed"
+            ]
+          }
+        }
+      }
+    },
+    "sequence": [
+      {
+        "choose": [
+          {
+            "conditions": "{{ direction not in ['open', 'closed'] }}",
+            "sequence": [
+              {
+                "variables": {
+                  "result": {
+                    "status": "invalid_request",
+                    "confirmed": false,
+                    "state": "{{ states('cover.maveo_connect_stick_garage_door') }}",
+                    "requested": "{{ direction }}"
+                  }
+                }
+              },
+              {
+                "stop": "invalid_request",
+                "response_variable": "result"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "choose": [
+          {
+            "conditions": "{{ states('cover.maveo_connect_stick_garage_door') == direction }}",
+            "sequence": [
+              {
+                "variables": {
+                  "result": {
+                    "status": "already_target",
+                    "confirmed": true,
+                    "state": "{{ states('cover.maveo_connect_stick_garage_door') }}",
+                    "requested": "{{ direction }}"
+                  }
+                }
+              },
+              {
+                "stop": "already_target",
+                "response_variable": "result"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "choose": [
+          {
+            "conditions": [
+              {
+                "condition": "template",
+                "value_template": "{{ direction == 'open' }}"
+              },
+              {
+                "condition": "state",
+                "entity_id": "cover.maveo_connect_stick_garage_door",
+                "state": "closed"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "cover.open_cover",
+                "target": {
+                  "entity_id": "cover.maveo_connect_stick_garage_door"
+                }
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "condition": "template",
+                "value_template": "{{ direction == 'closed' }}"
+              },
+              {
+                "condition": "state",
+                "entity_id": "cover.maveo_connect_stick_garage_door",
+                "state": "open"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "cover.close_cover",
+                "target": {
+                  "entity_id": "cover.maveo_connect_stick_garage_door"
+                }
+              }
+            ]
+          }
+        ],
+        "default": [
+          {
+            "variables": {
+              "result": {
+                "status": "blocked_state",
+                "confirmed": false,
+                "state": "{{ states('cover.maveo_connect_stick_garage_door') }}",
+                "requested": "{{ direction }}"
+              }
+            }
+          },
+          {
+            "stop": "blocked_state",
+            "response_variable": "result"
+          }
+        ]
+      },
+      {
+        "wait_template": "{{ states('cover.maveo_connect_stick_garage_door') == direction }}",
+        "timeout": "00:00:45",
+        "continue_on_timeout": true
+      },
+      {
+        "choose": [
+          {
+            "conditions": "{{ wait.completed and states('cover.maveo_connect_stick_garage_door') == direction }}",
+            "sequence": [
+              {
+                "variables": {
+                  "result": {
+                    "status": "target_confirmed",
+                    "confirmed": true,
+                    "state": "{{ states('cover.maveo_connect_stick_garage_door') }}",
+                    "requested": "{{ direction }}"
+                  }
+                }
+              },
+              {
+                "stop": "target_confirmed",
+                "response_variable": "result"
+              }
+            ]
+          }
+        ],
+        "default": [
+          {
+            "variables": {
+              "result": {
+                "status": "not_confirmed",
+                "confirmed": false,
+                "state": "{{ states('cover.maveo_connect_stick_garage_door') }}",
+                "requested": "{{ direction }}"
+              }
+            }
+          },
+          {
+            "stop": "not_confirmed",
+            "response_variable": "result"
+          }
+        ]
+      }
+    ]
+  },
+  "garage_auf": {
+    "alias": "Garage auf",
+    "description": "Garagentür öffnen. Festes Ziel; keine Parameter. Nur confirmed=true bestätigt den Endzustand. blocked_state/not_confirmed oder Fehler sind kein Erfolg.",
+    "mode": "single",
+    "max_exceeded": "silent",
+    "sequence": [
+      {
+        "action": "script.garage_assist_intern",
+        "data": {
+          "direction": "open"
+        },
+        "response_variable": "outcome"
+      },
+      {
+        "variables": {
+          "result": "{{ outcome if outcome is mapping and outcome else dict(status='busy_or_no_result', confirmed=false) }}"
+        }
+      },
+      {
+        "stop": "Ergebnis der Garage-Steuerung",
+        "response_variable": "result"
+      }
+    ]
+  },
+  "garage_zu": {
+    "alias": "Garage zu",
+    "description": "Garagentür schließen. Festes Ziel; keine Parameter. Nur confirmed=true bestätigt den Endzustand. blocked_state/not_confirmed oder Fehler sind kein Erfolg.",
+    "mode": "single",
+    "max_exceeded": "silent",
+    "sequence": [
+      {
+        "action": "script.garage_assist_intern",
+        "data": {
+          "direction": "closed"
+        },
+        "response_variable": "outcome"
+      },
+      {
+        "variables": {
+          "result": "{{ outcome if outcome is mapping and outcome else dict(status='busy_or_no_result', confirmed=false) }}"
+        }
+      },
+      {
+        "stop": "Ergebnis der Garage-Steuerung",
+        "response_variable": "result"
+      }
+    ]
+  }
+}

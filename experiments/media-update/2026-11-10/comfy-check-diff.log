@@ -1,0 +1,24 @@
+
+PLAY [Cut over comfyui only] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ailab-ubuntu]
+
+TASK [Ensure ComfyUI container is running] *************************************
+--- before
++++ after
+@@ -6,7 +6,7 @@
+                     "gpu"
+                 ]
+             ],
+-            "Count": 0,
++            "Count": null,
+             "DeviceIDs": [
+                 "GPU-070fdafb-63c8-9e3e-635e-9c29ba36f82f"
+             ],
+
+changed: [ailab-ubuntu]
+
+PLAY RECAP *********************************************************************
+ailab-ubuntu               : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

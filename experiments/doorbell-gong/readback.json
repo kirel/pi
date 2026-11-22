@@ -1,0 +1,195 @@
+{
+  "script_before_sha256": "ee6d08fdc472072b21130c06ac6026b479e9868aa22e82176742e974666db1c8",
+  "script_after_sha256": "adecbee64cd3bebf9ead71e1b4a50856fcd42d97064d2d2638c400d191698e5d",
+  "changed_url_fields": 3,
+  "script_readback": {
+    "alias": "Haustür Klingel Gong",
+    "description": "Gong nur 08:00 bis vor 19:00 Europe/Berlin; parallel, einzelne Ausfälle isoliert.",
+    "mode": "single",
+    "max_exceeded": "silent",
+    "sequence": [
+      {
+        "condition": "time",
+        "after": "08:00:00",
+        "before": "19:00:00"
+      },
+      {
+        "parallel": [
+          {
+            "sequence": [
+              {
+                "if": [
+                  {
+                    "condition": "not",
+                    "conditions": [
+                      {
+                        "condition": "state",
+                        "entity_id": "media_player.wohnzimmer",
+                        "state": [
+                          "unknown",
+                          "unavailable"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "then": [
+                  {
+                    "action": "music_assistant.play_announcement",
+                    "target": {
+                      "entity_id": "media_player.wohnzimmer"
+                    },
+                    "data": {
+                      "url": "http://192.168.50.5:8123/local/sounds/haustuer-dingdong.mp3",
+                      "announce_volume": 30,
+                      "use_pre_announce": false
+                    },
+                    "continue_on_error": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": [
+              {
+                "if": [
+                  {
+                    "condition": "not",
+                    "conditions": [
+                      {
+                        "condition": "state",
+                        "entity_id": "media_player.badezimmer",
+                        "state": [
+                          "unknown",
+                          "unavailable"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "then": [
+                  {
+                    "action": "music_assistant.play_announcement",
+                    "target": {
+                      "entity_id": "media_player.badezimmer"
+                    },
+                    "data": {
+                      "url": "http://192.168.50.5:8123/local/sounds/haustuer-dingdong.mp3",
+                      "announce_volume": 30,
+                      "use_pre_announce": false
+                    },
+                    "continue_on_error": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": [
+              {
+                "if": [
+                  {
+                    "condition": "not",
+                    "conditions": [
+                      {
+                        "condition": "state",
+                        "entity_id": "media_player.picoreplayer",
+                        "state": [
+                          "unknown",
+                          "unavailable"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "then": [
+                  {
+                    "action": "music_assistant.play_announcement",
+                    "target": {
+                      "entity_id": "media_player.picoreplayer"
+                    },
+                    "data": {
+                      "url": "http://192.168.50.5:8123/local/sounds/haustuer-dingdong.mp3",
+                      "announce_volume": 30,
+                      "use_pre_announce": false
+                    },
+                    "continue_on_error": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "delay": {
+          "seconds": 8
+        }
+      }
+    ]
+  },
+  "automation_readback": {
+    "id": "haustuer_klingel_gong",
+    "alias": "Haustür Klingel Gong",
+    "description": "Separater Gong; vorhandene Handy-Pushes bleiben unabhängig.",
+    "triggers": [
+      {
+        "trigger": "state",
+        "entity_id": "binary_sensor.reolink_video_doorbell_poe_w_besucher",
+        "from": "off",
+        "to": "on"
+      }
+    ],
+    "conditions": [],
+    "actions": [
+      {
+        "action": "script.haustuer_klingel_gong"
+      }
+    ],
+    "mode": "single"
+  },
+  "automation_unchanged": true,
+  "check_config": {
+    "result": "valid",
+    "errors": null,
+    "warnings": null
+  },
+  "script_state": "off",
+  "automation_state": "on",
+  "asset_sha256": "e23d828fb04f6ebf8aba80b828017f4a867df6183217abe44dd77fd67989cba9",
+  "asset_bytes": 57120,
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "mp3"
+      }
+    ],
+    "format": {
+      "format_name": "mp3",
+      "duration": "2.856000"
+    }
+  },
+  "playback_performed": false,
+  "http_from_ma": {
+    "status": 200,
+    "content_type": "audio/mpeg",
+    "bytes": 57120,
+    "sha256": "e23d828fb04f6ebf8aba80b828017f4a867df6183217abe44dd77fd67989cba9"
+  },
+  "http_ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "mp3"
+      }
+    ],
+    "format": {
+      "format_name": "mp3",
+      "duration": "2.856000"
+    }
+  }
+}

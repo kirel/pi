@@ -1,0 +1,165 @@
+🔍 CUDA Environment Debug Information:
+═══════════════════════════════════════════════════════════════════════
+✅ nvidia-smi available
+📊 GPU Information:
+NVIDIA GeForce RTX 5060 Ti, 590.48.01, 16311, 15430
+🏃 Running Processes:
+
+🔧 CUDA Runtime Check:
+✅ CUDA runtime libraries found:
+/usr/local/cuda-13.1/lib64/libcudart.so
+/usr/local/cuda-13.1/lib64/libcudart.so.13
+/usr/local/cuda-13.1/lib64/libcudart.so.13.1.80
+/usr/local/cuda-13/lib64/libcudart.so
+/usr/local/cuda-13/lib64/libcudart.so.13
+/usr/local/cuda-13/lib64/libcudart.so.13.1.80
+/usr/local/cuda/lib64/libcudart.so
+/usr/local/cuda/lib64/libcudart.so.13
+/usr/local/cuda/lib64/libcudart.so.13.1.80
+
+🖥️  CUDA Device Files:
+✅ NVIDIA device files found:
+crw-rw-rw- 1 root root 195, 254 Nov 10 18:59 /dev/nvidia-modeset
+crw-rw-rw- 1 root root 510,   0 Nov 10 18:59 /dev/nvidia-uvm
+crw-rw-rw- 1 root root 510,   1 Nov 10 18:59 /dev/nvidia-uvm-tools
+crw-rw-rw- 1 root root 195,   2 Nov 10 18:59 /dev/nvidia2
+crw-rw-rw- 1 root root 195, 255 Nov 10 18:59 /dev/nvidiactl
+
+/dev/nvidia-caps:
+total 0
+drwxr-xr-x 2 root root     80 Nov 10 19:00 .
+drwxr-xr-x 7 root root    480 Nov 10 19:00 ..
+cr-------- 1 root root 235, 1 Nov 10 19:00 nvidia-cap1
+cr--r--r-- 1 root root 235, 2 Nov 10 19:00 nvidia-cap2
+
+🌍 CUDA Environment Variables:
+   CUDA_HOME: not set
+   CUDA_ROOT: not set
+   CUDA_PATH: not set
+   LD_LIBRARY_PATH: /opt/venv/lib/python3.11/site-packages/nvidia/cublas/lib:/opt/venv/lib/python3.11/site-packages/nvidia/cuda_runtime/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64
+   TORCH_CUDA_ARCH_LIST: 12.0
+   CUDA_VISIBLE_DEVICES: not set
+
+🐍 PyTorch CUDA Check:
+✅ PyTorch imported successfully
+   Version: 2.10.0+cu130
+   CUDA available: True
+   CUDA version: 13.0
+   cuDNN version: 91501
+   Device count: 1
+   Device 0: NVIDIA GeForce RTX 5060 Ti (SM 12.0, 15850MB)
+
+🩺 Common Issue Diagnostics:
+═══════════════════════════════════════════════════════════════════════
+🚀 Starting application...
+
+[1m[93m*********************** WanGP v19.25 - Copyright (c) 2024-2026 DeepBeepMeep ************************[0m
+[1m[95m****** Memory Management for the GPU Poor (mmgp 4.6.0) - Copyright (c) 2024-2026 DeepBeepMeep ******[0m
+[RAM] MMGP RAM Allocator: the RAM of freed CPU tensors goes back to the system
+[VRAM] MMGP Optimized VRAM Allocator, spilling into RAM when VRAM is full
+[WanGP][Triton] Preparing _smoke_add_one_kernel (compiling, please wait)...
+[WanGP][Triton] Compiled _smoke_add_one_kernel [fp32] in 532 ms; configuration: num_warps=4 num_stages=3.
+[WanGP][Triton] Preparing _smoke_block_pointer_kernel (compiling, please wait)...
+[WanGP][Triton] Compiled _smoke_block_pointer_kernel [fp32 N=129] in 32 ms; configuration: num_warps=4 num_stages=3.
+[INT8] Backend: Comfy Kitchen CUDA (setting: auto).
+[FP8] Backend: CUDA FP8 Tensor Cores; block-scaled weights: Triton (16-bit activations) (setting: auto).
+INFO:     Started server process [87]
+INFO:     Waiting for application startup.
+[11/10/26 19:00:20] INFO     StreamableHTTP       streamable_http_manager.py:164
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:7860 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53104 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:53104 - "POST /mcp HTTP/1.1" 200 OK
+[11/10/26 19:00:24] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:53104 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:53104 - "POST /mcp HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:53118 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:53118 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:53118 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+INFO:     127.0.0.1:53118 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:47418 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:47418 - "POST /mcp HTTP/1.1" 200 OK
+[11/10/26 19:00:43] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:47418 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:47418 - "POST /mcp HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:47432 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:47432 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:47432 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+INFO:     127.0.0.1:47432 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     172.17.0.1:45892 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     172.17.0.1:45892 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     172.17.0.1:45892 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:53580 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:53580 - "POST /mcp HTTP/1.1" 200 OK
+[11/10/26 19:00:53] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:53580 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:53580 - "POST /mcp HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:53592 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:53592 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:53592 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:53592 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52450 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:52450 - "POST /mcp HTTP/1.1" 200 OK
+[11/10/26 19:01:09] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:52450 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:52450 - "POST /mcp HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:52460 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:52460 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:52460 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+INFO:     127.0.0.1:52460 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     172.17.0.1:40594 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     172.17.0.1:40594 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     172.17.0.1:40594 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     172.17.0.1:43740 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     172.17.0.1:43740 - "POST /mcp HTTP/1.1" 200 OK
+[11/10/26 19:01:15] INFO     Terminating session: None    streamable_http.py:831
+INFO:     172.17.0.1:43740 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     172.17.0.1:54084 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     172.17.0.1:54084 - "POST /mcp HTTP/1.1" 200 OK
+[11/10/26 19:01:42] INFO     Terminating session: None    streamable_http.py:831
+INFO:     172.17.0.1:54084 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:48598 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:48598 - "POST /mcp HTTP/1.1" 200 OK
+[11/10/26 19:01:55] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:48598 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:48598 - "POST /mcp HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:48608 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:48608 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:48608 - "POST /mcp/ HTTP/1.1" 307 Temporary Redirect
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+INFO:     127.0.0.1:48608 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
