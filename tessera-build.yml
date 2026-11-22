@@ -1,0 +1,151 @@
+---
+# Dedicated Tailnet node and native ESPHome headless receiver; no host ports or GPUs.
+- name: Deploy the private Tessera build receiver
+  hosts: ailab-ubuntu
+  become: true
+  gather_facts: false
+  vars:
+    tessera_build_root: /opt/tessera-build
+    tessera_build_image: ghcr.io/esphome/esphome:2026.10.2
+    tessera_build_tailscale_image: tailscale/tailscale:v1.98.8
+    tessera_build_sender: '100.124.155.112'
+  tasks:
+    - name: Require the existing managed Tailnet credential
+      ansible.builtin.assert:
+        that: tailscale_authkey | default('') | length > 0
+      no_log: true
+
+    - name: Create private persistent build directories
+      ansible.builtin.file:
+        path: "{{ tessera_build_root }}/{{ item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0700'
+      loop: ['', tailscale, config, cache, build]
+
+    - name: Install the dedicated Tailnet node environment
+      ansible.builtin.copy:
+        dest: "{{ tessera_build_root }}/tailscale.env"
+        owner: root
+        group: root
+        mode: '0600'
+        content: |
+          TS_AUTHKEY={{ tailscale_authkey }}?ephemeral=false&preauthorized=true
+          TS_AUTH_ONCE=true
+          TS_STATE_DIR=/var/lib/tailscale
+          TS_USERSPACE=false
+          TS_HOSTNAME=tessera-build-ailab
+          TS_EXTRA_ARGS=--advertise-tags=tag:homelab --accept-routes=false --accept-dns=false
+      no_log: true
+      diff: false
+
+    - name: Install the isolated Tailnet service
+      ansible.builtin.copy:
+        dest: "{{ tessera_build_root }}/compose.yaml"
+        mode: '0600'
+        content: |
+          services:
+            tailscale:
+              image: {{ tessera_build_tailscale_image }}
+              container_name: ts-tessera-build
+              restart: unless-stopped
+              env_file: [tailscale.env]
+              volumes:
+                - ./tailscale:/var/lib/tailscale
+              devices:
+                - /dev/net/tun:/dev/net/tun
+              cap_add: [NET_ADMIN]
+              logging:
+                driver: json-file
+                options: {max-size: "10m", max-file: "2"}
+
+    - name: Check whether this project already has a receiver configuration
+      ansible.builtin.stat:
+        path: "{{ tessera_build_root }}/build.yaml"
+      register: tessera_build_existing
+
+    - name: Start only the dedicated Tailnet service
+      community.docker.docker_compose_v2:
+        project_src: "{{ tessera_build_root }}"
+        project_name: tessera-build
+        files: "{{ ['compose.yaml', 'build.yaml'] if tessera_build_existing.stat.exists else ['compose.yaml'] }}"
+        services: [tailscale]
+        dependencies: false
+        remove_orphans: false
+        pull: missing
+      no_log: true
+
+    - name: Read the dedicated Tailnet address
+      ansible.builtin.command: docker exec ts-tessera-build tailscale ip -4
+      register: tessera_build_ip
+      changed_when: false
+      retries: 12
+      delay: 3
+      until: tessera_build_ip.rc == 0 and tessera_build_ip.stdout is match('^100\.')
+
+    - name: Install the headless receiver configuration
+      ansible.builtin.copy:
+        dest: "{{ tessera_build_root }}/build.yaml"
+        mode: '0600'
+        content: |
+          services:
+            builder:
+              image: {{ tessera_build_image }}
+              container_name: tessera-build
+              restart: unless-stopped
+              init: true
+              network_mode: service:tailscale
+              entrypoint: [esphome-device-builder]
+              command:
+                - --remote-build-only
+                - /config
+                - --remote-build-host
+                - "{{ tessera_build_ip.stdout | trim }}"
+                - --remote-build-port
+                - "6055"
+                - --allow-pairing-source
+                - "{{ tessera_build_sender }}"
+              environment:
+                ESPHOME_DEFAULT_COMPILE_PROCESS_LIMIT: "4"
+                ESPHOME_BUILD_PATH: /build
+                ESPHOME_ESP_IDF_PREFIX: /cache/idf
+                ESPHOME_SDK_NRF_PREFIX: /cache/sdk-nrf
+                ESPHOME_ARDUINO8266_PREFIX: /cache/arduino8266
+                ESPHOME_HOST_PREFIX: /cache/host
+                PLATFORMIO_PLATFORMS_DIR: /cache/platformio/platforms
+                PLATFORMIO_PACKAGES_DIR: /cache/platformio/packages
+                PLATFORMIO_CACHE_DIR: /cache/platformio/cache
+              volumes:
+                - ./config:/config
+                - ./cache:/cache
+                - ./build:/build
+              cpus: 4
+              mem_limit: 8g
+              memswap_limit: 8g
+              pids_limit: 1024
+              healthcheck:
+                test: [CMD, python3, '-c', 'import socket; socket.create_connection(("{{ tessera_build_ip.stdout | trim }}", 6055), 3).close()']
+                interval: 30s
+                timeout: 5s
+                start_period: 60s
+              logging:
+                driver: json-file
+                options: {max-size: "10m", max-file: "2"}
+
+    - name: Validate only this Compose project
+      ansible.builtin.command:
+        cmd: docker compose -p tessera-build -f compose.yaml -f build.yaml config --quiet
+        chdir: "{{ tessera_build_root }}"
+      changed_when: false
+
+    - name: Start only the headless receiver
+      community.docker.docker_compose_v2:
+        project_src: "{{ tessera_build_root }}"
+        project_name: tessera-build
+        files: [compose.yaml, build.yaml]
+        services: [builder]
+        dependencies: false
+        remove_orphans: false
+        pull: missing
+      no_log: true

@@ -1,0 +1,57 @@
+---
+# Requires the already-installed hass_ingress integration in YAML mode.
+- name: Configure the private Tessera sidebar
+  hosts: homelab-nuc
+  gather_facts: false
+  tasks:
+    - name: Inspect configuration without exposing its contents
+      ansible.builtin.slurp:
+        src: "{{ homeassistant_config_folder }}/configuration.yaml"
+      register: tessera_ha_config
+      no_log: true
+
+    - name: Refuse to overwrite an existing unmanaged ingress section
+      ansible.builtin.assert:
+        that:
+          - "'\ningress:' not in ('\n' ~ (tessera_ha_config.content | b64decode)) or '# BEGIN ANSIBLE MANAGED TESSERA SIDEBAR' in (tessera_ha_config.content | b64decode)"
+        fail_msg: Existing ingress section requires a scoped merge
+      no_log: true
+
+    - name: Append Tessera sidebar with a private rollback backup
+      ansible.builtin.blockinfile:
+        path: "{{ homeassistant_config_folder }}/configuration.yaml"
+        backup: true
+        marker: '# {mark} ANSIBLE MANAGED TESSERA SIDEBAR'
+        block: |
+          ingress:
+            tessera:
+              title: Tessera
+              icon: mdi:view-grid
+              require_admin: true
+              url: http://127.0.0.1:8099
+      diff: false
+      register: tessera_sidebar
+
+    - name: Restrict the rollback backup to root
+      ansible.builtin.file:
+        path: "{{ tessera_sidebar.backup_file }}"
+        mode: '0600'
+      when: tessera_sidebar.backup_file is defined
+
+    - name: Validate complete Home Assistant configuration
+      ansible.builtin.command:
+        cmd: docker exec homeassistant python -m homeassistant --script check_config --config /config
+      changed_when: false
+      no_log: true
+
+    - name: Reload only ingress after successful validation
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8123/api/services/ingress/reload
+        method: POST
+        headers:
+          Authorization: "Bearer {{ ha_access_token | trim }}"
+        body_format: json
+        body: {}
+        status_code: 200
+      when: tessera_sidebar.changed
+      no_log: true

@@ -1,0 +1,80 @@
+---
+# Standalone deployment; deliberately does not invoke the HA role.
+- name: Deploy private Tessera on the Home Assistant Container host
+  hosts: homelab-nuc
+  gather_facts: false
+  vars:
+    tessera_root: /opt/tessera
+    tessera_image: ghcr.io/maxgramser/homeassistant_espscreen:latest
+  tasks:
+    - name: Require the existing Home Assistant token
+      ansible.builtin.assert:
+        that: ha_access_token is defined
+        fail_msg: Existing authorized Home Assistant token is required
+
+    - name: Create persistent Tessera directories
+      ansible.builtin.file:
+        path: "{{ tessera_root }}/{{ item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0700'
+      loop: ['', esphome, data]
+
+    - name: Install private token file
+      ansible.builtin.copy:
+        content: "{{ ha_access_token | trim }}"
+        dest: "{{ tessera_root }}/ha_token"
+        owner: root
+        group: root
+        mode: '0600'
+      no_log: true
+      diff: false
+
+    - name: Install Tessera Compose configuration
+      ansible.builtin.copy:
+        dest: "{{ tessera_root }}/compose.yaml"
+        owner: root
+        group: root
+        mode: '0600'
+        content: |
+          services:
+            esp-screens:
+              container_name: esp-screens
+              image: {{ tessera_image }}
+              restart: unless-stopped
+              init: true
+              network_mode: host
+              environment:
+                SCREEN_DEV: "1"
+                HA_API: http://127.0.0.1:8123/api
+                HA_TOKEN_FILE: /run/secrets/ha_token
+                ESPHOME_CONFIG: /config
+                SCREEN_DATA: /data
+                # 8098 belongs to Teslamate; this listener is private LAN/Tailnet.
+                SCREEN_CAMERA_PORT: "8100"
+              secrets:
+                - ha_token
+              volumes:
+                - ./esphome:/config
+                - ./data:/data
+              healthcheck:
+                test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://127.0.0.1:8099/health"]
+          secrets:
+            ha_token:
+              file: ./ha_token
+
+    - name: Validate Compose before starting Tessera
+      ansible.builtin.command:
+        cmd: docker compose -p tessera config --quiet
+        chdir: "{{ tessera_root }}"
+      changed_when: false
+
+    - name: Start only Tessera
+      community.docker.docker_compose_v2:
+        project_src: "{{ tessera_root }}"
+        project_name: tessera
+        services: [esp-screens]
+        dependencies: false
+        remove_orphans: false
+        pull: missing
