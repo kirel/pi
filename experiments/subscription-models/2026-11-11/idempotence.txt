@@ -1,0 +1,42 @@
+
+PLAY [Add exact Gemini subscription routes without an image upgrade] ***********
+
+TASK [Add routes through existing CPA with native catalog reload and private rollback] ***
+ok: [dashserv-m-1]
+
+TASK [Report public route result] **********************************************
+ok: [dashserv-m-1] => {
+    "msg": {
+        "added_routes": [],
+        "backup": null,
+        "changed": false,
+        "cpa_models": [
+            "gpt-image-1.5",
+            "gpt-image-2",
+            "gpt-image-2.5",
+            "gpt-image-2.5-flare",
+            "gpt-image-2.5-sunburst",
+            "gpt-image-2.6",
+            "gpt-image-2.6-flare",
+            "gpt-image-2.6-sunburst"
+        ],
+        "image": "eceasy/cli-proxy-api:v8.0.64",
+        "version": "CLIProxyAPI Version: v8.0.64, Commit: 905637d, BuiltAt: 2026-11-10T11:37:45Z"
+    }
+}
+
+TASK [Add exact Gemini grants only to existing Hermes and coding clients] ******
+ok: [dashserv-m-1]
+
+TASK [Report public grant result] **********************************************
+ok: [dashserv-m-1] => {
+    "msg": {
+        "backup": null,
+        "changed": false,
+        "keys_and_teams": []
+    }
+}
+
+PLAY RECAP *********************************************************************
+dashserv-m-1               : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

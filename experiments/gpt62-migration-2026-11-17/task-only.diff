@@ -1,0 +1,92 @@
+--- roles/cpa/defaults/main.yml (before this task)
++++ roles/cpa/defaults/main.yml
+@@ -1,4 +1,4 @@
+ ---
+-cpa_image: eceasy/cli-proxy-api:v8.0.64
++cpa_image: eceasy/cli-proxy-api:v8.0.77
+ cpa_usage_keeper_image: ghcr.io/willxup/cpa-usage-keeper:v1.15.8
+ cpa_container_name: cli-proxy-api
+
+--- group_vars/all/llms.yml (before this task)
++++ group_vars/all/llms.yml
+@@ -56,4 +56,26 @@
+   # the public aliases suffixed with -cpa so callers can select this quota pool
+   # explicitly and usage remains attributable in both LiteLLM and Usage Keeper.
++  - model_name: gpt-6.2-astra-cpa
++    litellm_params:
++      model: openai/gpt-6.2-astra
++      api_key: os.environ/CPA_API_KEY
++      api_base: http://cpa:8317/v1
++    model_info:
++      base_model: openai/gpt-6.2-astra
++      supports_reasoning: true
++      supports_function_calling: true
++      supports_vision: true
++
++  - model_name: gpt-6.2-sol-cpa
++    litellm_params:
++      model: openai/gpt-6.2-sol
++      api_key: os.environ/CPA_API_KEY
++      api_base: http://cpa:8317/v1
++    model_info:
++      base_model: openai/gpt-6.2-sol
++      supports_reasoning: true
++      supports_function_calling: true
++      supports_vision: true
++
+   - model_name: gpt-6-astra-cpa
+     litellm_params:
+
+--- group_vars/all/access.yml (before this task)
++++ group_vars/all/access.yml
+@@ -312,4 +312,6 @@
+   - home-tts-design
+   all_models:
++  - gpt-6.2-astra-cpa
++  - gpt-6.2-sol-cpa
+   - gemini-4-carbon-high
+   - gemini-4-argon-high
+@@ -321,4 +323,6 @@
+   - home-asr-stream
+   docker_chat:
++  - gpt-6.2-astra-cpa
++  - gpt-6.2-sol-cpa
+   - gemini-4-carbon-high
+   - gemini-4-argon-high
+
+--- group_vars/all/hermes_mcp.yml (before this task)
++++ group_vars/all/hermes_mcp.yml
+@@ -68,7 +68,7 @@
+       mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-sabine')).mcp_tool_permissions }}"
+ # Shared routing defaults; session /reasoning takes precedence in Hermes.
+-hermes_litellm_cloud_default_model: gpt-6.1-sol-cpa
++hermes_litellm_cloud_default_model: gpt-6.2-sol-cpa
+ hermes_litellm_cloud_delegation:
+-  model: gpt-6.1-sol-cpa
++  model: gpt-6.2-sol-cpa
+   provider: custom:kirelabs-litellm
+   reasoning_effort: low
+
+--- group_vars/hetzner.yml (before this task)
++++ group_vars/hetzner.yml
+@@ -277,10 +277,10 @@
+           reference_models:
+             - provider: custom:kirelabs-litellm
+-              model: gpt-6-astra-cpa
++              model: gpt-6.2-astra-cpa
+             - provider: custom:kirelabs-litellm
+               model: gemini-3.8-flash-high-cpa
+           aggregator:
+             provider: custom:kirelabs-litellm
+-            model: gpt-6-astra-cpa
++            model: gpt-6.2-astra-cpa
+     skills:
+       external_dirs:
+
+--- group_vars/dashserv.yml (before this task)
++++ group_vars/dashserv.yml
+@@ -64,3 +64,3 @@
+ 
+ # Native CPA catalog refresh adds Carbon without changing the CPA image.
+-litellm_remote_cpa_model_catalog: https://raw.githubusercontent.com/router-for-me/CLIProxyAPI/effbac168acf1bc14ebdbd1c97de8264ac449f0f/internal/registry/models/models.json
++litellm_remote_cpa_model_catalog: https://raw.githubusercontent.com/router-for-me/CLIProxyAPI/v8.0.77/internal/registry/models/models.json

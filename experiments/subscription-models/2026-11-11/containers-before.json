@@ -1,0 +1,52 @@
+{
+  "/litellm-remote-cpa-1": {
+    "id": "94a9fde02c11b99b005145b37a81d3ecebb75eaab9de6387a69684f660dbb2a4",
+    "image": "sha256:362e7ac699a0f2608d7c55f8f8cb764e5afbfe4ed22aadc26fcb147eecbf2a03",
+    "started": "2026-11-10T19:01:39.643808106Z"
+  },
+  "/litellm-remote-proxy-1": {
+    "id": "5d2555ac28bd996a52694cab9ef0e9c279f721a3c4fe4989fc4ed4f9dcf9e76a",
+    "image": "sha256:2fa10b84b90be648a3b31271b7ca84c4d6aa7b65590b70b301b872d299dc8507",
+    "started": "2026-11-05T21:34:08.49909073Z"
+  },
+  "/dockerproxy": {
+    "id": "a61c8e967b4c46200d36dbce6bf2c541c6e34897a61d2994d495eb98e44fafe0",
+    "image": "sha256:1f3a6f303320723d199d2316a3e82b2e2685d86c275d5e3deeaf182573b47476",
+    "started": "2026-10-31T21:01:52.597662421Z"
+  },
+  "/litellm-remote-caddy-1": {
+    "id": "bcb523af7a5ef18be39dab1ca1119c585c3241257b877dc76a4b87819427c515",
+    "image": "sha256:d3c82666601ebfcfc41f623c5dbb227565244ab36a66c1303e963c58ddad8421",
+    "started": "2026-10-31T18:59:31.370374046Z"
+  },
+  "/n8n": {
+    "id": "c885ffebf250d12f637c9441d15780751ebd429b26a053e833a05374c056a434",
+    "image": "sha256:624bbeb5e3e3d254db7216af4928156b865113a75e4268643d6c0758155c1d91",
+    "started": "2026-11-08T11:48:34.410882198Z"
+  },
+  "/autokuma-cloud": {
+    "id": "d184bc7f07f1292c093a49fecf0d303bb7edc9462389493b5a5604dd3794009c",
+    "image": "sha256:760d4979e66f7bbbe2f622d7c81723b7fd3d5283f58744ea2292fe4776f932d0",
+    "started": "2026-10-28T07:55:35.753356916Z"
+  },
+  "/uptime-kuma-cloud": {
+    "id": "0ca2b416c2e215e17fac58da4d10d682d5c09f9739c85704775f6f098d9b7f7b",
+    "image": "sha256:3e24e96c89efff0e3a4b0698cbdd36c15ad3022371db57166e5588853002ee5c",
+    "started": "2026-10-28T07:55:35.388329794Z"
+  },
+  "/litellm-remote-postgres-1": {
+    "id": "992aa26e9c8d245d8966329fde898712d6d25336f241936002fc15d3f70ac14a",
+    "image": "sha256:3c3ef60d6feb25d5ec4372ff47323cee7f1e33197525a91e9af56d20fa7d46b5",
+    "started": "2026-10-21T18:15:47.150181205Z"
+  },
+  "/litellm-remote-redis-1": {
+    "id": "6becd190a347fbdd85e831edcb28c8ed9e45599c68bca1a9bc3563d7ee2556eb",
+    "image": "sha256:025f768c63f3aa52d6fe70efa140983644822784a97dfe48334385c7e99bdfef",
+    "started": "2026-10-21T18:15:46.744933108Z"
+  },
+  "/beszel-agent": {
+    "id": "0f437dc8de6490d3c2c4d08abc62a6b62588ebe4097afc2fe460225e6ab377bc",
+    "image": "sha256:8874e2c53f9de5e063a6a80d6b617e20fa593ac5dc4eb4c6ce1f912f510f38f8",
+    "started": "2026-10-17T22:46:28.911559592Z"
+  }
+}

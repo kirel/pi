@@ -1,0 +1,103 @@
+{
+  "dns": {
+    "cpa.kirelabs.org": "100.121.44.75",
+    "cpa-usage.kirelabs.org": "100.121.44.75"
+  },
+  "keeper_login_http": 204,
+  "keeper_session_http": 200,
+  "keeper_history_http": 200,
+  "management_http": 200,
+  "providers": [
+    "antigravity",
+    "claude",
+    "codex",
+    "meta",
+    "xai"
+  ],
+  "unauthenticated_management_http": 401,
+  "sqlite_integrity": "ok",
+  "history_counts": {
+    "usage_events": 35864,
+    "usage_events_archive": 8077,
+    "error_events": 491
+  },
+  "containers": {
+    "litellm-remote-cpa-1": {
+      "id": "c7e077fe222b6d1be78c592b9c26662ebc7ce38e4342d37e0621993fa5a267bc",
+      "image": "sha256:362e7ac699a0f2608d7c55f8f8cb764e5afbfe4ed22aadc26fcb147eecbf2a03",
+      "started": "2026-11-11T11:27:20.397376032Z",
+      "ports": {
+        "8317/tcp": [
+          {
+            "HostIp": "100.121.44.75",
+            "HostPort": "8317"
+          }
+        ]
+      }
+    },
+    "cpa-usage-keeper": {
+      "id": "0420f7610d0d091a5f40402b66bbd4d404c4679091836fa28ce8304c108c3e0c",
+      "image": "ghcr.io/willxup/cpa-usage-keeper:v1.15.8",
+      "started": "2026-11-11T11:27:16.648877561Z",
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "100.121.44.75",
+            "HostPort": "8020"
+          }
+        ]
+      }
+    },
+    "litellm-remote-caddy-1": {
+      "id": "5a370289ebb0667741751420e79f42184507b45b813e4277ad1ce0388c79fc9c",
+      "image": "sha256:d3c82666601ebfcfc41f623c5dbb227565244ab36a66c1303e963c58ddad8421",
+      "started": "2026-11-11T11:31:43.874790481Z",
+      "ports": {
+        "443/tcp": [
+          {
+            "HostIp": "100.121.44.75",
+            "HostPort": "443"
+          }
+        ]
+      }
+    },
+    "litellm-remote-proxy-1": {
+      "id": "5b1f21a0ed423c3d5102517e819e959a05a1fb73c3d712f7f0cf058e15256835",
+      "image": "sha256:2fa10b84b90be648a3b31271b7ca84c4d6aa7b65590b70b301b872d299dc8507",
+      "started": "2026-11-11T11:05:24.541801692Z",
+      "ports": {
+        "4000/tcp": [
+          {
+            "HostIp": "100.121.44.75",
+            "HostPort": "4000"
+          }
+        ]
+      }
+    },
+    "litellm-remote-postgres-1": {
+      "id": "992aa26e9c8d245d8966329fde898712d6d25336f241936002fc15d3f70ac14a",
+      "image": "litellm-remote/snapshot:81bd698b4594e751a3269e4dcd3e03a4a0ec0daf7b72e7aa1abd43cce9887542",
+      "started": "2026-10-21T18:15:47.150181205Z",
+      "ports": {}
+    },
+    "litellm-remote-redis-1": {
+      "id": "6becd190a347fbdd85e831edcb28c8ed9e45599c68bca1a9bc3563d7ee2556eb",
+      "image": "litellm-remote/snapshot:f84b0c4678011602b9b98c227a4dcd5468bf8b088b02fdd4165cb7758bad8058",
+      "started": "2026-10-21T18:15:46.744933108Z",
+      "ports": {}
+    },
+    "n8n": {
+      "id": "c885ffebf250d12f637c9441d15780751ebd429b26a053e833a05374c056a434",
+      "image": "sha256:624bbeb5e3e3d254db7216af4928156b865113a75e4268643d6c0758155c1d91",
+      "started": "2026-11-08T11:48:34.410882198Z",
+      "ports": {
+        "5678/tcp": [
+          {
+            "HostIp": "100.121.44.75",
+            "HostPort": "5678"
+          }
+        ]
+      }
+    }
+  }
+}

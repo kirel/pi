@@ -1,0 +1,17 @@
+{
+  "usage_events": {
+    "source_records": 35729,
+    "destination_records": 35880,
+    "all_source_ids_preserved": true
+  },
+  "usage_events_archive": {
+    "source_records": 8077,
+    "destination_records": 8077,
+    "all_source_ids_preserved": true
+  },
+  "error_events": {
+    "source_records": 490,
+    "destination_records": 495,
+    "all_source_ids_preserved": true
+  }
+}

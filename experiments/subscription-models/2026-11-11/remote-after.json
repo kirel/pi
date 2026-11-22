@@ -1,0 +1,865 @@
+{
+  "keys": [
+    {
+      "key_alias": "mealie",
+      "team_id": "mealie",
+      "models": [
+        "gpt-6.1-sol-cpa"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "pi-remote",
+      "team_id": "hermes-baremetal",
+      "models": [
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "claude-opus-5-5-high-cpa",
+        "claude-sonnet-5-5-high-cpa",
+        "glm-5.3",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "agentgateway",
+      "team_id": null,
+      "models": [
+        "gpt-6.1-sol-cpa",
+        "gemini-3.8-flash-high-cpa"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "hermes-nele",
+      "team_id": "hermes-docker",
+      "models": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.6-flare",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "hermes-sabine",
+      "team_id": "hermes-sabine-personal",
+      "models": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.6-flare",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "hermes-ailab-local",
+      "team_id": "hermes-ailab",
+      "models": [
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-flare",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "home-hermes",
+        "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "hermes-anna",
+      "team_id": "hermes-docker",
+      "models": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.6-flare",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "hermes-marian",
+      "team_id": "hermes-docker",
+      "models": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.6-flare",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "daniels-productivity-system",
+      "team_id": "59559598-0fe5-4822-a2ae-ad2361e06951",
+      "models": [
+        "all-team-models"
+      ],
+      "aliases": {},
+      "blocked": true
+    },
+    {
+      "key_alias": "hermes-multipurpose",
+      "team_id": "hermes-hausfee",
+      "models": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.6-flare",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "hermes",
+      "team_id": "hermes-baremetal",
+      "models": [
+        "all-team-models",
+        "gemini-4-argon-high-cpa",
+        "claude-opus-5-5-high-cpa",
+        "claude-sonnet-5-5-high-cpa",
+        "glm-5.3",
+        "home-asr-stream",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "daniel-coding-agents",
+      "team_id": null,
+      "models": [
+        "all-team-models",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "n8n",
+      "team_id": null,
+      "models": [
+        "all-team-models"
+      ],
+      "aliases": {},
+      "blocked": null
+    },
+    {
+      "key_alias": "Shrimp",
+      "team_id": "59559598-0fe5-4822-a2ae-ad2361e06951",
+      "models": [
+        "all-team-models"
+      ],
+      "aliases": {},
+      "blocked": true
+    }
+  ],
+  "teams": [
+    {
+      "team_id": "df73d70f-9cc2-4a65-8956-b2b8c44c0c93",
+      "team_alias": "Daniel",
+      "models": [
+        "all-proxy-models"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "df027fce-4d87-427e-97d6-db48e2d7f810",
+      "team_alias": "HA",
+      "models": [
+        "all-proxy-models"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "c6b418c7-4197-4e97-9bbb-4a797864746d",
+      "team_alias": "Hausfee",
+      "models": [
+        "all-proxy-models"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "hermes-hausfee",
+      "team_alias": "Hausfee Hermes",
+      "models": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.6-flare",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "hermes-ailab",
+      "team_alias": "Hermes Ailab",
+      "models": [
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-flare",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "home-hermes",
+        "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "hermes-baremetal",
+      "team_alias": "Hermes Bare Metal",
+      "models": [
+        "all-team-models",
+        "gemini-4-argon-high-cpa",
+        "claude-opus-5-5-high-cpa",
+        "claude-sonnet-5-5-high-cpa",
+        "glm-5.3",
+        "home-asr-stream",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "hermes-docker",
+      "team_alias": "Hermes Docker",
+      "models": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.6-flare",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "mealie",
+      "team_alias": "Mealie",
+      "models": [
+        "gpt-6.1-sol-cpa"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "hermes-sabine-personal",
+      "team_alias": "Sabine Hermes",
+      "models": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-cpa",
+        "gpt-6-astra-cpa",
+        "gpt-6-sol-cpa",
+        "gpt-6.1-sol-cpa",
+        "gpt-6-luna-cpa",
+        "gemini-3.8-flash-high-cpa",
+        "gemini-4-argon-high-cpa",
+        "glm-5.3-flash-openrouter",
+        "glm-5.3-flash",
+        "gpt-5.6-sol-cpa",
+        "gpt-5.6-terra-cpa",
+        "gpt-5.6-luna-cpa",
+        "gpt-5.5-cpa",
+        "grok-4.5-cpa",
+        "gpt-image-2",
+        "gpt-image-2-cpa",
+        "gemini-3.1-flash-image-cpa",
+        "grok-imagine-image-cpa",
+        "grok-imagine-image-quality-cpa",
+        "home-asr",
+        "home-asr-stream",
+        "home-tts",
+        "home-tts-design",
+        "gpt-image-2.6-sunburst-cpa",
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare-cpa",
+        "gpt-image-2.6-flare",
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "blocked": false
+    },
+    {
+      "team_id": "59559598-0fe5-4822-a2ae-ad2361e06951",
+      "team_alias": "Shrimp",
+      "models": [
+        "all-proxy-models"
+      ],
+      "blocked": false
+    }
+  ],
+  "users": [
+    {
+      "user_role": "internal_user_viewer",
+      "models": [],
+      "teams": [
+        "hermes-sabine-personal"
+      ]
+    },
+    {
+      "user_role": "internal_user_viewer",
+      "models": [],
+      "teams": [
+        "hermes-hausfee"
+      ]
+    },
+    {
+      "user_role": "proxy_admin_viewer",
+      "models": [],
+      "teams": []
+    },
+    {
+      "user_role": "proxy_admin",
+      "models": [],
+      "teams": [
+        "59559598-0fe5-4822-a2ae-ad2361e06951",
+        "c6b418c7-4197-4e97-9bbb-4a797864746d",
+        "hermes-docker",
+        "df73d70f-9cc2-4a65-8956-b2b8c44c0c93",
+        "hermes-ailab",
+        "df027fce-4d87-427e-97d6-db48e2d7f810",
+        "hermes-baremetal",
+        "hermes-hausfee",
+        "hermes-sabine-personal",
+        "mealie"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "name": "gemini-4-argon-high-cpa",
+      "upstream": "openai/gemini-4-argon-high",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "openai/gpt-5.5",
+      "upstream": "openrouter/openai/gpt-5.5",
+      "base": null
+    },
+    {
+      "name": "anthropic/claude-haiku-4.5",
+      "upstream": "openrouter/anthropic/claude-haiku-4.5",
+      "base": null
+    },
+    {
+      "name": "anthropic/claude-sonnet-4.6",
+      "upstream": "openrouter/anthropic/claude-sonnet-4.6",
+      "base": null
+    },
+    {
+      "name": "anthropic/claude-opus-4.8",
+      "upstream": "openrouter/anthropic/claude-opus-4.8",
+      "base": null
+    },
+    {
+      "name": "deepseek/deepseek-v4-flash",
+      "upstream": "openrouter/deepseek/deepseek-v4-flash",
+      "base": null
+    },
+    {
+      "name": "deepseek/deepseek-v4-pro",
+      "upstream": "openrouter/deepseek/deepseek-v4-pro",
+      "base": null
+    },
+    {
+      "name": "google/gemini-3.5-flash",
+      "upstream": "openrouter/google/gemini-3.5-flash",
+      "base": null
+    },
+    {
+      "name": "google/gemini-3.1-flash-lite",
+      "upstream": "openrouter/google/gemini-3.1-flash-lite",
+      "base": null
+    },
+    {
+      "name": "gpt-6-astra-cpa",
+      "upstream": "openai/gpt-6-astra",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-6.1-sol-cpa",
+      "upstream": "openai/gpt-6.1-sol",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-6-sol-cpa",
+      "upstream": "openai/gpt-6-sol",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-6-luna-cpa",
+      "upstream": "openai/gpt-6-luna",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gemini-3.8-flash-high-cpa",
+      "upstream": "openai/gemini-3.8-flash-high",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "glm-5.3-flash-openrouter",
+      "upstream": "openrouter/z-ai/glm-5.3-flash",
+      "base": null
+    },
+    {
+      "name": "gpt-5.6-sol-cpa",
+      "upstream": "openai/gpt-5.6-sol",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-5.6-terra-cpa",
+      "upstream": "openai/gpt-5.6-terra",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-5.6-luna-cpa",
+      "upstream": "openai/gpt-5.6-luna",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-5.5-cpa",
+      "upstream": "openai/gpt-5.5",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "claude-opus-5-5-high-cpa",
+      "upstream": "openai/claude-opus-5-5-high",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "claude-sonnet-5-5-high-cpa",
+      "upstream": "openai/claude-sonnet-5-5-high",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gemini-3.1-pro-low-cpa",
+      "upstream": "openai/gemini-3.1-pro-low",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gemini-3.6-flash-high-cpa",
+      "upstream": "openai/gemini-3.6-flash-high",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "grok-4.5-cpa",
+      "upstream": "openai/grok-4.5",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2-cpa",
+      "upstream": "openai/gpt-image-2",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2",
+      "upstream": "openai/gpt-image-2",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2.5-sunburst-cpa",
+      "upstream": "openai/gpt-image-2.5-sunburst",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2.5-sunburst",
+      "upstream": "openai/gpt-image-2.5-sunburst",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2.5-flare-cpa",
+      "upstream": "openai/gpt-image-2.5-flare",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2.5-flare",
+      "upstream": "openai/gpt-image-2.5-flare",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gemini-3.1-flash-image-cpa",
+      "upstream": "openai/gemini-3.1-flash-image",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "grok-imagine-image-cpa",
+      "upstream": "openai/grok-imagine-image",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "grok-imagine-image-quality-cpa",
+      "upstream": "openai/grok-imagine-image-quality",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "grok-imagine-video-cpa",
+      "upstream": "openai/grok-imagine-video",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "grok-imagine-video-1.5-preview-cpa",
+      "upstream": "openai/grok-imagine-video-1.5-preview",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "glm-5.3",
+      "upstream": "openai/glm-5.3",
+      "base": "https://api.z.ai/api/coding/paas/v4"
+    },
+    {
+      "name": "glm-5.3-flash",
+      "upstream": "openai/glm-5.3-flash",
+      "base": "https://api.z.ai/api/coding/paas/v4"
+    },
+    {
+      "name": "*",
+      "upstream": "*",
+      "base": null
+    },
+    {
+      "name": "gpt-image-2.6-sunburst-cpa",
+      "upstream": "openai/gpt-image-2.6-sunburst",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2.6-sunburst",
+      "upstream": "openai/gpt-image-2.6-sunburst",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2.6-flare-cpa",
+      "upstream": "openai/gpt-image-2.6-flare",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gpt-image-2.6-flare",
+      "upstream": "openai/gpt-image-2.6-flare",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gemini-4-carbon-high",
+      "upstream": "openai/gemini-4-carbon-high",
+      "base": "http://cpa:8317/v1"
+    },
+    {
+      "name": "gemini-4-argon-high",
+      "upstream": "openai/gemini-4-argon-high",
+      "base": "http://cpa:8317/v1"
+    }
+  ],
+  "router": {
+    "model_group_alias": {
+      "home-remote": "google/gemini-3-flash-preview"
+    },
+    "fallbacks": [],
+    "redis_host": "litellm-redis",
+    "redis_port": "6379",
+    "disable_cooldowns": true
+  },
+  "cpa_catalog": {
+    "catalog": "https://raw.githubusercontent.com/router-for-me/CLIProxyAPI/effbac168acf1bc14ebdbd1c97de8264ac449f0f/internal/registry/models/models.json"
+  },
+  "containers": {
+    "/litellm-remote-proxy-1": {
+      "id": "5b1f21a0ed423c3d5102517e819e959a05a1fb73c3d712f7f0cf058e15256835",
+      "image": "sha256:2fa10b84b90be648a3b31271b7ca84c4d6aa7b65590b70b301b872d299dc8507",
+      "started": "2026-11-11T11:05:24.541801692Z"
+    },
+    "/litellm-remote-cpa-1": {
+      "id": "94a9fde02c11b99b005145b37a81d3ecebb75eaab9de6387a69684f660dbb2a4",
+      "image": "sha256:362e7ac699a0f2608d7c55f8f8cb764e5afbfe4ed22aadc26fcb147eecbf2a03",
+      "started": "2026-11-10T19:01:39.643808106Z"
+    },
+    "/dockerproxy": {
+      "id": "a61c8e967b4c46200d36dbce6bf2c541c6e34897a61d2994d495eb98e44fafe0",
+      "image": "sha256:1f3a6f303320723d199d2316a3e82b2e2685d86c275d5e3deeaf182573b47476",
+      "started": "2026-10-31T21:01:52.597662421Z"
+    },
+    "/litellm-remote-caddy-1": {
+      "id": "bcb523af7a5ef18be39dab1ca1119c585c3241257b877dc76a4b87819427c515",
+      "image": "sha256:d3c82666601ebfcfc41f623c5dbb227565244ab36a66c1303e963c58ddad8421",
+      "started": "2026-10-31T18:59:31.370374046Z"
+    },
+    "/n8n": {
+      "id": "c885ffebf250d12f637c9441d15780751ebd429b26a053e833a05374c056a434",
+      "image": "sha256:624bbeb5e3e3d254db7216af4928156b865113a75e4268643d6c0758155c1d91",
+      "started": "2026-11-08T11:48:34.410882198Z"
+    },
+    "/autokuma-cloud": {
+      "id": "d184bc7f07f1292c093a49fecf0d303bb7edc9462389493b5a5604dd3794009c",
+      "image": "sha256:760d4979e66f7bbbe2f622d7c81723b7fd3d5283f58744ea2292fe4776f932d0",
+      "started": "2026-10-28T07:55:35.753356916Z"
+    },
+    "/uptime-kuma-cloud": {
+      "id": "0ca2b416c2e215e17fac58da4d10d682d5c09f9739c85704775f6f098d9b7f7b",
+      "image": "sha256:3e24e96c89efff0e3a4b0698cbdd36c15ad3022371db57166e5588853002ee5c",
+      "started": "2026-10-28T07:55:35.388329794Z"
+    },
+    "/litellm-remote-postgres-1": {
+      "id": "992aa26e9c8d245d8966329fde898712d6d25336f241936002fc15d3f70ac14a",
+      "image": "sha256:3c3ef60d6feb25d5ec4372ff47323cee7f1e33197525a91e9af56d20fa7d46b5",
+      "started": "2026-10-21T18:15:47.150181205Z"
+    },
+    "/litellm-remote-redis-1": {
+      "id": "6becd190a347fbdd85e831edcb28c8ed9e45599c68bca1a9bc3563d7ee2556eb",
+      "image": "sha256:025f768c63f3aa52d6fe70efa140983644822784a97dfe48334385c7e99bdfef",
+      "started": "2026-10-21T18:15:46.744933108Z"
+    },
+    "/beszel-agent": {
+      "id": "0f437dc8de6490d3c2c4d08abc62a6b62588ebe4097afc2fe460225e6ab377bc",
+      "image": "sha256:8874e2c53f9de5e063a6a80d6b617e20fa593ac5dc4eb4c6ce1f912f510f38f8",
+      "started": "2026-10-17T22:46:28.911559592Z"
+    }
+  }
+}

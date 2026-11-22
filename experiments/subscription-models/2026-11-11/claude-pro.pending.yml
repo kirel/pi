@@ -1,0 +1,23 @@
+# PREPARATION ONLY: not imported or deployed.
+# Requires new subscription OAuth with native prefix claude-pro and complete wildcard isolation.
+model_list:
+- model_name: claude-fable-5-2
+  litellm_params:
+    model: openai/claude-pro/claude-fable-5-2
+    api_base: http://cpa:8317/v1
+    api_key: os.environ/CPA_API_KEY
+- model_name: claude-sonnet-5-5
+  litellm_params:
+    model: openai/claude-pro/claude-sonnet-5-5
+    api_base: http://cpa:8317/v1
+    api_key: os.environ/CPA_API_KEY
+- model_name: claude-haiku-5-5
+  litellm_params:
+    model: openai/claude-pro/claude-haiku-5-5
+    api_base: http://cpa:8317/v1
+    api_key: os.environ/CPA_API_KEY
+- model_name: claude-opus-5-5
+  litellm_params:
+    model: openai/claude-pro/claude-opus-5-5
+    api_base: http://cpa:8317/v1
+    api_key: os.environ/CPA_API_KEY

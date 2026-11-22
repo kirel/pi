@@ -1,0 +1,48 @@
+
+PLAY [Publish consolidated CPA on the existing remote stack] *******************
+
+TASK [Load owning CPA defaults] ************************************************
+ok: [dashserv-m-1]
+
+TASK [Require migrated Keeper history] *****************************************
+ok: [dashserv-m-1]
+
+TASK [Refuse an empty replacement for existing history] ************************
+ok: [dashserv-m-1] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Render private native Keeper Compose] ************************************
+ok: [dashserv-m-1]
+
+TASK [Start only Keeper preserving CPA and neighbors] **************************
+ok: [dashserv-m-1]
+
+TASK [Publish only CPA's Tailnet listener with its current image] **************
+ok: [dashserv-m-1]
+
+TASK [Render remote Caddy from the service catalog] ****************************
+ok: [dashserv-m-1]
+
+TASK [Validate and reload Caddy through stdin to preserve the running mount] ***
+skipping: [dashserv-m-1]
+
+TASK [Keep remote Caddy mounts and Docker hostname aliases consistent] *********
+ok: [dashserv-m-1]
+
+TASK [Reload existing remote split DNS without recreating applications] ********
+included: split_dns for dashserv-m-1
+
+TASK [split_dns : Back up and validate existing split resolver configuration] ***
+ok: [dashserv-m-1]
+
+TASK [split_dns : Allow additional existing Docker networks to use the local DNS endpoint] ***
+ok: [dashserv-m-1] => (item=['172.17.0.0/16', 'udp'])
+ok: [dashserv-m-1] => (item=['172.17.0.0/16', 'tcp'])
+
+TASK [split_dns : Apply resolver configuration] ********************************
+
+PLAY RECAP *********************************************************************
+dashserv-m-1               : ok=11   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

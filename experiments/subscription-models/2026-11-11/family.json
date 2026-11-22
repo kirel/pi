@@ -1,0 +1,227 @@
+[
+  {
+    "client": "hermes-multipurpose",
+    "visible": [
+      "gemini-4-carbon-high",
+      "gemini-4-argon-high"
+    ],
+    "tests": [
+      {
+        "requested": "gemini-4-carbon-high",
+        "http": 400,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "gemini-4-argon-high",
+        "http": 200,
+        "returned": "gemini-4-argon-high",
+        "expected_OK": true
+      },
+      {
+        "requested": "claude-fable-5-2",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-sonnet-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-haiku-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-opus-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      }
+    ]
+  },
+  {
+    "client": "hermes-anna",
+    "visible": [
+      "gemini-4-carbon-high",
+      "gemini-4-argon-high"
+    ],
+    "tests": [
+      {
+        "requested": "gemini-4-carbon-high",
+        "http": 400,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "gemini-4-argon-high",
+        "http": 200,
+        "returned": "gemini-4-argon-high",
+        "expected_OK": true
+      },
+      {
+        "requested": "claude-fable-5-2",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-sonnet-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-haiku-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-opus-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      }
+    ]
+  },
+  {
+    "client": "hermes-marian",
+    "visible": [
+      "gemini-4-carbon-high",
+      "gemini-4-argon-high"
+    ],
+    "tests": [
+      {
+        "requested": "gemini-4-carbon-high",
+        "http": 400,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "gemini-4-argon-high",
+        "http": 200,
+        "returned": "gemini-4-argon-high",
+        "expected_OK": true
+      },
+      {
+        "requested": "claude-fable-5-2",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-sonnet-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-haiku-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-opus-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      }
+    ]
+  },
+  {
+    "client": "hermes-nele",
+    "visible": [
+      "gemini-4-carbon-high",
+      "gemini-4-argon-high"
+    ],
+    "tests": [
+      {
+        "requested": "gemini-4-carbon-high",
+        "http": 400,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "gemini-4-argon-high",
+        "http": 200,
+        "returned": "gemini-4-argon-high",
+        "expected_OK": true
+      },
+      {
+        "requested": "claude-fable-5-2",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-sonnet-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-haiku-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-opus-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      }
+    ]
+  },
+  {
+    "client": "hermes-sabine",
+    "visible": [
+      "gemini-4-carbon-high",
+      "gemini-4-argon-high"
+    ],
+    "tests": [
+      {
+        "requested": "gemini-4-carbon-high",
+        "http": 400,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "gemini-4-argon-high",
+        "http": 200,
+        "returned": "gemini-4-argon-high",
+        "expected_OK": true
+      },
+      {
+        "requested": "claude-fable-5-2",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-sonnet-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-haiku-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      },
+      {
+        "requested": "claude-opus-5-5",
+        "http": 403,
+        "returned": null,
+        "expected_OK": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+
+PLAY [Set up homelab] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [homelab-nuc]
+
+TASK [dockerhub : Log into DockerHub] ******************************************
+ok: [homelab-nuc]
+
+TASK [cpa : Deploy active CPA installation] ************************************
+skipping: [homelab-nuc]
+
+TASK [cpa : Retire local CPA containers while preserving all persistent data] ***
+ok: [homelab-nuc] => (item=cli-proxy-api)
+ok: [homelab-nuc] => (item=cpa-usage-keeper)
+
+PLAY [Setup Hetzner VPS] *******************************************************
+skipping: no hosts matched
+
+PLAY [Setup Dashserv baseline] *************************************************
+skipping: no hosts matched
+
+PLAY [Setup nameserver] ********************************************************
+skipping: no hosts matched
+
+PLAY [Setup virtualhere Pi] ****************************************************
+skipping: no hosts matched
+
+PLAY [Setup ailabs] ************************************************************
+skipping: no hosts matched
+
+PLAY [Setup OpenMediaVault backup NAS] *****************************************
+skipping: no hosts matched
+
+PLAY [Setup SSH key distribution] **********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [homelab-nuc]
+
+PLAY RECAP *********************************************************************
+homelab-nuc                : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

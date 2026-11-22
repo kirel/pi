@@ -1,0 +1,30 @@
+[
+  {
+    "requested": "claude-pro/claude-fable-5-2",
+    "http": 502,
+    "model_not_found": false,
+    "unknown_provider": false,
+    "catalog_owner": "anthropic"
+  },
+  {
+    "requested": "claude-pro/claude-sonnet-5-5",
+    "http": 200,
+    "returned": "claude-sonnet-5-5",
+    "expected_OK": true,
+    "catalog_owner": "anthropic"
+  },
+  {
+    "requested": "claude-pro/claude-haiku-5-5",
+    "http": 200,
+    "returned": "claude-haiku-5-5",
+    "expected_OK": true,
+    "catalog_owner": "anthropic"
+  },
+  {
+    "requested": "claude-pro/claude-opus-5-5",
+    "http": 200,
+    "returned": "claude-opus-5-5",
+    "expected_OK": true,
+    "catalog_owner": "anthropic"
+  }
+]

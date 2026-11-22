@@ -1,0 +1,54 @@
+
+PLAY [Reconcile centrally declared LiteLLM permissions] ************************
+
+TASK [Check or apply only existing managed keys and teams] *********************
+ok: [ailab-ubuntu]
+ok: [dashserv-m-1]
+
+TASK [Show only public change names and private backup location] ***************
+ok: [ailab-ubuntu] => {
+    "msg": {
+        "applied": false,
+        "changed": false,
+        "changes": [],
+        "deletions": [],
+        "site": "local",
+        "unmanaged_clients": [
+            "daniel-coding-agents",
+            "n8n"
+        ]
+    }
+}
+ok: [dashserv-m-1] => {
+    "msg": {
+        "applied": false,
+        "changed": false,
+        "changes": [],
+        "deletions": [],
+        "site": "remote",
+        "unmanaged_clients": [
+            "Daniel",
+            "agentgateway",
+            "daniel-coding-agents",
+            "n8n"
+        ]
+    }
+}
+
+TASK [Require verified reconciliation] *****************************************
+ok: [ailab-ubuntu] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+ok: [dashserv-m-1] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY [Reconcile declared Pocket ID memberships without touching clients or passkeys] ***
+skipping: no hosts matched
+
+PLAY RECAP *********************************************************************
+ailab-ubuntu               : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+dashserv-m-1               : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
