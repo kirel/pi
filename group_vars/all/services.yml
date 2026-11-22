@@ -22,6 +22,18 @@ services:
     domain: id.kirelabs.org
     group: Network
     icon: pocket-id.png
+  frigate:
+    name: Frigate
+    target: homelab-nuc.lan
+    http_port: 8971
+    domain: frigate.kirelabs.org
+    tls_resolvers: [1.1.1.1]
+    group: Smart Home
+    icon: frigate.png
+    public: false
+    homepage:
+      source: static
+      description: Türklingel · lokales Videoarchiv
   homeassistant:
     name: Home Assistant
     http_port: "{{ homeassistant_http_port }}"

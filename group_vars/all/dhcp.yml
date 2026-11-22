@@ -7,6 +7,9 @@ static_dhcp:
   sigenergy:
     mac: "BC:31:98:D6:20:0A"
     ip_suffix: 188
+  reolink-doorbell:
+    mac: "EC:71:DB:0F:09:16"
+    ip: "192.168.50.201"
   # Infra .1-.9
   powerline:
     mac: E8:48:B8:C6:CC:36
@@ -179,8 +182,8 @@ static_dhcp:
     mac: CC:B5:D1:6A:45:8F
     ip_suffix: 81
   maveo-connect:
-    mac: "86:8B:71:6C:24:52"
-    ip_suffix: 82
+    mac: "40:22:D8:40:68:FC"
+    ip_suffix: 249
   daniels-mac:
     mac: e6:d8:be:f9:04:b6
     ip_suffix: 90

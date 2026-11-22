@@ -1,0 +1,6 @@
+---
+- name: Deploy standalone Frigate on local storage
+  hosts: homelab
+  become: true
+  roles:
+    - frigate

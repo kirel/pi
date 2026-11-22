@@ -1,0 +1,15 @@
+---
+# Explicit opt-in: ordinary playbooks must not activate the NVR.
+frigate_enabled: false
+frigate_image: ghcr.io/blakeblackshear/frigate:0.18.2
+frigate_project_dir: /opt/frigate
+frigate_state_dir: /home/nuc/config/frigate-v2
+frigate_dataset: tank/frigate
+frigate_media_dir: /tank/frigate
+frigate_quota: 200G
+frigate_camera_host: ""
+frigate_camera_user: ""
+frigate_camera_password: CAMERA_PASSWORD_PLACEHOLDER
+frigate_camera_password_ref: ""
+frigate_bind_address: 127.0.0.1
+frigate_web_port: 8971

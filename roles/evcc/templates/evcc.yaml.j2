@@ -16,6 +16,11 @@ tariffs:
   feedin:
     type: fixed
     price: {{ evcc_feed_in_price_eur_per_kwh }}
+  co2:
+    type: template
+    template: energypriceforecast-co2
+    region: DE
+    horizon: 120
   solar:
     - type: template
       template: open-meteo
@@ -39,6 +44,10 @@ loadpoints:
     charger: sigen-evdc
     vehicle: tesla-model-y
     mode: pv
+  - title: Wärmepumpe
+    charger: luxtronik
+    # For continuous heating devices, off means normal operation (no boost).
+    mode: "off"
 
 meters:
   - name: sigen-grid
@@ -67,6 +76,14 @@ meters:
     id: {{ evcc_sigen_id }}
 
 chargers:
+  - name: luxtronik
+    type: template
+    template: luxtronik
+    host: "{{ evcc_luxtronik_host }}"
+    port: 502
+    id: 1
+    heatoffset: 0
+    wwoffset: 0
   - name: sigen-evdc
     type: template
     template: sigenergy-evdc

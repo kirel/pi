@@ -1,0 +1,5 @@
+---
+frigate_enabled: true
+frigate_camera_host: 192.168.50.201
+frigate_camera_user: admin
+frigate_camera_password_ref: op://homelab/3yyjyym6td6k47av64wj6rnrru/reolink doorbell

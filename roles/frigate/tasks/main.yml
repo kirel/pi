@@ -1,0 +1,95 @@
+---
+- name: Require explicit activation and camera settings
+  ansible.builtin.assert:
+    that:
+      - frigate_enabled | bool
+      - frigate_camera_host | length > 0
+      - frigate_camera_user | length > 0
+      - frigate_camera_password_ref | length > 0
+    fail_msg: Enable Frigate explicitly and provide camera settings through encrypted host variables.
+  no_log: true
+
+- name: Check Coral USB hardware before changing host
+  ansible.builtin.command: lsusb
+  register: frigate_usb
+  changed_when: false
+  check_mode: false
+
+- name: Require connected Coral
+  ansible.builtin.assert:
+    that: frigate_usb.stdout is regex('(?i)(1a6e:089a|18d1:9302)')
+    fail_msg: Connect the USB Coral before deployment.
+
+- name: Check Intel render device
+  ansible.builtin.stat:
+    path: /dev/dri/renderD128
+  register: frigate_render
+
+- name: Require hardware decoding device
+  ansible.builtin.assert:
+    that: frigate_render.stat.exists
+
+- name: Create isolated rolling media dataset
+  community.general.zfs:
+    name: "{{ frigate_dataset }}"
+    state: present
+    extra_zfs_properties:
+      mountpoint: "{{ frigate_media_dir }}"
+      quota: "{{ frigate_quota }}"
+      compression: lz4
+      atime: "off"
+      recordsize: 1M
+
+- name: Verify actual media filesystem
+  ansible.builtin.command:
+    argv: [findmnt, -rn, -T, "{{ frigate_media_dir }}", -o, SOURCE]
+  register: frigate_mount
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Refuse root filesystem fallback
+  ansible.builtin.assert:
+    that: frigate_mount.stdout == frigate_dataset
+  when: not ansible_check_mode
+
+- name: Create private state and project directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  loop:
+    - "{{ frigate_project_dir }}"
+    - "{{ frigate_state_dir }}"
+    - "{{ frigate_state_dir }}/cache"
+
+- name: Deliver camera configuration through 1Password on AI Lab
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - "{{ lookup('file', role_path ~ '/files/write_config.py') }}"
+    stdin: "{{ {'template': lookup('template', 'config.yml.j2') | b64encode, 'password_ref': frigate_camera_password_ref, 'target': 'root@' ~ ansible_host, 'destination': frigate_state_dir ~ '/config.yml'} | to_json }}"
+  delegate_to: ailab-ubuntu
+  become: false
+  register: frigate_config
+  changed_when: frigate_config.stdout == 'changed'
+  no_log: true
+  diff: false
+  when: not ansible_check_mode
+
+- name: Render Compose definition
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ frigate_project_dir }}/compose.yml"
+    mode: "0600"
+
+- name: Start standalone Frigate
+  community.docker.docker_compose_v2:
+    project_src: "{{ frigate_project_dir }}"
+    state: present
+    recreate: "{{ 'always' if frigate_config.changed else 'auto' }}"
+    wait: true
+    wait_timeout: 120
+  no_log: true

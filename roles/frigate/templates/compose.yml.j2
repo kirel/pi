@@ -1,0 +1,34 @@
+services:
+  frigate:
+    container_name: frigate
+    image: {{ frigate_image }}
+    restart: "no"
+    shm_size: 128mb
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    device_cgroup_rules:
+      - "c 189:* rmw"
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - {{ frigate_state_dir }}:/config
+      - {{ frigate_state_dir }}/cache:/tmp/cache
+      - type: bind
+        source: {{ frigate_media_dir }}
+        target: /media/frigate
+        bind:
+          create_host_path: false
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "{{ frigate_bind_address }}:{{ frigate_web_port }}:8971"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  default:
+    name: frigate_lan
+    ipam:
+      config:
+        - subnet: 10.207.0.0/24

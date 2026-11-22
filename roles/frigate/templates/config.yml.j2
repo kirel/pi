@@ -1,0 +1,51 @@
+tls:
+  enabled: false
+mqtt:
+  host: {{ homelab_nuc_ip }}
+ffmpeg:
+  hwaccel_args: preset-vaapi
+  output_args:
+    record: preset-record-generic-audio-copy
+detectors:
+  coral:
+    type: edgetpu
+    device: usb
+go2rtc:
+  streams:
+    doorbell:
+      - {{ ('rtsp://' ~ (frigate_camera_user | urlencode) ~ ':' ~ (frigate_camera_password | urlencode) ~ '@' ~ frigate_camera_host ~ ':554/h264Preview_01_main') | to_json }}
+    doorbell_sub:
+      - {{ ('rtsp://' ~ (frigate_camera_user | urlencode) ~ ':' ~ (frigate_camera_password | urlencode) ~ '@' ~ frigate_camera_host ~ ':554/h264Preview_01_sub') | to_json }}
+record:
+  enabled: true
+  continuous:
+    days: 3
+  motion:
+    days: 0
+  alerts:
+    retain:
+      days: 7
+      mode: motion
+  detections:
+    retain:
+      days: 7
+      mode: motion
+snapshots:
+  enabled: true
+  retain:
+    default: 7
+cameras:
+  doorbell:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/doorbell
+          input_args: preset-rtsp-restream
+          roles: [record]
+        - path: rtsp://127.0.0.1:8554/doorbell_sub
+          input_args: preset-rtsp-restream
+          roles: [detect]
+    detect:
+      enabled: true
+      fps: 5
+    objects:
+      track: [person, car, dog, cat]

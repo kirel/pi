@@ -7,8 +7,6 @@
   with_items:
     - "{{ homeassistant_config_folder }}"
     - "{{ music_assistant_data_folder }}"
-    - "{{ frigate_config_folder }}"
-    - "{{ frigate_media_folder }}"
     - "{{ mosquitto_config_folder }}"
     - "{{ mosquitto_data_folder }}"
     - "{{ zigbee2mqtt_data_folder }}"
@@ -48,13 +46,6 @@
     owner: "{{ username }}"
     group: users
 
-- name: Add frigate config
-  ansible.builtin.template:
-    src: frigate.yml
-    dest: "{{ frigate_config_folder }}/config.yml"
-    owner: "{{ username }}"
-    group: users
-
 - name: Istall git
   ansible.builtin.apt:
     name: git
@@ -74,8 +65,6 @@
     recurse: true
   with_items:
     - "{{ homeassistant_config_folder }}"
-    - "{{ frigate_config_folder }}"
-    - "{{ frigate_media_folder }}"
     - "{{ mosquitto_config_folder }}"
     - "{{ mosquitto_data_folder }}"
     - "{{ zigbee2mqtt_data_folder }}"
@@ -93,7 +82,7 @@
   tags: [ha-apps]
   community.docker.docker_compose_v2:
     project_name: ha
-    pull: always
+    pull: "{{ homeassistant_compose_pull | default('always') }}"
     services: "{{ homeassistant_compose_services | default(omit) }}"
     dependencies: "{{ homeassistant_compose_services is not defined }}"
     remove_orphans: "{{ homeassistant_compose_services is not defined }}"
@@ -104,7 +93,7 @@
       services:
         homeassistant:
           container_name: homeassistant
-          image: ghcr.io/home-assistant/home-assistant:latest
+          image: ghcr.io/home-assistant/home-assistant:2026.11.0
           volumes:
             - "{{ homeassistant_config_folder }}:/config"
             - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
@@ -116,8 +105,8 @@
           privileged: true
           network_mode: host
           dns:
-            - "{{ nameserver_pi_ip }}"
             - "{{ homelab_nuc_ip }}"
+            - "{{ nameserver_pi_ip }}"
           # devices:
           #  - /dev/ttyACM0 # zigbee coordinator - z2m uses this
           environment:
@@ -237,34 +226,3 @@
             - "{{ teddycloud_config_folder }}/data/firmware:/teddycloud/data/firmware"
             - "{{ teddycloud_config_folder }}/data/cache:/teddycloud/data/cache"
           restart: unless-stopped
-
-        # frigate:
-        #   container_name: frigate
-        #   privileged: true # this may not be necessary for all setups
-        #   restart: unless-stopped
-        #   image: ghcr.io/blakeblackshear/frigate:stable
-        #   shm_size: 64mb # update for your cameras based on calculation above
-        #   devices:
-        #     - /dev/bus/usb:/dev/bus/usb
-        #   volumes:
-        #     - /etc/localtime:/etc/localtime:ro
-        #     - "{{ frigate_config_folder }}:/config"
-        #     - "{{ frigate_media_folder }}:/media/frigate"
-        #     - type: tmpfs # Optional: 1GB of memory, reduces SSD/SD Card wear
-        #       target: /tmp/cache
-        #       tmpfs:
-        #         size: 1000000000
-        #   ports:
-        #     - "{{ frigate_http_port }}:5000"
-        #     - 8554:8554 # RTSP feeds
-        #     - 8555:8555/tcp # WebRTC over tcp
-        #     - 8555:8555/udp # WebRTC over udp
-        #   environment:
-        #     FRIGATE_RTSP_PASSWORD: password
-        #   labels:
-        #     - homepage.group={{ services.frigate.group }}
-        #     - homepage.name={{ services.frigate.name }}
-        #     - homepage.href=https://frigate.lan
-        #     - homepage.icon=frigate.png
-        #     - homepage.server={{ inventory_hostname }}
-        #     - homepage.container=frigate

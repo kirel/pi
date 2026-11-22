@@ -1,8 +1,9 @@
 ---
-evcc_image: evcc/evcc:latest
+evcc_image: evcc/evcc:0.318.2
 evcc_config_file: "{{ evcc_data_folder }}/evcc.yaml"
 evcc_database_folder: "{{ evcc_data_folder }}/database"
 evcc_site_title: Zuhause
+evcc_luxtronik_host: 192.168.50.194
 evcc_loadpoint_max_current: 18
 evcc_grid_price_eur_per_kwh: 0.279
 evcc_grid_base_price_eur_per_year: 165.92
