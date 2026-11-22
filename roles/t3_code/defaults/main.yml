@@ -1,12 +1,14 @@
 ---
-t3_code_version: "0.1.4-nightly.20261027.3770"
+t3_code_version: "0.1.12-nightly.20261120.5009"
 t3_code_node_image: "node:24-bookworm"
 t3_code_image: "local/t3-code:{{ t3_code_version }}"
-t3_code_codex_version: "0.164.0"
+t3_code_codex_version: "0.166.0"
 t3_code_codex_package: "@openai/codex@{{ t3_code_codex_version }}"
 t3_code_container_name: "t3-code"
 t3_code_project_name: "t3-code"
 t3_code_port: 8093
+# Home uplink drops Cloudflare QUIC handshakes; use outbound TCP 7844.
+t3_code_tunnel_transport_protocol: http2
 t3_code_base_dir: "{{ config_root }}/t3-code"
 t3_code_data_dir: "{{ t3_code_base_dir }}/data"
 t3_code_home_host_path: "/home/{{ username_personal }}"

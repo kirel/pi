@@ -1,0 +1,26 @@
+---
+- name: Install native T3 Code on Dashserv
+  hosts: dashserv
+  become: true
+  roles:
+    - t3_code_native
+  tasks:
+    - name: Update existing split DNS configuration
+      ansible.builtin.include_role:
+        name: split_dns
+        tasks_from: config_only
+    - name: Render Dashserv Caddy configuration
+      ansible.builtin.template:
+        src: roles/litellm_remote/templates/Caddyfile.j2
+        dest: /opt/litellm-remote/Caddyfile
+        mode: '0600'
+        backup: true
+      register: t3_ingress
+    - name: Validate and reload existing Caddy without recreation
+      ansible.builtin.shell: |
+        set -eu
+        docker cp /opt/litellm-remote/Caddyfile litellm-remote-caddy-1:/tmp/Caddyfile.native-t3
+        docker exec litellm-remote-caddy-1 caddy validate --config /tmp/Caddyfile.native-t3 --adapter caddyfile
+        docker exec litellm-remote-caddy-1 caddy reload --config /tmp/Caddyfile.native-t3 --adapter caddyfile
+      changed_when: t3_ingress.changed
+      no_log: true

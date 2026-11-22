@@ -1,0 +1,8 @@
+abi <abi/4.0>,
+include <tunables/global>
+profile t3-chrome-headless-shell {{ t3_native_home }}/.t3/tools/**/chrome-headless-shell flags=(unconfined) {
+  userns,
+}
+profile t3-codex {{ t3_native_home }}/.local/lib/node_modules/@openai/codex/**/bin/codex flags=(unconfined) {
+  userns,
+}

@@ -67,6 +67,7 @@
 - name: Setup Dashserv baseline
   hosts: dashserv
   roles:
+    - { role: t3_code_native, become: true, tags: [t3-code-native] }
     - { role: basic, become: true, tags: [basic] }
     - { role: n8n, become: true, tags: [n8n] }
     - { role: geerlingguy.pip, become: true, tags: [docker] }

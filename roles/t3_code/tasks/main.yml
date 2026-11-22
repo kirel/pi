@@ -59,12 +59,30 @@
     path: "{{ t3_code_base_dir }}/touch-device-fixes.css"
     state: absent
 
+- name: Install T3 Code sandbox profiles
+  tags: [t3-code-sandbox]
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - { src: seccomp.json, dest: "{{ t3_code_base_dir }}/seccomp.json" }
+    - { src: apparmor, dest: /etc/apparmor.d/t3-code-sandbox }
+    - { src: apparmor, dest: "{{ t3_code_base_dir }}/apparmor" }
+
+- name: Load T3 Code AppArmor profile
+  tags: [t3-code-sandbox]
+  ansible.builtin.command: apparmor_parser -r /etc/apparmor.d/t3-code-sandbox
+  changed_when: false
+
 - name: Deploy T3 Code
-  tags: [autokuma-labels]
+  tags: [autokuma-labels, t3-code-sandbox]
   community.docker.docker_compose_v2:
     project_name: "{{ t3_code_project_name }}"
     pull: never
-    build: "{{ 'never' if 'autokuma-labels' in ansible_run_tags else 'always' }}"
+    build: "{{ 'never' if ('autokuma-labels' in ansible_run_tags or 't3-code-sandbox' in ansible_run_tags) else 'always' }}"
     state: present
     definition:
       services:
@@ -75,6 +93,9 @@
             dockerfile: Dockerfile
           container_name: "{{ t3_code_container_name }}"
           user: "{{ t3_code_user }}"
+          security_opt:
+            - "seccomp={{ t3_code_base_dir }}/seccomp.json"
+            - apparmor=t3-code-sandbox
           working_dir: "{{ t3_code_workspace_container_path }}"
           command: >-
             t3 serve
@@ -82,7 +103,6 @@
             --host 0.0.0.0
             --port {{ t3_code_port }}
             --base-dir /data
-            --auto-bootstrap-project-from-cwd
             {{ t3_code_workspace_container_path }}
           restart: unless-stopped
           ports:
@@ -90,8 +110,10 @@
           environment:
             HOME: "{{ t3_code_home_container_path }}"
             T3CODE_HOME: /data
+            LITELLM_TRUST_PROXY_LIMITS: "1"
             NPM_CONFIG_CACHE: /data/npm-cache
             NODE_ENV: production
+            TUNNEL_TRANSPORT_PROTOCOL: "{{ t3_code_tunnel_transport_protocol }}"
             TZ: "{{ system_timezone | default('Europe/Berlin') }}"
           volumes:
             - "{{ t3_code_data_dir }}:/data"

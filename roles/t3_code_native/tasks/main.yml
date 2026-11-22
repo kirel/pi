@@ -1,0 +1,104 @@
+---
+- name: Install native development and browser dependencies
+  ansible.builtin.apt:
+    name: [curl, ca-certificates, git, npm, ripgrep, jq, bubblewrap, acl, apparmor, fonts-liberation, libasound2t64, libatk-bridge2.0-0t64, libatk1.0-0t64, libatspi2.0-0t64, libdbus-1-3, libgbm1, libglib2.0-0t64, libnss3, libx11-6, libxcb1, libxcomposite1, libxdamage1, libxext6, libxfixes3, libxkbcommon0, libxrandr2]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+- name: Create isolated T3 account
+  ansible.builtin.user:
+    name: "{{ t3_native_user }}"
+    home: "{{ t3_native_home }}"
+    shell: /bin/bash
+    create_home: true
+- name: Create private runtime and workspace directories
+  ansible.builtin.file:
+    path: "{{ t3_native_home }}/{{ item }}"
+    state: directory
+    owner: "{{ t3_native_user }}"
+    group: "{{ t3_native_user }}"
+    mode: '0700'
+  loop: ['', .local/bin, .local/share, code, .t3]
+- name: Download official T3 installer
+  ansible.builtin.get_url:
+    url: https://t3.codes/install.sh
+    dest: "{{ t3_native_home }}/.local/share/t3-install.sh"
+    mode: '0755'
+- name: Install pinned self-contained T3 runtime
+  become_user: "{{ t3_native_user }}"
+  ansible.builtin.command:
+    cmd: "sh {{ t3_native_home }}/.local/share/t3-install.sh"
+    creates: "{{ t3_native_home }}/.t3/runtime/versions/{{ t3_native_version }}/.install-complete"
+  environment:
+    HOME: "{{ t3_native_home }}"
+    T3CODE_VERSION: "{{ t3_native_version }}"
+  notify: Restart native T3
+- name: Install pinned Codex in user-owned prefix
+  become_user: "{{ t3_native_user }}"
+  community.general.npm:
+    name: '@openai/codex'
+    version: "{{ t3_native_codex_version }}"
+    global: true
+    path: "{{ t3_native_home }}/.local"
+  environment:
+    HOME: "{{ t3_native_home }}"
+    NPM_CONFIG_PREFIX: "{{ t3_native_home }}/.local"
+- name: Permit native T3 browser user namespaces without changing host policy
+  ansible.builtin.template:
+    src: apparmor.j2
+    dest: /etc/apparmor.d/t3-chrome-headless-shell
+    mode: '0644'
+  register: t3_native_apparmor
+- name: Load browser profile
+  ansible.builtin.command: apparmor_parser -r /etc/apparmor.d/t3-chrome-headless-shell
+  when: t3_native_apparmor.changed
+- name: Deny native T3 on the public address before Tailnet-wide allowances
+  community.general.ufw:
+    rule: deny
+    insert: 1
+    to_ip: "{{ ansible_host }}"
+    port: "{{ services[t3_native_service].http_port }}"
+    proto: tcp
+    comment: Native T3 private listener only
+- name: Permit Caddy network to reach only the T3 backend
+  community.general.ufw:
+    rule: allow
+    from_ip: "{{ split_dns_container_subnet | default('172.30.80.0/24') }}"
+    to_ip: "{{ services[t3_native_service].target }}"
+    port: "{{ services[t3_native_service].http_port }}"
+    proto: tcp
+    comment: Dashserv Caddy to native T3
+- name: Install native T3 service
+  ansible.builtin.template:
+    src: t3-code.service.j2
+    dest: /etc/systemd/system/t3-code.service
+    mode: '0644'
+  notify: Restart native T3
+- name: Enable native T3
+  ansible.builtin.systemd_service:
+    name: t3-code
+    enabled: true
+    state: started
+    daemon_reload: true
+- name: Apply runtime changes
+  ansible.builtin.meta: flush_handlers
+- name: Verify native HTTP listener
+  ansible.builtin.uri:
+    url: "http://{{ services[t3_native_service].target }}:{{ services[t3_native_service].http_port }}/"
+  register: t3_native_http
+  until: t3_native_http.status == 200
+  retries: 30
+  delay: 3
+
+- name: Install local recovery backup
+  ansible.builtin.copy:
+    src: backup.py
+    dest: /usr/local/sbin/t3-code-backup
+    mode: '0700'
+- name: Schedule daily local recovery archive
+  ansible.builtin.cron:
+    name: T3 Code recovery archive
+    user: root
+    minute: '25'
+    hour: '3'
+    job: /usr/local/sbin/t3-code-backup

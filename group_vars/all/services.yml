@@ -442,6 +442,22 @@ services:
     domain: wan2gp.kirelabs.org
     group: AI
     icon: mdi-video
+  t3-code-dashserv:
+    name: T3 Code Dashserv
+    target: "100.121.44.75"
+    http_port: 8093
+    domain: t3-dashserv.kirelabs.org
+    proxy_host: dashserv-m-1
+    dns_target: dashserv-m-1.lan
+    public: false
+    dns:
+      type: A
+      data: "100.121.44.75"
+      ttl: 300
+    homepage:
+      source: static
+    group: AI
+    icon: mdi-code-braces
   t3-code-ailab:
     monitoring:
       http:

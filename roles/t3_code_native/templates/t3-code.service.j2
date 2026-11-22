@@ -1,0 +1,21 @@
+[Unit]
+Description=T3 Code native workspace
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User={{ t3_native_user }}
+Group={{ t3_native_user }}
+WorkingDirectory={{ t3_native_home }}/code
+Environment=HOME={{ t3_native_home }}
+Environment=T3CODE_HOME={{ t3_native_home }}/.t3
+Environment=LITELLM_TRUST_PROXY_LIMITS=1
+Environment=PATH={{ t3_native_home }}/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Connect reaches loopback; Caddy reaches the Tailnet address. UFW restricts ingress.
+ExecStart={{ t3_native_home }}/.local/bin/t3 serve --mode web --host 0.0.0.0 --port {{ services[t3_native_service].http_port }} --base-dir {{ t3_native_home }}/.t3 {{ t3_native_home }}/code
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

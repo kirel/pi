@@ -1,0 +1,6 @@
+---
+t3_native_version: "0.1.12-nightly.20261120.5009"
+t3_native_codex_version: "0.166.0"
+t3_native_user: t3
+t3_native_home: /home/t3
+t3_native_service: t3-code-dashserv
