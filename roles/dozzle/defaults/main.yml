@@ -30,6 +30,7 @@ dozzle_agent_names:
 dozzle_auth_provider: simple
 dozzle_users: []
 
+dozzle_enable_mcp: false
 dozzle_enable_actions: false
 dozzle_enable_shell: false
 dozzle_no_analytics: true

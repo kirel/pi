@@ -1,0 +1,5 @@
+---
+# Leave RAM for the application fleet; supplement the existing swap partition.
+zfs_arc_max_bytes: 4294967296
+basic_swap_file: /swapfile
+basic_swap_size_mib: 6144

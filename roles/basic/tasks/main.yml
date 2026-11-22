@@ -1,4 +1,9 @@
 ---
+- name: Configure declared swap buffer
+  ansible.builtin.import_tasks: swap.yml
+  when: basic_swap_size_mib | int > 0
+  tags: [swap]
+
 - name: Install baseline server packages
   ansible.builtin.apt:
     name:

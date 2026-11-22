@@ -30,7 +30,7 @@
     - { role: media, become: true, tags: [media] }
     - { role: monitoring, become: true, tags: [monitoring] }
     - { role: homepage, become: true, tags: [homepage] }
-    - { role: llm_tools, become: true, tags: [llm, llm-tools] }
+    - { role: nuc_autoheal, become: true, tags: [nuc-autoheal] }
     - { role: llm_observability, become: true, tags: [llm, llm-observability] }
     - { role: cpa, become: true, tags: [llm, cpa] }
     - { role: readeck, become: true, tags: [readeck] }

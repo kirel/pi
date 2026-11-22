@@ -1,0 +1,22 @@
+---
+- name: Register Dashserv in existing Dockhand
+  hosts: homelab
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Install Dockhand environment reconciler
+      ansible.builtin.copy:
+        src: roles/monitoring/files/dockhand-environment.py
+        dest: "{{ config_root }}/pocket-id/dockhand-environment.py"
+        mode: '0700'
+    - name: Register Dashserv through authenticated API
+      ansible.builtin.command:
+        argv:
+          - python3
+          - "{{ config_root }}/pocket-id/dockhand-environment.py"
+          - "{{ config_root }}/pocket-id"
+          - "http://127.0.0.1:{{ dockhand_http_port }}"
+          - dashserv
+          - "{{ services['litellm-remote'].target }}"
+      register: dockhand_environment
+      changed_when: "'ENVIRONMENT_CREATED' in dockhand_environment.stdout"

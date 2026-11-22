@@ -28,10 +28,12 @@
             TASKS: "1"
             VOLUMES: "1"
             DISABLE_IPV6: "0"
-          ports:
-            - >-
-              {{ (dockerproxy_bind_address | default('')) ~ ':'
-                 if dockerproxy_bind_address | default('') | length > 0 else '' }}{{ dockerproxy_port | default(2375) }}:2375
+          ports: >-
+            {{ dockerproxy_ports | default([
+              (dockerproxy_bind_address | default('') ~ ':'
+               if dockerproxy_bind_address | default('') | length > 0 else '')
+              ~ (dockerproxy_port | default(2375) | string) ~ ':2375'
+            ]) }}
           networks:
             - dockerproxy
           volumes:

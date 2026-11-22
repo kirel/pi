@@ -1,0 +1,28 @@
+---
+- name: Validate ARC ceiling
+  ansible.builtin.assert:
+    that:
+      - zfs_arc_max_bytes | int >= 67108864
+
+- name: Persist ARC ceiling
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/zfs-arc.conf
+    content: "# Managed by Ansible\noptions zfs zfs_arc_max={{ zfs_arc_max_bytes | int }}\n"
+    owner: root
+    group: root
+    mode: '0644'
+  register: zfs_arc_config
+
+- name: Read live ARC ceiling
+  ansible.builtin.command: cat /sys/module/zfs/parameters/zfs_arc_max
+  register: zfs_arc_live
+  changed_when: false
+  check_mode: false
+
+- name: Apply ARC ceiling without unloading ZFS
+  ansible.builtin.shell: "printf '%s\\n' '{{ zfs_arc_max_bytes | int }}' > /sys/module/zfs/parameters/zfs_arc_max"
+  when: zfs_arc_live.stdout | int != zfs_arc_max_bytes | int
+
+- name: Include persistent ARC ceiling in boot images
+  ansible.builtin.command: update-initramfs -u -k all
+  when: zfs_arc_config is changed

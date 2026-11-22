@@ -1,0 +1,28 @@
+---
+- name: Maintain the existing NUC-wide autoheal watcher
+  community.docker.docker_compose_v2:
+    project_name: litellm
+    state: present
+    pull: never
+    definition:
+      services:
+        autoheal:
+          image: willfarrell/autoheal
+          pull_policy: never
+          container_name: nuc-autoheal
+          restart: unless-stopped
+          environment:
+            AUTOHEAL_CONTAINER_LABEL: all
+            AUTOHEAL_INTERVAL: 30
+          volumes:
+            - /var/run/docker.sock:/var/run/docker.sock:ro
+          deploy:
+            resources:
+              limits:
+                memory: 64m
+          networks:
+            - llm-network
+
+      networks:
+        llm-network:
+          driver: bridge

@@ -1,0 +1,61 @@
+---
+- name: Inspect swap path without following symlinks
+  ansible.builtin.stat:
+    path: "{{ basic_swap_file }}"
+    follow: false
+    get_checksum: false
+    get_mime: false
+  register: basic_swap_stat
+
+- name: Validate swap settings and existing file
+  ansible.builtin.assert:
+    that:
+      - basic_swap_file is match('^/[A-Za-z0-9/_-]+$')
+      - basic_swap_size_mib | int > 0
+      - not basic_swap_stat.stat.exists or (basic_swap_stat.stat.isreg | default(false) and basic_swap_stat.stat.size == (basic_swap_size_mib | int * 1048576))
+    fail_msg: Refusing to replace or resize an existing swap path.
+
+- name: Identify existing swap signature
+  ansible.builtin.command:
+    argv: [blkid, -p, -s, TYPE, -o, value, "{{ basic_swap_file }}"]
+  register: basic_swap_type
+  changed_when: false
+  failed_when: basic_swap_type.rc != 0 or basic_swap_type.stdout != 'swap'
+  when: basic_swap_stat.stat.exists
+
+- name: Allocate a new private swap file exclusively
+  ansible.builtin.shell: |
+    set -euC
+    umask 077
+    : > "{{ basic_swap_file }}"
+    fallocate -l {{ basic_swap_size_mib | int }}M "{{ basic_swap_file }}"
+    mkswap "{{ basic_swap_file }}"
+  when: not basic_swap_stat.stat.exists
+
+- name: Secure swap file
+  ansible.builtin.file:
+    path: "{{ basic_swap_file }}"
+    owner: root
+    group: root
+    mode: '0600'
+
+- name: Persist swap without mounting other filesystems
+  ansible.posix.mount:
+    path: none
+    src: "{{ basic_swap_file }}"
+    fstype: swap
+    opts: sw
+    dump: '0'
+    passno: '0'
+    state: present
+
+- name: Read active swap paths
+  ansible.builtin.command: swapon --show=NAME --noheadings --raw
+  register: basic_swap_active
+  changed_when: false
+  check_mode: false
+
+- name: Activate only the managed swap file
+  ansible.builtin.command:
+    argv: [swapon, "{{ basic_swap_file }}"]
+  when: basic_swap_file not in basic_swap_active.stdout_lines

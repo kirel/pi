@@ -71,6 +71,11 @@ $IPTABLES -w -A "$CHAIN" -i {{ iface | quote }} -j RETURN
 $IPTABLES -w -A "$CHAIN" -s {{ cidr | quote }} -j RETURN
 {% endfor %}
 
+# Only explicitly published public services may pass the external ingress guard.
+{% for service in cloud_security_docker_published_tcp_services %}
+$IPTABLES -w -A "$CHAIN" -p tcp -m conntrack --ctdir ORIGINAL --ctorigdst {{ service.address | quote }} --ctorigdstport {{ service.port | int }} -j RETURN
+{% endfor %}
+
 {% if cloud_security_docker_log_dropped | bool %}
 $IPTABLES -w -A "$CHAIN" -o docker0 -m limit --limit 6/min --limit-burst 10 -j LOG --log-prefix "CLOUD-DOCKER drop " --log-level 4
 $IPTABLES -w -A "$CHAIN" -o br+ -m limit --limit 6/min --limit-burst 10 -j LOG --log-prefix "CLOUD-DOCKER drop " --log-level 4

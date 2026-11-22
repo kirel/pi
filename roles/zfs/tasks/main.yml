@@ -12,6 +12,11 @@
     name: zfs
     state: present
 
+- name: Configure explicit ARC ceiling
+  ansible.builtin.import_tasks: arc.yml
+  when: zfs_arc_max_bytes is defined
+  tags: [zfs-arc]
+
 - name: Check if ZFS pool exists
   ansible.builtin.command: zpool list {{ zfs_pool_name }}
   register: zfs_pool_check
@@ -91,6 +96,20 @@
     state: "{{ 'present' if zfs_scrub_enabled else 'absent' }}"
   when: zfs_pool_state == 'present'
 
+- name: Inspect services before disabling snapshots
+  ansible.builtin.service_facts:
+  when: zfs_pool_state == 'present' and not zfs_snapshots_enabled
+
+- name: Disable existing sanoid timer before removing its package
+  ansible.builtin.systemd:
+    name: sanoid.timer
+    enabled: false
+    state: stopped
+  when:
+    - zfs_pool_state == 'present'
+    - not zfs_snapshots_enabled
+    - "'sanoid.service' in ansible_facts.services"
+
 - name: Install sanoid for snapshots (optional)
   ansible.builtin.package:
     name: sanoid
@@ -105,13 +124,13 @@
   when:
     - zfs_snapshots_enabled
     - zfs_pool_state == 'present'
-  notify: restart sanoid timer
+  notify: Restart sanoid timer
 
 - name: Enable sanoid timer
   ansible.builtin.systemd:
     name: sanoid.timer
-    enabled: "{{ zfs_snapshots_enabled }}"
-    state: "{{ 'started' if zfs_snapshots_enabled else 'stopped' }}"
+    enabled: true
+    state: started
   when:
     - zfs_pool_state == 'present'
     - zfs_snapshots_enabled

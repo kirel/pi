@@ -76,3 +76,6 @@ cloud_security_unattended_upgrades_auto_reboot: false
 cloud_security_unattended_upgrades_auto_reboot_time: "04:00"
 
 cloud_security_sysctl_enabled: true
+
+# Public Docker publications allowed by their original destination, after DNAT.
+cloud_security_docker_published_tcp_services: []

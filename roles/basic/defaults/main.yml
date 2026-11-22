@@ -1,0 +1,4 @@
+---
+basic_swap_file: /swapfile
+# Zero leaves existing swap untouched; positive host values declare a managed file.
+basic_swap_size_mib: 0

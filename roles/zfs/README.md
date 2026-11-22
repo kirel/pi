@@ -193,9 +193,16 @@ dmesg | grep -i zfs
 # Check ARC stats
 cat /proc/spl/kstat/zfs/arcstats
 
-# Adjust ARC size (in /etc/modprobe.d/zfs.conf)
-options zfs zfs_arc_max=8589934592  # 8GB
 ```
+
+Set `zfs_arc_max_bytes` in host variables to manage an explicit ARC ceiling.
+Apply only this setting with `uv run ansible-playbook setup.yml --tags zfs-arc --limit homelab-nuc`.
+The role updates the live module parameter, `/etc/modprobe.d/zfs-arc.conf`, and
+the initramfs images without restarting services. Verify `c_max` and `size` in
+ARC stats, `/proc/pressure/memory`, and fresh kernel OOM events afterward.
+To roll back, set the previous explicit ceiling and reapply. Returning to the
+automatic default requires removing the managed config, rebuilding initramfs,
+and a planned reboot; the live parameter cannot be reset to zero.
 
 ## Best Practices
 
