@@ -1,0 +1,109 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  ca-certificates-java cccl-13-3 cuda-cccl-13-1 cuda-command-line-tools-13-1
+  cuda-command-line-tools-13-3 cuda-compiler-13-1 cuda-compiler-13-3
+  cuda-crt-13-1 cuda-crt-13-3 cuda-ctadvisor-13-3 cuda-cudart-13-1
+  cuda-cudart-13-3 cuda-cudart-dev-13-1 cuda-cudart-dev-13-3
+  cuda-culibos-dev-13-1 cuda-culibos-dev-13-3 cuda-cuobjdump-13-1
+  cuda-cuobjdump-13-3 cuda-cupti-13-1 cuda-cupti-13-3 cuda-cupti-dev-13-1
+  cuda-cupti-dev-13-3 cuda-cuxxfilt-13-1 cuda-cuxxfilt-13-3
+  cuda-documentation-13-1 cuda-documentation-13-3 cuda-driver-dev-13-1
+  cuda-driver-dev-13-3 cuda-gdb-13-1 cuda-gdb-13-3 cuda-libraries-13-1
+  cuda-libraries-13-3 cuda-libraries-dev-13-1 cuda-libraries-dev-13-3
+  cuda-nsight-13-1 cuda-nsight-compute-13-1 cuda-nsight-compute-13-3
+  cuda-nsight-systems-13-1 cuda-nsight-systems-13-3 cuda-nvcc-13-1
+  cuda-nvcc-13-3 cuda-nvdisasm-13-1 cuda-nvdisasm-13-3 cuda-nvml-dev-13-1
+  cuda-nvml-dev-13-3 cuda-nvprune-13-1 cuda-nvprune-13-3 cuda-nvrtc-13-1
+  cuda-nvrtc-13-3 cuda-nvrtc-dev-13-1 cuda-nvrtc-dev-13-3 cuda-nvtx-13-1
+  cuda-nvtx-13-3 cuda-opencl-13-1 cuda-opencl-13-3 cuda-profiler-api-13-1
+  cuda-profiler-api-13-3 cuda-sandbox-dev-13-1 cuda-sandbox-dev-13-3
+  cuda-sanitizer-13-1 cuda-sanitizer-13-3 cuda-tileiras-13-1
+  cuda-tileiras-13-3 cuda-toolkit-13-1 cuda-toolkit-13-1-config-common
+  cuda-toolkit-13-3 cuda-toolkit-13-3-config-common cuda-tools-13-1
+  cuda-tools-13-3 cuda-visual-tools-13-1 cuda-visual-tools-13-3 default-jre
+  default-jre-headless fonts-dejavu-extra gds-tools-13-1 gds-tools-13-3
+  java-common libatk-wrapper-java libatk-wrapper-java-jni libcublas-13-1
+  libcublas-13-3 libcublas-dev-13-1 libcublas-dev-13-3 libcufft-13-1
+  libcufft-13-3 libcufft-dev-13-1 libcufft-dev-13-3 libcufile-13-1
+  libcufile-13-3 libcufile-dev-13-1 libcufile-dev-13-3 libcuobjclient-13-1
+  libcuobjclient-13-3 libcuobjclient-dev-13-1 libcuobjclient-dev-13-3
+  libcurand-13-1 libcurand-13-3 libcurand-dev-13-1 libcurand-dev-13-3
+  libcusolver-13-1 libcusolver-13-3 libcusolver-dev-13-1 libcusolver-dev-13-3
+  libcusparse-13-1 libcusparse-13-3 libcusparse-dev-13-1 libcusparse-dev-13-3
+  libfwupd2 libgif7 libgusb2 libnpp-13-1 libnpp-13-3 libnpp-dev-13-1
+  libnpp-dev-13-3 libnvfatbin-13-1 libnvfatbin-13-3 libnvfatbin-dev-13-1
+  libnvfatbin-dev-13-3 libnvidia-egl-wayland21 libnvjitlink-13-1
+  libnvjitlink-13-3 libnvjitlink-dev-13-1 libnvjitlink-dev-13-3 libnvjpeg-13-1
+  libnvjpeg-13-3 libnvjpeg-dev-13-1 libnvjpeg-dev-13-3 libnvptxcompiler-13-1
+  libnvptxcompiler-13-3 libnvvm-13-1 libnvvm-13-3 libpcsclite1 libslirp0
+  nsight-compute-2025.4.0 nsight-compute-2025.4.1 nsight-compute-2026.2.0
+  nsight-compute-2026.2.1 nsight-systems-2025.5.2 nsight-systems-2026.1.3
+  openjdk-21-jre openjdk-21-jre-headless slirp4netns
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  gpu-unlock-dkms gpu-unlock-firmware
+0 upgraded, 2 newly installed, 0 to remove and 70 not upgraded.
+Need to get 0 B/86.0 MB of archives.
+After this operation, 114 MB of additional disk space will be used.
+Get:1 /home/daniel/gpu-unlock-ab-20261028/build/deb/gpu-unlock-firmware_2.0.0_all.deb gpu-unlock-firmware all 2.0.0 [86.0 MB]
+Get:2 /home/daniel/gpu-unlock-ab-20261028/build/deb/gpu-unlock-dkms_2.0.0_all.deb gpu-unlock-dkms all 2.0.0 [47.7 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Selecting previously unselected package gpu-unlock-firmware.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 194198 files and directories currently installed.)
+Preparing to unpack .../gpu-unlock-firmware_2.0.0_all.deb ...
+Unpacking gpu-unlock-firmware (2.0.0) ...
+Selecting previously unselected package gpu-unlock-dkms.
+Preparing to unpack .../gpu-unlock-dkms_2.0.0_all.deb ...
+Unpacking gpu-unlock-dkms (2.0.0) ...
+Setting up gpu-unlock-firmware (2.0.0) ...
+Setting up gpu-unlock-dkms (2.0.0) ...
+Loading new gpu-unlock/2.0.0 DKMS files...
+Building for 6.8.0-142-generic and 6.8.0-147-generic
+
+Building initial module gpu-unlock/2.0.0 for 6.8.0-142-generic
+Sign command: /usr/bin/kmodsign
+Signing key: /var/lib/shim-signed/mok/MOK.priv
+Public certificate (MOK): /var/lib/shim-signed/mok/MOK.der
+
+Building module(s)... done.
+Signing module /var/lib/dkms/gpu-unlock/2.0.0/build/gpu_unlock.ko
+Installing /lib/modules/6.8.0-142-generic/updates/dkms/gpu_unlock.ko.zst
+Running depmod... done.
+
+Building initial module gpu-unlock/2.0.0 for 6.8.0-147-generic
+Sign command: /usr/bin/kmodsign
+Signing key: /var/lib/shim-signed/mok/MOK.priv
+Public certificate (MOK): /var/lib/shim-signed/mok/MOK.der
+
+Building module(s)... done.
+Signing module /var/lib/dkms/gpu-unlock/2.0.0/build/gpu_unlock.ko
+Installing /lib/modules/6.8.0-147-generic/updates/dkms/gpu_unlock.ko.zst
+Running depmod... done.
+update-initramfs: Generating /boot/initrd.img-6.8.0-147-generic
+update-initramfs: Generating /boot/initrd.img-6.8.0-142-generic
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+
+Running kernel seems to be up-to-date.
+
+The processor microcode seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.

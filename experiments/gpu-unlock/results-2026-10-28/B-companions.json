@@ -1,0 +1,40 @@
+{
+  "running": [
+    {
+      "model": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+      "state": "ready",
+      "cmd": "docker run --rm --init --pull never --name Qwen3.8-Flash-Next-IQ3_XXS-Strata --runtime nvidia --gpus '\"device=GPU-c6f73144-d84f-a322-c5c0-32f97393fbbc,GPU-7566fbd0-a6b8-d750-7bb1-360da4feee1c\"' --network container:llama-swap --memory 28g --memory-swap 28g --ulimit memlock=-1 --log-driver local --log-opt max-size=10m --log-opt max-file=3 -v /home/daniel/config/llama-swap/strata-data:/data -v /home/daniel/config/llama-swap/strata-start.sh:/strata-start.sh:ro -e STRATA_MODEL=IQ3_XXS -e STRATA_VISION=gpu -e STRATA_CONVERSATION_CACHE_MIB=2048 -e STRATA_CONVERSATION_CACHE_SLOTS=4 -e STRATA_ALLOWED_HOSTS=ailab-ubuntu.lan,strata.kirelabs.org -e PORT=5804 -e STRATA_GPU_UUIDS=GPU-c6f73144-d84f-a322-c5c0-32f97393fbbc,GPU-7566fbd0-a6b8-d750-7bb1-360da4feee1c -e STRATA_LAYER_SPLIT=auto --entrypoint /bin/sh ghcr.io/niko1221/strata@sha256:17e96f76fb85ee47b445b38ebfe9e4190b96ebde522e109d40efa2f2404a4503 /strata-start.sh\n",
+      "proxy": "http://localhost:5804",
+      "ttl": 0,
+      "name": "",
+      "description": ""
+    },
+    {
+      "model": "qwen3-embedding",
+      "state": "ready",
+      "cmd": "/app/llama-server -hf PeterAM4/Qwen3-Embedding-0.6B-GGUF:Q4_K_M-imat --port 5806 --embeddings --ctx-size 4096 --batch-size 1024 --ubatch-size 1024 --cache-type-k q8_0 --cache-type-v q8_0 --n-gpu-layers 99\n",
+      "proxy": "http://localhost:5806",
+      "ttl": 0,
+      "name": "",
+      "description": ""
+    },
+    {
+      "model": "qwen3-tts",
+      "state": "ready",
+      "cmd": "docker run --init --rm --pull never --name llamaswap-crispasr-tts --label io.kirelabs.managed-by=llama-swap --log-driver local --log-opt max-size=10m --log-opt max-file=3 --network llamaswap-backends --gpus device=GPU-7566fbd0-a6b8-d750-7bb1-360da4feee1c -v /home/daniel/config/llama-swap/crispasr-tts-cache:/cache -v /home/daniel/config/llama-swap/crispasr-tts-voices:/voices:ro --entrypoint crispasr ghcr.io/crispstrobe/crispasr@sha256:242d3ee300b4c5593239dfa6a00de4166f704c4634e3058246547b48b11c9699 --server --host 0.0.0.0 --port 8080 --cache-dir /cache --backend qwen3-tts-1.7b-base -m auto --voice-dir /voices --language de --i-have-rights\n",
+      "proxy": "http://llamaswap-crispasr-tts:8080",
+      "ttl": 0,
+      "name": "",
+      "description": ""
+    },
+    {
+      "model": "whisper-large-v3-turbo-q8-crispasr",
+      "state": "ready",
+      "cmd": "docker run --init --rm --pull never --name llamaswap-crispasr-asr --label io.kirelabs.managed-by=llama-swap --log-driver local --log-opt max-size=10m --log-opt max-file=3 --network llamaswap-backends --gpus device=GPU-c6f73144-d84f-a322-c5c0-32f97393fbbc -p 10302:10302 -p 192.168.50.10:10303:8082 -v /home/daniel/config/llama-swap/crispasr-cache:/cache --entrypoint crispasr ghcr.io/crispstrobe/crispasr@sha256:242d3ee300b4c5593239dfa6a00de4166f704c4634e3058246547b48b11c9699 --server --host 0.0.0.0 --port 8080 --wyoming-port 10302 --ws-port 8081 --cache-dir /cache --backend whisper --hf-repo ggerganov/whisper.cpp:ggml-large-v3-turbo-q8_0.bin --server-workers 1 --language de\n",
+      "proxy": "http://llamaswap-crispasr-asr:8080",
+      "ttl": 0,
+      "name": "",
+      "description": ""
+    }
+  ]
+}

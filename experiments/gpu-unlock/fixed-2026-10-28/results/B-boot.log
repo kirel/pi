@@ -1,0 +1,8 @@
+13401197-201a-4dc6-8c0a-c56926114008
+BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off gpu_unlock.targets=0000:01:00.0,0000:02:00.0
+Oct 28 12:00:32 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: unlocked
+Oct 28 12:00:32 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: unlocked
+index, driver_version, power.limit [W]
+0, 590.48.01, 250.00 W
+1, 590.48.01, 250.00 W
+2, 590.48.01, 180.00 W

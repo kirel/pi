@@ -1,0 +1,558 @@
+{
+  "A": {
+    "gemm": [
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "fp16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          58.87211288490006,
+          56.32774024175143,
+          57.25996896918438,
+          58.39267462527316,
+          56.39580725351931
+        ],
+        "median_tflops": 57.25996896918438,
+        "relative_rms": 0.00020667179138063665,
+        "accuracy_sha256": "7706a4a761fdc1492e49009f22ab545ef1736ebc07e692887a4912c10eab4770",
+        "at": 1793172331.9296741
+      },
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "bf16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          60.05636789022998,
+          57.47420895382355,
+          58.701040946058356,
+          59.86019365072641,
+          57.512540313740296
+        ],
+        "median_tflops": 58.701040946058356,
+        "relative_rms": 0.0016553135195195624,
+        "accuracy_sha256": "295fea4766170c00a040f251650fd3a2d98d8a549c5de438e594ed0324023c09",
+        "at": 1793172334.1051614
+      },
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "tf32",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          32.849351036315355,
+          33.0689385277782,
+          32.8240444189508,
+          32.82551577910812,
+          32.93402911707069
+        ],
+        "median_tflops": 32.849351036315355,
+        "relative_rms": 0.0002930213682980903,
+        "accuracy_sha256": "d0458a6c8f391e5ad19af02048e193204d4169fd4ce828a7652090d6f9e1773f",
+        "at": 1793172337.8420181
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "fp16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          57.819756527790794,
+          56.13149044983261,
+          56.836845859833055,
+          57.5082257129793,
+          55.78676483942106
+        ],
+        "median_tflops": 56.836845859833055,
+        "relative_rms": 0.00020667179138063665,
+        "accuracy_sha256": "7706a4a761fdc1492e49009f22ab545ef1736ebc07e692887a4912c10eab4770",
+        "at": 1793172340.1217446
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "bf16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          59.524673939885126,
+          57.41198132122394,
+          58.881306111977366,
+          59.408252315855634,
+          57.349883726851296
+        ],
+        "median_tflops": 58.881306111977366,
+        "relative_rms": 0.0016553135195195624,
+        "accuracy_sha256": "295fea4766170c00a040f251650fd3a2d98d8a549c5de438e594ed0324023c09",
+        "at": 1793172342.211199
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "tf32",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          32.95056209789137,
+          32.930450010551226,
+          32.696806105063224,
+          32.812107952765714,
+          32.98022083568607
+        ],
+        "median_tflops": 32.930450010551226,
+        "relative_rms": 0.0002930213682980903,
+        "accuracy_sha256": "d0458a6c8f391e5ad19af02048e193204d4169fd4ce828a7652090d6f9e1773f",
+        "at": 1793172345.9102306
+      }
+    ],
+    "strata": {
+      "4096": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 280.11074607884694,
+            "decode_tok_s": 86.6,
+            "ttft_s": 15.134357929928228,
+            "max_temperature_c": 64.0,
+            "thermal_samples": 0,
+            "output_sha256": "73708caec53e6469e496bb515a60f821f58d4c901e726924291db64eae0524ea"
+          },
+          {
+            "rep": 1,
+            "prefill_tok_s": 258.3257995943998,
+            "decode_tok_s": 79.6,
+            "ttft_s": 16.418861092999578,
+            "max_temperature_c": 65.0,
+            "thermal_samples": 0,
+            "output_sha256": "b40124ee7aaab533d6a43d82dbeaf04dc9cb641b44ff41059b56f2dcd4c36f22"
+          },
+          {
+            "rep": 2,
+            "prefill_tok_s": 234.95619225405716,
+            "decode_tok_s": 80.4,
+            "ttft_s": 18.039267380954698,
+            "max_temperature_c": 65.0,
+            "thermal_samples": 0,
+            "output_sha256": "99585b5e04f1a40ab38f2ef05bfe3d9a1077324be9c3544a463117ae6cd3b62c"
+          }
+        ],
+        "prefill_tok_s": 258.3257995943998,
+        "decode_tok_s": 80.4,
+        "ttft_s": 16.418861092999578
+      },
+      "65536": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 573.0179228983787,
+            "decode_tok_s": 74.0,
+            "ttft_s": 114.66908438503742,
+            "max_temperature_c": 79.0,
+            "thermal_samples": 0,
+            "output_sha256": "a4a51315e0f451a4f82ffcdc2d06c1a517c76e5ebc108d217f009c34a7061357"
+          },
+          {
+            "rep": 1,
+            "prefill_tok_s": 582.3924482051273,
+            "decode_tok_s": 80.5,
+            "ttft_s": 112.83009163790848,
+            "max_temperature_c": 79.0,
+            "thermal_samples": 0,
+            "output_sha256": "e3a149ecffa168ce7af908c1f377a4937f2ede8d2d5a86d4b1838c82f78ec406"
+          },
+          {
+            "rep": 2,
+            "prefill_tok_s": 569.495164810959,
+            "decode_tok_s": 80.6,
+            "ttft_s": 115.37354592396878,
+            "max_temperature_c": 78.0,
+            "thermal_samples": 0,
+            "output_sha256": "aebdc68c9f0f59e7506383d2223d0f96bcef8142dff5287f2bc75a2be7166f4e"
+          }
+        ],
+        "prefill_tok_s": 573.0179228983787,
+        "decode_tok_s": 80.5,
+        "ttft_s": 114.66908438503742
+      }
+    }
+  },
+  "B": {
+    "gemm": [
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "fp16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          77.0403233256272,
+          76.35581561026073,
+          68.86491993868269,
+          74.25189341738793,
+          75.81208919983374
+        ],
+        "median_tflops": 75.81208919983374,
+        "relative_rms": 0.00020667179138063665,
+        "accuracy_sha256": "7706a4a761fdc1492e49009f22ab545ef1736ebc07e692887a4912c10eab4770",
+        "at": 1793175641.5742116
+      },
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "bf16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          80.96928394955413,
+          81.10934868563567,
+          71.61769665973485,
+          78.82438360241423,
+          80.6206701449743
+        ],
+        "median_tflops": 80.6206701449743,
+        "relative_rms": 0.0016553135195195624,
+        "accuracy_sha256": "295fea4766170c00a040f251650fd3a2d98d8a549c5de438e594ed0324023c09",
+        "at": 1793175643.2139716
+      },
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "tf32",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          47.093244036128986,
+          45.4772047448382,
+          47.41001109555518,
+          45.63996707296922,
+          47.33622622421733
+        ],
+        "median_tflops": 47.093244036128986,
+        "relative_rms": 0.0002930213682980903,
+        "accuracy_sha256": "d0458a6c8f391e5ad19af02048e193204d4169fd4ce828a7652090d6f9e1773f",
+        "at": 1793175645.8720267
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "fp16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          76.2690085236881,
+          76.2679268031314,
+          68.41102637048108,
+          76.12221587689038,
+          77.64673825713128
+        ],
+        "median_tflops": 76.2679268031314,
+        "relative_rms": 0.00020667179138063665,
+        "accuracy_sha256": "7706a4a761fdc1492e49009f22ab545ef1736ebc07e692887a4912c10eab4770",
+        "at": 1793175647.630514
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "bf16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          77.12914375649234,
+          80.49612339791663,
+          79.44668381482498,
+          78.88635162299686,
+          78.30330867837176
+        ],
+        "median_tflops": 78.88635162299686,
+        "relative_rms": 0.0016553135195195624,
+        "accuracy_sha256": "295fea4766170c00a040f251650fd3a2d98d8a549c5de438e594ed0324023c09",
+        "at": 1793175649.1771789
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "tf32",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          48.36718323902868,
+          46.7317907336364,
+          48.304301544427055,
+          46.53452128704339,
+          48.40688212048834
+        ],
+        "median_tflops": 48.304301544427055,
+        "relative_rms": 0.0002930213682980903,
+        "accuracy_sha256": "d0458a6c8f391e5ad19af02048e193204d4169fd4ce828a7652090d6f9e1773f",
+        "at": 1793175651.7266545
+      }
+    ],
+    "strata": {
+      "4096": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 675.2247289680828,
+            "decode_tok_s": 102.5,
+            "ttft_s": 6.283171577999951,
+            "max_temperature_c": 63.0,
+            "thermal_samples": 0,
+            "output_sha256": "a5c93ff5bdc1d6e46dd04cdf031a731954b91fc2da787b039ec05dceb25db338"
+          },
+          {
+            "rep": 1,
+            "prefill_tok_s": 846.2400448233082,
+            "decode_tok_s": 111.1,
+            "ttft_s": 5.015991431999964,
+            "max_temperature_c": 62.0,
+            "thermal_samples": 0,
+            "output_sha256": "0d694c6e33a73753b8cf4dcd9413d84ceeb6894cc494bfa55f6bccf846135a5d"
+          },
+          {
+            "rep": 2,
+            "prefill_tok_s": 1064.1403084975216,
+            "decode_tok_s": 101.4,
+            "ttft_s": 4.001843643000029,
+            "max_temperature_c": 62.0,
+            "thermal_samples": 0,
+            "output_sha256": "7e4099284f3eb82144367344986b290ddb8b908b8038953f9e8bf11c6b7a1c5a"
+          }
+        ],
+        "prefill_tok_s": 846.2400448233082,
+        "decode_tok_s": 102.5,
+        "ttft_s": 5.015991431999964
+      },
+      "65536": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 501.59984295645165,
+            "decode_tok_s": 102.0,
+            "ttft_s": 130.96439641000006,
+            "max_temperature_c": 85.0,
+            "thermal_samples": 0,
+            "output_sha256": "70f48d14b4725fb8f39832ad16665b1b0091ebf94543cc86108e6729bbe735ae"
+          },
+          {
+            "rep": 1,
+            "prefill_tok_s": 501.6523382534258,
+            "decode_tok_s": 99.5,
+            "ttft_s": 130.95511464699985,
+            "max_temperature_c": 86.0,
+            "thermal_samples": 0,
+            "output_sha256": "5606cf8793497467deab02ba4109b5c7559129ba7ff60b7005c7578d77258978"
+          },
+          {
+            "rep": 2,
+            "prefill_tok_s": 498.694201708815,
+            "decode_tok_s": 98.5,
+            "ttft_s": 131.727319073,
+            "max_temperature_c": 85.0,
+            "thermal_samples": 0,
+            "output_sha256": "ae0a9a245c4092c0812b561a05577dee3a8f04e4d8fb2d89dbd4b8130ab9976b"
+          }
+        ],
+        "prefill_tok_s": 501.59984295645165,
+        "decode_tok_s": 99.5,
+        "ttft_s": 130.96439641000006
+      }
+    }
+  },
+  "A2": {
+    "gemm": [
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "fp16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          58.17909816474419,
+          54.99557451567433,
+          57.55662302909545,
+          57.59183754141934,
+          55.967050289563375
+        ],
+        "median_tflops": 57.55662302909545,
+        "relative_rms": 0.00020667179138063665,
+        "accuracy_sha256": "7706a4a761fdc1492e49009f22ab545ef1736ebc07e692887a4912c10eab4770",
+        "at": 1793180857.3433523
+      },
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "bf16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          59.67669162934645,
+          57.557395400101505,
+          59.02698075098158,
+          60.05707866475466,
+          57.82598807050635
+        ],
+        "median_tflops": 59.02698075098158,
+        "relative_rms": 0.0016553135195195624,
+        "accuracy_sha256": "295fea4766170c00a040f251650fd3a2d98d8a549c5de438e594ed0324023c09",
+        "at": 1793180859.51203
+      },
+      {
+        "gpu": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "tf32",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          33.089065199449294,
+          33.22566403422087,
+          32.96684924758772,
+          33.142481293801275,
+          33.095387360285095
+        ],
+        "median_tflops": 33.095387360285095,
+        "relative_rms": 0.0002930213682980903,
+        "accuracy_sha256": "d0458a6c8f391e5ad19af02048e193204d4169fd4ce828a7652090d6f9e1773f",
+        "at": 1793180863.2302575
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "fp16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          57.75615846838309,
+          54.91583142908243,
+          57.032474246419966,
+          57.62815517920782,
+          55.284396572780764
+        ],
+        "median_tflops": 57.032474246419966,
+        "relative_rms": 0.00020667179138063665,
+        "accuracy_sha256": "7706a4a761fdc1492e49009f22ab545ef1736ebc07e692887a4912c10eab4770",
+        "at": 1793180865.520188
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "bf16",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          59.51527381568245,
+          57.06718117908719,
+          58.50147917877608,
+          58.92884299905318,
+          57.394183637195425
+        ],
+        "median_tflops": 58.50147917877608,
+        "relative_rms": 0.0016553135195195624,
+        "accuracy_sha256": "295fea4766170c00a040f251650fd3a2d98d8a549c5de438e594ed0324023c09",
+        "at": 1793180867.6242778
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA GeForce RTX 3090",
+        "dtype": "tf32",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0",
+        "samples_tflops": [
+          32.78531021550302,
+          32.98781526844259,
+          32.6399508572182,
+          32.80363842005553,
+          32.83995825637057
+        ],
+        "median_tflops": 32.80363842005553,
+        "relative_rms": 0.0002930213682980903,
+        "accuracy_sha256": "d0458a6c8f391e5ad19af02048e193204d4169fd4ce828a7652090d6f9e1773f",
+        "at": 1793180871.3331034
+      }
+    ],
+    "strata": {
+      "4096": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 310.38076505299,
+            "decode_tok_s": 85.6,
+            "ttft_s": 13.649901392999709,
+            "max_temperature_c": 63.0,
+            "thermal_samples": 0,
+            "output_sha256": "d8f05e8010c470f75ecf4b8de91d07002b9a8a768fe5bb0e88ff4785ccbda9cf"
+          }
+        ],
+        "prefill_tok_s": 310.38076505299,
+        "decode_tok_s": 85.6,
+        "ttft_s": 13.649901392999709
+      },
+      "65536": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 794.6095923313621,
+            "decode_tok_s": 82.6,
+            "ttft_s": 82.70909164099976,
+            "max_temperature_c": 77.0,
+            "thermal_samples": 0,
+            "output_sha256": "73b97f15e622d450da1704531ece2990839ccdc8a0a540009ad0600d9dfa5fe4"
+          }
+        ],
+        "prefill_tok_s": 794.6095923313621,
+        "decode_tok_s": 82.6,
+        "ttft_s": 82.70909164099976
+      }
+    }
+  },
+  "gain_percent": {
+    "4096": {
+      "prefill_tok_s": 227.58634489934764,
+      "decode_tok_s": 27.487562189054728
+    },
+    "65536": {
+      "prefill_tok_s": -12.463498450569865,
+      "decode_tok_s": 23.60248447204969
+    }
+  },
+  "paired_gain_percent": {
+    "4096": [
+      {
+        "rep": 0,
+        "prefill_tok_s": 141.0563458989957,
+        "decode_tok_s": 18.360277136258674
+      },
+      {
+        "rep": 1,
+        "prefill_tok_s": 227.58634489934764,
+        "decode_tok_s": 39.57286432160805
+      },
+      {
+        "rep": 2,
+        "prefill_tok_s": 352.9100928512117,
+        "decode_tok_s": 26.119402985074625
+      }
+    ],
+    "65536": [
+      {
+        "rep": 0,
+        "prefill_tok_s": -12.463498450569865,
+        "decode_tok_s": 37.83783783783783
+      },
+      {
+        "rep": 1,
+        "prefill_tok_s": -13.863522818768349,
+        "decode_tok_s": 23.60248447204969
+      },
+      {
+        "rep": 2,
+        "prefill_tok_s": -12.432232523983933,
+        "decode_tok_s": 22.20843672456576
+      }
+    ]
+  }
+}

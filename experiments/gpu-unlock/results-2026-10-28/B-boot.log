@@ -1,0 +1,35 @@
+fa65624e-b0e4-47c4-bbbe-56ccc9022c48
+BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off gpu_unlock.targets=0000:01:00.0,0000:02:00.0
+index, uuid, driver_version, power.limit [W]
+0, GPU-c6f73144-d84f-a322-c5c0-32f97393fbbc, 590.48.01, 250.00 W
+1, GPU-7566fbd0-a6b8-d750-7bb1-360da4feee1c, 590.48.01, 250.00 W
+2, GPU-070fdafb-63c8-9e3e-635e-9c29ba36f82f, 590.48.01, 180.00 W
+Oct 28 09:13:17 ailab-ubuntu kernel: Command line: BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off gpu_unlock.targets=0000:01:00.0,0000:02:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: Kernel command line: BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off gpu_unlock.targets=0000:01:00.0,0000:02:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: gpu_unlock: loading out-of-tree module taints kernel.
+Oct 28 09:13:17 ailab-ubuntu kernel: gpu_unlock: module verification failed: signature and/or required key missing - tainting kernel
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=claim device=0x2204 family=GA102/GA103/GA104/GA106 cmd=0x3 original=0x3 bar_len=0x1000000 region=1 enabled=0 master=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=claim device=0x2204 family=GA102/GA103/GA104/GA106 cmd=0x3 original=0x3 bar_len=0x1000000 region=1 enabled=0 master=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=layout fb=0x600000000 vga=0x5fff00000 frts=0x100000 wpr=0x5f5400000..0x5fff00000 boot=0x5ffdfa000 gsp=0x5fada0000 heap=0x5f5500000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=layout fb=0x600000000 vga=0x5fff00000 frts=0x100000 wpr=0x5f5400000..0x5fff00000 boot=0x5ffdfa000 gsp=0x5fada0000 heap=0x5f5500000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=dma booter=60416 payload=0xfa00 pages=20606 meta=0xfffdf000 sig=0xfffe0000 stock=0xfffde000 boot=0xfffd0000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=gfw plm=0xffffff8f ss0=0x4400177 ss1=0x4 wpr2_hi=0x0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=dma booter=60416 payload=0xfa00 pages=20606 meta=0xfffdf000 sig=0xfffe0000 stock=0xfffde000 boot=0xfffd0000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=gfw plm=0xffffff8f ss0=0x35251164 ss1=0x7 wpr2_hi=0x0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=fwsec version=3 fuse=0x3 ver=2 scratch=0x0 wpr2_raw=0x5ffe000:0x5ffee00 frts=0x5ffe000:0x5ffee00
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=publish meta=0xfffdf000 sig=0xfffe0000 size=0xfa00 radix=0xfffcf000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=fwsec version=3 fuse=0x3 ver=2 scratch=0x0 wpr2_raw=0x5ffe000:0x5ffee00 frts=0x5ffe000:0x5ffee00
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=publish meta=0xfffdf000 sig=0xfffe0000 size=0xfa00 radix=0xfffcf000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: pass=1/2 attempt=1 target=0x1fa7cc value=0xfffff0ff before=0x4cb8f after=0xfffff0ff wpr2=0x5f54000:0x5ffee00 reset_plm=0xffffffff mbox=0x0:0xfffdf000 ret=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: pass=2/2 attempt=1 target=0x823804 value=0xffffffff before=0x4cb8f after=0xffffffff wpr2=0x5f54000:0x5ffee00 reset_plm=0xffffffff mbox=0x0:0xfffdf000 ret=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=host ss0=0x88888888 ss1=0x8 plm_feat=0xffffffff plm_wpr_cfg=0xfffff0ff
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: pass=1/2 attempt=1 target=0x1fa7cc value=0xfffff0ff before=0x4cb8f after=0xfffff0ff wpr2=0x5f54000:0x5ffee00 reset_plm=0xffffffff mbox=0x0:0xfffdf000 ret=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: pass=2/2 attempt=1 target=0x823804 value=0xffffffff before=0x4cb8f after=0xffffffff wpr2=0x5f54000:0x5ffee00 reset_plm=0xffffffff mbox=0x0:0xfffdf000 ret=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=host ss0=0x88888888 ss1=0x8 plm_feat=0xffffffff plm_wpr_cfg=0xfffff0ff
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=flr post_wpr2=0x1ffffe00:0x0 ss0=0x88888888 ss1=0x8 plm=0xffffffff cmd=0x3 devsta=0x0 chip=0xb72000a1
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=flr post_wpr2=0x1ffffe00:0x0 ss0=0x88888888 ss1=0x8 plm=0xffffffff cmd=0x3 devsta=0x0 chip=0xb72000a1
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=handoff ret=0 state=4 retained=0 pages=0/20606 cleanup=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: unlocked
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=handoff ret=0 state=4 retained=0 pages=0/20606 cleanup=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: unlocked
+285538011720f61546c7f0b55fd7821bf7ecbda3ec3b17a7978e0e6ff3468863  /home/daniel/config/llama-swap/strata-data/config/strata-iq3_xxs-vision-gpu.json

@@ -1,0 +1,11 @@
+{
+  "arm": "A2",
+  "boot_id": "a1d8cf93-44e5-43f2-8d13-4b1c3feede9f",
+  "cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off",
+  "corpus_sha256": "86b20f0d173a4c8b691cbd0d9ffeedf1cb4cc7457885b50a5fe97d997586e4e6",
+  "engine": "0.1.47",
+  "reps": 1,
+  "decode_tokens": 1024,
+  "cool_below_c": 50,
+  "method": "Fresh backend; 4K and 64K warmups followed by paired 4K/64K cases; reverse length order on odd reps; no OS cache flush"
+}

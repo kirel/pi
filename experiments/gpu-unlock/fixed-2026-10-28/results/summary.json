@@ -1,0 +1,228 @@
+{
+  "A": {
+    "strata": {
+      "4096": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 452.47852091201867,
+            "decode_tok_s": 101.8,
+            "ttft_s": 9.36590111299995,
+            "max_temperature_c": 63.0,
+            "thermal_samples": 0,
+            "output_sha256": "007b6ee0be0ca309dc7fba9e518cbd5e87b3da279e482a8c0b0411d1feb51391"
+          },
+          {
+            "rep": 1,
+            "prefill_tok_s": 524.7158667923967,
+            "decode_tok_s": 96.4,
+            "ttft_s": 8.083835593000003,
+            "max_temperature_c": 63.0,
+            "thermal_samples": 0,
+            "output_sha256": "6339f35e62a7f66df2d93440c46b4350f8bf214a5b35f158d0c2d83cab60ca7d"
+          },
+          {
+            "rep": 2,
+            "prefill_tok_s": 761.6526186874145,
+            "decode_tok_s": 102.9,
+            "ttft_s": 5.572307529999989,
+            "max_temperature_c": 63.0,
+            "thermal_samples": 0,
+            "output_sha256": "157ff32eef5cce87a00e80f419a9137715aae7955af10864060b69a8b5d836ef"
+          }
+        ],
+        "prefill_tok_s": 524.7158667923967,
+        "decode_tok_s": 101.8,
+        "ttft_s": 8.083835593000003
+      },
+      "65536": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 1227.7608681020363,
+            "decode_tok_s": 89.2,
+            "ttft_s": 53.53492943999993,
+            "max_temperature_c": 74.0,
+            "thermal_samples": 0,
+            "output_sha256": "e1f863b8c29d96a6ed95a61b4828422b2631b4e8570047839c6a4778216d457e"
+          },
+          {
+            "rep": 1,
+            "prefill_tok_s": 1571.111398207561,
+            "decode_tok_s": 90.4,
+            "ttft_s": 41.86439584499999,
+            "max_temperature_c": 73.0,
+            "thermal_samples": 0,
+            "output_sha256": "9bc06260c4b453257703760f2ffd0aa357e91a2e98330145a6da0a8d6a242668"
+          },
+          {
+            "rep": 2,
+            "prefill_tok_s": 1767.338590305999,
+            "decode_tok_s": 93.6,
+            "ttft_s": 37.210509638000076,
+            "max_temperature_c": 72.0,
+            "thermal_samples": 0,
+            "output_sha256": "018dff52bbbe1c282065b26d4e67280d86dbd157fb76f620ab6f26a5ede8b331"
+          }
+        ],
+        "prefill_tok_s": 1571.111398207561,
+        "decode_tok_s": 90.4,
+        "ttft_s": 41.86439584499999
+      }
+    }
+  },
+  "B": {
+    "strata": {
+      "4096": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 704.2347338095951,
+            "decode_tok_s": 101.4,
+            "ttft_s": 6.0287981490000675,
+            "max_temperature_c": 62.0,
+            "thermal_samples": 0,
+            "output_sha256": "0e2e4cf9a10da5990bfd508f4a195ffe5d4a8078a264c4cb47ad21f8a0997bed"
+          },
+          {
+            "rep": 1,
+            "prefill_tok_s": 504.0224062928312,
+            "decode_tok_s": 94.3,
+            "ttft_s": 8.423201299000084,
+            "max_temperature_c": 63.0,
+            "thermal_samples": 0,
+            "output_sha256": "5b1c815644276f7732b570efe4f7272bc0bce6f4931206aa2c2de8e88767ffaf"
+          },
+          {
+            "rep": 2,
+            "prefill_tok_s": 799.9470359020921,
+            "decode_tok_s": 105.6,
+            "ttft_s": 5.315510972000084,
+            "max_temperature_c": 62.0,
+            "thermal_samples": 0,
+            "output_sha256": "86821a34f772438c1b49cc0e1b7b935467cbf85ce94f35d194d9ec87fd7e1870"
+          }
+        ],
+        "prefill_tok_s": 704.2347338095951,
+        "decode_tok_s": 101.4,
+        "ttft_s": 6.0287981490000675
+      },
+      "65536": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 1643.6562961479738,
+            "decode_tok_s": 90.6,
+            "ttft_s": 40.00873792200002,
+            "max_temperature_c": 72.0,
+            "thermal_samples": 1,
+            "output_sha256": "fa7261ea0fa357ac7eee279482dde05bde8fb57a9fd58fd8fb4c9ed559ddc42d"
+          },
+          {
+            "rep": 1,
+            "prefill_tok_s": 942.3692329769677,
+            "decode_tok_s": 90.3,
+            "ttft_s": 69.74771822999992,
+            "max_temperature_c": 75.0,
+            "thermal_samples": 0,
+            "output_sha256": "8c91a6d53edfa70e34ab2113c1615afb92b41c4cc3b5b955cfd6ca64b82911e3"
+          },
+          {
+            "rep": 2,
+            "prefill_tok_s": 1757.763775649502,
+            "decode_tok_s": 92.9,
+            "ttft_s": 37.41580672499981,
+            "max_temperature_c": 72.0,
+            "thermal_samples": 0,
+            "output_sha256": "2d90628f1f31da5422b72fcf3d93b802e55c91eeef429b94a155120aff12f4bd"
+          }
+        ],
+        "prefill_tok_s": 1643.6562961479738,
+        "decode_tok_s": 90.6,
+        "ttft_s": 40.00873792200002
+      }
+    }
+  },
+  "A2": {
+    "strata": {
+      "4096": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 488.7152878092751,
+            "decode_tok_s": 93.8,
+            "ttft_s": 8.673591826999996,
+            "max_temperature_c": 63.0,
+            "thermal_samples": 0,
+            "output_sha256": "983e7a53cc707c16d584da2558d920529feccf793f06d1725bc6ff0ce7fca210"
+          }
+        ],
+        "prefill_tok_s": 488.7152878092751,
+        "decode_tok_s": 93.8,
+        "ttft_s": 8.673591826999996
+      },
+      "65536": {
+        "samples": [
+          {
+            "rep": 0,
+            "prefill_tok_s": 1269.8888467756283,
+            "decode_tok_s": 92.0,
+            "ttft_s": 51.77316585199992,
+            "max_temperature_c": 74.0,
+            "thermal_samples": 0,
+            "output_sha256": "05e78e5764e33adf2a08082782fb91b00f8d3675d0f785421e39400f041e1843"
+          }
+        ],
+        "prefill_tok_s": 1269.8888467756283,
+        "decode_tok_s": 92.0,
+        "ttft_s": 51.77316585199992
+      }
+    }
+  },
+  "gain_percent": {
+    "4096": {
+      "prefill_tok_s": 34.21258596859333,
+      "decode_tok_s": -0.39292730844793233
+    },
+    "65536": {
+      "prefill_tok_s": 4.617425474933046,
+      "decode_tok_s": 0.22123893805308104
+    }
+  },
+  "paired_gain_percent": {
+    "4096": [
+      {
+        "rep": 0,
+        "prefill_tok_s": 55.63937319944712,
+        "decode_tok_s": -0.39292730844793233
+      },
+      {
+        "rep": 1,
+        "prefill_tok_s": -3.9437459031047117,
+        "decode_tok_s": -2.178423236514526
+      },
+      {
+        "rep": 2,
+        "prefill_tok_s": 5.027806151401659,
+        "decode_tok_s": 2.6239067055393583
+      }
+    ],
+    "65536": [
+      {
+        "rep": 0,
+        "prefill_tok_s": 33.87430230520862,
+        "decode_tok_s": 1.5695067264573925
+      },
+      {
+        "rep": 1,
+        "prefill_tok_s": -40.018942383583266,
+        "decode_tok_s": -0.11061946902656272
+      },
+      {
+        "rep": 2,
+        "prefill_tok_s": -0.5417645893670775,
+        "decode_tok_s": -0.7478632478632341
+      }
+    ]
+  }
+}

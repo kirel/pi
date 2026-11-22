@@ -1,0 +1,20 @@
+filename:       /lib/modules/6.8.0-147-generic/updates/dkms/gpu_unlock.ko.zst
+version:        2.0.0
+description:    Ampere pre-driver hardware unlock
+license:        GPL
+firmware:       gpu-unlock/610.43.03/sec2_bl_tu102.bin
+firmware:       gpu-unlock/610.43.03/gsp_boot_desc_tu102.bin
+firmware:       gpu-unlock/610.43.03/gsp_boot_tu102.bin
+firmware:       gpu-unlock/610.43.03/booter_load_tu102.bin
+firmware:       gpu-unlock/610.43.03/gsp_boot_desc_ad102.bin
+firmware:       gpu-unlock/610.43.03/gsp_boot_ad102.bin
+firmware:       gpu-unlock/610.43.03/booter_load_ad102.bin
+firmware:       gpu-unlock/610.43.03/gsp_boot_desc_ga100.bin
+usr/lib/modules/6.8.0-147-generic/updates/dkms/gpu_unlock.ko.zst
+scripts/init-top/gpu-unlock
+usr/lib/firmware/gpu-unlock/610.43.03/booter_load_ga102.bin
+BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off
+unlock module not loaded
+73ecf7947b2df3da4fbf526d2809a47532a17eb1f5c577412f32b371e3d2852d  /home/daniel/gpu-unlock-ab-20261028/build/deb/gpu-unlock-dkms_2.0.0_all.deb
+8d47ad0debb7b614a77497341534e3d7e6ac53c96f362f8d12a3097fb27223a3  /home/daniel/gpu-unlock-ab-20261028/build/deb/gpu-unlock-firmware_2.0.0_all.deb
+{"status": "ok", "max_context": 131072, "model": "qwen3.8-flash-next-iq3_xxs", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}

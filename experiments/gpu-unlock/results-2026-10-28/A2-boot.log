@@ -1,0 +1,8 @@
+bcaa5b01-788b-461e-acda-98916c4e32e1
+BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off
+grub-entry-absent
+module-absent
+index, driver_version, power.limit [W]
+0, 590.48.01, 250.00 W
+1, 590.48.01, 250.00 W
+2, 590.48.01, 180.00 W

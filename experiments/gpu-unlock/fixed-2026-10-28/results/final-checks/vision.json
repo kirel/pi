@@ -1,0 +1,90 @@
+[
+  {
+    "case": "shapes",
+    "model": "qwen3.8-flash-next",
+    "url": "http://192.168.50.10:9292/upstream/Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+    "passed": true,
+    "elapsed_s": 2.627081360000034,
+    "reply": {
+      "id": "chatcmpl-29f3fda04b0043bdbb1bfac7",
+      "object": "chat.completion",
+      "created": 1793187703,
+      "model": "qwen3.8-flash-next-iq3_xxs",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Hier sind die drei farbigen Formen im Bild:\n\n1.  **Kreis**: Er ist rot und befindet sich oben links im Bild.\n2.  **Rechteck**: Es ist blau und liegt unten links, direkt unter dem roten Kreis.\n3.  **Dreieck**: Es ist grün und steht auf der rechten Seite des Bildes."
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 75,
+        "total_tokens": 517,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 442,
+        "prompt_ms": 1670.0,
+        "prompt_per_token_ms": 3.778,
+        "prompt_per_second": 264.7,
+        "predicted_n": 75,
+        "predicted_ms": 848.8,
+        "predicted_per_token_ms": 11.317,
+        "predicted_per_second": 88.4,
+        "draft_n": 65,
+        "draft_n_accepted": 43
+      }
+    }
+  },
+  {
+    "case": "ocr",
+    "model": "qwen3.8-flash-next",
+    "url": "http://192.168.50.10:9292/upstream/Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+    "passed": true,
+    "elapsed_s": 1.7679698719999806,
+    "reply": {
+      "id": "chatcmpl-0bb5d2a1f16e4020b779892a",
+      "object": "chat.completion",
+      "created": 1793187705,
+      "model": "qwen3.8-flash-next-iq3_xxs",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "4827"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 5,
+        "total_tokens": 447,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 442,
+        "prompt_ms": 1702.3,
+        "prompt_per_token_ms": 3.851,
+        "prompt_per_second": 259.6,
+        "predicted_n": 5,
+        "predicted_ms": 52.9,
+        "predicted_per_token_ms": 10.58,
+        "predicted_per_second": 94.5,
+        "draft_n": 3,
+        "draft_n_accepted": 3
+      }
+    }
+  }
+]

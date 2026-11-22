@@ -1,0 +1,5 @@
+strata generate: layer split auto: K=24 - predicted 28.8 ms per decode window; the caches hold 12550 of 24576 profiled pairs (~98.0% of the routed mass), best of 46 placements
+strata generate: expert cache auto: 14.79 GiB free, 4608 MiB reserved (+0 MiB for the draft head) -> 4740 slots
+strata: prefill plan: chunk 8192 -> 768, ring 96 -> 8: today's choice has a 27.3 GiB file set against a 25.3 GiB page cache (about 74.1 GB read from the drive per 32768-token prompt, 201 s); this one 21.5 GiB, about 7.8 GB read, 126 s. --prefill N keeps your own chunk
+strata: prefill plan inputs: 40.0 GiB experts, 19.8 GiB in the GPU caches, 0.0 GiB RAM copy (0 lend slots kept), file tier 20.2 GiB; 25.3 GiB available for the page cache; PCIe 12.2 GB/s; drive 0.45 GB/s (dm-0 is a SATA-class SSD (assumed)); a 32768-token prompt
+strata serve: prompt chunk auto: 8192 tokens, a 16-slot ring

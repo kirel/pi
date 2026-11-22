@@ -1,0 +1,1424 @@
+Oct 28 09:13:17 ailab-ubuntu kernel: Linux version 6.8.0-147-generic (buildd@lcy02-amd64-081) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 (Ubuntu 6.8.0-147.147-generic 6.8.12)
+Oct 28 09:13:17 ailab-ubuntu kernel: Command line: BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off gpu_unlock.targets=0000:01:00.0,0000:02:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: KERNEL supported cpus:
+Oct 28 09:13:17 ailab-ubuntu kernel:   Intel GenuineIntel
+Oct 28 09:13:17 ailab-ubuntu kernel:   AMD AuthenticAMD
+Oct 28 09:13:17 ailab-ubuntu kernel:   Hygon HygonGenuine
+Oct 28 09:13:17 ailab-ubuntu kernel:   Centaur CentaurHauls
+Oct 28 09:13:17 ailab-ubuntu kernel:   zhaoxin   Shanghai  
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/tme: not enabled by BIOS
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/split lock detection: #AC: crashing the kernel on kernel split_locks and warning on user-space split_locks
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-provided physical RAM map:
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x0000000000000000-0x000000000009dfff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000000009e000-0x000000000009efff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000000009f000-0x000000000009ffff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x00000000000a0000-0x00000000000fffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x0000000000100000-0x0000000047089fff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000004708a000-0x000000004a189fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000004a18a000-0x000000004a975fff] ACPI data
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000004a976000-0x000000004aa51fff] ACPI NVS
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000004aa52000-0x000000004bffefff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000004bfff000-0x000000004bffffff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000004c000000-0x000000004dffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x000000004ee00000-0x000000004fffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x00000000c0000000-0x00000000cfffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x00000000fe000000-0x00000000fe010fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x00000000fec00000-0x00000000fec00fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x00000000fed00000-0x00000000fed00fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x00000000fed20000-0x00000000fed7ffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x00000000fee00000-0x00000000fee00fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x00000000ff000000-0x00000000ffffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: BIOS-e820: [mem 0x0000000100000000-0x0000000cafffffff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: NX (Execute Disable) protection: active
+Oct 28 09:13:17 ailab-ubuntu kernel: APIC: Static calls initialized
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x3f110018-0x3f136457] usable ==> usable
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x3f110018-0x3f136457] usable ==> usable
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x3f0e9018-0x3f10f457] usable ==> usable
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x3f0e9018-0x3f10f457] usable ==> usable
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x3f0c1018-0x3f0e8a57] usable ==> usable
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x3f0c1018-0x3f0e8a57] usable ==> usable
+Oct 28 09:13:17 ailab-ubuntu kernel: extended physical RAM map:
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x0000000000000000-0x000000000009dfff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000000009e000-0x000000000009efff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000000009f000-0x000000000009ffff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x00000000000a0000-0x00000000000fffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x0000000000100000-0x000000003f0c1017] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000003f0c1018-0x000000003f0e8a57] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000003f0e8a58-0x000000003f0e9017] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000003f0e9018-0x000000003f10f457] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000003f10f458-0x000000003f110017] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000003f110018-0x000000003f136457] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000003f136458-0x0000000047089fff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000004708a000-0x000000004a189fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000004a18a000-0x000000004a975fff] ACPI data
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000004a976000-0x000000004aa51fff] ACPI NVS
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000004aa52000-0x000000004bffefff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000004bfff000-0x000000004bffffff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000004c000000-0x000000004dffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x000000004ee00000-0x000000004fffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x00000000c0000000-0x00000000cfffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x00000000fe000000-0x00000000fe010fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x00000000fec00000-0x00000000fec00fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x00000000fed00000-0x00000000fed00fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x00000000fed20000-0x00000000fed7ffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x00000000fee00000-0x00000000fee00fff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x00000000ff000000-0x00000000ffffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: reserve setup_data: [mem 0x0000000100000000-0x0000000cafffffff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: EFI v2.8 by American Megatrends
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: ACPI=0x4a9ee000 ACPI 2.0=0x4a9ee014 TPMFinalLog=0x4a9bd000 SMBIOS=0x4bbcb000 SMBIOS 3.0=0x4bbca000 MEMATTR=0x422e9018 ESRT=0x44292198 MOKvar=0x4bc34000 INITRD=0x41688698 RNG=0x4a31e018 TPMEventLog=0x4a317018 
+Oct 28 09:13:17 ailab-ubuntu kernel: random: crng init done
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: Remove mem89: MMIO range=[0xc0000000-0xcfffffff] (256MB) from e820 map
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: remove [mem 0xc0000000-0xcfffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: Not removing mem90: MMIO range=[0xfe000000-0xfe010fff] (68KB) from e820 map
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: Not removing mem91: MMIO range=[0xfec00000-0xfec00fff] (4KB) from e820 map
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: Not removing mem92: MMIO range=[0xfed00000-0xfed00fff] (4KB) from e820 map
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: Not removing mem94: MMIO range=[0xfee00000-0xfee00fff] (4KB) from e820 map
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: Remove mem95: MMIO range=[0xff000000-0xffffffff] (16MB) from e820 map
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: remove [mem 0xff000000-0xffffffff] reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: secureboot: Secure boot disabled
+Oct 28 09:13:17 ailab-ubuntu kernel: SMBIOS 3.5.0 present.
+Oct 28 09:13:17 ailab-ubuntu kernel: DMI: ASRock Z790 Taichi Lite/Z790 Taichi Lite, BIOS 13.01 06/18/2026
+Oct 28 09:13:17 ailab-ubuntu kernel: tsc: Detected 3000.000 MHz processor
+Oct 28 09:13:17 ailab-ubuntu kernel: tsc: Detected 2995.200 MHz TSC
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: remove [mem 0x000a0000-0x000fffff] usable
+Oct 28 09:13:17 ailab-ubuntu kernel: last_pfn = 0xcb0000 max_arch_pfn = 0x400000000
+Oct 28 09:13:17 ailab-ubuntu kernel: total RAM covered: 62720M
+Oct 28 09:13:17 ailab-ubuntu kernel: Found optimal setting for mtrr clean up
+Oct 28 09:13:17 ailab-ubuntu kernel:  gran_size: 64K         chunk_size: 64K         num_reg: 6          lose cover RAM: 0G
+Oct 28 09:13:17 ailab-ubuntu kernel: MTRR map: 5 entries (3 fixed + 2 variable; max 23), built from 10 variable MTRRs
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x50000000-0xffffffff] usable ==> reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: last_pfn = 0x4c000 max_arch_pfn = 0x400000000
+Oct 28 09:13:17 ailab-ubuntu kernel: esrt: Reserving ESRT space from 0x0000000044292198 to 0x0000000044292248.
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x44292000-0x44292fff] usable ==> reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: Using GB pages for direct mapping
+Oct 28 09:13:17 ailab-ubuntu kernel: secureboot: Secure boot disabled
+Oct 28 09:13:17 ailab-ubuntu kernel: RAMDISK: [mem 0x214ef000-0x2b48afff]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Early table checksum verification disabled
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: RSDP 0x000000004A9EE014 000024 (v02 ALASKA)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: XSDT 0x000000004A9ED728 0000F4 (v01 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: FACP 0x000000004A973000 000114 (v06 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: DSDT 0x000000004A8E8000 08A7D9 (v02 ALASKA A M I    00000001 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: FACS 0x000000004AA51000 000040
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: FIDT 0x000000004A8E7000 00009C (v01 ALASKA A M I    00000001 AMI  00010013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A975000 00038C (v02 PmaxDv Pmax_Dev 00000001 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A8E1000 005D34 (v02 CpuRef CpuSsdt  00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: AAFT 0x000000004A974000 00044D (v01 ALASKA OEMAAFT  00000001 MSFT 00000097)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A8DE000 002A81 (v02 SaSsdt SaSsdt   00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A8DA000 00334F (v02 INTEL  IgfxSsdt 00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: HPET 0x000000004A8D9000 000038 (v01 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: APIC 0x000000004A8D8000 0001DC (v05 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: MCFG 0x000000004A8D7000 00003C (v01 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: NHLT 0x000000004A8D6000 00002D (v00 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LPIT 0x000000004A8D5000 0000CC (v01 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A8CA000 0092F4 (v02 ALASKA TbtTypeC 00000000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: DBGP 0x000000004A8C9000 000034 (v01 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: DBG2 0x000000004A8C8000 000054 (v00 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A8C6000 00190A (v02 ALASKA UsbCTabl 00001000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: DMAR 0x000000004A8C5000 000050 (v01 INTEL  EDK2     00000002      01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: FPDT 0x000000004A8C4000 000044 (v01 ALASKA A M I    01072009 AMI  01000013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A8C2000 0016D6 (v02 INTEL  xh_rps14 00000000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A8BE000 003AEA (v02 SocGpe SocGpe   00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0x000000004A8BA000 0039DA (v02 SocCmn SocCmn   00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: BGRT 0x000000004A8B9000 000038 (v01 ALASKA A M I    00000001 AMI  00010013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: TPM2 0x000000004A8B8000 00004C (v04 ALASKA A M I    00000001 AMI  00000000)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: WPBT 0x000000004A320000 000036 (v01 ALASKA A M I    00000001 MSFT 00010013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PHAT 0x000000004A31F000 000A87 (v01 ALASKA A M I    00000005 MSFT 0100000D)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: WSMT 0x000000004A8D4000 000028 (v01 ALASKA A M I    00000001 AMI  00010013)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving FACP table memory at [mem 0x4a973000-0x4a973113]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving DSDT table memory at [mem 0x4a8e8000-0x4a9727d8]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving FACS table memory at [mem 0x4aa51000-0x4aa5103f]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving FIDT table memory at [mem 0x4a8e7000-0x4a8e709b]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a975000-0x4a97538b]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a8e1000-0x4a8e6d33]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving AAFT table memory at [mem 0x4a974000-0x4a97444c]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a8de000-0x4a8e0a80]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a8da000-0x4a8dd34e]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving HPET table memory at [mem 0x4a8d9000-0x4a8d9037]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving APIC table memory at [mem 0x4a8d8000-0x4a8d81db]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving MCFG table memory at [mem 0x4a8d7000-0x4a8d703b]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving NHLT table memory at [mem 0x4a8d6000-0x4a8d602c]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving LPIT table memory at [mem 0x4a8d5000-0x4a8d50cb]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a8ca000-0x4a8d32f3]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving DBGP table memory at [mem 0x4a8c9000-0x4a8c9033]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving DBG2 table memory at [mem 0x4a8c8000-0x4a8c8053]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a8c6000-0x4a8c7909]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving DMAR table memory at [mem 0x4a8c5000-0x4a8c504f]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving FPDT table memory at [mem 0x4a8c4000-0x4a8c4043]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a8c2000-0x4a8c36d5]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a8be000-0x4a8c1ae9]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving SSDT table memory at [mem 0x4a8ba000-0x4a8bd9d9]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving BGRT table memory at [mem 0x4a8b9000-0x4a8b9037]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving TPM2 table memory at [mem 0x4a8b8000-0x4a8b804b]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving WPBT table memory at [mem 0x4a320000-0x4a320035]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving PHAT table memory at [mem 0x4a31f000-0x4a31fa86]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Reserving WSMT table memory at [mem 0x4a8d4000-0x4a8d4027]
+Oct 28 09:13:17 ailab-ubuntu kernel: No NUMA configuration found
+Oct 28 09:13:17 ailab-ubuntu kernel: Faking a node at [mem 0x0000000000000000-0x0000000cafffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: NODE_DATA(0) allocated [mem 0xcaffd5000-0xcafffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: Zone ranges:
+Oct 28 09:13:17 ailab-ubuntu kernel:   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel:   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel:   Normal   [mem 0x0000000100000000-0x0000000cafffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel:   Device   empty
+Oct 28 09:13:17 ailab-ubuntu kernel: Movable zone start for each node
+Oct 28 09:13:17 ailab-ubuntu kernel: Early memory node ranges
+Oct 28 09:13:17 ailab-ubuntu kernel:   node   0: [mem 0x0000000000001000-0x000000000009dfff]
+Oct 28 09:13:17 ailab-ubuntu kernel:   node   0: [mem 0x000000000009f000-0x000000000009ffff]
+Oct 28 09:13:17 ailab-ubuntu kernel:   node   0: [mem 0x0000000000100000-0x0000000047089fff]
+Oct 28 09:13:17 ailab-ubuntu kernel:   node   0: [mem 0x000000004bfff000-0x000000004bffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel:   node   0: [mem 0x0000000100000000-0x0000000cafffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: Initmem setup node 0 [mem 0x0000000000001000-0x0000000cafffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: On node 0, zone DMA: 1 pages in unavailable ranges
+Oct 28 09:13:17 ailab-ubuntu kernel: On node 0, zone DMA: 1 pages in unavailable ranges
+Oct 28 09:13:17 ailab-ubuntu kernel: On node 0, zone DMA: 96 pages in unavailable ranges
+Oct 28 09:13:17 ailab-ubuntu kernel: On node 0, zone DMA32: 20341 pages in unavailable ranges
+Oct 28 09:13:17 ailab-ubuntu kernel: On node 0, zone Normal: 16384 pages in unavailable ranges
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PM-Timer IO Port: 0x1808
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x01] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x02] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x03] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x04] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x05] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x06] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x07] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x08] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x09] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x0a] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x0b] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x0c] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x0d] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x0e] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x0f] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x10] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x11] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x12] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x13] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x14] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x15] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x16] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x17] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: LAPIC_NMI (acpi_id[0x00] high edge lint[0x1])
+Oct 28 09:13:17 ailab-ubuntu kernel: IOAPIC[0]: apic_id 2, version 32, address 0xfec00000, GSI 0-119
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Using ACPI (MADT) for SMP configuration information
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: HPET id: 0x8086a201 base: 0xfed00000
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: update [mem 0x4207a000-0x420bafff] usable ==> reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: TSC deadline timer available
+Oct 28 09:13:17 ailab-ubuntu kernel: smpboot: Allowing 12 CPUs, 0 hotplug CPUs
+Oct 28 09:13:17 ailab-ubuntu kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: PM: hibernation: Registered nosave memory: [mem 0x0009e000-0x0009efff]
+Oct 28 09:13:17 ailab-ubuntu kernel: PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x000fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: PM: hibernation: Registered nosave memory: [mem 0x4207a000-0x420bafff]
+Oct 28 09:13:17 ailab-ubuntu kernel: PM: hibernation: Registered nosave memory: [mem 0x44292000-0x44292fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: PM: hibernation: Registered nosave memory: [mem 0x4708a000-0x4bffefff]
+Oct 28 09:13:17 ailab-ubuntu kernel: PM: hibernation: Registered nosave memory: [mem 0x4c000000-0xffffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: [mem 0x50000000-0xfdffffff] available for PCI devices
+Oct 28 09:13:17 ailab-ubuntu kernel: Booting paravirtualized kernel on bare hardware
+Oct 28 09:13:17 ailab-ubuntu kernel: clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+Oct 28 09:13:17 ailab-ubuntu kernel: setup_percpu: NR_CPUS:8192 nr_cpumask_bits:12 nr_cpu_ids:12 nr_node_ids:1
+Oct 28 09:13:17 ailab-ubuntu kernel: percpu: Embedded 86 pages/cpu s229376 r8192 d114688 u524288
+Oct 28 09:13:17 ailab-ubuntu kernel: pcpu-alloc: s229376 r8192 d114688 u524288 alloc=1*2097152
+Oct 28 09:13:17 ailab-ubuntu kernel: pcpu-alloc: [0] 00 01 02 03 [0] 04 05 06 07 
+Oct 28 09:13:17 ailab-ubuntu kernel: pcpu-alloc: [0] 08 09 10 11 
+Oct 28 09:13:17 ailab-ubuntu kernel: Kernel command line: BOOT_IMAGE=/vmlinuz-6.8.0-147-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro pci=realloc=off gpu_unlock.targets=0000:01:00.0,0000:02:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: Dentry cache hash table entries: 8388608 (order: 14, 67108864 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: Inode-cache hash table entries: 4194304 (order: 13, 33554432 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: Fallback order for Node 0: 0 
+Oct 28 09:13:17 ailab-ubuntu kernel: Built 1 zonelists, mobility grouping on.  Total pages: 12349896
+Oct 28 09:13:17 ailab-ubuntu kernel: Policy zone: Normal
+Oct 28 09:13:17 ailab-ubuntu kernel: mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+Oct 28 09:13:17 ailab-ubuntu kernel: software IO TLB: area num 16.
+Oct 28 09:13:17 ailab-ubuntu kernel: Memory: 48849876K/50184356K available (22528K kernel code, 4441K rwdata, 14440K rodata, 4936K init, 4772K bss, 1334220K reserved, 0K cma-reserved)
+Oct 28 09:13:17 ailab-ubuntu kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=12, Nodes=1
+Oct 28 09:13:17 ailab-ubuntu kernel: ftrace: allocating 57776 entries in 228 pages
+Oct 28 09:13:17 ailab-ubuntu kernel: ftrace: allocated 228 pages with 4 groups
+Oct 28 09:13:17 ailab-ubuntu kernel: Dynamic Preempt: voluntary
+Oct 28 09:13:17 ailab-ubuntu kernel: rcu: Preemptible hierarchical RCU implementation.
+Oct 28 09:13:17 ailab-ubuntu kernel: rcu:         RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=12.
+Oct 28 09:13:17 ailab-ubuntu kernel:         Trampoline variant of Tasks RCU enabled.
+Oct 28 09:13:17 ailab-ubuntu kernel:         Rude variant of Tasks RCU enabled.
+Oct 28 09:13:17 ailab-ubuntu kernel:         Tracing variant of Tasks RCU enabled.
+Oct 28 09:13:17 ailab-ubuntu kernel: rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+Oct 28 09:13:17 ailab-ubuntu kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=12
+Oct 28 09:13:17 ailab-ubuntu kernel: RCU Tasks: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=12.
+Oct 28 09:13:17 ailab-ubuntu kernel: RCU Tasks Rude: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=12.
+Oct 28 09:13:17 ailab-ubuntu kernel: RCU Tasks Trace: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=12.
+Oct 28 09:13:17 ailab-ubuntu kernel: NR_IRQS: 524544, nr_irqs: 2152, preallocated irqs: 16
+Oct 28 09:13:17 ailab-ubuntu kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+Oct 28 09:13:17 ailab-ubuntu kernel: Console: colour dummy device 80x25
+Oct 28 09:13:17 ailab-ubuntu kernel: printk: legacy console [tty0] enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Core revision 20230628
+Oct 28 09:13:17 ailab-ubuntu kernel: clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 99544814920 ns
+Oct 28 09:13:17 ailab-ubuntu kernel: APIC: Switch to symmetric I/O mode setup
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR: Host address width 39
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR: DRHD base: 0x000000fed91000 flags: 0x1
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR: dmar0: reg_base_addr fed91000 ver 5:0 cap d2008c40660462 ecap f050da
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR-IR: IOAPIC id 2 under DRHD base  0xfed91000 IOMMU 0
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR-IR: HPET id 0 under DRHD base 0xfed91000
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR-IR: Queued invalidation will be enabled to support x2apic and Intr-remapping.
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR-IR: Enabled IRQ remapping in x2apic mode
+Oct 28 09:13:17 ailab-ubuntu kernel: x2apic enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: APIC: Switched APIC routing to: cluster x2apic
+Oct 28 09:13:17 ailab-ubuntu kernel: ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+Oct 28 09:13:17 ailab-ubuntu kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b2c8ec87c7, max_idle_ns: 440795278598 ns
+Oct 28 09:13:17 ailab-ubuntu kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 5990.40 BogoMIPS (lpj=2995200)
+Oct 28 09:13:17 ailab-ubuntu kernel: CPU0: Thermal monitoring enabled (TM1)
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/cpu: User Mode Instruction Prevention (UMIP) activated
+Oct 28 09:13:17 ailab-ubuntu kernel: process: using mwait in idle threads
+Oct 28 09:13:17 ailab-ubuntu kernel: Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+Oct 28 09:13:17 ailab-ubuntu kernel: Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+Oct 28 09:13:17 ailab-ubuntu kernel: Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+Oct 28 09:13:17 ailab-ubuntu kernel: Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+Oct 28 09:13:17 ailab-ubuntu kernel: Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+Oct 28 09:13:17 ailab-ubuntu kernel: Spectre V2 : Enabling IBPB for BPF
+Oct 28 09:13:17 ailab-ubuntu kernel: Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+Oct 28 09:13:17 ailab-ubuntu kernel: Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+Oct 28 09:13:17 ailab-ubuntu kernel: VMSCAPE: Mitigation: IBPB before exit to userspace
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: xstate_offset[9]:  832, xstate_sizes[9]:    8
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: xstate_offset[11]:  840, xstate_sizes[11]:   16
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/fpu: Enabled xstate features 0xa07, context size is 856 bytes, using 'compacted' format.
+Oct 28 09:13:17 ailab-ubuntu kernel: Freeing SMP alternatives memory: 48K
+Oct 28 09:13:17 ailab-ubuntu kernel: pid_max: default: 32768 minimum: 301
+Oct 28 09:13:17 ailab-ubuntu kernel: LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,integrity
+Oct 28 09:13:17 ailab-ubuntu kernel: landlock: Up and running.
+Oct 28 09:13:17 ailab-ubuntu kernel: Yama: becoming mindful.
+Oct 28 09:13:17 ailab-ubuntu kernel: AppArmor: AppArmor initialized
+Oct 28 09:13:17 ailab-ubuntu kernel: Mount-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: Mountpoint-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: smpboot: CPU0: 12th Gen Intel(R) Core(TM) i5-12500 (family: 0x6, model: 0x97, stepping: 0x5)
+Oct 28 09:13:17 ailab-ubuntu kernel: Performance Events: XSAVE Architectural LBR, PEBS fmt4+-baseline,  AnyThread deprecated, Alderlake Hybrid events, 32-deep LBR, full-width counters, Intel PMU driver.
+Oct 28 09:13:17 ailab-ubuntu kernel: core: cpu_core PMU driver: 
+Oct 28 09:13:17 ailab-ubuntu kernel: ... version:                5
+Oct 28 09:13:17 ailab-ubuntu kernel: ... bit width:              48
+Oct 28 09:13:17 ailab-ubuntu kernel: ... generic registers:      8
+Oct 28 09:13:17 ailab-ubuntu kernel: ... value mask:             0000ffffffffffff
+Oct 28 09:13:17 ailab-ubuntu kernel: ... max period:             00007fffffffffff
+Oct 28 09:13:17 ailab-ubuntu kernel: ... fixed-purpose events:   4
+Oct 28 09:13:17 ailab-ubuntu kernel: ... event mask:             0001000f000000ff
+Oct 28 09:13:17 ailab-ubuntu kernel: signal: max sigframe size: 3632
+Oct 28 09:13:17 ailab-ubuntu kernel: Estimated ratio of average max frequency by base frequency (times 1024): 1501
+Oct 28 09:13:17 ailab-ubuntu kernel: rcu: Hierarchical SRCU implementation.
+Oct 28 09:13:17 ailab-ubuntu kernel: rcu:         Max phase no-delay instances is 400.
+Oct 28 09:13:17 ailab-ubuntu kernel: NMI watchdog: Enabled. Permanently consumes one hw-PMU counter.
+Oct 28 09:13:17 ailab-ubuntu kernel: smp: Bringing up secondary CPUs ...
+Oct 28 09:13:17 ailab-ubuntu kernel: smpboot: x86: Booting SMP configuration:
+Oct 28 09:13:17 ailab-ubuntu kernel: .... node  #0, CPUs:        #2  #4  #6  #8 #10  #1  #3  #5  #7  #9 #11
+Oct 28 09:13:17 ailab-ubuntu kernel: smp: Brought up 1 node, 12 CPUs
+Oct 28 09:13:17 ailab-ubuntu kernel: smpboot: Max logical packages: 1
+Oct 28 09:13:17 ailab-ubuntu kernel: smpboot: Total of 12 processors activated (71884.80 BogoMIPS)
+Oct 28 09:13:17 ailab-ubuntu kernel: devtmpfs: initialized
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/mm: Memory block size: 128MB
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PM: Registering ACPI NVS region [mem 0x4a976000-0x4aa51fff] (901120 bytes)
+Oct 28 09:13:17 ailab-ubuntu kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+Oct 28 09:13:17 ailab-ubuntu kernel: futex hash table entries: 4096 (order: 6, 262144 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: pinctrl core: initialized pinctrl subsystem
+Oct 28 09:13:17 ailab-ubuntu kernel: PM: RTC time: 08:12:48, date: 2026-10-28
+Oct 28 09:13:17 ailab-ubuntu kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+Oct 28 09:13:17 ailab-ubuntu kernel: DMA: preallocated 4096 KiB GFP_KERNEL pool for atomic allocations
+Oct 28 09:13:17 ailab-ubuntu kernel: DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+Oct 28 09:13:17 ailab-ubuntu kernel: DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+Oct 28 09:13:17 ailab-ubuntu kernel: audit: initializing netlink subsys (disabled)
+Oct 28 09:13:17 ailab-ubuntu kernel: audit: type=2000 audit(1793175168.036:1): state=initialized audit_enabled=0 res=1
+Oct 28 09:13:17 ailab-ubuntu kernel: thermal_sys: Registered thermal governor 'fair_share'
+Oct 28 09:13:17 ailab-ubuntu kernel: thermal_sys: Registered thermal governor 'bang_bang'
+Oct 28 09:13:17 ailab-ubuntu kernel: thermal_sys: Registered thermal governor 'step_wise'
+Oct 28 09:13:17 ailab-ubuntu kernel: thermal_sys: Registered thermal governor 'user_space'
+Oct 28 09:13:17 ailab-ubuntu kernel: thermal_sys: Registered thermal governor 'power_allocator'
+Oct 28 09:13:17 ailab-ubuntu kernel: cpuidle: using governor ladder
+Oct 28 09:13:17 ailab-ubuntu kernel: cpuidle: using governor menu
+Oct 28 09:13:17 ailab-ubuntu kernel: efi: Freeing EFI boot services memory: 160568K
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI FADT declares the system doesn't support PCIe ASPM, so disable it
+Oct 28 09:13:17 ailab-ubuntu kernel: acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI: ECAM [mem 0xc0000000-0xcfffffff] (base 0xc0000000) for domain 0000 [bus 00-ff]
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI: Using configuration type 1 for base access
+Oct 28 09:13:17 ailab-ubuntu kernel: kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+Oct 28 09:13:17 ailab-ubuntu kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+Oct 28 09:13:17 ailab-ubuntu kernel: HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+Oct 28 09:13:17 ailab-ubuntu kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+Oct 28 09:13:17 ailab-ubuntu kernel: HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+Oct 28 09:13:17 ailab-ubuntu kernel: fbcon: Taking over console
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Added _OSI(Module Device)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Added _OSI(Processor Device)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Added _OSI(Processor Aggregator Device)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: 10 ACPI AML tables successfully acquired and loaded
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Dynamic OEM Table Load:
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0xFFFF8899C17E2C00 000394 (v02 PmRef  Cpu0Cst  00003001 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Dynamic OEM Table Load:
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0xFFFF8899C1ED8800 000605 (v02 PmRef  Cpu0Ist  00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Dynamic OEM Table Load:
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0xFFFF8899C01E1200 0001AB (v02 PmRef  Cpu0Psd  00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Dynamic OEM Table Load:
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0xFFFF8899C1EDB000 0004B5 (v02 PmRef  Cpu0Hwp  00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Dynamic OEM Table Load:
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0xFFFF8899C1EE6000 001BAF (v02 PmRef  ApIst    00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Dynamic OEM Table Load:
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0xFFFF8899C1EE4000 001038 (v02 PmRef  ApHwp    00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Dynamic OEM Table Load:
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0xFFFF8899C1EE2000 001349 (v02 PmRef  ApPsd    00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Dynamic OEM Table Load:
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: SSDT 0xFFFF8899C1EEE000 000FBB (v02 PmRef  ApCst    00003000 INTL 20200717)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: _OSC evaluated successfully for all CPUs
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Interpreter enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PM: (supports S0 S3 S4 S5)
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Using IOAPIC for interrupt routing
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI: Ignoring E820 reservations for host bridge windows
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: Enabled 7 GPEs in block 00 to 7F
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: \_SB_.PC00.XHCI.RHUB.HS14.BTRT: New power resource
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: \_SB_.PC00.CNVW.WRST: New power resource
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: \PIN_: New power resource
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI Root Bridge [PC00] (domain 0000 [bus 00-fe])
+Oct 28 09:13:17 ailab-ubuntu kernel: acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+Oct 28 09:13:17 ailab-ubuntu kernel: acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug SHPCHotplug PME]
+Oct 28 09:13:17 ailab-ubuntu kernel: acpi PNP0A08:00: _OSC: OS now controls [AER PCIeCapability LTR DPC]
+Oct 28 09:13:17 ailab-ubuntu kernel: acpi PNP0A08:00: FADT indicates ASPM is unsupported, using BIOS configuration
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI host bridge to bus 0000:00
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: root bus resource [mem 0x000e0000-0x000effff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: root bus resource [mem 0x50000000-0xbfffffff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: root bus resource [mem 0x4000000000-0x7fffffffff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: root bus resource [bus 00-fe]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:00.0: [8086:4650] type 00 class 0x060000 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0: [8086:460d] type 01 class 0x060400 PCIe Root Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0: PCI bridge to [bus 01]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0:   bridge window [io  0x7000-0x7fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0:   bridge window [mem 0x57000000-0x580fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0:   bridge window [mem 0x5000000000-0x5801ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0: PTM enabled (root), 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1: [8086:462d] type 01 class 0x060400 PCIe Root Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1: PCI bridge to [bus 02]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1:   bridge window [io  0x6000-0x6fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1:   bridge window [mem 0x55000000-0x560fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1:   bridge window [mem 0x4000000000-0x4801ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1: PTM enabled (root), 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:14.0: [8086:7a60] type 00 class 0x0c0330 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:14.0: BAR 0 [mem 0x6002200000-0x600220ffff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:14.0: PME# supported from D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:14.2: [8086:7a27] type 00 class 0x050000 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:14.2: BAR 0 [mem 0x6002210000-0x6002213fff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:14.2: BAR 2 [mem 0x6002217000-0x6002217fff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:15.0: [8086:7a4c] type 00 class 0x0c8000 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:15.0: BAR 0 [mem 0x00000000-0x00000fff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:16.0: [8086:7a68] type 00 class 0x078000 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:16.0: BAR 0 [mem 0x6002215000-0x6002215fff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:16.0: PME# supported from D3hot
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: [8086:7a62] type 00 class 0x010601 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: BAR 0 [mem 0x58e20000-0x58e21fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: BAR 1 [mem 0x58e23000-0x58e230ff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: BAR 2 [io  0x8050-0x8057]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: BAR 3 [io  0x8040-0x8043]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: BAR 4 [io  0x8020-0x803f]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: BAR 5 [mem 0x58e22000-0x58e227ff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: PME# supported from D3hot
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0: [8086:7a48] type 01 class 0x060400 PCIe Root Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0: PCI bridge to [bus 03-08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0:   bridge window [io  0x3000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0:   bridge window [mem 0x58100000-0x58afffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0:   bridge window [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0: PTM enabled (root), 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0: [8086:7a38] type 01 class 0x060400 PCIe Root Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0: PCI bridge to [bus 09]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0:   bridge window [mem 0x58d00000-0x58dfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0: PTM enabled (root), 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: [8086:7a3b] type 01 class 0x060400 PCIe Root Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: PCI bridge to [bus 0a]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: removing 2.5GT/s downstream link speed restriction
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: retraining failed
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: PTM enabled (root), 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4: [8086:7a3c] type 01 class 0x060400 PCIe Root Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4: PCI bridge to [bus 0b]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4:   bridge window [mem 0x58c00000-0x58cfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4: PTM enabled (root), 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0: [8086:7a30] type 01 class 0x060400 PCIe Root Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0: PCI bridge to [bus 0c]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0:   bridge window [mem 0x58b00000-0x58bfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0: PTM enabled (root), 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4: [8086:7a34] type 01 class 0x060400 PCIe Root Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4: PCI bridge to [bus 0d]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4:   bridge window [io  0x5000-0x5fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4:   bridge window [mem 0x50000000-0x540fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4:   bridge window [mem 0x5c00000000-0x6001ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4: PTM enabled (root), 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.0: [8086:7a04] type 00 class 0x060100 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.4: [8086:7a23] type 00 class 0x0c0500 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.4: BAR 0 [mem 0x6002214000-0x60022140ff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.4: BAR 4 [io  0xefa0-0xefbf]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.5: [8086:7a24] type 00 class 0x0c8000 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.5: BAR 0 [mem 0xfe010000-0xfe010fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.6: [8086:1a1d] type 00 class 0x020000 conventional PCI endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.6: BAR 0 [mem 0x58e00000-0x58e1ffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.6: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: [10de:2204] type 00 class 0x030000 PCIe Legacy Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: BAR 0 [mem 0x57000000-0x57ffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: BAR 1 [mem 0x5000000000-0x57ffffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: BAR 3 [mem 0x5800000000-0x5801ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: BAR 5 [io  0x7000-0x707f]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: ROM [mem 0x58000000-0x5807ffff pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: PME# supported from D0 D3hot
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: 126.024 Gb/s available PCIe bandwidth, limited by 16.0 GT/s PCIe x8 link at 0000:00:01.0 (capable of 252.048 Gb/s with 16.0 GT/s PCIe x16 link)
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.1: [10de:1aef] type 00 class 0x040300 PCIe Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.1: BAR 0 [mem 0x58080000-0x58083fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0: PCI bridge to [bus 01]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: [10de:2204] type 00 class 0x030000 PCIe Legacy Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: BAR 0 [mem 0x55000000-0x55ffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: BAR 1 [mem 0x4000000000-0x47ffffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: BAR 3 [mem 0x4800000000-0x4801ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: BAR 5 [io  0x6000-0x607f]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: ROM [mem 0x56000000-0x5607ffff pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: PME# supported from D0 D3hot
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: 126.024 Gb/s available PCIe bandwidth, limited by 16.0 GT/s PCIe x8 link at 0000:00:01.1 (capable of 252.048 Gb/s with 16.0 GT/s PCIe x16 link)
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.1: [10de:1aef] type 00 class 0x040300 PCIe Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.1: BAR 0 [mem 0x56080000-0x56083fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1: PCI bridge to [bus 02]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: [8086:1136] type 01 class 0x060400 PCIe Switch Upstream Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: PCI bridge to [bus 04-08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0:   bridge window [io  0x3000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0:   bridge window [mem 0x58100000-0x589fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0:   bridge window [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: enabling Extended Tags
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: supports D1 D2
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: PTM enabled, 4ns granularity
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0: PCI bridge to [bus 03-08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0: [8086:1136] type 01 class 0x060400 PCIe Switch Downstream Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0: PCI bridge to [bus 05]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0:   bridge window [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0: enabling Extended Tags
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0: supports D1 D2
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: [8086:1136] type 01 class 0x060400 PCIe Switch Downstream Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: PCI bridge to [bus 06]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0:   bridge window [io  0x4000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0:   bridge window [mem 0x58500000-0x588fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: enabling Extended Tags
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: supports D1 D2
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: PME# supported from D0 D1 D2 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0: [8086:1136] type 01 class 0x060400 PCIe Switch Downstream Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0: PCI bridge to [bus 07]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0:   bridge window [mem 0x58900000-0x589fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0: enabling Extended Tags
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0: supports D1 D2
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0: PME# supported from D0 D1 D2 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: [8086:1136] type 01 class 0x060400 PCIe Switch Downstream Port
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: PCI bridge to [bus 08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0:   bridge window [io  0x3000-0x3fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0:   bridge window [mem 0x58100000-0x584fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: enabling Extended Tags
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: supports D1 D2
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: PME# supported from D0 D1 D2 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: PCI bridge to [bus 04-08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:05:00.0: [8086:1137] type 00 class 0x0c0340 PCIe Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:05:00.0: BAR 0 [mem 0x6002100000-0x600213ffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:05:00.0: BAR 2 [mem 0x6002140000-0x6002140fff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:05:00.0: enabling Extended Tags
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:05:00.0: supports D1 D2
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:05:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0: PCI bridge to [bus 05]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: PCI bridge to [bus 06]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:07:00.0: [8086:1138] type 00 class 0x0c0330 PCIe Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:07:00.0: BAR 0 [mem 0x58900000-0x5890ffff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:07:00.0: enabling Extended Tags
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:07:00.0: PME# supported from D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0: PCI bridge to [bus 07]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: PCI bridge to [bus 08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:09:00.0: [1b21:3042] type 00 class 0x0c0330 PCIe Legacy Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:09:00.0: BAR 0 [mem 0x58d00000-0x58d07fff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:09:00.0: enabling Extended Tags
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:09:00.0: PME# supported from D0 D3hot D3cold
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:09:00.0: 7.876 Gb/s available PCIe bandwidth, limited by 8.0 GT/s PCIe x1 link at 0000:00:1c.0 (capable of 15.752 Gb/s with 8.0 GT/s PCIe x2 link)
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0: PCI bridge to [bus 09]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: PCI bridge to [bus 0a]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0b:00.0: [15b7:5030] type 00 class 0x010802 PCIe Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0b:00.0: BAR 0 [mem 0x58c00000-0x58c03fff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4: PCI bridge to [bus 0b]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0c:00.0: [144d:a809] type 00 class 0x010802 PCIe Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0c:00.0: BAR 0 [mem 0x58b00000-0x58b03fff 64bit]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0: PCI bridge to [bus 0c]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: [10de:2d04] type 00 class 0x030000 PCIe Legacy Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: BAR 0 [mem 0x50000000-0x53ffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: BAR 1 [mem 0x5c00000000-0x5fffffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: BAR 3 [mem 0x6000000000-0x6001ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: BAR 5 [io  0x5000-0x507f]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: ROM [mem 0x54000000-0x5407ffff pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: Enabling HDA controller
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: PME# supported from D0 D3hot
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 0 [mem 0x00000000-0x0003ffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 0 [mem 0x00000000-0x0003ffff 64bit pref]: contains BAR 0 for 1 VFs
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 2 [mem 0x00000000-0x0fffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 2 [mem 0x00000000-0x0fffffff 64bit pref]: contains BAR 2 for 1 VFs
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 4 [mem 0x00000000-0x01ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 4 [mem 0x00000000-0x01ffffff 64bit pref]: contains BAR 4 for 1 VFs
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: 63.012 Gb/s available PCIe bandwidth, limited by 16.0 GT/s PCIe x4 link at 0000:00:1d.4 (capable of 504.112 Gb/s with 32.0 GT/s PCIe x16 link)
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.1: [10de:22eb] type 00 class 0x040300 PCIe Endpoint
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.1: BAR 0 [mem 0x54080000-0x54083fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4: PCI bridge to [bus 0d]
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI: Interrupt link LNKA configured for IRQ 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI: Interrupt link LNKB configured for IRQ 1
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI: Interrupt link LNKC configured for IRQ 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI: Interrupt link LNKD configured for IRQ 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI: Interrupt link LNKE configured for IRQ 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI: Interrupt link LNKF configured for IRQ 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI: Interrupt link LNKG configured for IRQ 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: PCI: Interrupt link LNKH configured for IRQ 0
+Oct 28 09:13:17 ailab-ubuntu kernel: iommu: Default domain type: Translated
+Oct 28 09:13:17 ailab-ubuntu kernel: iommu: DMA domain TLB invalidation policy: lazy mode
+Oct 28 09:13:17 ailab-ubuntu kernel: SCSI subsystem initialized
+Oct 28 09:13:17 ailab-ubuntu kernel: libata version 3.00 loaded.
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: bus type USB registered
+Oct 28 09:13:17 ailab-ubuntu kernel: usbcore: registered new interface driver usbfs
+Oct 28 09:13:17 ailab-ubuntu kernel: usbcore: registered new interface driver hub
+Oct 28 09:13:17 ailab-ubuntu kernel: usbcore: registered new device driver usb
+Oct 28 09:13:17 ailab-ubuntu kernel: pps_core: LinuxPPS API ver. 1 registered
+Oct 28 09:13:17 ailab-ubuntu kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+Oct 28 09:13:17 ailab-ubuntu kernel: PTP clock support registered
+Oct 28 09:13:17 ailab-ubuntu kernel: EDAC MC: Ver: 3.0.0
+Oct 28 09:13:17 ailab-ubuntu kernel: efivars: Registered efivars operations
+Oct 28 09:13:17 ailab-ubuntu kernel: NetLabel: Initializing
+Oct 28 09:13:17 ailab-ubuntu kernel: NetLabel:  domain hash size = 128
+Oct 28 09:13:17 ailab-ubuntu kernel: NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+Oct 28 09:13:17 ailab-ubuntu kernel: NetLabel:  unlabeled traffic allowed by default
+Oct 28 09:13:17 ailab-ubuntu kernel: mctp: management component transport protocol core
+Oct 28 09:13:17 ailab-ubuntu kernel: NET: Registered PF_MCTP protocol family
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI: Using ACPI for IRQ routing
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI: pci_cache_line_size set to 64 bytes
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.5: BAR 0 [mem 0xfe010000-0xfe010fff]: can't claim; no compatible bridge window
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: reserve RAM buffer [mem 0x0009e000-0x0009ffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: reserve RAM buffer [mem 0x3f0c1018-0x3fffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: reserve RAM buffer [mem 0x3f0e9018-0x3fffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: reserve RAM buffer [mem 0x3f110018-0x3fffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: reserve RAM buffer [mem 0x4207a000-0x43ffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: reserve RAM buffer [mem 0x44292000-0x47ffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: e820: reserve RAM buffer [mem 0x4708a000-0x47ffffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: vgaarb: setting as boot VGA device
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: vgaarb: bridge control possible
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: vgaarb: VGA device added: decodes=io+mem,owns=none,locks=none
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: vgaarb: bridge control possible
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: vgaarb: VGA device added: decodes=io+mem,owns=none,locks=none
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: vgaarb: bridge control possible
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: vgaarb: VGA device added: decodes=io+mem,owns=none,locks=none
+Oct 28 09:13:17 ailab-ubuntu kernel: vgaarb: loaded
+Oct 28 09:13:17 ailab-ubuntu kernel: hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0, 0, 0, 0, 0, 0
+Oct 28 09:13:17 ailab-ubuntu kernel: hpet0: 8 comparators, 64-bit 19.200000 MHz counter
+Oct 28 09:13:17 ailab-ubuntu kernel: clocksource: Switched to clocksource tsc-early
+Oct 28 09:13:17 ailab-ubuntu kernel: VFS: Disk quotas dquot_6.6.0
+Oct 28 09:13:17 ailab-ubuntu kernel: VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+Oct 28 09:13:17 ailab-ubuntu kernel: AppArmor: AppArmor Filesystem Enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: pnp: PnP ACPI init
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:00: [io  0x0a00-0x0a0f] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:00: [io  0x0a10-0x0a1f] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:00: [io  0x0a20-0x0a2f] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:01: [io  0x0280-0x028f] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:01: [io  0x0290-0x029f] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:01: [io  0x02a0-0x02af] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:01: [io  0x02b0-0x02bf] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:02: [io  0x0680-0x069f] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:02: [io  0x164e-0x164f] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:03: [mem 0xfedc0000-0xfedc7fff] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:03: [mem 0xfeda0000-0xfeda0fff] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:03: [mem 0xfeda1000-0xfeda1fff] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:03: [mem 0xc0000000-0xcfffffff] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:03: [mem 0xfed20000-0xfed7ffff] could not be reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:03: [mem 0xfed90000-0xfed93fff] could not be reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:03: [mem 0xfed45000-0xfed8ffff] could not be reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:03: [mem 0xfee00000-0xfeefffff] could not be reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: system 00:04: [io  0x2000-0x20fe] has been reserved
+Oct 28 09:13:17 ailab-ubuntu kernel: pnp: PnP ACPI: found 6 devices
+Oct 28 09:13:17 ailab-ubuntu kernel: clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+Oct 28 09:13:17 ailab-ubuntu kernel: NET: Registered PF_INET protocol family
+Oct 28 09:13:17 ailab-ubuntu kernel: IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: tcp_listen_portaddr_hash hash table entries: 32768 (order: 7, 524288 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: TCP established hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: TCP: Hash tables configured (established 524288 bind 65536)
+Oct 28 09:13:17 ailab-ubuntu kernel: MPTCP token hash table entries: 65536 (order: 9, 1572864 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: UDP hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: UDP-Lite hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+Oct 28 09:13:17 ailab-ubuntu kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+Oct 28 09:13:17 ailab-ubuntu kernel: NET: Registered PF_XDP protocol family
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 06] add_size 200000 add_align 100000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 08] add_size 200000 add_align 100000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:15.0: BAR 0 [mem 0x4802000000-0x4802000fff 64bit]: assigned
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.5: BAR 0 [mem 0x54100000-0x54100fff]: assigned
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0: PCI bridge to [bus 01]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0:   bridge window [io  0x7000-0x7fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0:   bridge window [mem 0x57000000-0x580fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0:   bridge window [mem 0x5000000000-0x5801ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1: PCI bridge to [bus 02]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1:   bridge window [io  0x6000-0x6fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1:   bridge window [mem 0x55000000-0x560fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1:   bridge window [mem 0x4000000000-0x4801ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: bridge window [mem size 0x00200000 64bit pref]: can't assign; no space
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: bridge window [mem size 0x00200000 64bit pref]: failed to assign
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: bridge window [mem size 0x00200000 64bit pref]: can't assign; no space
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: bridge window [mem size 0x00200000 64bit pref]: failed to assign
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: bridge window [mem size 0x00200000 64bit pref]: can't assign; no space
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: bridge window [mem size 0x00200000 64bit pref]: failed to assign
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: bridge window [mem size 0x00200000 64bit pref]: can't assign; no space
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: bridge window [mem size 0x00200000 64bit pref]: failed to assign
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0: PCI bridge to [bus 05]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0:   bridge window [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: PCI bridge to [bus 06]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0:   bridge window [io  0x4000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0:   bridge window [mem 0x58500000-0x588fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0: PCI bridge to [bus 07]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0:   bridge window [mem 0x58900000-0x589fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: PCI bridge to [bus 08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0:   bridge window [io  0x3000-0x3fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0:   bridge window [mem 0x58100000-0x584fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: PCI bridge to [bus 04-08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0:   bridge window [io  0x3000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0:   bridge window [mem 0x58100000-0x589fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0:   bridge window [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0: PCI bridge to [bus 03-08]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0:   bridge window [io  0x3000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0:   bridge window [mem 0x58100000-0x58afffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0:   bridge window [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0: PCI bridge to [bus 09]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0:   bridge window [mem 0x58d00000-0x58dfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: PCI bridge to [bus 0a]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4: PCI bridge to [bus 0b]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4:   bridge window [mem 0x58c00000-0x58cfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0: PCI bridge to [bus 0c]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0:   bridge window [mem 0x58b00000-0x58bfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 2 [mem size 0x10000000 64bit pref]: can't assign; no space
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 2 [mem size 0x10000000 64bit pref]: failed to assign
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 4 [mem size 0x02000000 64bit pref]: can't assign; no space
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 4 [mem size 0x02000000 64bit pref]: failed to assign
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: VF BAR 0 [mem 0x540c0000-0x540fffff 64bit pref]: assigned
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4: PCI bridge to [bus 0d]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4:   bridge window [io  0x5000-0x5fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4:   bridge window [mem 0x50000000-0x540fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4:   bridge window [mem 0x5c00000000-0x6001ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: resource 7 [mem 0x000e0000-0x000effff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: resource 8 [mem 0x50000000-0xbfffffff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:00: resource 9 [mem 0x4000000000-0x7fffffffff window]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:01: resource 0 [io  0x7000-0x7fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:01: resource 1 [mem 0x57000000-0x580fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:01: resource 2 [mem 0x5000000000-0x5801ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:02: resource 0 [io  0x6000-0x6fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:02: resource 1 [mem 0x55000000-0x560fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:02: resource 2 [mem 0x4000000000-0x4801ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:03: resource 0 [io  0x3000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:03: resource 1 [mem 0x58100000-0x58afffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:03: resource 2 [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:04: resource 0 [io  0x3000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:04: resource 1 [mem 0x58100000-0x589fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:04: resource 2 [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:05: resource 2 [mem 0x6002100000-0x60021fffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:06: resource 0 [io  0x4000-0x4fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:06: resource 1 [mem 0x58500000-0x588fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:07: resource 1 [mem 0x58900000-0x589fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:08: resource 0 [io  0x3000-0x3fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:08: resource 1 [mem 0x58100000-0x584fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:09: resource 1 [mem 0x58d00000-0x58dfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:0b: resource 1 [mem 0x58c00000-0x58cfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:0c: resource 1 [mem 0x58b00000-0x58bfffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:0d: resource 0 [io  0x5000-0x5fff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:0d: resource 1 [mem 0x50000000-0x540fffff]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci_bus 0000:0d: resource 2 [mem 0x5c00000000-0x6001ffffff 64bit pref]
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.1: extending delay after power-on from D3hot to 20 msec
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.1: D0 power state depends on 0000:01:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.1: extending delay after power-on from D3hot to 20 msec
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.1: D0 power state depends on 0000:02:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.1: extending delay after power-on from D3hot to 20 msec
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.1: D0 power state depends on 0000:0d:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI: CLS 64 bytes, default 64
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR: No RMRR found
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR: No ATSR found
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR: No SATC found
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR: dmar0: Using Queued invalidation
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:00.0: Adding to iommu group 0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.0: Adding to iommu group 1
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:01.1: Adding to iommu group 2
+Oct 28 09:13:17 ailab-ubuntu kernel: Trying to unpack rootfs image as initramfs...
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:14.0: Adding to iommu group 3
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:14.2: Adding to iommu group 3
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:15.0: Adding to iommu group 4
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:16.0: Adding to iommu group 5
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:17.0: Adding to iommu group 6
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1a.0: Adding to iommu group 7
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.0: Adding to iommu group 8
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.3: Adding to iommu group 9
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1c.4: Adding to iommu group 10
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.0: Adding to iommu group 11
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1d.4: Adding to iommu group 12
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.0: Adding to iommu group 13
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.4: Adding to iommu group 13
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.5: Adding to iommu group 13
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:00:1f.6: Adding to iommu group 13
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: Adding to iommu group 14
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.1: Adding to iommu group 14
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: Adding to iommu group 15
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.1: Adding to iommu group 15
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:03:00.0: Adding to iommu group 16
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:00.0: Adding to iommu group 17
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:01.0: Adding to iommu group 18
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:02.0: Adding to iommu group 19
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:04:03.0: Adding to iommu group 20
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:05:00.0: Adding to iommu group 21
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:07:00.0: Adding to iommu group 22
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:09:00.0: Adding to iommu group 23
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0b:00.0: Adding to iommu group 24
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0c:00.0: Adding to iommu group 25
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.0: Adding to iommu group 26
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:0d:00.1: Adding to iommu group 26
+Oct 28 09:13:17 ailab-ubuntu kernel: DMAR: Intel(R) Virtualization Technology for Directed I/O
+Oct 28 09:13:17 ailab-ubuntu kernel: PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+Oct 28 09:13:17 ailab-ubuntu kernel: software IO TLB: mapped [mem 0x00000000388e6000-0x000000003c8e6000] (64MB)
+Oct 28 09:13:17 ailab-ubuntu kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b2c8ec87c7, max_idle_ns: 440795278598 ns
+Oct 28 09:13:17 ailab-ubuntu kernel: clocksource: Switched to clocksource tsc
+Oct 28 09:13:17 ailab-ubuntu kernel: platform rtc_cmos: registered platform RTC device (no PNP device found)
+Oct 28 09:13:17 ailab-ubuntu kernel: Initialise system trusted keyrings
+Oct 28 09:13:17 ailab-ubuntu kernel: Key type blacklist registered
+Oct 28 09:13:17 ailab-ubuntu kernel: workingset: timestamp_bits=36 max_order=24 bucket_order=0
+Oct 28 09:13:17 ailab-ubuntu kernel: zbud: loaded
+Oct 28 09:13:17 ailab-ubuntu kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+Oct 28 09:13:17 ailab-ubuntu kernel: fuse: init (API version 7.39)
+Oct 28 09:13:17 ailab-ubuntu kernel: integrity: Platform Keyring initialized
+Oct 28 09:13:17 ailab-ubuntu kernel: integrity: Machine keyring initialized
+Oct 28 09:13:17 ailab-ubuntu kernel: Key type asymmetric registered
+Oct 28 09:13:17 ailab-ubuntu kernel: Asymmetric key parser 'x509' registered
+Oct 28 09:13:17 ailab-ubuntu kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+Oct 28 09:13:17 ailab-ubuntu kernel: io scheduler mq-deadline registered
+Oct 28 09:13:17 ailab-ubuntu kernel: shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+Oct 28 09:13:17 ailab-ubuntu kernel: input: Sleep Button as /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0E:00/input/input0
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: button: Sleep Button [SLPB]
+Oct 28 09:13:17 ailab-ubuntu kernel: input: Power Button as /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0C:00/input/input1
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: button: Power Button [PWRB]
+Oct 28 09:13:17 ailab-ubuntu kernel: input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input2
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: button: Power Button [PWRF]
+Oct 28 09:13:17 ailab-ubuntu kernel: Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: Linux agpgart interface v0.103
+Oct 28 09:13:17 ailab-ubuntu kernel: loop: module loaded
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: bus type drm_connector registered
+Oct 28 09:13:17 ailab-ubuntu kernel: tun: Universal TUN/TAP device driver, 1.6
+Oct 28 09:13:17 ailab-ubuntu kernel: PPP generic driver version 2.4.2
+Oct 28 09:13:17 ailab-ubuntu kernel: i8042: PNP: No PS/2 controller found.
+Oct 28 09:13:17 ailab-ubuntu kernel: mousedev: PS/2 mouse device common for all mice
+Oct 28 09:13:17 ailab-ubuntu kernel: rtc_cmos rtc_cmos: RTC can wake from S4
+Oct 28 09:13:17 ailab-ubuntu kernel: rtc_cmos rtc_cmos: registered as rtc0
+Oct 28 09:13:17 ailab-ubuntu kernel: rtc_cmos rtc_cmos: setting system clock to 2026-10-28T08:12:51 UTC (1793175171)
+Oct 28 09:13:17 ailab-ubuntu kernel: rtc_cmos rtc_cmos: alarms up to one month, y3k, 114 bytes nvram
+Oct 28 09:13:17 ailab-ubuntu kernel: i2c_dev: i2c /dev entries driver
+Oct 28 09:13:17 ailab-ubuntu kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Oct 28 09:13:17 ailab-ubuntu kernel: device-mapper: uevent: version 1.0.3
+Oct 28 09:13:17 ailab-ubuntu kernel: device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+Oct 28 09:13:17 ailab-ubuntu kernel: intel_pstate: Intel P-state driver initializing
+Oct 28 09:13:17 ailab-ubuntu kernel: intel_pstate: HWP enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: ledtrig-cpu: registered to indicate activity on CPUs
+Oct 28 09:13:17 ailab-ubuntu kernel: [drm] Initialized simpledrm 1.0.0 20200625 for simple-framebuffer.0 on minor 0
+Oct 28 09:13:17 ailab-ubuntu kernel: Console: switching to colour frame buffer device 240x67
+Oct 28 09:13:17 ailab-ubuntu kernel: simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+Oct 28 09:13:17 ailab-ubuntu kernel: drop_monitor: Initializing network drop monitor service
+Oct 28 09:13:17 ailab-ubuntu kernel: NET: Registered PF_INET6 protocol family
+Oct 28 09:13:17 ailab-ubuntu kernel: Freeing initrd memory: 163440K
+Oct 28 09:13:17 ailab-ubuntu kernel: Segment Routing with IPv6
+Oct 28 09:13:17 ailab-ubuntu kernel: In-situ OAM (IOAM) with IPv6
+Oct 28 09:13:17 ailab-ubuntu kernel: NET: Registered PF_PACKET protocol family
+Oct 28 09:13:17 ailab-ubuntu kernel: Key type dns_resolver registered
+Oct 28 09:13:17 ailab-ubuntu kernel: ENERGY_PERF_BIAS: Set to 'normal', was 'performance'
+Oct 28 09:13:17 ailab-ubuntu kernel: microcode: Current revision: 0x0000003e
+Oct 28 09:13:17 ailab-ubuntu kernel: microcode: Updated early from: 0x0000003a
+Oct 28 09:13:17 ailab-ubuntu kernel: IPI shorthand broadcast: enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: sched_clock: Marking stable (2510001082, 2575015)->(2530300430, -17724333)
+Oct 28 09:13:17 ailab-ubuntu kernel: registered taskstats version 1
+Oct 28 09:13:17 ailab-ubuntu kernel: Loading compiled-in X.509 certificates
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Build time autogenerated kernel key: 67dae3bf0284ce2ad34b9632cb7c8734f4f57c6c'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+Oct 28 09:13:17 ailab-ubuntu kernel: blacklist: Loading compiled-in revocation X.509 certificates
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+Oct 28 09:13:17 ailab-ubuntu kernel: Key type .fscrypt registered
+Oct 28 09:13:17 ailab-ubuntu kernel: Key type fscrypt-provisioning registered
+Oct 28 09:13:17 ailab-ubuntu kernel: Key type trusted registered
+Oct 28 09:13:17 ailab-ubuntu kernel: cryptd: max_cpu_qlen set to 1000
+Oct 28 09:13:17 ailab-ubuntu kernel: AVX2 version of gcm_enc/dec engaged.
+Oct 28 09:13:17 ailab-ubuntu kernel: AES CTR mode by8 optimization enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: Key type encrypted registered
+Oct 28 09:13:17 ailab-ubuntu kernel: AppArmor: AppArmor sha256 policy hashing enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: Loading compiled-in module X.509 certificates
+Oct 28 09:13:17 ailab-ubuntu kernel: Loaded X.509 cert 'Build time autogenerated kernel key: 67dae3bf0284ce2ad34b9632cb7c8734f4f57c6c'
+Oct 28 09:13:17 ailab-ubuntu kernel: ima: Allocated hash algorithm: sha256
+Oct 28 09:13:17 ailab-ubuntu kernel: ima: No architecture policies found
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: Initialising EVM extended attributes:
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: security.selinux
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: security.SMACK64
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: security.SMACK64EXEC
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: security.SMACK64TRANSMUTE
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: security.SMACK64MMAP
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: security.apparmor
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: security.ima
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: security.capability
+Oct 28 09:13:17 ailab-ubuntu kernel: evm: HMAC attrs: 0x1
+Oct 28 09:13:17 ailab-ubuntu kernel: PM:   Magic number: 14:145:221
+Oct 28 09:13:17 ailab-ubuntu kernel: acpi device:3f: hash matches
+Oct 28 09:13:17 ailab-ubuntu kernel: memory memory103: hash matches
+Oct 28 09:13:17 ailab-ubuntu kernel: RAS: Correctable Errors collector initialized.
+Oct 28 09:13:17 ailab-ubuntu kernel: clk: Disabling unused clocks
+Oct 28 09:13:17 ailab-ubuntu kernel: Freeing unused decrypted memory: 2028K
+Oct 28 09:13:17 ailab-ubuntu kernel: Freeing unused kernel image (initmem) memory: 4936K
+Oct 28 09:13:17 ailab-ubuntu kernel: Write protecting the kernel read-only data: 38912k
+Oct 28 09:13:17 ailab-ubuntu kernel: Freeing unused kernel image (rodata/data gap) memory: 1944K
+Oct 28 09:13:17 ailab-ubuntu kernel: x86/mm: Checked W+X mappings: passed, no W+X pages found.
+Oct 28 09:13:17 ailab-ubuntu kernel: Run /init as init process
+Oct 28 09:13:17 ailab-ubuntu kernel:   with arguments:
+Oct 28 09:13:17 ailab-ubuntu kernel:     /init
+Oct 28 09:13:17 ailab-ubuntu kernel:   with environment:
+Oct 28 09:13:17 ailab-ubuntu kernel:     HOME=/
+Oct 28 09:13:17 ailab-ubuntu kernel:     TERM=linux
+Oct 28 09:13:17 ailab-ubuntu kernel: gpu_unlock: loading out-of-tree module taints kernel.
+Oct 28 09:13:17 ailab-ubuntu kernel: gpu_unlock: module verification failed: signature and/or required key missing - tainting kernel
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=claim device=0x2204 family=GA102/GA103/GA104/GA106 cmd=0x3 original=0x3 bar_len=0x1000000 region=1 enabled=0 master=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=claim device=0x2204 family=GA102/GA103/GA104/GA106 cmd=0x3 original=0x3 bar_len=0x1000000 region=1 enabled=0 master=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=layout fb=0x600000000 vga=0x5fff00000 frts=0x100000 wpr=0x5f5400000..0x5fff00000 boot=0x5ffdfa000 gsp=0x5fada0000 heap=0x5f5500000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=layout fb=0x600000000 vga=0x5fff00000 frts=0x100000 wpr=0x5f5400000..0x5fff00000 boot=0x5ffdfa000 gsp=0x5fada0000 heap=0x5f5500000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=dma booter=60416 payload=0xfa00 pages=20606 meta=0xfffdf000 sig=0xfffe0000 stock=0xfffde000 boot=0xfffd0000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=gfw plm=0xffffff8f ss0=0x4400177 ss1=0x4 wpr2_hi=0x0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=dma booter=60416 payload=0xfa00 pages=20606 meta=0xfffdf000 sig=0xfffe0000 stock=0xfffde000 boot=0xfffd0000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=gfw plm=0xffffff8f ss0=0x35251164 ss1=0x7 wpr2_hi=0x0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=fwsec version=3 fuse=0x3 ver=2 scratch=0x0 wpr2_raw=0x5ffe000:0x5ffee00 frts=0x5ffe000:0x5ffee00
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=publish meta=0xfffdf000 sig=0xfffe0000 size=0xfa00 radix=0xfffcf000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=fwsec version=3 fuse=0x3 ver=2 scratch=0x0 wpr2_raw=0x5ffe000:0x5ffee00 frts=0x5ffe000:0x5ffee00
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=publish meta=0xfffdf000 sig=0xfffe0000 size=0xfa00 radix=0xfffcf000
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: pass=1/2 attempt=1 target=0x1fa7cc value=0xfffff0ff before=0x4cb8f after=0xfffff0ff wpr2=0x5f54000:0x5ffee00 reset_plm=0xffffffff mbox=0x0:0xfffdf000 ret=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: pass=2/2 attempt=1 target=0x823804 value=0xffffffff before=0x4cb8f after=0xffffffff wpr2=0x5f54000:0x5ffee00 reset_plm=0xffffffff mbox=0x0:0xfffdf000 ret=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=host ss0=0x88888888 ss1=0x8 plm_feat=0xffffffff plm_wpr_cfg=0xfffff0ff
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: pass=1/2 attempt=1 target=0x1fa7cc value=0xfffff0ff before=0x4cb8f after=0xfffff0ff wpr2=0x5f54000:0x5ffee00 reset_plm=0xffffffff mbox=0x0:0xfffdf000 ret=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: pass=2/2 attempt=1 target=0x823804 value=0xffffffff before=0x4cb8f after=0xffffffff wpr2=0x5f54000:0x5ffee00 reset_plm=0xffffffff mbox=0x0:0xfffdf000 ret=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=host ss0=0x88888888 ss1=0x8 plm_feat=0xffffffff plm_wpr_cfg=0xfffff0ff
+Oct 28 09:13:17 ailab-ubuntu kernel: Console: switching to colour dummy device 80x25
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: vgaarb: deactivate vga console
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=flr post_wpr2=0x1ffffe00:0x0 ss0=0x88888888 ss1=0x8 plm=0xffffffff cmd=0x3 devsta=0x0 chip=0xb72000a1
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=flr post_wpr2=0x1ffffe00:0x0 ss0=0x88888888 ss1=0x8 plm=0xffffffff cmd=0x3 devsta=0x0 chip=0xb72000a1
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: stage=handoff ret=0 state=4 retained=0 pages=0/20606 cleanup=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:02:00.0: gpu_unlock: unlocked
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: stage=handoff ret=0 state=4 retained=0 pages=0/20606 cleanup=0
+Oct 28 09:13:17 ailab-ubuntu kernel: pci 0000:01:00.0: gpu_unlock: unlocked
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:00:14.0: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:00:14.0: new USB bus registered, assigned bus number 1
+Oct 28 09:13:17 ailab-ubuntu kernel: intel-lpss 0000:00:15.0: enabling device (0004 -> 0006)
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:00:14.0: hcc params 0x20007fc1 hci version 0x120 quirks 0x0000000200009810
+Oct 28 09:13:17 ailab-ubuntu kernel: ahci 0000:00:17.0: version 3.0
+Oct 28 09:13:17 ailab-ubuntu kernel: ahci 0000:00:17.0: AHCI 0001.0301 32 slots 4 ports 6 Gbps 0xf0 impl SATA mode
+Oct 28 09:13:17 ailab-ubuntu kernel: ahci 0000:00:17.0: flags: 64bit ncq sntf led clo only pio slum part ems deso sadm sds 
+Oct 28 09:13:17 ailab-ubuntu kernel: idma64 idma64.0: Found Intel integrated DMA 64-bit
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e: Intel(R) PRO/1000 Network Driver
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:00:14.0: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:00:14.0: new USB bus registered, assigned bus number 2
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:00:14.0: Host supports USB 3.2 Enhanced SuperSpeed
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.08
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb1: Product: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb1: Manufacturer: Linux 6.8.0-147-generic xhci-hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb1: SerialNumber: 0000:00:14.0
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e 0000:00:1f.6: enabling device (0000 -> 0002)
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e 0000:00:1f.6: Interrupt Throttling Rate (ints/sec) set to dynamic conservative mode
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 1-0:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 1-0:1.0: 16 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: nvme 0000:0b:00.0: platform quirk: setting simple suspend
+Oct 28 09:13:17 ailab-ubuntu kernel: nvme 0000:0c:00.0: platform quirk: setting simple suspend
+Oct 28 09:13:17 ailab-ubuntu kernel: nvme nvme1: pci function 0000:0c:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: nvme nvme0: pci function 0000:0b:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: ACPI: bus type thunderbolt registered
+Oct 28 09:13:17 ailab-ubuntu kernel: thunderbolt 0000:05:00.0: enabling device (0000 -> 0002)
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.08
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb2: Product: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb2: Manufacturer: Linux 6.8.0-147-generic xhci-hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb2: SerialNumber: 0000:00:14.0
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 2-0:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 2-0:1.0: 9 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host0: ahci
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host1: ahci
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host2: ahci
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host3: ahci
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host4: ahci
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host5: ahci
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host6: ahci
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host7: ahci
+Oct 28 09:13:17 ailab-ubuntu kernel: ata1: DUMMY
+Oct 28 09:13:17 ailab-ubuntu kernel: ata2: DUMMY
+Oct 28 09:13:17 ailab-ubuntu kernel: ata3: DUMMY
+Oct 28 09:13:17 ailab-ubuntu kernel: ata4: DUMMY
+Oct 28 09:13:17 ailab-ubuntu kernel: ata5: SATA max UDMA/133 abar m2048@0x58e22000 port 0x58e22300 irq 141 lpm-pol 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ata6: SATA max UDMA/133 abar m2048@0x58e22000 port 0x58e22380 irq 141 lpm-pol 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ata7: SATA max UDMA/133 abar m2048@0x58e22000 port 0x58e22400 irq 141 lpm-pol 0
+Oct 28 09:13:17 ailab-ubuntu kernel: ata8: SATA max UDMA/133 abar m2048@0x58e22000 port 0x58e22480 irq 141 lpm-pol 0
+Oct 28 09:13:17 ailab-ubuntu kernel: usb: port power management may be unreliable
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:07:00.0: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:07:00.0: new USB bus registered, assigned bus number 3
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:07:00.0: hcc params 0x20007fc1 hci version 0x110 quirks 0x0000000200009810
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:07:00.0: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:07:00.0: new USB bus registered, assigned bus number 4
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:07:00.0: Host supports USB 3.1 Enhanced SuperSpeed
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.08
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb3: Product: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb3: Manufacturer: Linux 6.8.0-147-generic xhci-hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb3: SerialNumber: 0000:07:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 3-0:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 3-0:1.0: 2 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.08
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb4: Product: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb4: Manufacturer: Linux 6.8.0-147-generic xhci-hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb4: SerialNumber: 0000:07:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 4-0:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 4-0:1.0: 2 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:09:00.0: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:09:00.0: new USB bus registered, assigned bus number 5
+Oct 28 09:13:17 ailab-ubuntu kernel: nvme nvme1: Shutdown timeout set to 8 seconds
+Oct 28 09:13:17 ailab-ubuntu kernel: nvme nvme0: 12/0/0 default/read/poll queues
+Oct 28 09:13:17 ailab-ubuntu kernel: nvme nvme1: allocated 64 MiB host memory buffer.
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:09:00.0: hcc params 0x0200ef81 hci version 0x110 quirks 0x0000000000000090
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:09:00.0: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:09:00.0: new USB bus registered, assigned bus number 6
+Oct 28 09:13:17 ailab-ubuntu kernel: xhci_hcd 0000:09:00.0: Host supports USB 3.1 Enhanced SuperSpeed
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb5: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.08
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb5: Product: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb5: Manufacturer: Linux 6.8.0-147-generic xhci-hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb5: SerialNumber: 0000:09:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 5-0:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 5-0:1.0: 2 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb6: We don't know the algorithms for LPM for this host, disabling LPM.
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb6: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.08
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb6: Product: xHCI Host Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb6: Manufacturer: Linux 6.8.0-147-generic xhci-hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb usb6: SerialNumber: 0000:09:00.0
+Oct 28 09:13:17 ailab-ubuntu kernel:  nvme0n1: p1
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 6-0:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 6-0:1.0: 2 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: nvme nvme1: 12/0/0 default/read/poll queues
+Oct 28 09:13:17 ailab-ubuntu kernel:  nvme1n1: p1 p2 p3
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e 0000:00:1f.6 0000:00:1f.6 (uninitialized): registered PHC clock
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-2: new high-speed USB device number 2 using xhci_hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e 0000:00:1f.6 eth0: (PCI Express:2.5GT/s:Width x1) 9c:6b:00:2e:9c:3d
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e 0000:00:1f.6 eth0: Intel(R) PRO/1000 Network Connection
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e 0000:00:1f.6 eth0: MAC: 15, PHY: 12, PBA No: FFFFFF-0FF
+Oct 28 09:13:17 ailab-ubuntu kernel: ata8: SATA link up 6.0 Gbps (SStatus 133 SControl 300)
+Oct 28 09:13:17 ailab-ubuntu kernel: ata5: SATA link down (SStatus 4 SControl 300)
+Oct 28 09:13:17 ailab-ubuntu kernel: ata6: SATA link down (SStatus 4 SControl 300)
+Oct 28 09:13:17 ailab-ubuntu kernel: ata8.00: ATA-9: Verbatim Vi550 S3, X0912A0, max UDMA/133
+Oct 28 09:13:17 ailab-ubuntu kernel: ata8.00: 2000409264 sectors, multi 1: LBA48 NCQ (depth 32), AA
+Oct 28 09:13:17 ailab-ubuntu kernel: ata7: SATA link down (SStatus 4 SControl 300)
+Oct 28 09:13:17 ailab-ubuntu kernel: ata8.00: configured for UDMA/133
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi 7:0:0:0: Direct-Access     ATA      Verbatim Vi550 S 2A0  PQ: 0 ANSI: 5
+Oct 28 09:13:17 ailab-ubuntu kernel: sd 7:0:0:0: Attached scsi generic sg0 type 0
+Oct 28 09:13:17 ailab-ubuntu kernel: sd 7:0:0:0: [sda] 2000409264 512-byte logical blocks: (1.02 TB/954 GiB)
+Oct 28 09:13:17 ailab-ubuntu kernel: sd 7:0:0:0: [sda] Write Protect is off
+Oct 28 09:13:17 ailab-ubuntu kernel: sd 7:0:0:0: [sda] Mode Sense: 00 3a 00 00
+Oct 28 09:13:17 ailab-ubuntu kernel: sd 7:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+Oct 28 09:13:17 ailab-ubuntu kernel: sd 7:0:0:0: [sda] Preferred minimum I/O size 512 bytes
+Oct 28 09:13:17 ailab-ubuntu kernel:  sda: sda1
+Oct 28 09:13:17 ailab-ubuntu kernel: sd 7:0:0:0: [sda] Attached SCSI disk
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e 0000:00:1f.6 enp0s31f6: renamed from eth0
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-2: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-2: Product: USB Emulation Device
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-2: Manufacturer: JetKVM
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 2-8: new SuperSpeed USB device number 2 using xhci_hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 2-8: New USB device found, idVendor=174c, idProduct=3074, bcdDevice= 2.00
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 2-8: New USB device strings: Mfr=2, Product=3, SerialNumber=0
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 2-8: Product: ASM107x
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 2-8: Manufacturer: Asmedia
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 2-8:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 2-8:1.0: 4 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7: new high-speed USB device number 3 using xhci_hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7: New USB device found, idVendor=05e3, idProduct=0610, bcdDevice=60.52
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7: Product: USB2.0 Hub
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 1-7:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 1-7:1.0: 4 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-8: new high-speed USB device number 4 using xhci_hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-8: New USB device found, idVendor=174c, idProduct=2074, bcdDevice= 2.00
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-8: New USB device strings: Mfr=2, Product=3, SerialNumber=0
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-8: Product: ASM107x
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-8: Manufacturer: Asmedia
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 1-8:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 1-8:1.0: 4 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7.3: new high-speed USB device number 5 using xhci_hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-10: new high-speed USB device number 6 using xhci_hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-10: New USB device found, idVendor=05e3, idProduct=0610, bcdDevice=60.52
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-10: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-10: Product: USB2.0 Hub
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 1-10:1.0: USB hub found
+Oct 28 09:13:17 ailab-ubuntu kernel: hub 1-10:1.0: 4 ports detected
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-13: new full-speed USB device number 7 using xhci_hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-13: New USB device found, idVendor=26ce, idProduct=01a2, bcdDevice= 0.00
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-13: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-13: Product: LED Controller
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-13: Manufacturer: ASRock
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-13: SerialNumber: A02019100900
+Oct 28 09:13:17 ailab-ubuntu kernel: hid: raw HID events driver (C) Jiri Kosina
+Oct 28 09:13:17 ailab-ubuntu kernel: usb-storage 1-2:1.6: USB Mass Storage device detected
+Oct 28 09:13:17 ailab-ubuntu kernel: scsi host8: usb-storage 1-2:1.6
+Oct 28 09:13:17 ailab-ubuntu kernel: usbcore: registered new interface driver usb-storage
+Oct 28 09:13:17 ailab-ubuntu kernel: usbcore: registered new interface driver uas
+Oct 28 09:13:17 ailab-ubuntu kernel: usbcore: registered new interface driver usbhid
+Oct 28 09:13:17 ailab-ubuntu kernel: usbhid: USB HID core driver
+Oct 28 09:13:17 ailab-ubuntu kernel: input: JetKVM USB Emulation Device as /devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0/0003:1D6B:0104.0001/input/input3
+Oct 28 09:13:17 ailab-ubuntu kernel: hid-generic 0003:1D6B:0104.0001: input,hidraw0: USB HID v1.01 Keyboard [JetKVM USB Emulation Device] on usb-0000:00:14.0-2/input0
+Oct 28 09:13:17 ailab-ubuntu kernel: input: JetKVM USB Emulation Device as /devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.1/0003:1D6B:0104.0002/input/input4
+Oct 28 09:13:17 ailab-ubuntu kernel: hid-generic 0003:1D6B:0104.0002: input,hidraw1: USB HID v1.01 Mouse [JetKVM USB Emulation Device] on usb-0000:00:14.0-2/input1
+Oct 28 09:13:17 ailab-ubuntu kernel: input: JetKVM USB Emulation Device as /devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.2/0003:1D6B:0104.0003/input/input5
+Oct 28 09:13:17 ailab-ubuntu kernel: hid-generic 0003:1D6B:0104.0003: input,hidraw2: USB HID v1.01 Mouse [JetKVM USB Emulation Device] on usb-0000:00:14.0-2/input2
+Oct 28 09:13:17 ailab-ubuntu kernel: hid-generic 0003:1D6B:0104.0004: hiddev0,hidraw3: USB HID v1.01 Device [JetKVM USB Emulation Device] on usb-0000:00:14.0-2/input3
+Oct 28 09:13:17 ailab-ubuntu kernel: input: ASRock LED Controller as /devices/pci0000:00/0000:00:14.0/usb1/1-13/1-13:1.0/0003:26CE:01A2.0005/input/input6
+Oct 28 09:13:17 ailab-ubuntu kernel: hid-generic 0003:26CE:01A2.0005: input,hidraw4: USB HID v1.10 Device [ASRock LED Controller] on usb-0000:00:14.0-13/input0
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7.3: New USB device found, idVendor=26ce, idProduct=0a06, bcdDevice= 0.05
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7.3: New USB device strings: Mfr=3, Product=1, SerialNumber=0
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7.3: Product: USB Audio
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-7.3: Manufacturer: Generic
+Oct 28 09:13:17 ailab-ubuntu kernel: hid-generic 0003:26CE:0A06.0006: hiddev1,hidraw5: USB HID v1.11 Device [Generic USB Audio] on usb-0000:00:14.0-7.3/input6
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-2: reset high-speed USB device number 2 using xhci_hcd
+Oct 28 09:13:17 ailab-ubuntu kernel: raid6: avx2x4   gen() 41192 MB/s
+Oct 28 09:13:17 ailab-ubuntu kernel: raid6: avx2x2   gen() 44898 MB/s
+Oct 28 09:13:17 ailab-ubuntu kernel: raid6: avx2x1   gen() 43785 MB/s
+Oct 28 09:13:17 ailab-ubuntu kernel: raid6: using algorithm avx2x2 gen() 44898 MB/s
+Oct 28 09:13:17 ailab-ubuntu kernel: raid6: .... xor() 30709 MB/s, rmw enabled
+Oct 28 09:13:17 ailab-ubuntu kernel: raid6: using avx2x2 recovery algorithm
+Oct 28 09:13:17 ailab-ubuntu kernel: xor: automatically using best checksumming function   avx       
+Oct 28 09:13:17 ailab-ubuntu kernel: async_tx: api initialized (async)
+Oct 28 09:13:17 ailab-ubuntu kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Oct 28 09:13:17 ailab-ubuntu kernel: EXT4-fs (dm-0): mounted filesystem ccad4ded-8062-4832-abea-3f3ff0740934 ro with ordered data mode. Quota mode: none.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Inserted module 'autofs4'
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd 255.4-1ubuntu8.18 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Detected architecture x86-64.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Hostname set to <ailab-ubuntu>.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: /etc/systemd/system/nvidia-power-limit.service:33: Unknown key name 'StartLimitIntervalSec' in section 'Service', ignoring.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Queued start job for default target graphical.target.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Created slice system-syncthing.slice - Slice /system/syncthing.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Created slice user.slice - User and Session Slice.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Expecting device dev-disk-by\x2duuid-A91E\x2d4618.device - /dev/disk/by-uuid/A91E-4618...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Expecting device dev-disk-by\x2duuid-b120f179\x2d6487\x2d4be1\x2dac35\x2d90a7909336f0.device - /dev/disk/by-uuid/b120f179-6487-4be1-ac35-90a7909336f0...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Expecting device dev-disk-by\x2duuid-d147d5f2\x2d4370\x2d45c8\x2db5a4\x2d8db54c3ce301.device - /dev/disk/by-uuid/d147d5f2-4370-45c8-b5a4-8db54c3ce301...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Expecting device dev-disk-by\x2duuid-d198beff\x2dc564\x2d4860\x2d822e\x2db4e4f0b5b688.device - /dev/disk/by-uuid/d198beff-c564-4860-822e-b4e4f0b5b688...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Reached target slices.target - Slice Units.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Reached target snapd.mounts-pre.target - Mounting snaps.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on multipathd.socket - multipathd control socket.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on syslog.socket - Syslog Socket.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-journald.service - Journal Service...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup was skipped because of an unmet condition check (ConditionFileIsExecutable=/usr/bin/ovs-vsctl).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-fsck-root.service - File System Check on Root Device was skipped because of an unmet condition check (ConditionPathExists=!/run/initramfs/fsck-root).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+Oct 28 09:13:17 ailab-ubuntu kernel: pstore: Using crash dump compression: deflate
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: modprobe@configfs.service: Deactivated successfully.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+Oct 28 09:13:17 ailab-ubuntu kernel: pstore: Registered efi_pstore as persistent store backend
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: modprobe@drm.service: Deactivated successfully.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: modprobe@fuse.service: Deactivated successfully.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: modprobe@loop.service: Deactivated successfully.
+Oct 28 09:13:17 ailab-ubuntu systemd-journald[458]: Collecting audit messages is disabled.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+Oct 28 09:13:17 ailab-ubuntu kernel: EXT4-fs (dm-0): re-mounted ccad4ded-8062-4832-abea-3f3ff0740934 r/w.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Activating swap swap.img.swap - /swap.img...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting multipathd.service - Device-Mapper Multipath Device Controller...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database was skipped because of an unmet condition check (ConditionNeedsUpdate=/etc).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival was skipped because of an unmet condition check (ConditionDirectoryNotEmpty=/sys/fs/pstore).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-tpm2-setup.service - TPM2 SRK Setup was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: systemd-sysusers.service - Create System Users was skipped because no trigger condition checks were met.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+Oct 28 09:13:17 ailab-ubuntu kernel: Adding 33554428k swap on /swap.img.  Priority:-2 extents:6447 across:786382836k SS
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Activated swap swap.img.swap - /swap.img.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Reached target swap.target - Swaps.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Finished lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Started multipathd.service - Device-Mapper Multipath Device Controller.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-astral\x2duv-1773.mount - Mount unit for astral-uv, revision 1773...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-astral\x2duv-1781.mount - Mount unit for astral-uv, revision 1781...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-core22-2437.mount - Mount unit for core22, revision 2437...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-core22-2955.mount - Mount unit for core22, revision 2955...
+Oct 28 09:13:17 ailab-ubuntu kernel: loop0: detected capacity change from 0 to 41440
+Oct 28 09:13:17 ailab-ubuntu kernel: loop1: detected capacity change from 0 to 41440
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-core24-1643.mount - Mount unit for core24, revision 1643...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-core24-2124.mount - Mount unit for core24, revision 2124...
+Oct 28 09:13:17 ailab-ubuntu kernel: loop2: detected capacity change from 0 to 151536
+Oct 28 09:13:17 ailab-ubuntu kernel: loop3: detected capacity change from 0 to 151512
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-ngrok-434.mount - Mount unit for ngrok, revision 434...
+Oct 28 09:13:17 ailab-ubuntu kernel: loop4: detected capacity change from 0 to 136816
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-ngrok-439.mount - Mount unit for ngrok, revision 439...
+Oct 28 09:13:17 ailab-ubuntu kernel: loop5: detected capacity change from 0 to 136784
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-snapd-27738.mount - Mount unit for snapd, revision 27738...
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-snapd-28254.mount - Mount unit for snapd, revision 28254...
+Oct 28 09:13:17 ailab-ubuntu kernel: loop6: detected capacity change from 0 to 19384
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-zellij-43.mount - Mount unit for zellij, revision 43...
+Oct 28 09:13:17 ailab-ubuntu kernel: loop7: detected capacity change from 0 to 19384
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Mounting snap-zellij-65.mount - Mount unit for zellij, revision 65...
+Oct 28 09:13:17 ailab-ubuntu kernel: loop8: detected capacity change from 0 to 102952
+Oct 28 09:13:17 ailab-ubuntu kernel: loop9: detected capacity change from 0 to 91568
+Oct 28 09:13:17 ailab-ubuntu systemd[1]: Started systemd-journald.service - Journal Service.
+Oct 28 09:13:17 ailab-ubuntu systemd-journald[458]: Received client request to flush runtime journal.
+Oct 28 09:13:17 ailab-ubuntu systemd-journald[458]: /var/log/journal/502eb67eeef04ec2b5f0fd718ea226bf/system.journal: Journal file uses a different sequence number ID, rotating.
+Oct 28 09:13:17 ailab-ubuntu systemd-journald[458]: Rotating system journal.
+Oct 28 09:13:17 ailab-ubuntu kernel: e1000e 0000:00:1f.6 eth0: renamed from enp0s31f6
+Oct 28 09:13:17 ailab-ubuntu kernel: mei_me 0000:00:16.0: enabling device (0000 -> 0002)
+Oct 28 09:13:17 ailab-ubuntu kernel: intel_pmc_core INT33A1:00:  initialized
+Oct 28 09:13:17 ailab-ubuntu kernel: mc: Linux media interface: v0.10
+Oct 28 09:13:17 ailab-ubuntu kernel: i801_smbus 0000:00:1f.4: SMBus using PCI interrupt
+Oct 28 09:13:17 ailab-ubuntu kernel: i2c i2c-1: 2/4 memory slots populated (from DMI)
+Oct 28 09:13:17 ailab-ubuntu kernel: i2c i2c-1: Memory type 0x22 not supported yet, not instantiating SPD
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:01:00.1: enabling device (0000 -> 0002)
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:01:00.1: Disabling MSI
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:01:00.1: Handle vga_switcheroo audio client
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:02:00.1: enabling device (0000 -> 0002)
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:02:00.1: Disabling MSI
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:02:00.1: Handle vga_switcheroo audio client
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:0d:00.1: enabling device (0000 -> 0002)
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:0d:00.1: Disabling MSI
+Oct 28 09:13:17 ailab-ubuntu kernel: snd_hda_intel 0000:0d:00.1: Handle vga_switcheroo audio client
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-2: Warning! Unlikely big volume range (=25600), cval->res is probably wrong.
+Oct 28 09:13:17 ailab-ubuntu kernel: usb 1-2: [3] FU [Playback Volume Playback Volume] ch = 1, val = -25600/0/1
+Oct 28 09:13:17 ailab-ubuntu kernel: Creating 1 MTD partitions on "0000:00:1f.5":
+Oct 28 09:13:17 ailab-ubuntu kernel: 0x000000000000-0x000002000000 : "BIOS"
+Oct 28 09:13:17 ailab-ubuntu kernel: RAPL PMU: API unit is 2^-32 Joules, 2 fixed counters, 655360 ms ovfl timer
+Oct 28 09:13:17 ailab-ubuntu kernel: RAPL PMU: hw unit of domain pp0-core 2^-14 Joules
+Oct 28 09:13:17 ailab-ubuntu kernel: RAPL PMU: hw unit of domain package 2^-14 Joules
+Oct 28 09:13:17 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:01.1/0000:02:00.1/sound/card1/input15
+Oct 28 09:13:17 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card0/input7
+Oct 28 09:13:17 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:1d.4/0000:0d:00.1/sound/card2/input11
+Oct 28 09:13:18 ailab-ubuntu kernel: nvidia-nvlink: Nvlink Core is being initialized, major device number 234
+Oct 28 09:13:18 ailab-ubuntu kernel: 
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:01.1/0000:02:00.1/sound/card1/input16
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=8 as /devices/pci0000:00/0000:00:01.1/0000:02:00.1/sound/card1/input17
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card0/input8
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:1d.4/0000:0d:00.1/sound/card2/input12
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=9 as /devices/pci0000:00/0000:00:01.1/0000:02:00.1/sound/card1/input18
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=8 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card0/input9
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=8 as /devices/pci0000:00/0000:00:1d.4/0000:0d:00.1/sound/card2/input13
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=9 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card0/input10
+Oct 28 09:13:18 ailab-ubuntu kernel: input: HDA NVidia HDMI/DP,pcm=9 as /devices/pci0000:00/0000:00:1d.4/0000:0d:00.1/sound/card2/input14
+Oct 28 09:13:18 ailab-ubuntu kernel: nvidia 0000:01:00.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=none
+Oct 28 09:13:18 ailab-ubuntu kernel: intel_tcc_cooling: TCC Offset locked
+Oct 28 09:13:18 ailab-ubuntu kernel: nvidia 0000:02:00.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=none
+Oct 28 09:13:18 ailab-ubuntu kernel: nvidia 0000:0d:00.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=none
+Oct 28 09:13:18 ailab-ubuntu kernel: intel_rapl_msr: PL4 support detected.
+Oct 28 09:13:18 ailab-ubuntu kernel: intel_rapl_common: Found RAPL domain package
+Oct 28 09:13:18 ailab-ubuntu kernel: intel_rapl_common: Found RAPL domain core
+Oct 28 09:13:18 ailab-ubuntu kernel: NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  590.48.01  Release Build  (dvs-builder@U22-I3-AE18-23-3)  Mon Dec  8 13:05:00 UTC 2025
+Oct 28 09:13:18 ailab-ubuntu kernel: nvidia-modeset: Loading NVIDIA UNIX Open Kernel Mode Setting Driver for x86_64  590.48.01  Release Build  (dvs-builder@U22-I3-AE18-23-3)  Mon Dec  8 12:51:03 UTC 2025
+Oct 28 09:13:18 ailab-ubuntu kernel: [drm] [nvidia-drm] [GPU ID 0x00000100] Loading driver
+Oct 28 09:13:19 ailab-ubuntu kernel: EXT4-fs (nvme1n1p2): mounted filesystem b120f179-6487-4be1-ac35-90a7909336f0 r/w with ordered data mode. Quota mode: none.
+Oct 28 09:13:19 ailab-ubuntu kernel: EXT4-fs (sda1): mounted filesystem d198beff-c564-4860-822e-b4e4f0b5b688 r/w with ordered data mode. Quota mode: none.
+Oct 28 09:13:19 ailab-ubuntu kernel: EXT4-fs (nvme0n1p1): mounted filesystem d147d5f2-4370-45c8-b5a4-8db54c3ce301 r/w with ordered data mode. Quota mode: none.
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.632:2): apparmor="STATUS" operation="profile_load" profile="unconfined" name="1password" pid=786 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.632:3): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ch-run" pid=796 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.632:4): apparmor="STATUS" operation="profile_load" profile="unconfined" name="buildah" pid=793 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.632:5): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ch-checkns" pid=795 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.633:6): apparmor="STATUS" operation="profile_load" profile="unconfined" name="cam" pid=794 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.633:7): apparmor="STATUS" operation="profile_load" profile="unconfined" name="balena-etcher" pid=791 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.633:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="QtWebEngineProcess" pid=790 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.633:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name="brave" pid=792 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.633:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="Discord" pid=787 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: audit: type=1400 audit(1793175199.633:11): apparmor="STATUS" operation="profile_load" profile="unconfined" name="chrome" pid=798 comm="apparmor_parser"
+Oct 28 09:13:19 ailab-ubuntu kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+Oct 28 09:13:19 ailab-ubuntu kernel: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+Oct 28 09:13:19 ailab-ubuntu kernel: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+Oct 28 09:13:19 ailab-ubuntu kernel: [drm] Initialized nvidia-drm 0.0.0 20160202 for 0000:01:00.0 on minor 0
+Oct 28 09:13:19 ailab-ubuntu kernel: nvidia 0000:01:00.0: vgaarb: deactivate vga console
+Oct 28 09:13:19 ailab-ubuntu kernel: fbcon: nvidia-drmdrmfb (fb0) is primary device
+Oct 28 09:13:19 ailab-ubuntu kernel: Console: switching to colour frame buffer device 240x67
+Oct 28 09:13:19 ailab-ubuntu kernel: nvidia 0000:01:00.0: [drm] fb0: nvidia-drmdrmfb frame buffer device
+Oct 28 09:13:19 ailab-ubuntu kernel: [drm] [nvidia-drm] [GPU ID 0x00000200] Loading driver
+Oct 28 09:13:19 ailab-ubuntu kernel: block nvme0n1: No UUID available providing old NGUID
+Oct 28 09:13:20 ailab-ubuntu systemd-journald[458]: /var/log/journal/502eb67eeef04ec2b5f0fd718ea226bf/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+Oct 28 09:13:20 ailab-ubuntu kernel: NET: Registered PF_QIPCRTR protocol family
+Oct 28 09:13:21 ailab-ubuntu kernel: usbcore: registered new interface driver snd-usb-audio
+Oct 28 09:13:22 ailab-ubuntu kernel: [drm] Initialized nvidia-drm 0.0.0 20160202 for 0000:02:00.0 on minor 1
+Oct 28 09:13:22 ailab-ubuntu kernel: nvidia 0000:02:00.0: [drm] Cannot find any crtc or sizes
+Oct 28 09:13:22 ailab-ubuntu kernel: [drm] [nvidia-drm] [GPU ID 0x00000d00] Loading driver
+Oct 28 09:13:22 ailab-ubuntu kernel: [drm] Initialized nvidia-drm 0.0.0 20160202 for 0000:0d:00.0 on minor 2
+Oct 28 09:13:22 ailab-ubuntu kernel: nvidia 0000:0d:00.0: [drm] Cannot find any crtc or sizes
+Oct 28 09:13:22 ailab-ubuntu kernel: e1000e 0000:00:1f.6 eth0: NIC Link is Up 1000 Mbps Full Duplex, Flow Control: Rx/Tx
+Oct 28 09:13:24 ailab-ubuntu kernel: evm: overlay not supported
+Oct 28 09:13:25 ailab-ubuntu kernel: Initializing XFRM netlink socket
+Oct 28 09:13:25 ailab-ubuntu kernel: bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+Oct 28 09:13:26 ailab-ubuntu kernel: br-9a184ea42dc6: port 1(veth3289718) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-9a184ea42dc6: port 1(veth3289718) entered disabled state
+Oct 28 09:13:26 ailab-ubuntu kernel: veth3289718: entered allmulticast mode
+Oct 28 09:13:26 ailab-ubuntu kernel: veth3289718: entered promiscuous mode
+Oct 28 09:13:26 ailab-ubuntu kernel: br-8b9d6b5c0f6e: port 1(vetha2dec04) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-8b9d6b5c0f6e: port 1(vetha2dec04) entered disabled state
+Oct 28 09:13:26 ailab-ubuntu kernel: vetha2dec04: entered allmulticast mode
+Oct 28 09:13:26 ailab-ubuntu kernel: vetha2dec04: entered promiscuous mode
+Oct 28 09:13:26 ailab-ubuntu kernel: br-bfc9ed6b6de8: port 1(veth742c4a1) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-bfc9ed6b6de8: port 1(veth742c4a1) entered disabled state
+Oct 28 09:13:26 ailab-ubuntu kernel: veth742c4a1: entered allmulticast mode
+Oct 28 09:13:26 ailab-ubuntu kernel: veth742c4a1: entered promiscuous mode
+Oct 28 09:13:26 ailab-ubuntu kernel: br-544d7bc0a36a: port 1(veth373f781) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-544d7bc0a36a: port 1(veth373f781) entered disabled state
+Oct 28 09:13:26 ailab-ubuntu kernel: veth373f781: entered allmulticast mode
+Oct 28 09:13:26 ailab-ubuntu kernel: veth373f781: entered promiscuous mode
+Oct 28 09:13:26 ailab-ubuntu kernel: br-bc54e2a012f2: port 1(veth8626761) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-bc54e2a012f2: port 1(veth8626761) entered disabled state
+Oct 28 09:13:26 ailab-ubuntu kernel: veth8626761: entered allmulticast mode
+Oct 28 09:13:26 ailab-ubuntu kernel: veth8626761: entered promiscuous mode
+Oct 28 09:13:26 ailab-ubuntu kernel: eth0: renamed from veth2bacb08
+Oct 28 09:13:26 ailab-ubuntu kernel: eth0: renamed from veth346ae78
+Oct 28 09:13:26 ailab-ubuntu kernel: eth0: renamed from vethbec7e97
+Oct 28 09:13:26 ailab-ubuntu kernel: br-9a184ea42dc6: port 1(veth3289718) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-9a184ea42dc6: port 1(veth3289718) entered forwarding state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-bfc9ed6b6de8: port 1(veth742c4a1) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-bfc9ed6b6de8: port 1(veth742c4a1) entered forwarding state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-8b9d6b5c0f6e: port 1(vetha2dec04) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-8b9d6b5c0f6e: port 1(vetha2dec04) entered forwarding state
+Oct 28 09:13:26 ailab-ubuntu kernel: eth0: renamed from vethf1c567a
+Oct 28 09:13:26 ailab-ubuntu kernel: eth0: renamed from veth328c3c0
+Oct 28 09:13:26 ailab-ubuntu kernel: br-544d7bc0a36a: port 1(veth373f781) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-544d7bc0a36a: port 1(veth373f781) entered forwarding state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-bc54e2a012f2: port 1(veth8626761) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-bc54e2a012f2: port 1(veth8626761) entered forwarding state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-679571a3fde7: port 1(veth515f506) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-679571a3fde7: port 1(veth515f506) entered disabled state
+Oct 28 09:13:26 ailab-ubuntu kernel: veth515f506: entered allmulticast mode
+Oct 28 09:13:26 ailab-ubuntu kernel: veth515f506: entered promiscuous mode
+Oct 28 09:13:26 ailab-ubuntu kernel: eth0: renamed from veth0a6e572
+Oct 28 09:13:26 ailab-ubuntu kernel: br-679571a3fde7: port 1(veth515f506) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-679571a3fde7: port 1(veth515f506) entered forwarding state
+Oct 28 09:13:26 ailab-ubuntu kernel: kauditd_printk_skb: 117 callbacks suppressed
+Oct 28 09:13:26 ailab-ubuntu kernel: audit: type=1107 audit(1793175206.607:129): pid=951 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_method_call"  bus="system" path="/org/freedesktop/DBus" interface="org.freedesktop.DBus" member="Hello" mask="send" name="org.freedesktop.DBus" pid=2240 label="docker-default" peer_label="unconfined"
+                                      exe="/usr/bin/dbus-daemon" sauid=101 hostname=? addr=? terminal=?'
+Oct 28 09:13:26 ailab-ubuntu kernel: br-db13defb9339: port 1(vethb220a38) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-db13defb9339: port 1(vethb220a38) entered disabled state
+Oct 28 09:13:26 ailab-ubuntu kernel: vethb220a38: entered allmulticast mode
+Oct 28 09:13:26 ailab-ubuntu kernel: vethb220a38: entered promiscuous mode
+Oct 28 09:13:26 ailab-ubuntu kernel: eth0: renamed from vethf4ae3a1
+Oct 28 09:13:26 ailab-ubuntu kernel: br-db13defb9339: port 1(vethb220a38) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: br-db13defb9339: port 1(vethb220a38) entered forwarding state
+Oct 28 09:13:26 ailab-ubuntu kernel: docker0: port 1(vethb6ef930) entered blocking state
+Oct 28 09:13:26 ailab-ubuntu kernel: docker0: port 1(vethb6ef930) entered disabled state
+Oct 28 09:13:26 ailab-ubuntu kernel: vethb6ef930: entered allmulticast mode
+Oct 28 09:13:26 ailab-ubuntu kernel: vethb6ef930: entered promiscuous mode
+Oct 28 09:13:26 ailab-ubuntu kernel: eth0: renamed from veth5d3bbae
+Oct 28 09:13:27 ailab-ubuntu kernel: docker0: port 1(vethb6ef930) entered blocking state
+Oct 28 09:13:27 ailab-ubuntu kernel: docker0: port 1(vethb6ef930) entered forwarding state
+Oct 28 09:13:27 ailab-ubuntu kernel: docker0: port 2(veth54eae8c) entered blocking state
+Oct 28 09:13:27 ailab-ubuntu kernel: docker0: port 2(veth54eae8c) entered disabled state
+Oct 28 09:13:27 ailab-ubuntu kernel: veth54eae8c: entered allmulticast mode
+Oct 28 09:13:27 ailab-ubuntu kernel: veth54eae8c: entered promiscuous mode
+Oct 28 09:13:27 ailab-ubuntu kernel: eth0: renamed from vethe585a3d
+Oct 28 09:13:27 ailab-ubuntu kernel: docker0: port 2(veth54eae8c) entered blocking state
+Oct 28 09:13:27 ailab-ubuntu kernel: docker0: port 2(veth54eae8c) entered forwarding state
+Oct 28 09:13:30 ailab-ubuntu kernel: br-db13defb9339: port 2(vethec966fb) entered blocking state
+Oct 28 09:13:30 ailab-ubuntu kernel: br-db13defb9339: port 2(vethec966fb) entered disabled state
+Oct 28 09:13:30 ailab-ubuntu kernel: vethec966fb: entered allmulticast mode
+Oct 28 09:13:30 ailab-ubuntu kernel: vethec966fb: entered promiscuous mode
+Oct 28 09:13:30 ailab-ubuntu kernel: eth0: renamed from vethe591b1a
+Oct 28 09:13:30 ailab-ubuntu kernel: br-db13defb9339: port 2(vethec966fb) entered blocking state
+Oct 28 09:13:30 ailab-ubuntu kernel: br-db13defb9339: port 2(vethec966fb) entered forwarding state
+Oct 28 09:13:32 ailab-ubuntu kernel: br-db13defb9339: port 3(vethbdeb310) entered blocking state
+Oct 28 09:13:32 ailab-ubuntu kernel: br-db13defb9339: port 3(vethbdeb310) entered disabled state
+Oct 28 09:13:32 ailab-ubuntu kernel: vethbdeb310: entered allmulticast mode
+Oct 28 09:13:32 ailab-ubuntu kernel: vethbdeb310: entered promiscuous mode
+Oct 28 09:13:32 ailab-ubuntu kernel: eth0: renamed from vethfd18d57
+Oct 28 09:13:32 ailab-ubuntu kernel: br-db13defb9339: port 3(vethbdeb310) entered blocking state
+Oct 28 09:13:32 ailab-ubuntu kernel: br-db13defb9339: port 3(vethbdeb310) entered forwarding state
+Oct 28 09:14:00 ailab-ubuntu kernel: nvidia 0000:01:00.0: Using 39-bit DMA addresses
+Oct 28 09:14:00 ailab-ubuntu kernel: nvidia 0000:02:00.0: Using 39-bit DMA addresses
+Oct 28 09:20:36 ailab-ubuntu kernel: docker0: port 3(veth088e3fc) entered blocking state
+Oct 28 09:20:36 ailab-ubuntu kernel: docker0: port 3(veth088e3fc) entered disabled state
+Oct 28 09:20:36 ailab-ubuntu kernel: veth088e3fc: entered allmulticast mode
+Oct 28 09:20:36 ailab-ubuntu kernel: veth088e3fc: entered promiscuous mode
+Oct 28 09:20:36 ailab-ubuntu kernel: eth0: renamed from veth16c76cf
+Oct 28 09:20:36 ailab-ubuntu kernel: docker0: port 3(veth088e3fc) entered blocking state
+Oct 28 09:20:36 ailab-ubuntu kernel: docker0: port 3(veth088e3fc) entered forwarding state
+Oct 28 09:20:52 ailab-ubuntu kernel: docker0: port 3(veth088e3fc) entered disabled state
+Oct 28 09:20:52 ailab-ubuntu kernel: veth16c76cf: renamed from eth0
+Oct 28 09:20:52 ailab-ubuntu kernel: docker0: port 3(veth088e3fc) entered disabled state
+Oct 28 09:20:52 ailab-ubuntu kernel: veth088e3fc (unregistering): left allmulticast mode
+Oct 28 09:20:52 ailab-ubuntu kernel: veth088e3fc (unregistering): left promiscuous mode
+Oct 28 09:20:52 ailab-ubuntu kernel: docker0: port 3(veth088e3fc) entered disabled state

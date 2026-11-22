@@ -1,0 +1,4 @@
+{"arm": "A2", "kind": "warmup", "rep": 0, "length": 4096, "prefill_tok_s": 206.342003698445, "decode_tok_s": 87.7}
+{"arm": "A2", "kind": "warmup", "rep": 0, "length": 65536, "prefill_tok_s": 858.9269201239426, "decode_tok_s": 85.1}
+{"arm": "A2", "kind": "sample", "rep": 0, "length": 4096, "prefill_tok_s": 310.38076505299, "decode_tok_s": 85.6}
+{"arm": "A2", "kind": "sample", "rep": 0, "length": 65536, "prefill_tok_s": 794.6095923313621, "decode_tok_s": 82.6}

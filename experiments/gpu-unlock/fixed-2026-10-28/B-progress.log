@@ -1,0 +1,8 @@
+{"arm": "B", "kind": "warmup", "rep": 0, "length": 4096, "prefill_tok_s": 336.78426375726684, "decode_tok_s": 94.7}
+{"arm": "B", "kind": "warmup", "rep": 0, "length": 65536, "prefill_tok_s": 1694.0281181478138, "decode_tok_s": 93.5}
+{"arm": "B", "kind": "sample", "rep": 0, "length": 4096, "prefill_tok_s": 704.2347338095951, "decode_tok_s": 101.4}
+{"arm": "B", "kind": "sample", "rep": 0, "length": 65536, "prefill_tok_s": 1643.6562961479738, "decode_tok_s": 90.6}
+{"arm": "B", "kind": "sample", "rep": 1, "length": 65536, "prefill_tok_s": 942.3692329769677, "decode_tok_s": 90.3}
+{"arm": "B", "kind": "sample", "rep": 1, "length": 4096, "prefill_tok_s": 504.0224062928312, "decode_tok_s": 94.3}
+{"arm": "B", "kind": "sample", "rep": 2, "length": 4096, "prefill_tok_s": 799.9470359020921, "decode_tok_s": 105.6}
+{"arm": "B", "kind": "sample", "rep": 2, "length": 65536, "prefill_tok_s": 1757.763775649502, "decode_tok_s": 92.9}

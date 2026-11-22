@@ -1,0 +1,62 @@
+{
+  "elapsed_s": 3.3514242030000787,
+  "first_thought_s": 2.130762910000044,
+  "first_visible_s": 3.3487261650000164,
+  "answer": "42",
+  "math_pass": true,
+  "reasoning_chars": 94,
+  "usage": {
+    "prompt_tokens": 58,
+    "completion_tokens": 41,
+    "total_tokens": 99,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "native": {
+    "id": "6675d2726af6",
+    "projection": null,
+    "time": 1793187659.4196022,
+    "duration_s": 3.3,
+    "finish": "stop",
+    "prompt_tokens": 58,
+    "reused": 0,
+    "output_tokens": 41,
+    "first_engine_token_s": 2.129,
+    "prompt_total": 58,
+    "prompt_read": 58,
+    "reasoning_recoveries": 0,
+    "reasoning_repeat_coverage": 0.0,
+    "engine_generated": 41,
+    "prompt_ms": 2099.5,
+    "decode_ms": 1245.4,
+    "decode_tok_s": 32.9,
+    "hit_rate": 0.859,
+    "pcie_share": 0.0,
+    "ram_blobs": 0,
+    "file_blobs": 0,
+    "file_mb": 4529.3,
+    "drafts_offered": 37,
+    "drafts_accepted": 28
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3090",
+      "util": 42,
+      "mem_used": 21252407296,
+      "mem_total": 25769803776,
+      "temp": 74,
+      "power": 184.558
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA GeForce RTX 3090",
+      "util": 64,
+      "mem_used": 21354840064,
+      "mem_total": 25769803776,
+      "temp": 68,
+      "power": 166.986
+    }
+  ]
+}
