@@ -1,0 +1,27 @@
+---
+- name: Inspect installed services before legacy cleanup
+  ansible.builtin.service_facts:
+
+- name: Stop and disable retired LTE MTU services
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    state: stopped
+    enabled: false
+  when: item in ansible_facts.services
+  loop:
+    - tailscale-hetzner-mtu.service
+    - tailscale-tailnet-mtu.service
+
+- name: Remove retired LTE MTU unit files
+  ansible.builtin.file:
+    path: "/etc/systemd/system/{{ item }}"
+    state: absent
+  loop:
+    - tailscale-hetzner-mtu.service
+    - tailscale-tailnet-mtu.service
+  register: retired_mtu_units
+
+- name: Reload systemd after retiring LTE MTU units
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+  when: retired_mtu_units is changed

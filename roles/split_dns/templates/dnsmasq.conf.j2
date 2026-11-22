@@ -12,3 +12,7 @@ server=/{{ domain }}/{{ resolver }}
 {% endfor %}
 {% endfor %}
 server=/{{ tailscale_tailnet_domain }}/{{ tailscale_dns_ip }}
+
+{% for name in split_dns_local_services %}
+host-record={{ services[name].domain }},{{ services[name].target }}
+{% endfor %}

@@ -1,0 +1,42 @@
+---
+# Run the entire secret-consuming Ansible operation on the authorized op-sa host.
+- name: Create private router Ansible workspace on the AI server
+  ansible.builtin.file:
+    path: "{{ router_ipv6_workspace }}"
+    state: directory
+    mode: "0700"
+
+- name: Install scoped native IPv6 router playbook
+  ansible.builtin.copy:
+    src: reconcile.yml
+    dest: "{{ router_ipv6_workspace }}/playbook.yml"
+    mode: "0600"
+
+- name: Install router inventory
+  ansible.builtin.copy:
+    content: "beryl ansible_host=192.168.50.1\n"
+    dest: "{{ router_ipv6_workspace }}/inventory"
+    mode: "0600"
+
+- name: Reconcile Beryl IPv6 and Tailscale NAT using its existing 1Password handover
+  ansible.builtin.command:
+    argv:
+      - /snap/bin/uv
+      - run
+      - --with
+      - ansible-core==2.20.1
+      - ansible-playbook
+      - -i
+      - inventory
+      - playbook.yml
+      - -e
+      - "{{ {'tailscale_nat_enabled': router_tailscale_nat_enabled} | to_json }}"
+    chdir: "{{ router_ipv6_workspace }}"
+  register: router_ipv6_apply
+  changed_when: "router_ipv6_apply.stdout is regex('changed=[1-9][0-9]*')"
+  no_log: true
+
+- name: Verify native IPv6 HTTPS from the AI server
+  ansible.builtin.command:
+    argv: [curl, '-6', --fail, --silent, --show-error, --max-time, '15', --output, /dev/null, 'https://example.com/']
+  changed_when: false

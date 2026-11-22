@@ -4,9 +4,10 @@ netplan_interface: "eth0" # Desired target interface name
 netplan_match_macaddress: "{{ ailab_mac_address }}" # Use MAC from group_vars/all/config.yml
 netplan_address_cidr: "192.168.50.10/24"
 netplan_gateway: "192.168.50.1"
+# Prefer the NUC; the Pi is only a backup and may be offline for maintenance.
 netplan_dns_servers:
-  - "192.168.50.4"
-  - "192.168.50.5"
+  - "{{ homelab_nuc_ip }}"
+  - "{{ nameserver_pi_ip }}"
 netplan_extra_routes:
   - to: "{{ tailscale_cgnat_cidr }}"
     via: "{{ tailscale_lan_route_gateway }}"

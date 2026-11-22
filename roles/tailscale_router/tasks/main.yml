@@ -1,4 +1,8 @@
 ---
+- name: Retire LTE MTU workarounds
+  ansible.builtin.import_tasks: retire-mtu.yml
+  tags: [tailscale-mtu]
+
 - name: Install local LAN route-priority service
   ansible.builtin.template:
     src: tailscale-local-lan-route.service.j2

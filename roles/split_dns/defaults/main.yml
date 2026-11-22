@@ -2,3 +2,9 @@
 split_dns_listen_addresses: ["127.0.0.1", "172.30.80.1"]
 split_dns_container_subnet: "172.30.80.0/24"
 split_dns_container_address: "172.30.80.1"
+
+# Additional existing Docker networks permitted to use this DNS endpoint only.
+split_dns_additional_container_subnets: []
+
+# Catalog services resolved locally on their owning host, independent of WAN/home DNS.
+split_dns_local_services: []

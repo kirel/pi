@@ -1,0 +1,6 @@
+---
+- name: Configure Beryl through the authorized 1Password execution host
+  hosts: ailab_ubuntus
+  gather_facts: false
+  roles:
+    - router_ipv6

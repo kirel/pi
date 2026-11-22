@@ -57,6 +57,16 @@
     comment: Internal Docker DNS
   loop: [udp, tcp]
 
+- name: Allow additional existing Docker networks to use the local DNS endpoint
+  community.general.ufw:
+    rule: allow
+    from_ip: "{{ item.0 }}"
+    to_ip: "{{ split_dns_container_address }}"
+    port: '53'
+    proto: "{{ item.1 }}"
+    comment: Additional Docker DNS
+  loop: "{{ split_dns_additional_container_subnets | product(['udp', 'tcp']) | list }}"
+
 - name: Apply resolver configuration before switching the host
   ansible.builtin.meta: flush_handlers
 

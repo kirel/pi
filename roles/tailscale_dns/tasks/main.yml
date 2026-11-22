@@ -42,6 +42,34 @@
   ansible.builtin.debug:
     var: tailscale_dns_changes
 
+- name: Create private rollback file before modifying split DNS
+  ansible.builtin.tempfile:
+    state: file
+    path: /var/backups
+    prefix: tailscale-split-dns-
+    suffix: .json
+  register: tailscale_dns_backup
+  when:
+    - tailscale_dns_changes | length > 0
+    - not ansible_check_mode
+
+- name: Preserve the previous split DNS map privately
+  ansible.builtin.copy:
+    content: "{{ tailscale_dns_before.json | to_nice_json }}"
+    dest: "{{ tailscale_dns_backup.path }}"
+    mode: '0600'
+  when:
+    - tailscale_dns_changes | length > 0
+    - not ansible_check_mode
+  no_log: true
+
+- name: Report DNS rollback path
+  ansible.builtin.debug:
+    msg: "Previous split DNS map: {{ tailscale_dns_backup.path }}"
+  when:
+    - tailscale_dns_changes | length > 0
+    - not ansible_check_mode
+
 - name: Patch only changed managed DNS domains
   ansible.builtin.uri:
     url: "https://api.tailscale.com/api/v2/tailnet/{{ tailscale_dns_tailnet }}/dns/split-dns"

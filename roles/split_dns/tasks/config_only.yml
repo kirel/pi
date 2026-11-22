@@ -1,0 +1,23 @@
+---
+# Existing resolver only: no package installation, Tailscale changes or bootstrap.
+- name: Back up and validate existing split resolver configuration
+  ansible.builtin.template:
+    src: dnsmasq.conf.j2
+    dest: /etc/dnsmasq-split.conf
+    mode: '0644'
+    backup: true
+    validate: /usr/sbin/dnsmasq --test --conf-file=%s
+  notify: Restart split DNS
+
+- name: Allow additional existing Docker networks to use the local DNS endpoint
+  community.general.ufw:
+    rule: allow
+    from_ip: "{{ item.0 }}"
+    to_ip: "{{ split_dns_container_address }}"
+    port: '53'
+    proto: "{{ item.1 }}"
+    comment: Additional Docker DNS
+  loop: "{{ split_dns_additional_container_subnets | product(['udp', 'tcp']) | list }}"
+
+- name: Apply resolver configuration
+  ansible.builtin.meta: flush_handlers

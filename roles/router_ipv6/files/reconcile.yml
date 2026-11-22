@@ -1,0 +1,68 @@
+---
+- name: Retire LTE IPv6 exception and preserve Tailscale NAT
+  hosts: beryl
+  gather_facts: false
+  vars:
+    ansible_connection: ssh
+    ansible_ssh_password_mechanism: ssh_askpass
+    ansible_user: root
+    ansible_password: "{{ lookup('ansible.builtin.pipe', '/usr/local/bin/op-sa read \"op://homelab/uh4haymipguo44r52o3irvvviy/Passwort neu\"') }}"
+    tailscale_nat_enabled: true
+  tasks:
+    - name: Persist GL.iNet Tailscale NAT without replacing router configuration
+      ansible.builtin.raw: |
+        set -eu
+        desired='{{ tailscale_nat_enabled | bool | ternary("1", "0") }}'
+        # Refuse unknown layouts; do not create a partial firewall zone.
+        test "$(uci -q get tailscale.settings)" = settings
+        test "$(uci -q get firewall.tailscale0)" = zone
+        test "$(uci -q get firewall.tailscale0.device)" = tailscale0
+        # Do not commit unrelated pending UI changes.
+        test -z "$(uci changes tailscale)"
+        test -z "$(uci changes firewall)"
+        changed=0
+        reload=0
+        if [ "$(uci -q get tailscale.settings.masq || true)" != "$desired" ]; then
+          uci set "tailscale.settings.masq=$desired"
+          uci commit tailscale
+          changed=1
+        fi
+        if [ "$(uci -q get firewall.tailscale0.masq || true)" != "$desired" ]; then
+          uci set "firewall.tailscale0.masq=$desired"
+          uci commit firewall
+          changed=1
+          reload=1
+        fi
+        if [ "$desired" = 1 ]; then
+          iptables -t nat -C zone_tailscale0_postrouting -m comment --comment '!fw3' -j MASQUERADE 2>/dev/null || reload=1
+        else
+          if iptables -t nat -S zone_tailscale0_postrouting | grep -q -- '-j MASQUERADE'; then reload=1; fi
+        fi
+        if [ "$reload" = 1 ]; then
+          /etc/init.d/firewall reload >/dev/null
+          changed=1
+        fi
+        if [ "$desired" = 1 ]; then
+          iptables -t nat -C zone_tailscale0_postrouting -m comment --comment '!fw3' -j MASQUERADE
+        fi
+        if [ "$changed" = 1 ]; then echo changed; else echo unchanged; fi
+      register: tailscale_nat_result
+      changed_when: "'changed' in tailscale_nat_result.stdout_lines"
+
+    - name: Reconcile scoped native IPv6 routing rule
+      ansible.builtin.raw: |
+        set -eu
+        test -z "$(uci changes network)"
+        rule=network.ansible_native_ipv6
+        if ! uci -q get "$rule" >/dev/null; then echo unchanged; exit 0; fi
+        uci delete "$rule"
+        uci commit network
+        ubus call network reload >/dev/null
+        echo changed
+      register: native_ipv6_result
+      changed_when: "'changed' in native_ipv6_result.stdout_lines"
+    - name: Verify applied IPv6 rules
+      ansible.builtin.raw: ip -6 rule show
+      register: native_ipv6_rules
+      changed_when: false
+      failed_when: native_ipv6_rules.rc != 0 or 'to 2000::/3 iif br-lan lookup main' in native_ipv6_rules.stdout

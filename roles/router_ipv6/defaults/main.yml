@@ -1,0 +1,4 @@
+---
+# Manage the GL.iNet app's source setting as well as its derived firewall zone.
+router_tailscale_nat_enabled: true
+router_ipv6_workspace: /home/daniel/.local/share/homelab-router-ansible
