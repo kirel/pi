@@ -1,0 +1,97 @@
+---
+- name: Apply the qualified Qwen backend without the broad inference deployment
+  hosts: ailab_ubuntus
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Prepare only the qualified HyperQwen artifact
+      ansible.builtin.include_role:
+        name: llm_inference
+        tasks_from: hyperqwen
+        public: true
+
+    - name: Reconcile only Qwen and its two existing gateway routes
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - "{{ lookup('ansible.builtin.file', 'roles/llm_inference/files/reconcile-qwen.py') }}"
+        stdin: >-
+          {{ {'swap_config': llamaswap_config_path ~ '/config.yaml',
+          'gateway_config': config_root ~ '/litellm/config.yaml',
+          'model': (llamaswap_models | selectattr('alias', 'equalto', 'Qwen3.8-27B-Instruct-AutoRound-vLLM') | first),
+          'apply': not ansible_check_mode} | to_json }}
+      register: qwen_reconcile
+      changed_when: (qwen_reconcile.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+      diff: false
+
+    - name: Reload the existing local gateway after the scoped route change
+      ansible.builtin.include_tasks: roles/llm_tools/tasks/reload-proxy.yml
+      when:
+        - not ansible_check_mode
+        - (qwen_reconcile.stdout | from_json).gateway_changed
+
+    - name: Wait for the manager to finish its watched configuration reload
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import subprocess, sys
+            p = subprocess.run(['docker', 'logs', '--since', sys.argv[1], 'llama-swap'], capture_output=True, text=True)
+            raise SystemExit(0 if 'configuration reloaded' in p.stdout + p.stderr else 1)
+          - "{{ (qwen_reconcile.stdout | from_json).applied_at | string }}"
+      register: qwen_reload
+      until: qwen_reload.rc == 0
+      retries: 24
+      delay: 2
+      changed_when: false
+      when:
+        - not ansible_check_mode
+        - (qwen_reconcile.stdout | from_json).swap_changed
+      no_log: true
+
+    - name: Warm the unchanged audio and embedding models before Qwen
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ llamaswap_port }}/upstream/{{ item }}/health"
+        timeout: 900
+        status_code: 200
+      loop:
+        - "{{ model_group_alias['home-embed'] }}"
+        - "{{ model_group_alias['home-asr'] }}"
+        - "{{ model_group_alias['home-tts'] }}"
+      when: not ansible_check_mode
+      changed_when: false
+
+    - name: Trigger the configured Qwen backend through the normal manager
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ llamaswap_port }}/v1/chat/completions"
+        method: POST
+        body_format: json
+        body:
+          model: Qwen3.8-27B-Instruct-AutoRound-vLLM
+          messages: [{role: user, content: "Reply exactly READY."}]
+          max_tokens: 16
+          temperature: 0
+          chat_template_kwargs: {enable_thinking: false}
+        timeout: 900
+        status_code: 200
+      when: not ansible_check_mode
+      changed_when: false
+      no_log: true
+
+    - name: Require the manager to report the qualified Qwen configuration
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ llamaswap_port }}/running"
+        return_content: true
+      register: qwen_running
+      until: >-
+        (qwen_running.json.running | selectattr('model', 'equalto', 'Qwen3.8-27B-Instruct-AutoRound-vLLM')
+        | selectattr('state', 'equalto', 'ready')
+        | selectattr('cmd', 'search', llamaswap_hyperqwen_image) | list | length == 1)
+      retries: 24
+      delay: 5
+      when: not ansible_check_mode
+      no_log: true

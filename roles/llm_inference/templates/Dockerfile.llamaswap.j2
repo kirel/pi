@@ -38,3 +38,8 @@ RUN cmake -B build \
 FROM {{ llamaswap_base_image }}
 
 COPY --from=build /out/ /app/
+
+# Upgrade only the router; retain the qualified inference binaries.
+ADD --checksum=sha256:{{ llamaswap_archive_sha256 }} https://github.com/mostlygeek/llama-swap/releases/download/v{{ llamaswap_version }}/llama-swap_{{ llamaswap_version }}_linux_amd64.tar.gz /tmp/llama-swap.tar.gz
+RUN tar -xzf /tmp/llama-swap.tar.gz -C /app llama-swap \
+    && rm /tmp/llama-swap.tar.gz

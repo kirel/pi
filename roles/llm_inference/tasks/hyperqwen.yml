@@ -1,0 +1,42 @@
+---
+- name: Validate the pinned prepared model and qualification receipt
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import hashlib, json, pathlib, subprocess, sys
+        spec = json.load(sys.stdin)
+        root = pathlib.Path(spec['path'])
+        receipt = json.loads((root / 'qualification.json').read_text())
+        assert receipt['passed'] and receipt['image_id'] == spec['image_id'], 'Unqualified HyperQwen artifact'
+        for relative, expected in spec['hashes'].items():
+            assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == expected, 'Prepared model metadata changed'
+        actual = json.loads(subprocess.check_output(['docker', 'image', 'inspect', spec['image_id']]))[0]
+        assert actual['Id'] == spec['image_id'], 'Load or rebuild the pinned qualified image before deployment'
+        tagged = subprocess.run(['docker', 'image', 'inspect', spec['image']], capture_output=True, text=True)
+        changed = tagged.returncode != 0
+        if not changed:
+            assert json.loads(tagged.stdout)[0]['Id'] == spec['image_id'], 'Production image tag drift'
+        elif spec['apply']:
+            subprocess.run(['docker', 'tag', spec['image_id'], spec['image']], check=True)
+        print(json.dumps({'changed': changed, 'qualified': True}))
+    stdin: >-
+      {{ {'path': llamaswap_hyperqwen_data_path, 'image': llamaswap_hyperqwen_image,
+      'image_id': llamaswap_hyperqwen_image_id, 'hashes': llamaswap_hyperqwen_config_hashes,
+      'apply': not ansible_check_mode} | to_json }}
+  register: hyperqwen_artifact
+  changed_when: (hyperqwen_artifact.stdout | from_json).changed
+  check_mode: false
+
+- name: Record the owning pinned model sources
+  ansible.builtin.copy:
+    content: >-
+      {{ {'source_revision': llamaswap_hyperqwen_revision,
+      'image': llamaswap_hyperqwen_image, 'image_id': llamaswap_hyperqwen_image_id,
+      'sources': llamaswap_hyperqwen_model_sources,
+      'metadata_hashes': llamaswap_hyperqwen_config_hashes} | to_nice_json }}
+    dest: "{{ llamaswap_hyperqwen_data_path }}/manifest.json"
+    owner: root
+    group: root
+    mode: "0644"

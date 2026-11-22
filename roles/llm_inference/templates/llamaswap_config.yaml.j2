@@ -5,8 +5,9 @@ healthCheckTimeout: {{ llamaswap_health_check_timeout }}
 sendLoadingState: true
 
 
+{% set serving_models = llamaswap_models + (llamaswap_native_models | default([])) %}
 models:
-{% for model in llamaswap_models if model.enabled | default(true) | bool %}
+{% for model in serving_models if model.enabled | default(true) | bool %}
   {{ model.alias }}:
 {% if model.aliases is defined and model.aliases %}
     aliases:
@@ -29,6 +30,10 @@ models:
 {% if model.cmd_stop is defined %}
     cmdStop: |
       {{ model.cmd_stop }}
+{% endif %}
+{% if model.filters is defined %}
+    filters:
+{{ model.filters | to_nice_yaml(indent=2) | indent(6, true) }}
 {% endif %}
     cmd: |
       {{ model.cmd }}
@@ -54,7 +59,7 @@ groups:
     exclusive: {{ group_config.exclusive | lower }}
 {% endif %}
     members:
-{% for model in llamaswap_models if group_name == model.group and model.enabled | default(true) | bool %}
+{% for model in serving_models if group_name == model.group and model.enabled | default(true) | bool %}
       - "{{ model.alias }}"
 {% endfor %}
 {% endfor %}

@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+export STRATA_ROUTE_TAIL_SKIP=0
 cd /opt/strata/terminal
 python=/opt/strata/terminal/python/bin/python3
 gpu_indices=$("$python" - <<'PY'
@@ -10,7 +11,7 @@ cards = {uuid.strip(): index.strip() for index, uuid in csv.reader(rows.splitlin
 print(",".join(cards[uuid] for uuid in os.environ["STRATA_GPU_UUIDS"].split(",")))
 PY
 )
-quant=${STRATA_MODEL:-IQ2_XS}
+quant=${STRATA_MODEL:-IQ3_XXS}
 vision=${STRATA_VISION:-no}
 config_name=strata-$(printf %s "$quant" | tr '[:upper:]' '[:lower:]').json
 cfg=/data/config/$config_name

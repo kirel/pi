@@ -4,29 +4,32 @@
 # --- llama-swap Settings ---
 llamaswap_enabled: true
 llamaswap_container_name: "llama-swap"
-llamaswap_base_image: "ghcr.io/mostlygeek/llama-swap:cuda@sha256:915dea80fb2a01cb2ba6c02dcb0196e8043c715fad9aa74021f99b28574901fc"
-llamaswap_llama_cpp_version: "b10353"
-llamaswap_image: "kirelabs/llama-swap:cuda-{{ llamaswap_llama_cpp_version }}"
+llamaswap_base_image: "ghcr.io/mostlygeek/llama-swap:cuda@sha256:aee58b4df2bb948f2bc82cd9c6a15bcd568c791288efe0a9a4b4dd3532fd4f74"
+llamaswap_llama_cpp_version: "b12211"
+llamaswap_version: "274"
+llamaswap_archive_sha256: "8a26821783b10044dc7cbee08892caeea7517d4884ec384321028c99aeb2008a"
+llamaswap_image: "kirelabs/llama-swap:cuda-{{ llamaswap_llama_cpp_version }}-swap{{ llamaswap_version }}"
 llamaswap_build_path: "{{ llamaswap_config_path }}/image-build"
-# Official 0.2.2-cuda13 release, pinned to the verified registry artifact (engine 0.1.47).
-llamaswap_strata_image: "ghcr.io/niko1221/strata@sha256:17e96f76fb85ee47b445b38ebfe9e4190b96ebde522e109d40efa2f2404a4503"
+# Official 0.2.16-cuda13 release, pinned to the verified registry artifact (engine 0.1.62).
+llamaswap_strata_image: "ghcr.io/niko1221/strata@sha256:acc0feffeef9d4123e3928537300357908937de530d53771053b6db57129a0c1"
 llamaswap_strata_data_path: "{{ llamaswap_config_path }}/strata-data"
-# Keep the Qwen3.8-Flash-Next runtime isolated from the pinned production
-# llama.cpp binary. The MTP graph is still under review in PR #27836, so pin
-# its head, the detached-sidecar loader fix, and the two subsequently merged
-# qwen4exp fixes needed for a fair CUDA benchmark (faster indexer reduction
-# and on-device recurrent rollback).
-llamaswap_qwen38_flash_next_repository: "https://github.com/ggml-org/llama.cpp.git"
-llamaswap_qwen38_flash_next_revision: "1d8de7c1b0c7d2febf8f983174d8e6a711e2b1af"
-llamaswap_qwen38_flash_next_cherry_picks:
-  - "a82a58a57fc307e5cec0dc68db64d143339be4f2"
-  - "09412af38a9fe328da2ed452a40f310eea350290"
-  - "0eadefebd3f8f92a86d634a0e5b8fffc9dc792c0"
-llamaswap_qwen38_flash_next_image: "kirelabs/llama-server:qwen38-flash-next-mtp-1d8de7c1-detached-rs"
+# Qualified HyperQwen artifact; keep the tested local image ID immutable.
+llamaswap_hyperqwen_image: "kirelabs/hyperqwen:6ab9bd0"
+llamaswap_hyperqwen_image_id: "sha256:e0062715fd48ecee73c9155d9e9c0c5eabce0e257d4dce287b0f22de6023b76d"
+llamaswap_hyperqwen_revision: "6ab9bd05cb84b538a6595d634f3e337ac8a80856"
+llamaswap_hyperqwen_data_path: "{{ llamaswap_config_path }}/hyperqwen"
+llamaswap_hyperqwen_config_hashes:
+  target/config.json: "5a3e7312dee3a6c5909beb854b05ac818be836683730e4facba81f547b77fd62"
+  target/model.safetensors.index.json: "0821f46e4a9888262e8f63d5a3c39e3be93e62fa3acd95febeb9a2c9bd9131a1"
+  drafter/config.json: "61d6276fe8d76295232cb02d26cbb0d29c25565911f50441e779c88c9220c556"
+llamaswap_hyperqwen_model_sources:
+  base: "dbirks/Qwen3.8-27B-W4A16-AutoRound@1f05c441c4e64ae0549de44fa9ea5a6d43610314"
+  head: "syvai/qwen3.8-27b-3090-fast-variant@124c14e7e8c7d2f5402933b9af368e772a9fcf0c"
+  drafter: "syvai/Qwen3.8-27B-DFlash2-W4A16@4d30ec736ffc6b8688dc2ae2b502d9b48bdec279"
 llamaswap_port: "8080"
 llamaswap_config_path: "{{ llamaswap_host_path }}"
 llamaswap_backend_network: "llamaswap-backends"
-llamaswap_crispasr_image: "ghcr.io/crispstrobe/crispasr@sha256:242d3ee300b4c5593239dfa6a00de4166f704c4634e3058246547b48b11c9699"
+llamaswap_crispasr_image: "ghcr.io/crispstrobe/crispasr@sha256:6291f7e1ba6f3389e7730131e997d7b14a4f773c81c03fa20604c2bbf9552646"
 llamaswap_crispasr_container_name: "llamaswap-crispasr-asr"
 llamaswap_crispasr_internal_port: 8080
 llamaswap_crispasr_wyoming_port: 10302
