@@ -79,7 +79,8 @@
                 'homepage.server': (inventory_hostname),
                 'homepage.container': 'jellyfin',
                 'homepage.widget.type': 'jellyfin',
-                'homepage.widget.url': 'http://192.168.50.5:8096',
+                'homepage.widget.url': 'http://' ~ homelab_nuc_ip ~ ':' ~ (jellyfin_http_port | string),
+                'homepage.widget.version': '2',
                 'homepage.widget.key': (jellyfin_api_key)
                } | combine(services['jellyfin'] | autokuma_labels('jellyfin', 'jellyfin')) }}
 
@@ -102,7 +103,7 @@
                 'homepage.server': (inventory_hostname),
                 'homepage.container': 'navidrome',
                 'homepage.widget.type': 'navidrome',
-                'homepage.widget.url': 'https://music.lan',
+                'homepage.widget.url': 'http://' ~ homelab_nuc_ip ~ ':' ~ (navidrome_http_port | string),
                 'homepage.widget.user': 'daniel',
                 'homepage.widget.token': (navidrome_token),
                 'homepage.widget.salt': (navidrome_salt)

@@ -33,6 +33,7 @@
     restart_policy: unless-stopped
     device_requests:
       - driver: nvidia
+        count: 0
         device_ids: ["{{ gpu_5060ti_uuid }}"]
         capabilities:
           - ["gpu"]
@@ -87,8 +88,7 @@
     user: "{{ ansible_user }}"
     key: "{{ comfyui_openclaw_ssh_key }}"
     key_options: 'command="docker exec {{ comfyui_container_name }} sh -c \"$SSH_ORIGINAL_COMMAND\"",restrict'
-    state: present
+    state: "{{ 'present' if comfyui_openclaw_ssh_enabled | default(false) else 'absent' }}"
     exclusive: false
     manage_dir: true
   become: true
-  when: comfyui_openclaw_ssh_enabled | default(true)

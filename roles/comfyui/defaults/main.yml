@@ -11,4 +11,4 @@ comfyui_custom_python_packages:
   # ComfyUI-LTXVideo imports pad from pyramid.py; Kornia 0.8.3 removed it.
   - kornia==0.8.2
 comfyui_openclaw_ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGOtmOfi47EnpdA/9ciKYhLI2b9+aGCWby3aRWgRb5D7 shrimp-openclaw@github.com"
-comfyui_openclaw_ssh_enabled: true
+comfyui_openclaw_ssh_enabled: false

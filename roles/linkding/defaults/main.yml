@@ -15,4 +15,4 @@ linkding_oidc_user_endpoint: "{{ linkding_oidc_provider_url }}/api/oidc/userinfo
 linkding_oidc_jwks_endpoint: >-
   {{ linkding_oidc_provider_url }}/.well-known/jwks.json
 linkding_oidc_username: daniel
-linkding_oidc_email: danishkirel@gmail.com
+linkding_oidc_email: "{{ vault_access_identity_emails.daniel }}"

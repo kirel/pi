@@ -56,10 +56,6 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
-    labels:
-      - homepage.name={{ services['immich'].name }} Redis
-      - homepage.server={{ inventory_hostname }}
-      - homepage.container=immich_redis
 
   database:
     image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
@@ -79,7 +75,3 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-    labels:
-      - homepage.name={{ services['immich'].name }} Database
-      - homepage.server={{ inventory_hostname }}
-      - homepage.container=immich_postgres

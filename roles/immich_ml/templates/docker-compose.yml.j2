@@ -32,10 +32,6 @@ services:
               device_ids: ["{{ immich_ml_gpu_uuid }}"]
               capabilities: [gpu]
 {% endif %}
-    labels:
-      - homepage.name=Immich Machine Learning
-      - homepage.server={{ inventory_hostname }}
-      - homepage.container={{ immich_ml_service_name }}
 
 volumes:
   model-cache:
