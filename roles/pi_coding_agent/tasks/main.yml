@@ -1,0 +1,171 @@
+---
+- name: Verify the personal account exists
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ username_personal }}"
+
+- name: Require the established personal home
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.getent_passwd[username_personal][4] == '/home/' ~ username_personal
+
+- name: Inspect existing npm Pi installation without shell startup hooks
+  become: true
+  become_user: "{{ username_personal }}"
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import glob, json, os
+        home = os.path.expanduser('~')
+        paths = glob.glob(home + '/.nvm/versions/node/*/lib/node_modules/@earendil-works/pi-coding-agent/package.json')
+        paths += glob.glob(home + '/.local/share/pi-npm/lib/node_modules/@earendil-works/pi-coding-agent/package.json')
+        assert len(paths) <= 1, 'Multiple Pi npm installations require review'
+        prefix = paths[0].split('/lib/node_modules/')[0] if paths else home + '/.local/share/pi-npm'
+        print(json.dumps({'prefix': prefix, 'reuse_nvm': '/.nvm/' in prefix,
+                          'version': json.load(open(paths[0]))['version'] if paths and os.path.exists(prefix + '/bin/pi') else None}))
+  register: pi_coding_agent_existing
+  changed_when: false
+  check_mode: false
+
+- name: Set explicit paths without changing global Node selection
+  ansible.builtin.set_fact:
+    pi_coding_agent_home: "/home/{{ username_personal }}"
+    pi_coding_agent_prefix: "{{ (pi_coding_agent_existing.stdout | from_json).prefix }}"
+    pi_coding_agent_node_bin: "{{ (pi_coding_agent_existing.stdout | from_json).prefix ~ '/bin' if (pi_coding_agent_existing.stdout | from_json).reuse_nvm else '/home/' ~ username_personal ~ '/.local/share/pi-node/node-v' ~ pi_coding_agent_node_version ~ '-linux-x64/bin' }}"
+
+- name: Install and configure Pi as its personal owner
+  become: true
+  become_user: "{{ username_personal }}"
+  environment:
+    HOME: "{{ pi_coding_agent_home }}"
+    PATH: "{{ pi_coding_agent_node_bin }}:{{ pi_coding_agent_prefix }}/bin:/usr/local/bin:/usr/bin:/bin"
+    PI_CODING_AGENT_DIR: "{{ pi_coding_agent_home }}/.pi/agent"
+  block:
+    - name: Create user-owned runtime directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0700"
+      loop:
+        - "{{ pi_coding_agent_home }}/.local/share/pi-node"
+        - "{{ pi_coding_agent_home }}/.local/bin"
+        - "{{ pi_coding_agent_home }}/.pi/agent"
+      when: item == pi_coding_agent_home ~ '/.pi/agent' or not (pi_coding_agent_existing.stdout | from_json).reuse_nvm
+
+    - name: Read host architecture
+      ansible.builtin.command: uname -m
+      register: pi_coding_agent_arch
+      changed_when: false
+      check_mode: false
+
+    - name: Validate the pinned Node artifact architecture
+      ansible.builtin.assert:
+        that: pi_coding_agent_arch.stdout == 'x86_64'
+
+    - name: Download the verified private Node runtime where no NVM Pi exists
+      ansible.builtin.get_url:
+        url: "https://nodejs.org/dist/v{{ pi_coding_agent_node_version }}/node-v{{ pi_coding_agent_node_version }}-linux-x64.tar.xz"
+        dest: "{{ pi_coding_agent_home }}/.local/share/pi-node/node.tar.xz"
+        checksum: "sha256:{{ pi_coding_agent_node_sha256 }}"
+        mode: "0600"
+      register: pi_coding_agent_node_download
+      retries: 3
+      delay: 2
+      until: pi_coding_agent_node_download is succeeded
+      when: not (pi_coding_agent_existing.stdout | from_json).reuse_nvm
+
+    - name: Extract the private runtime without replacing system Node
+      ansible.builtin.unarchive:
+        src: "{{ pi_coding_agent_home }}/.local/share/pi-node/node.tar.xz"
+        dest: "{{ pi_coding_agent_home }}/.local/share/pi-node"
+        remote_src: true
+        creates: "{{ pi_coding_agent_node_bin }}/node"
+      when:
+        - not (pi_coding_agent_existing.stdout | from_json).reuse_nvm
+        - not ansible_check_mode
+
+    - name: Install the pinned Pi package in its existing or dedicated npm prefix
+      ansible.builtin.command:
+        argv:
+          - "{{ pi_coding_agent_node_bin }}/npm"
+          - install
+          - --global
+          - --prefix
+          - "{{ pi_coding_agent_prefix }}"
+          - "@earendil-works/pi-coding-agent@{{ pi_coding_agent_version }}"
+          - --no-audit
+          - --no-fund
+      register: pi_coding_agent_npm_install
+      retries: 2
+      delay: 2
+      until: pi_coding_agent_npm_install is succeeded
+      when: (pi_coding_agent_existing.stdout | from_json).version != pi_coding_agent_version
+
+    - name: Inspect the installed provider extension version
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import json, pathlib
+            p = pathlib.Path.home() / '.pi/agent/npm/node_modules/pi-provider-litellm/package.json'
+            print(json.loads(p.read_text())['version'] if p.exists() else 'missing')
+      register: pi_coding_agent_extension
+      changed_when: false
+      check_mode: false
+
+    - name: Install the pinned extension through Pi's native package manager
+      ansible.builtin.command:
+        argv:
+          - "{{ pi_coding_agent_prefix }}/bin/pi"
+          - install
+          - "npm:pi-provider-litellm@{{ pi_coding_agent_extension_version }}"
+      when: pi_coding_agent_extension.stdout != pi_coding_agent_extension_version
+
+    - name: Reconcile only the two provider URLs and login support
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - "{{ lookup('file', role_path ~ '/files/providers.py') }}"
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+        stdin: "{{ {'litellm': 'https://' ~ services.litellm.domain, 'litellm-remote': 'https://' ~ services['litellm-remote'].domain} | to_json }}"
+      check_mode: false
+      register: pi_coding_agent_providers
+      changed_when: "'CHANGED' in pi_coding_agent_providers.stdout"
+      no_log: true
+      diff: false
+
+    - name: Publish Pi in the existing personal bin directory
+      ansible.builtin.copy:
+        dest: "{{ pi_coding_agent_home }}/.local/bin/pi"
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          export PATH="{{ pi_coding_agent_node_bin }}:{{ pi_coding_agent_prefix }}/bin:$PATH"
+          exec "{{ pi_coding_agent_prefix }}/bin/pi" "$@"
+      when: not (pi_coding_agent_existing.stdout | from_json).reuse_nvm
+
+    - name: Enable the personal bin directory in login shells
+      ansible.builtin.blockinfile:
+        path: "{{ pi_coding_agent_home }}/{{ item }}"
+        create: true
+        mode: "0644"
+        marker: "# {mark} ANSIBLE PI PERSONAL BIN"
+        block: |
+          case ":$PATH:" in
+            *":$HOME/.local/bin:"*) ;;
+            *) export PATH="$HOME/.local/bin:$PATH" ;;
+          esac
+      loop: "{{ ['.profile'] + (['.zprofile'] if ansible_facts.getent_passwd[username_personal][5] is search('zsh$') else []) }}"
+      when: not (pi_coding_agent_existing.stdout | from_json).reuse_nvm
+
+    - name: Verify the actual Pi version
+      ansible.builtin.command:
+        argv: ["{{ pi_coding_agent_prefix }}/bin/pi", --version]
+      register: pi_coding_agent_live_version
+      changed_when: false
+      failed_when: pi_coding_agent_live_version.stdout | trim != pi_coding_agent_version
+      when: not ansible_check_mode

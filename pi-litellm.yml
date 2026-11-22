@@ -1,0 +1,50 @@
+---
+- name: Configure the existing local Pi client for separate LiteLLM gateways
+  hosts: ailab_ubuntus
+  gather_facts: false
+  become: true
+  become_user: "{{ username_personal }}"
+  tasks:
+    - name: Enable the remote provider login without changing local OAuth or defaults
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import json, os, sys, tempfile
+            from pathlib import Path
+            path = Path(sys.argv[1])
+            original = path.read_text()
+            config = json.loads(original)
+            providers = config.setdefault('litellm', {}).setdefault('providers', {})
+            desired = {'baseUrl': 'https://litellm-remote.kirelabs.org', 'enableOAuth': True}
+            existing = providers.get('litellm-remote')
+            if existing is not None:
+                assert existing.get('baseUrl') == desired['baseUrl'], 'Existing remote provider needs review'
+                desired = {**existing, **desired}
+            if existing == desired:
+                print('OK')
+            else:
+                providers['litellm-remote'] = desired
+                rendered = json.dumps(config, indent=2) + '\n'
+                assert json.loads(rendered) == config
+                if sys.argv[2] == 'check':
+                    print('CHANGED')
+                    sys.exit(0)
+                fd, backup = tempfile.mkstemp(prefix='settings.before-litellm-remote-', suffix='.json', dir=path.parent)
+                with os.fdopen(fd, 'w') as output:
+                    output.write(original)
+                metadata = path.stat()
+                fd, temporary = tempfile.mkstemp(prefix='.settings-', dir=path.parent)
+                with os.fdopen(fd, 'w') as output:
+                    output.write(rendered)
+                os.chmod(temporary, metadata.st_mode & 0o777)
+                os.replace(temporary, path)
+                print('CHANGED')
+          - "/home/{{ username_personal }}/.pi/agent/settings.json"
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+      check_mode: false
+      register: pi_litellm_provider
+      changed_when: "'CHANGED' in pi_litellm_provider.stdout"
+      no_log: true
+      diff: false

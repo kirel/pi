@@ -1,0 +1,25 @@
+---
+- name: Install 1Password CLI for the personal Pi clients without copying accounts
+  hosts: homelab:dashserv
+  become: true
+  gather_facts: true
+  gather_subset: [min]
+  pre_tasks:
+    - name: Inspect only the existing service-account file metadata
+      ansible.builtin.stat:
+        path: "/home/{{ username_personal }}/.config/op/service-account-token"
+        get_checksum: false
+      register: pi_fleet_op_token
+  roles:
+    - role: onepassword_cli
+      onepassword_cli_verify_service_account: "{{ pi_fleet_op_token.stat.exists }}"
+  tasks:
+    - name: Verify the installed CLI binary
+      ansible.builtin.command: /usr/bin/op --version
+      register: pi_fleet_op_version
+      changed_when: false
+    - name: Report version and whether an existing account was verified
+      ansible.builtin.debug:
+        msg:
+          version: "{{ pi_fleet_op_version.stdout }}"
+          existing_account_verified: "{{ pi_fleet_op_token.stat.exists }}"

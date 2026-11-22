@@ -1,0 +1,34 @@
+---
+pi_litellm_common_routes:
+  - /v1/chat/completions
+  - /chat/completions
+  - /v1/responses
+  - /responses
+  - /v1/models
+  - /models
+  - /model/info
+pi_litellm_remote_routes: "{{ pi_litellm_common_routes + ['/v1/messages'] }}"
+
+# Remote-only personal model credential; never consumed by local key reconciliation.
+pi_litellm_remote_key:
+  key_alias: pi-remote
+  user_id: "{{ litellm_family_users.daniel.id }}"
+  team_id: "{{ access_policy.clients['pi-remote'].team_id }}"
+  models: "{{ (access_policy | access_manifest('remote'))['keys']['pi-remote'].models }}"
+  allowed_routes: "{{ pi_litellm_remote_routes }}"
+pi_litellm_remote_item_title: Pi Remote LiteLLM
+pi_litellm_remote_item_reference: op://homelab/Pi Remote LiteLLM/credential
+
+# npm fleet pins; AI Lab's existing NVM npm prefix remains authoritative.
+pi_coding_agent_version: "1.4.0"
+pi_coding_agent_extension_version: "4.7.1"
+pi_coding_agent_node_version: "25.0.0"
+pi_coding_agent_node_sha256: 14dd807cb4f1dbc2136849a668101a28446de6415fa20d46d776125deecb68e3
+
+pi_litellm_local_chat_models: "{{ (llamaswap_models | litellm_local_model_names([])) | reject('search', '(?i)embed|asr|tts|whisper') | list }}"
+pi_litellm_local_key:
+  key_alias: pi-local
+  user_id: "{{ litellm_family_users.daniel.id }}"
+  team_id: "{{ access_policy.clients['pi-local'].team_id }}"
+  models: "{{ (access_policy | access_grants('pi-local')).models }}"
+  allowed_routes: "{{ pi_litellm_common_routes }}"

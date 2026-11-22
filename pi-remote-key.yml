@@ -1,0 +1,3 @@
+---
+# Compatibility entry point: all personal Pi clients now use deployment-time secrets.
+- import_playbook: pi-fleet-credentials.yml

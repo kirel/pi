@@ -1,0 +1,6 @@
+---
+- name: Manage Daniel's npm Pi clients without touching gateway services
+  hosts: homelab:dashserv:ailab_ubuntus
+  gather_facts: false
+  roles:
+    - role: pi_coding_agent
