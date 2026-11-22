@@ -1,0 +1,16 @@
+---
+- name: Reconcile only consolidated CPA DNS records
+  hosts: homelab
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Select the two existing CPA service hostnames
+      ansible.builtin.set_fact:
+        cpa_dns_services: "{{ {'cpa': services.cpa, 'cpa-usage': services['cpa-usage']} }}"
+    - name: Reconcile only the selected service records
+      ansible.builtin.include_role:
+        name: regfish_dns
+      vars:
+        services: "{{ cpa_dns_services }}"
+        regfish_dns_zones:
+          kirelabs.org: []

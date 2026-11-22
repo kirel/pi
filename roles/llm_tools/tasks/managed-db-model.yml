@@ -1,0 +1,38 @@
+---
+- name: Check and publish the managed LiteLLM deployment
+  no_log: true
+  diff: false
+  vars:
+    model_rows: "{{ llm_tools_model_inventory.json.data | selectattr('model_name', 'equalto', litellm_managed_db_model.model_name) | list }}"
+  block:
+    - name: Read the local deployment inventory
+      ansible.builtin.uri:
+        url: "{{ litellm_managed_keys_api_base_url }}/model/info"
+        headers:
+          Authorization: "Bearer {{ litellm_master_key }}"
+      register: llm_tools_model_inventory
+      check_mode: false
+
+    - name: Verify the existing deployment identity and backend
+      ansible.builtin.assert:
+        that:
+          - model_rows | length == 1
+          - model_rows[0].model_info.id == litellm_managed_db_model.model_info.id
+          - model_rows[0].litellm_params.model == litellm_managed_db_model.litellm_params.model
+          - model_rows[0].litellm_params.api_base == litellm_managed_db_model.litellm_params.api_base
+          - model_rows[0].litellm_params.use_chat_completions_api == litellm_managed_db_model.litellm_params.use_chat_completions_api
+          - model_rows[0].model_info.max_input_tokens == litellm_managed_db_model.model_info.max_input_tokens
+          - model_rows[0].model_info.supports_function_calling == litellm_managed_db_model.model_info.supports_function_calling
+      when: model_rows | length > 0
+
+    - name: Publish the missing deployment through the native API
+      ansible.builtin.uri:
+        url: "{{ litellm_managed_keys_api_base_url }}/model/new"
+        method: POST
+        headers:
+          Authorization: "Bearer {{ litellm_master_key }}"
+        body_format: json
+        body: "{{ litellm_managed_db_model }}"
+        status_code: [200, 201]
+      changed_when: true
+      when: model_rows | length == 0

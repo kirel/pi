@@ -1,0 +1,39 @@
+---
+# Narrow local reconciliation; preserve all destination credentials and IDs.
+- name: Build the public catalog manifest from the owning definitions
+  ansible.builtin.set_fact:
+    local_mcp_manifest: >-
+      {{ local_mcp_manifest | default({}) | combine({item.key:
+      item.value | dict2items | selectattr('key', 'in',
+      ['url', 'transport', 'command', 'args', 'access_groups', 'timeout', 'connect_timeout'])
+      | items2dict}) }}
+  loop: "{{ litellm_mcp_servers | dict2items }}"
+  no_log: true
+
+- name: Reconcile public routes while preserving destination authentication
+  ansible.builtin.command:
+    argv: >-
+      {{ ['python3', '-c', lookup('ansible.builtin.file', playbook_dir +
+      '/roles/litellm_remote/files/reconcile-mcp-catalog.py'), '--config',
+      config_root ~ '/litellm/config.yaml'] +
+      (['--apply'] if not ansible_check_mode else []) }}
+    stdin: >-
+      {{ {'manifest': local_mcp_manifest, 'owners': litellm_mcp_site_owners,
+      'site': litellm_mcp_site,
+      'approved_removals': litellm_local_mcp_approved_removals | default([]),
+      'retained_servers': litellm_mcp_retained_servers | default([])} | to_json }}
+  register: local_mcp_catalog_result
+  changed_when: (local_mcp_catalog_result.stdout | from_json).changed
+  check_mode: false
+  no_log: true
+  diff: false
+
+- name: Report only changed public fields and private backup location
+  ansible.builtin.debug:
+    msg: "{{ local_mcp_catalog_result.stdout | from_json }}"
+
+- name: Reload the changed local catalog
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/roles/llm_tools/tasks/reload-proxy.yml"
+  when:
+    - not ansible_check_mode
+    - (local_mcp_catalog_result.stdout | from_json).changed

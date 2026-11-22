@@ -18,15 +18,48 @@
   no_log: true
   diff: false
 
-- name: Provide the existing CPA credential to the playground
+- name: Reconcile the dedicated model-only key on the existing remote gateway
+  ansible.builtin.command:
+    argv:
+      - docker
+      - exec
+      - -i
+      - litellm-remote-proxy-1
+      - python
+      - -c
+      - "{{ lookup('file', role_path + '/files/remote-key.py') }}"
+    stdin: "{{ {'key': vault_agentgateway_litellm_api_key | trim, 'key_alias': 'agentgateway', 'models': agentgateway_remote_models, 'allowed_routes': agentgateway_remote_allowed_routes} | to_json }}"
+  delegate_to: dashserv-m-1
+  register: agentgateway_remote_key
+  changed_when: "'CHANGED' in agentgateway_remote_key.stdout"
+  no_log: true
+  diff: false
+  tags: [agentgateway-remote-key]
+
+- name: Migrate only the original CPA model routes
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - "{{ lookup('file', role_path + '/files/migrate-cloud.py') }}"
+      - "{{ agentgateway_config_dir }}/config.yaml"
+    stdin: "{{ {'base_url': agentgateway_remote_base_url, 'models': agentgateway_remote_models} | to_json }}"
+  register: agentgateway_cloud_migration
+  changed_when: "'CHANGED' in agentgateway_cloud_migration.stdout"
+  no_log: true
+  diff: false
+  tags: [agentgateway-cloud-migration]
+
+- name: Provide the dedicated remote LiteLLM credential to the playground
   ansible.builtin.copy:
-    content: "CPA_API_KEY={{ vault_cpa_api_key | trim }}\n"
+    content: "LITELLM_API_KEY={{ vault_agentgateway_litellm_api_key | trim }}\n"
     dest: "{{ agentgateway_config_dir }}/provider.env"
     owner: root
     group: root
     mode: "0600"
   no_log: true
   diff: false
+  tags: [agentgateway-provider-env]
 
 - name: Write the standalone Compose deployment
   ansible.builtin.template:

@@ -21,3 +21,6 @@ backupnas ansible_host=backupnas.halfmoon-platy.ts.net ansible_user=daniel ansib
 
 # [virtualhere]
 # virtualhere-pi ansible_host=192.168.50.7 ansible_user=pi ansible_python_interpreter=/usr/bin/python3
+
+[litellm_local]
+ailab-ubuntu

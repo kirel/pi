@@ -1,3 +1,15 @@
+{% if litellm_mcp_runtime_image | default('') %}
+# Reuse the verified MCP runtimes without copying the old LiteLLM application.
+FROM {{ litellm_mcp_runtime_image }} AS mcp_runtime
+FROM {{ litellm_proxy_image }}
+COPY --from=mcp_runtime /root/.local/share/uv/tools/immich-photo-manager /root/.local/share/uv/tools/immich-photo-manager
+COPY --from=mcp_runtime /opt/mealie-mcp /opt/mealie-mcp
+RUN ln -s /opt/mealie-mcp/bin/mealie-mcp-server /usr/local/bin/mealie-mcp-server
+COPY --from=mcp_runtime /usr/local/lib/node_modules/comfyui-mcp /usr/local/lib/node_modules/comfyui-mcp
+RUN ln -s /root/.local/share/uv/tools/immich-photo-manager/bin/immich-photo-manager /usr/local/bin/immich-photo-manager \
+    && ln -s /usr/local/lib/node_modules/comfyui-mcp/dist/index.js /usr/local/bin/comfyui-mcp \
+    && /root/.local/share/uv/tools/immich-photo-manager/bin/python -c "import importlib.metadata; print(importlib.metadata.version('immich-photo-manager'))"
+{% else %}
 FROM {{ litellm_proxy_image }}
 
 RUN if command -v apt-get >/dev/null 2>&1; then \
@@ -38,7 +50,7 @@ ENV UV_COMPILE_BYTECODE=1 \
 # package managers download tools during MCP discovery. The package lists are
 # derived from litellm_mcp_servers in roles/llm_tools/defaults/main.yml.
 {% set npm_packages = [] %}
-{% for _name, server in litellm_mcp_servers.items() %}
+{% for _name, server in litellm_mcp_selected_servers.items() %}
 {% if server.install is defined and server.install.manager == 'npm' %}
 {% set _ = npm_packages.append(server.install.package) %}
 {% endif %}
@@ -48,8 +60,13 @@ ENV UV_COMPILE_BYTECODE=1 \
 RUN npm install -g {{ package }}
 {% endfor %}
 {% endif %}
-{% for _name, server in litellm_mcp_servers.items() %}
+{% for _name, server in litellm_mcp_selected_servers.items() %}
 {% if server.install is defined and server.install.manager == 'uv' %}
 RUN uv tool install {{ server.install.args | join(' ') }}
+{% if _name == 'mealie' %}
+RUN /root/.local/share/uv/tools/mealie-mcp-server/bin/python -c "import base64; exec(base64.b64decode('{{ lookup('file', playbook_dir ~ '/roles/mealie/files/restrict-mcp-files.py') | b64encode }}'))"
+{% endif %}
 {% endif %}
 {% endfor %}
+
+{% endif %}

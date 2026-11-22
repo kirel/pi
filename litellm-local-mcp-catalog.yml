@@ -1,0 +1,21 @@
+---
+- name: Reconcile the shared MCP catalog on the local gateway with explicit reconnect compatibility
+  hosts: litellm_local
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Load the central catalog without role dependencies
+      ansible.builtin.include_vars:
+        file: roles/llm_tools/defaults/main.yml
+        name: catalog_defaults
+    - name: Reconcile only the public catalog
+      ansible.builtin.include_tasks: roles/llm_tools/tasks/local-catalog.yml
+      vars:
+        litellm_mcp_servers: "{{ hostvars[inventory_hostname].get('litellm_mcp_servers', catalog_defaults.litellm_mcp_servers) }}"
+        litellm_mcp_site_owners: "{{ hostvars[inventory_hostname].get('litellm_mcp_site_owners', catalog_defaults.litellm_mcp_site_owners) }}"
+        ha_mcp_container_name: "{{ hostvars[inventory_hostname].get('ha_mcp_container_name', catalog_defaults.ha_mcp_container_name) }}"
+        ha_mcp_port: "{{ hostvars[inventory_hostname].get('ha_mcp_port', catalog_defaults.ha_mcp_port) }}"
+        comfyui_mcp_url: "{{ hostvars[inventory_hostname].get('comfyui_mcp_url', catalog_defaults.comfyui_mcp_url) }}"
+        comfyui_mcp_version: "{{ hostvars[inventory_hostname].get('comfyui_mcp_version', catalog_defaults.comfyui_mcp_version) }}"
+        wan2gp_mcp_host_for_litellm: "{{ hostvars[inventory_hostname].get('wan2gp_mcp_host_for_litellm', catalog_defaults.wan2gp_mcp_host_for_litellm) }}"
+        wan2gp_mcp_port: "{{ hostvars[inventory_hostname].get('wan2gp_mcp_port', catalog_defaults.wan2gp_mcp_port) }}"

@@ -1,0 +1,27 @@
+---
+# Publishes routes only. Key and team permissions belong to access-policy.yml.
+- name: Publish remote subscription routes without an image upgrade
+  hosts: dashserv
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Reconcile subscription routes from the central model catalog
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - "{{ lookup('file', 'roles/litellm_remote/files/update-image-models.py') }}"
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+        stdin: >-
+          {{ {'models': litellm_extra_models | selectattr('route_set', 'defined')
+          | selectattr('route_set', 'equalto', 'subscription') | list,
+          'require_catalog': false, 'template_model': 'gemini-4-argon-high-cpa',
+          'catalog_url': litellm_remote_cpa_model_catalog | default('')} | to_json }}
+      register: subscription_routes
+      changed_when: (subscription_routes.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+      diff: false
+    - name: Report public route result
+      ansible.builtin.debug:
+        msg: "{{ subscription_routes.stdout | from_json }}"

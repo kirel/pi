@@ -2,3 +2,11 @@
 agentgateway_image: cr.agentgateway.dev/agentgateway:v1.6.0
 agentgateway_config_dir: "{{ config_root }}/agentgateway"
 agentgateway_http_port: "{{ services['agentgateway'].http_port }}"
+agentgateway_remote_base_url: https://litellm-remote.kirelabs.org/v1
+agentgateway_remote_models:
+  - gpt-6.1-sol-cpa
+  - gemini-3.8-flash-high-cpa
+agentgateway_remote_allowed_routes:
+  - /v1/models
+  - /v1/chat/completions
+  - /v1/responses

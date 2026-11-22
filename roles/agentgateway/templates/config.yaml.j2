@@ -13,15 +13,15 @@ ui:
 llm:
   gateways: default
   providers:
-    - name: cpa
+    - name: remote-litellm
       provider:
         custom:
           formats:
             - type: completions
             - type: responses
       params:
-        baseUrl: "http://{{ homelab_nuc_ip }}:{{ cpa_http_port }}/v1"
-        apiKey: "$CPA_API_KEY"
+        baseUrl: "{{ agentgateway_remote_base_url }}"
+        apiKey: "$LITELLM_API_KEY"
     - name: llamaswap
       provider:
         custom:
@@ -34,14 +34,14 @@ llm:
   models:
     - name: gpt-6.1-sol-cpa
       provider:
-        reference: cpa
+        reference: remote-litellm
       params:
-        model: gpt-6.1-sol
+        model: gpt-6.1-sol-cpa
     - name: gemini-3.8-flash-high-cpa
       provider:
-        reference: cpa
+        reference: remote-litellm
       params:
-        model: gemini-3.8-flash-high
+        model: gemini-3.8-flash-high-cpa
     - name: home-hermes
       provider:
         reference: llamaswap

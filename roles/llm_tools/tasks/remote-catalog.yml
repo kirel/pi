@@ -1,0 +1,39 @@
+---
+# Only load this task file, never the complete local deployment on Dashserv.
+- name: Build the public catalog manifest from the owning definitions
+  ansible.builtin.set_fact:
+    remote_mcp_manifest: >-
+      {{ remote_mcp_manifest | default({}) | combine({item.key:
+      item.value | dict2items | selectattr('key', 'in',
+      ['url', 'transport', 'command', 'args', 'access_groups', 'timeout', 'connect_timeout'])
+      | items2dict}) }}
+  loop: "{{ litellm_mcp_servers | dict2items }}"
+  no_log: true
+
+- name: Reconcile public routes while preserving destination authentication
+  ansible.builtin.command:
+    argv: >-
+      {{ ['python3', '-c', lookup('ansible.builtin.file', playbook_dir +
+      '/roles/litellm_remote/files/reconcile-mcp-catalog.py'), '--config',
+      '/opt/litellm-remote/config.yaml'] +
+      (['--apply'] if not ansible_check_mode else []) }}
+    stdin: >-
+      {{ {'manifest': remote_mcp_manifest, 'owners': litellm_mcp_site_owners,
+      'site': litellm_remote_mcp_site | default('all'),
+      'approved_removals': litellm_remote_mcp_approved_removals | default([]),
+      'retained_servers': litellm_remote_mcp_retained_servers | default([])} | to_json }}
+  register: remote_mcp_catalog_result
+  changed_when: (remote_mcp_catalog_result.stdout | from_json).changed
+  check_mode: false
+  no_log: true
+  diff: false
+
+- name: Report only changed public fields and private backup location
+  ansible.builtin.debug:
+    msg: "{{ remote_mcp_catalog_result.stdout | from_json }}"
+
+- name: Reload the changed remote catalog
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/roles/litellm_remote/tasks/reload-proxy.yml"
+  when:
+    - not ansible_check_mode
+    - (remote_mcp_catalog_result.stdout | from_json).changed

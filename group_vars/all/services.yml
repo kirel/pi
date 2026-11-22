@@ -312,6 +312,8 @@ services:
     target: "100.121.44.75"
     http_port: 4000
     domain: litellm-remote.kirelabs.org
+    proxy_upstream: proxy:4000
+    proxy_host: dashserv-m-1
     dns_target: dashserv-m-1.lan
     group: AI
     icon: https://litellm.kirelabs.org/swagger/favicon.png
@@ -329,20 +331,38 @@ services:
     public: false
   cpa:
     monitoring:
-      docker: true
+      docker: false
     name: CLIProxyAPI
-    target: homelab-nuc.lan
+    target: "100.121.44.75"
     http_port: "{{ cpa_http_port }}"
     domain: cpa.kirelabs.org
+    proxy_host: dashserv-m-1
+    proxy_upstream: cpa:8317
+    dns_target: dashserv-m-1.lan
+    dns:
+      type: A
+      data: "100.121.44.75"
+      ttl: 300
+    homepage:
+      source: static
     group: AI
     icon: mdi-api
   cpa-usage:
     monitoring:
-      docker: true
+      docker: false
     name: CPA Usage Keeper
-    target: homelab-nuc.lan
+    target: "100.121.44.75"
     http_port: "{{ cpa_usage_keeper_http_port }}"
     domain: cpa-usage.kirelabs.org
+    proxy_host: dashserv-m-1
+    proxy_upstream: cpa-usage-keeper:8080
+    dns_target: dashserv-m-1.lan
+    dns:
+      type: A
+      data: "100.121.44.75"
+      ttl: 300
+    homepage:
+      source: static
     group: AI
     icon: mdi-chart-line
   pihole-homelab-nuc:

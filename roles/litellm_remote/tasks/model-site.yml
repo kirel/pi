@@ -1,0 +1,24 @@
+---
+- name: Partition the existing remote model definitions
+  ansible.builtin.command:
+    argv: >-
+      {{ ['python3', '-c', lookup('ansible.builtin.file', playbook_dir +
+      '/filter_plugins/litellm_models.py'), '--config', '/opt/litellm-remote/config.yaml',
+      '--site', litellm_remote_model_site] + (['--apply'] if not ansible_check_mode else []) }}
+    stdin: >-
+      {{ llamaswap_models | litellm_local_model_names(catalog_defaults.litellm_local_extra_model_names) | to_json }}
+  register: remote_model_site_result
+  changed_when: (remote_model_site_result.stdout | from_json).changed
+  check_mode: false
+  no_log: true
+  diff: false
+
+- name: Report only model names and private backup path
+  ansible.builtin.debug:
+    msg: "{{ remote_model_site_result.stdout | from_json }}"
+
+- name: Reload the changed remote models
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/roles/litellm_remote/tasks/reload-proxy.yml"
+  when:
+    - not ansible_check_mode
+    - (remote_model_site_result.stdout | from_json).changed

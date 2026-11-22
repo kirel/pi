@@ -1,0 +1,66 @@
+---
+- name: Reconcile canonical model metadata on the independent gateway
+  hosts: dashserv
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Update only metadata for existing configured aliases
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import json, os, shutil, sys, tempfile
+            from pathlib import Path
+            import yaml
+            path = Path('/opt/litellm-remote/config.yaml')
+            original = path.read_text()
+            config = yaml.safe_load(original)
+            desired = json.load(sys.stdin)
+            changed = []
+            for model in config['model_list']:
+                metadata = desired.get(model['model_name'])
+                if metadata is None:
+                    continue
+                before = model.get('model_info', {}).copy()
+                model.setdefault('model_info', {}).update(metadata)
+                if model['model_info'] != before:
+                    changed.append(model['model_name'])
+            backup = None
+            if changed and sys.argv[1] == 'apply':
+                rendered = yaml.safe_dump(config, sort_keys=False)
+                assert yaml.safe_load(rendered) == config
+                fd, backup = tempfile.mkstemp(prefix='config.before-model-metadata-', dir=path.parent)
+                os.close(fd)
+                shutil.copyfile(path, backup)
+                fd, temporary = tempfile.mkstemp(prefix='.model-metadata-', dir=path.parent)
+                try:
+                    with os.fdopen(fd, 'w') as output:
+                        output.write(rendered)
+                        os.fchmod(output.fileno(), path.stat().st_mode & 0o777)
+                        os.fchown(output.fileno(), path.stat().st_uid, path.stat().st_gid)
+                    os.replace(temporary, path)
+                finally:
+                    if os.path.exists(temporary):
+                        os.unlink(temporary)
+            print(json.dumps({'changed': bool(changed), 'models': changed, 'backup': backup}))
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+        stdin: >-
+          {{ dict(litellm_extra_models | selectattr('model_info', 'defined') |
+          map(attribute='model_name') | zip(litellm_extra_models |
+          selectattr('model_info', 'defined') | map(attribute='model_info'))) | to_json }}
+      register: model_metadata_result
+      changed_when: (model_metadata_result.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+      diff: false
+
+    - name: Report model names and private rollback backup
+      ansible.builtin.debug:
+        msg: "{{ model_metadata_result.stdout | from_json }}"
+
+    - name: Reload the proxy with its existing image
+      ansible.builtin.include_tasks: roles/litellm_remote/tasks/reload-proxy.yml
+      when:
+        - not ansible_check_mode
+        - (model_metadata_result.stdout | from_json).changed

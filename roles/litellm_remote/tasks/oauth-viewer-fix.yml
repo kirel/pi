@@ -1,0 +1,55 @@
+---
+- name: Create the remote OAuth compatibility image directory
+  ansible.builtin.file:
+    path: /opt/litellm-remote/oauth-viewer-fix
+    state: directory
+    mode: '0700'
+
+- name: Copy the tested OAuth self-service backport
+  ansible.builtin.copy:
+    src: mcp-oauth-viewer-fix.py
+    dest: /opt/litellm-remote/oauth-viewer-fix/patch.py
+    mode: '0600'
+
+- name: Define the compatibility layer on the existing snapshot image
+  ansible.builtin.copy:
+    dest: /opt/litellm-remote/oauth-viewer-fix/Dockerfile
+    mode: '0600'
+    content: |
+      FROM litellm-remote/snapshot:42a9a6edd8ffe4abb5683067d41b6542d08fb1c904181df0600f45915a6c5afe
+      COPY patch.py /tmp/mcp-oauth-viewer-fix.py
+      RUN python /tmp/mcp-oauth-viewer-fix.py && rm /tmp/mcp-oauth-viewer-fix.py
+
+- name: Build and test the remote OAuth compatibility image
+  community.docker.docker_image:
+    name: local/litellm-remote:1.103.0-mcp-oauth-viewer
+    source: build
+    force_source: true
+    build:
+      path: /opt/litellm-remote/oauth-viewer-fix
+      pull: false
+  notify: Recreate remote proxy to load the changed config mount
+
+- name: Select the compatibility image without changing other services
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import json, os, tempfile
+        from pathlib import Path
+        path = Path('/opt/litellm-remote/compose.json')
+        config = json.loads(path.read_text())
+        image = 'local/litellm-remote:1.103.0-mcp-oauth-viewer'
+        if config['services']['proxy']['image'] != image:
+            config['services']['proxy']['image'] = image
+            fd, temp = tempfile.mkstemp(dir=path.parent)
+            with os.fdopen(fd, 'w') as output:
+                json.dump(config, output, indent=2)
+            os.replace(temp, path)
+            print('CHANGED')
+  register: remote_oauth_image
+  changed_when: "'CHANGED' in remote_oauth_image.stdout"
+  notify: Recreate remote proxy to load the changed config mount
+  no_log: true
+  diff: false

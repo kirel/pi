@@ -1,0 +1,26 @@
+---
+- name: Restart only the existing local proxy and verify the mounted config
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import hashlib, json, subprocess
+        name = 'litellm-proxy-container'
+        before = json.loads(subprocess.check_output(['docker', 'inspect', name]))[0]
+        subprocess.run(['docker', 'restart', name], check=True, capture_output=True)
+        after = json.loads(subprocess.check_output(['docker', 'inspect', name]))[0]
+        assert before['Id'] == after['Id'] and before['Image'] == after['Image']
+        expected = hashlib.sha256(open('{{ config_root }}/litellm/config.yaml', 'rb').read()).hexdigest()
+        actual = subprocess.check_output(['docker', 'exec', name, 'sha256sum', '/app/config.yaml']).decode().split()[0]
+        assert actual == expected, 'Mounted config does not match source'
+        print('Existing local proxy restarted with verified config and unchanged image')
+  changed_when: true
+- name: Verify local gateway readiness
+  ansible.builtin.uri:
+    url: https://litellm.kirelabs.org/health/readiness
+    status_code: 200
+  register: local_partition_ready
+  until: local_partition_ready.status == 200
+  retries: 24
+  delay: 5

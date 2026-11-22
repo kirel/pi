@@ -1,0 +1,26 @@
+---
+- name: Reconcile Pocket ID callbacks
+  hosts: homelab
+  become: true
+  roles:
+    - pocket_id
+
+- name: Enable the same Pocket ID identity on remote LiteLLM
+  hosts: dashserv
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Configure remote LiteLLM SSO
+      ansible.builtin.import_role:
+        name: litellm_remote
+        tasks_from: sso
+    - name: Apply changed proxy configuration
+      ansible.builtin.meta: flush_handlers
+    - name: Wait for remote LiteLLM readiness
+      ansible.builtin.uri:
+        url: https://litellm-remote.kirelabs.org/health/readiness
+        status_code: 200
+      register: remote_sso_ready
+      until: remote_sso_ready.status == 200
+      retries: 36
+      delay: 5

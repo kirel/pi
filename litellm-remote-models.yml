@@ -1,0 +1,14 @@
+---
+- name: Keep internet models on the independent Dashserv gateway
+  hosts: dashserv
+  gather_facts: false
+  become: true
+  vars:
+    litellm_remote_model_site: remote
+  tasks:
+    - name: Load only the central model ownership defaults
+      ansible.builtin.include_vars:
+        file: roles/llm_tools/defaults/main.yml
+        name: catalog_defaults
+    - name: Reconcile model ownership without importing local credentials
+      ansible.builtin.import_tasks: roles/litellm_remote/tasks/model-site.yml

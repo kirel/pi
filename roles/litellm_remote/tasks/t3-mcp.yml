@@ -1,0 +1,32 @@
+---
+# The remote snapshot is independent; preserve all other entries and credentials.
+- name: Load the central T3 MCP definition
+  ansible.builtin.include_vars:
+    file: "{{ playbook_dir }}/roles/llm_tools/defaults/main.yml"
+    name: t3_catalog
+
+- name: Reconcile T3 in the remote snapshot
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import json, os, sys, tempfile, yaml
+        from pathlib import Path
+        path = Path('/opt/litellm-remote/config.yaml')
+        config = yaml.safe_load(path.read_text())
+        desired = json.load(sys.stdin)
+        servers = config.setdefault('mcp_servers', {})
+        if servers.get('t3_code') != desired:
+            servers['t3_code'] = desired
+            fd, temp = tempfile.mkstemp(dir=path.parent)
+            with os.fdopen(fd, 'w') as output:
+                yaml.safe_dump(config, output, sort_keys=False)
+            os.replace(temp, path)
+            print('CHANGED')
+    stdin: "{{ t3_catalog.litellm_mcp_servers.t3_code | to_json }}"
+  notify: Recreate remote proxy to load the changed config mount
+  register: t3_remote_mcp
+  changed_when: "'CHANGED' in t3_remote_mcp.stdout"
+  no_log: true
+  diff: false

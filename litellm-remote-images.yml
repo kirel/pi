@@ -1,0 +1,51 @@
+---
+- name: Update only remote CPA and explicit image routes
+  hosts: dashserv
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Read the owning CPA image pin
+      ansible.builtin.include_vars:
+        file: roles/cpa/defaults/main.yml
+        name: cpa_defaults
+    - name: Reconcile CPA and image routes with private backup and readiness rollback
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - "{{ lookup('ansible.builtin.file', 'roles/litellm_remote/files/update-image-models.py') }}"
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+        stdin: >-
+          {{ {'image': cpa_defaults.cpa_image,
+          'models': litellm_extra_models | selectattr('model_name', 'match', '^gpt-image-2[.]6-') | list} | to_json }}
+      register: image_update
+      changed_when: (image_update.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+      diff: false
+    - name: Report only image version model names and private rollback location
+      ansible.builtin.debug:
+        msg: "{{ image_update.stdout | from_json }}"
+
+    - name: Collect only managed Docker key aliases from their owning host variables
+      ansible.builtin.set_fact:
+        docker_image_aliases: "{{ docker_image_aliases | default([]) + (hostvars[item].hermes_docker_litellm_keys | dict2items | map(attribute='value.key_alias') | list) }}"
+      loop: "{{ groups['hetzner'] + groups['ailab_ubuntus'] }}"
+    - name: Add only required image-model grants preserving MCP and other key settings
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - "{{ lookup('ansible.builtin.file', 'roles/litellm_remote/files/update-image-grants.py') }}"
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+        stdin: >-
+          {{ {'aliases': docker_image_aliases, 'models': litellm_extra_models |
+          selectattr('model_name', 'match', '^gpt-image-2[.]6-') | map(attribute='model_name') | list} | to_json }}
+      register: image_grants
+      changed_when: (image_grants.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+      diff: false
+    - name: Report changed key and team aliases without credentials
+      ansible.builtin.debug:
+        msg: "{{ image_grants.stdout | from_json }}"

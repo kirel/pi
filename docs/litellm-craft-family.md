@@ -16,9 +16,9 @@ Daniel's direct bare-metal Craft connection are preserved.
 
 | Identity | Email | Existing runtime key alias | Team |
 |---|---|---|---|
-| Daniel | danishkirel@gmail.com | hermes | hermes-baremetal |
-| Hausfee | hausfee.kirsch@gmail.com | hermes-multipurpose | hermes-hausfee |
-| Sabine | Bienee2013@gmail.com | hermes-sabine | hermes-sabine-personal |
+| Daniel | private daniel email | hermes | hermes-baremetal |
+| Hausfee | private hausfee email | hermes-multipurpose | hermes-hausfee |
+| Sabine | private sabine email | hermes-sabine | hermes-sabine-personal |
 
 Daniel's existing personal pilot key also has Family access. Keys were retained,
 not rotated. Their user IDs match Pocket ID subjects. Family users belong to the

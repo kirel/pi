@@ -1,0 +1,30 @@
+---
+- name: Keep LAN models on the local gateway
+  hosts: litellm_local
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Load model ownership defaults
+      ansible.builtin.include_vars:
+        file: roles/llm_tools/defaults/main.yml
+        name: catalog_defaults
+    - name: Partition only the existing local model definitions
+      ansible.builtin.command:
+        argv: >-
+          {{ ['python3', '-c', lookup('ansible.builtin.file', playbook_dir +
+          '/filter_plugins/litellm_models.py'), '--config', config_root ~ '/litellm/config.yaml',
+          '--site', litellm_model_site] + (['--apply'] if not ansible_check_mode else []) }}
+        stdin: "{{ llamaswap_models | litellm_local_model_names(catalog_defaults.litellm_local_extra_model_names) | to_json }}"
+      register: local_model_partition
+      changed_when: (local_model_partition.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+      diff: false
+    - name: Report only public model names and private backup path
+      ansible.builtin.debug:
+        msg: "{{ local_model_partition.stdout | from_json }}"
+    - name: Reload the existing local proxy without changing its image
+      ansible.builtin.import_tasks: roles/llm_tools/tasks/reload-proxy.yml
+      when:
+        - not ansible_check_mode
+        - (local_model_partition.stdout | from_json).changed

@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+exec 9>/run/litellm-local-backup.lock
+flock -n 9
+work=$(mktemp -d /var/tmp/litellm-backup.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+docker exec {{ litellm_db_container_name }} pg_dump -U {{ litellm_db_user }} -d {{ litellm_db_name }} -Fc -Z 1 > "$work/database.dump"
+docker inspect {{ litellm_proxy_container_name }} {{ litellm_db_container_name }} {{ litellm_redis_container_name }} {{ ha_mcp_container_name }} {{ google_workspace_mcp_container_name }} > "$work/runtime.json"
+# Include credentials and OAuth state privately; Redis and uv caches are disposable.
+tar -C {{ litellm_proxy_config_dir_host }} -cf "$work/backup.tar" config.yaml compose.json ca google-workspace/fastmcp
+tar -C "$work" -rf "$work/backup.tar" database.dump runtime.json
+sudo -u {{ username_personal }} ssh -o BatchMode=yes -o ConnectTimeout=10 root@{{ homelab_nuc_ip }}   'umask 077; mkdir -p /home/nuc/config/litellm-ailab-backup; cat > /home/nuc/config/litellm-ailab-backup/latest.tar.new && mv /home/nuc/config/litellm-ailab-backup/latest.tar.new /home/nuc/config/litellm-ailab-backup/latest.tar' < "$work/backup.tar"

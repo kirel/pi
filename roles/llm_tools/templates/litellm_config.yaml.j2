@@ -1,3 +1,4 @@
+{% filter litellm_config_for_site(litellm_model_site, litellm_local_model_names) %}
 {% set local_llms_enabled = llamaswap_enabled | default(true) | bool %}
 {% set remote_alias = model_group_alias['home-remote'] %}
 {% set disabled_model_group_alias = {
@@ -138,18 +139,16 @@ litellm_settings:
   drop_params: true
 
 mcp_servers:
-{% for server_name, server in litellm_mcp_servers.items() %}
+{% for server_name, server in litellm_mcp_selected_servers.items() %}
   {{ server_name }}:
-{{ (server | dict2items | rejectattr('key', 'equalto', 'install') | items2dict) | to_nice_yaml(indent=4, sort_keys=False, width=1000) | indent(4, true) }}
+{{ (server | dict2items | rejectattr('key', 'equalto', 'install') | items2dict) | to_json(vault_to_text=True) | from_json | to_nice_yaml(indent=4, sort_keys=False, width=1000) | indent(4, true) }}
 {% endfor %}
 general_settings:
   store_model_in_db: true
-  # Caddy runs on the Docker host and reaches LiteLLM through the bridge
-  # gateway. Trust only that direct proxy hop when resolving the client IP
-  # used by MCP's public/private server access control.
+  # Trust only the Caddy hop for MCP client IP access control.
   use_x_forwarded_for: true
   mcp_trusted_proxy_ranges:
-    - 192.168.32.1/32
+{{ litellm_trusted_proxy_ranges | to_nice_yaml | indent(4, true) }}
   # TEMPORARY: capture the exact Hermes request and normalized CPA response
   # for the gpt-5.6 tool-calling investigation. Disable after the A/B run.
   store_prompts_in_spend_logs: true
@@ -159,3 +158,4 @@ general_settings:
   pass_through_endpoints:
 {{ litellm_pass_through_endpoints | to_nice_yaml(indent=4, sort_keys=False, width=1000) | indent(4, true) }}
 {% endif %}
+{% endfilter %}

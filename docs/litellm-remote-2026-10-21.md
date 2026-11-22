@@ -72,8 +72,10 @@ override resolves this service directly to Dashserv instead of the NUC proxy.
 ## What remains unavailable when the house is offline
 
 - Local inference, ASR/TTS, Home Assistant, Immich, n8n and AI-Lab media backends.
-- Pocket ID login. API keys do not require Pocket ID; the remote instance omits
-  OIDC settings and retains LiteLLM's local administrative login.
+- Pocket ID login during a home outage. As of 2026-10-29, remote LiteLLM also
+  supports the existing Pocket ID identity, but Pocket ID remains home-hosted.
+  API keys do not require Pocket ID; the local administrative login remains.
+  See [T3 MCP and remote SSO](t3-mcp-litellm.md).
 - Any other MCP backend hosted at home. Copying the gateway does not copy those
   applications.
 

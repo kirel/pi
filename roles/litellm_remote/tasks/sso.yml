@@ -1,0 +1,47 @@
+---
+- name: Read the existing LiteLLM Pocket ID client secret
+  ansible.builtin.slurp:
+    src: "{{ hostvars['homelab-nuc'].config_root }}/pocket-id/secrets/litellm-client-secret"
+  delegate_to: homelab-nuc
+  register: remote_litellm_pocket_secret
+  no_log: true
+  diff: false
+
+- name: Configure Pocket ID in the independent remote proxy
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import json, os, sys, tempfile
+        from pathlib import Path
+        path = Path('/opt/litellm-remote/compose.json')
+        config = json.loads(path.read_text())
+        desired = json.load(sys.stdin)
+        env = config['services']['proxy']['environment']
+        if any(env.get(key) != value for key, value in desired.items()):
+            env.update(desired)
+            fd, temp = tempfile.mkstemp(dir=path.parent)
+            with os.fdopen(fd, 'w') as output:
+                json.dump(config, output, indent=2)
+            os.replace(temp, path)
+            print('CHANGED')
+    stdin: "{{ remote_litellm_oidc_env | to_json }}"
+  vars:
+    remote_litellm_oidc_env:
+      GENERIC_CLIENT_ID: litellm-pocket-id
+      GENERIC_CLIENT_SECRET: "{{ remote_litellm_pocket_secret.content | b64decode | trim }}"
+      GENERIC_AUTHORIZATION_ENDPOINT: "https://{{ services.pocket_id.domain }}/authorize"
+      GENERIC_TOKEN_ENDPOINT: "https://{{ services.pocket_id.domain }}/api/oidc/token"
+      GENERIC_USERINFO_ENDPOINT: "https://{{ services.pocket_id.domain }}/api/oidc/userinfo"
+      GENERIC_CLIENT_USE_PKCE: "true"
+      GENERIC_SCOPE: "openid profile email"
+      GENERIC_USER_ID_ATTRIBUTE: sub
+      GENERIC_USER_DISPLAY_NAME_ATTRIBUTE: name
+      GENERIC_USER_FIRST_NAME_ATTRIBUTE: given_name
+      GENERIC_USER_LAST_NAME_ATTRIBUTE: family_name
+  register: remote_litellm_oidc
+  changed_when: "'CHANGED' in remote_litellm_oidc.stdout"
+  notify: Recreate remote proxy to load the changed config mount
+  no_log: true
+  diff: false

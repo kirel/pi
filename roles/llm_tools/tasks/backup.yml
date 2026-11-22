@@ -1,0 +1,38 @@
+---
+- name: Install private LiteLLM backup export to the existing NUC backup tree
+  ansible.builtin.template:
+    src: backup-to-nuc.sh.j2
+    dest: /usr/local/sbin/litellm-local-backup
+    owner: root
+    group: root
+    mode: '0700'
+- name: Install LiteLLM backup service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/litellm-local-backup.service
+    mode: '0644'
+    content: |
+      [Unit]
+      Description=Export local LiteLLM state into the NUC backup tree
+      After=docker.service network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/litellm-local-backup
+      TimeoutStartSec=30min
+- name: Schedule export before the NUC Borg backups
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/litellm-local-backup.timer
+    mode: '0644'
+    content: |
+      [Unit]
+      Description=Daily local LiteLLM backup export
+      [Timer]
+      OnCalendar=*-*-* 21:30:00 UTC
+      Persistent=true
+      [Install]
+      WantedBy=timers.target
+- name: Enable LiteLLM backup export timer
+  ansible.builtin.systemd:
+    name: litellm-local-backup.timer
+    enabled: true
+    state: started
+    daemon_reload: true

@@ -1,7 +1,8 @@
 # Agentgateway-Spielwiese
 
-Separater Agentgateway-1.6.0-Container auf `homelab-nuc`, direkt vor CPA und
-LlamaSwap. LiteLLM bleibt unverändert. Diese Rolle wird nur über das eigene
+Separater Agentgateway-1.6.0-Container auf `homelab-nuc`, vor dem entfernten
+LiteLLM für Cloudmodelle und direkt vor LlamaSwap für lokale Modelle.
+Diese Rolle wird nur über das eigene
 Playbook gestartet und ist nicht Teil von `setup.yml`.
 
 ## Öffnen
@@ -29,11 +30,11 @@ sein Host-Netzwerk.
 ## Konfigurieren
 
 In der UI unter **LLM → Providers / Models** die beiden vorbereiteten Provider
-`cpa` und `llamaswap` bearbeiten oder weitere Modelle hinzufügen. Die vier
+`remote-litellm` und `llamaswap` bearbeiten. Die vier
 Startmodelle sind:
 
-- `gpt-6.1-sol-cpa`: CPA, Chat Completions und Responses.
-- `gemini-3.8-flash-high-cpa`: CPA.
+- `gpt-6.1-sol-cpa`: Remote LiteLLM, Chat Completions und Responses.
+- `gemini-3.8-flash-high-cpa`: Remote LiteLLM.
 - `home-hermes`: beim ersten Deploy aus `model_group_alias` übernommen,
   Reasoning-Default `low`.
 - `home-embed`: lokales Embedding-Modell aus `model_group_alias`.
@@ -42,12 +43,20 @@ Startmodelle sind:
 `/home/nuc/config/agentgateway/config.yaml`. Ansible legt diese Datei nur beim
 ersten Deploy an; spätere Deploys überschreiben keine UI-Änderungen. Das gilt
 auch für spätere Änderungen an den Modell-Aliasen im Repository: diese werden
-nicht automatisch in die bereits angelegte Spielwiese übernommen.
+nicht automatisch in die bereits angelegte Spielwiese übernommen. Eine eng
+begrenzte Migration ersetzt die beiden ursprünglichen CPA-Routen. Bei
+abweichenden CPA-Routen oder weiteren Verweisen auf dessen Credential bricht
+sie ab; andere UI-Einstellungen und lokale Routen bleiben erhalten.
 
 Die SQLite-Datei `data.db` liegt im selben persistenten Verzeichnis. Das
-CPA-Credential wird aus dem vorhandenen Ansible Vault als `CPA_API_KEY`
-bereitgestellt. Der Provider referenziert `$CPA_API_KEY`; kein Schlüssel muss
-in den Browser kopiert werden.
+dedizierte Remote-LiteLLM-Credential liegt verschlüsselt in
+`group_vars/all/agentgateway.yml` und wird als `LITELLM_API_KEY` bereitgestellt.
+Der Provider referenziert `$LITELLM_API_KEY`; kein Schlüssel muss in den Browser
+kopiert werden. Die Rolle gleicht ausschließlich den Remote-Key `agentgateway`
+ab. Seine Modell- und API-Routen-Allowlist steht in `defaults/main.yml`;
+MCP und Admin-APIs sind ausgeschlossen. Weitere Cloudmodelle erfordern eine
+bewusste Erweiterung dieser Allowlist. Bestehende Remote-Keys, OAuth-Zustände
+und Datenbanken werden nicht kopiert oder zurückgesetzt.
 
 MCP ist vorbereitet, hat aber noch keine Targets. Unter **MCP → Servers**
 können HTTP-MCP-Targets für manuelle Tests hinzugefügt werden. Die bestehenden
@@ -119,7 +128,17 @@ Die Compose-Datei setzt 512 MiB RAM und eine CPU als Obergrenze. Das explizite
 Docker-Subnetz `10.206.0.0/24` vermeidet die Kollision zwischen Dockers
 automatischer Adressvergabe und einer bestehenden Tailscale-Route.
 
-## Geprüft am 2026-10-10
+## Geprüft am 2026-10-31
+
+Cloud-Chat mit beiden Modellen und GPT Responses über Remote LiteLLM sowie
+lokaler Chat und Embeddings über den echten Agentgateway-Endpunkt erfolgreich.
+Der Remote-Key verweigert lokale Modelle, MCP und Admin-APIs mit HTTP 403.
+Image unverändert, gezielter erneuter Konfigurationsabgleich `changed=0`.
+Streaming und Toolcalls wurden dabei nicht getestet. Sicherungen, Befehle,
+Fehlergrenzen und Rollback stehen im
+[Trennungsbericht](../../docs/litellm-segregation-2026-10-31.md#phase-2-agentgateway-umgesetzt-2026-10-31-09-utc).
+
+## Historischer Stand am 2026-10-10
 
 - Native Konfigurationsvalidierung, UI-HTML und JS-/CSS-Assets: erfolgreich.
 - `/v1/models`: vier konfigurierte Modelle.

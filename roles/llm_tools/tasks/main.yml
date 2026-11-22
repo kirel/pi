@@ -13,6 +13,13 @@
   ansible.builtin.set_fact:
     litellm_proxy_config_full_host_path: "{{ litellm_proxy_config_dir_host }}/{{ litellm_proxy_config_filename }}"
 
+- name: Reject unsupported frozen MCP runtime selection
+  ansible.builtin.assert:
+    that:
+      - (litellm_mcp_selected_servers | dict2items | selectattr('value.transport', 'defined') | selectattr('value.transport', 'equalto', 'stdio') | map(attribute='key') | sort | list) == ['comfyui', 'immich', 'mealie']
+    fail_msg: Frozen runtime must be rebuilt before changing local stdio MCP packages
+  when: litellm_mcp_runtime_image | default('') | length > 0
+
 - name: Template LiteLLM Dockerfile
   ansible.builtin.template:
     src: Dockerfile.litellm.j2
@@ -27,33 +34,21 @@
   ansible.builtin.template:
     src: litellm_config.yaml.j2
     dest: "{{ litellm_proxy_config_full_host_path }}"
-    mode: "0644"
+    mode: "0600"
   notify: Restart LiteLLM Proxy service
 
-- name: Ensure Open WebUI config directory exists
-  ansible.builtin.file:
-    path: "{{ open_webui_config_folder }}"
-    state: directory
-    mode: "0755"
-    owner: "{{ uid }}"
-    group: "{{ uid }}"
-  become: true
-
-- name: Read Pocket ID Open WebUI client secret
-  ansible.builtin.slurp:
-    src: "{{ config_root }}/pocket-id/secrets/open-webui-client-secret"
-  register: open_webui_pocket_secret
-  no_log: true
-
-- name: Read persistent Open WebUI session signing key
-  ansible.builtin.slurp:
-    src: "{{ config_root }}/pocket-id/secrets/open-webui-session-key"
-  register: open_webui_session_key
-  no_log: true
+# Keep the bind-mounted database/uploads for recovery; do not remove volumes.
+- name: Remove retired Open WebUI container
+  tags: [open-webui-retire]
+  community.docker.docker_container:
+    name: open-webui
+    state: absent
+    keep_volumes: true
 
 - name: Read Pocket ID LiteLLM client secret
   ansible.builtin.slurp:
-    src: "{{ config_root }}/pocket-id/secrets/litellm-client-secret"
+    src: "{{ hostvars[groups['homelab'][0]].config_root }}/pocket-id/secrets/litellm-client-secret"
+  delegate_to: "{{ groups['homelab'][0] }}"
   register: litellm_pocket_id_secret
   no_log: true
   diff: false
@@ -63,7 +58,7 @@
   community.docker.docker_compose_v2:
     project_name: litellm
     state: present
-    build: always
+    build: "{{ 'never' if litellm_proxy_runtime_image else 'always' }}"
     recreate: always
     services: "{{ llm_tools_compose_services | default(omit) }}"
     dependencies: "{{ llm_tools_compose_services is not defined }}"
@@ -71,7 +66,7 @@
       services:
         postgres:
           image: "{{ litellm_db_image }}"
-          pull_policy: always
+          pull_policy: missing
           container_name: "{{ litellm_db_container_name }}"
           ports:
             - "{{ litellm_db_port_host }}:{{ litellm_db_port_container }}"
@@ -96,7 +91,7 @@
 
         redis:
           image: "{{ litellm_redis_image }}"
-          pull_policy: always
+          pull_policy: missing
           container_name: "{{ litellm_redis_container_name }}"
           ports:
             - "{{ litellm_redis_port_host }}:{{ litellm_redis_port_container }}"
@@ -113,7 +108,7 @@
 
         ha-mcp:
           image: "{{ ha_mcp_image }}"
-          pull_policy: always
+          pull_policy: missing
           container_name: "{{ ha_mcp_container_name }}"
           command: ["ha-mcp-web"]
           environment:
@@ -136,10 +131,11 @@
             - llm-network
 
         litellm-proxy:
+          image: "{{ litellm_proxy_runtime_image | default(omit, true) }}"
           build:
             context: "{{ litellm_proxy_config_dir_host }}"
             dockerfile: Dockerfile
-            pull: true
+            pull: "{{ not (litellm_mcp_runtime_image | default('')) }}"
           init: true
           container_name: "{{ litellm_proxy_container_name }}"
           ports:
@@ -151,7 +147,7 @@
           volumes:
             - "{{ litellm_proxy_config_full_host_path }}:/app/config.yaml:ro"
             - /etc/ssl/certs:/etc/ssl/certs:ro
-            - "{{ caddy_data_folder }}/caddy/pki/authorities/local:/opt/custom-certificates:ro"
+            - "{{ litellm_ca_dir }}:/opt/custom-certificates:ro"
           environment:
             PROXY_BASE_URL: "https://{{ services['litellm'].domain }}"
             GENERIC_CLIENT_ID: litellm-pocket-id
@@ -175,8 +171,9 @@
             CPA_API_KEY: "{{ vault_cpa_api_key }}"
             ZAI_API_KEY: "{{ ZAI_API_KEY | default(GLM_API_KEY | default('')) }}"
             NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca-certificates.crt
+            LITELLM_ENABLE_MCP_STDIO: "true"
             LITELLM_MCP_STDIO_EXTRA_COMMANDS: >-
-              {{ litellm_mcp_servers
+              {{ litellm_mcp_selected_servers
                  | dict2items
                  | selectattr('value.transport', 'defined')
                  | selectattr('value.transport', 'equalto', 'stdio')
@@ -232,76 +229,17 @@
         #   networks:
         #     - llm-network
 
-        open-webui:
-          image: ghcr.io/open-webui/open-webui:main
-          pull_policy: always
-          container_name: open-webui
-          ports:
-            - "{{ open_webui_http_port }}:8080"
-          environment:
-            WEBUI_SECRET_KEY: "{{ open_webui_session_key.content | b64decode | trim }}"
-            WEBUI_URL: "https://{{ services['open-webui'].domain }}"
-            ENABLE_OAUTH_SIGNUP: 'true'
-            OAUTH_MERGE_ACCOUNTS_BY_EMAIL: 'true'
-            OAUTH_CLIENT_ID: open-webui-pocket-id
-            OAUTH_CLIENT_SECRET: "{{ open_webui_pocket_secret.content | b64decode }}"
-            OPENID_PROVIDER_URL: "https://{{ services.pocket_id.domain }}/.well-known/openid-configuration"
-            OAUTH_PROVIDER_NAME: Pocket ID
-            OAUTH_SCOPES: openid email profile
-            OPENID_REDIRECT_URI: "https://{{ services['open-webui'].domain }}/oauth/oidc/callback"
-            SSL_CERT_FILE: "/etc/ssl/certs/ca-certificates.crt"
-            PUID: "{{ uid }}"
-            PGID: "{{ uid }}"
-          volumes:
-            - "{{ open_webui_config_folder }}:/app/backend/data"
-            - "/etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro"
-          deploy:
-            resources:
-              limits:
-                memory: 2g
-          labels: >-
-            {{ {
-                'homepage.group': (services['open-webui'].group),
-                'homepage.name': (services['open-webui'].name),
-                'homepage.href': 'https://' ~ (services['open-webui'].domain),
-                'homepage.icon': (services['open-webui'].icon),
-                'homepage.server': (inventory_hostname),
-                'homepage.container': 'open-webui'
-               } | combine(services['open-webui'] | autokuma_labels('open-webui', 'open-webui')) }}
-          restart: unless-stopped
-          networks:
-            - llm-network
-          depends_on:
-            litellm-proxy:
-              condition: service_started
-            # mcp-proxy removed - using MetaMCP instead
-
-        autoheal:
-          image: willfarrell/autoheal
-          pull_policy: always
-          container_name: litellm-autoheal
-          restart: unless-stopped
-          environment:
-            AUTOHEAL_CONTAINER_LABEL: all
-            AUTOHEAL_INTERVAL: 30
-          volumes:
-            - /var/run/docker.sock:/var/run/docker.sock:ro
-          deploy:
-            resources:
-              limits:
-                memory: 64m
-          networks:
-            - llm-network
-
         google-workspace-mcp:
           image: "{{ google_workspace_mcp_image }}"
-          pull_policy: always
+          pull_policy: missing
           container_name: "{{ google_workspace_mcp_container_name }}"
           ports:
             - "{{ google_workspace_mcp_port_host }}:{{ google_workspace_mcp_port_container }}"
           volumes:
             - /etc/ssl/certs:/etc/ssl/certs:ro
-            - "{{ caddy_data_folder }}/caddy/pki/authorities/local:/opt/custom-certificates:ro"
+            - "{{ litellm_ca_dir }}:/opt/custom-certificates:ro"
+            - "{{ config_root }}/litellm/google-workspace/cache:/root/.cache/uv"
+            - "{{ config_root }}/litellm/google-workspace/fastmcp:/root/.local/share/fastmcp"
           environment:
             GOOGLE_OAUTH_CLIENT_ID: "{{ google_workspace_oauth_client_id }}"
             GOOGLE_OAUTH_CLIENT_SECRET: "{{ google_workspace_oauth_client_secret }}"
@@ -341,6 +279,11 @@
     - litellm_managed_virtual_keys | length > 0
     - not ansible_check_mode
 
+- name: Reconcile local database-backed model
+  ansible.builtin.import_tasks: managed-db-model.yml
+  when: litellm_managed_db_model is defined
+  tags: [litellm-managed-db-model]
+
 - name: Prepare family SSO identities before team membership
   ansible.builtin.include_tasks: family-users.yml
   when: litellm_family_users is defined and not ansible_check_mode
@@ -362,3 +305,7 @@
 - name: Bootstrap persisted Craft OAuth clients
   ansible.builtin.import_tasks: craft-oauth-bootstrap.yml
   tags: [litellm-oauth-bootstrap]
+
+- name: Preserve regular backups after the gateway host move
+  ansible.builtin.import_tasks: backup.yml
+  tags: [litellm-local-backup]

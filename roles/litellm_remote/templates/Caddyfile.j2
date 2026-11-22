@@ -1,13 +1,29 @@
 {
-    email danishkirel@gmail.com
+    email {{ vault_access_identity_emails.daniel }}
 }
 
-{{ services['litellm-remote'].domain }} {
+{% for name, service in services.items() if service.proxy_host | default('homelab-nuc') == inventory_hostname %}
+{{ service.domain }} {
     tls {
         dns regfish {env.REGFISH_TOKEN}
         resolvers 1.1.1.1 8.8.8.8
     }
-    reverse_proxy proxy:4000 {
+{% if not service.public | default(false) | bool %}
+    # Match the TCP peer, never user-supplied forwarding headers.
+    @outside_tailnet not remote_ip 100.64.0.0/10 127.0.0.1 ::1 {{ split_dns_container_subnet | default('172.30.80.0/24') }}
+    respond @outside_tailnet "Tailnet access required" 403
+{% endif %}
+{% if name == 'cpa' %}
+    @management_ui {
+        path /
+        method GET HEAD
+        header Accept *text/html*
+    }
+    redir @management_ui /management.html 302
+{% endif %}
+    reverse_proxy {{ service.proxy_upstream | default(service.target ~ ":" ~ service.http_port) }} {
         flush_interval -1
     }
 }
+
+{% endfor %}

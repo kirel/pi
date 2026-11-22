@@ -21,7 +21,12 @@ litellm_redis_port_container: 6379
 litellm_redis_data_dir: "{{ llm_base_config_path }}/litellm/redis"
 
 # --- LiteLLM Proxy Settings ---
-litellm_proxy_image: "ghcr.io/berriai/litellm:v1.103.0"
+# Optional frozen MCP runtime donor for scoped base-image upgrades.
+litellm_mcp_runtime_image: ""
+litellm_proxy_runtime_image: ""
+litellm_trusted_proxy_ranges: [192.168.32.1/32]
+litellm_ca_dir: "{{ caddy_data_folder }}/caddy/pki/authorities/local"
+litellm_proxy_image: "ghcr.io/berriai/litellm:v1.109.0-dev.2@sha256:8a1e132563ef9cae391f0518f652eb7c643fac39ded5c40a0106ee3e06945986"
 litellm_proxy_container_name: "litellm-proxy-container"
 litellm_proxy_config_dir_host: "{{ llm_base_config_path }}/litellm"
 litellm_proxy_config_filename: "config.yaml"
@@ -45,6 +50,9 @@ litellm_database_url: >-
   }}
 
 # Additional provider-backed models rendered into LiteLLM model_list.
+litellm_model_site: all
+litellm_local_extra_model_names: [home-asr-stream, Inkling-2-Mini]
+litellm_local_model_names: "{{ llamaswap_models | litellm_local_model_names(litellm_local_extra_model_names) }}"
 litellm_extra_models: []
 # Non-standard OpenAI-compatible endpoints forwarded through LiteLLM. The
 # voices endpoint defaults to the actual llama-swap TTS model so clients do not
@@ -100,7 +108,81 @@ litellm_mcp_stdio_default_commands:
   - python3
   - uvx
 
+# Keep both gateways unchanged until each consumer has passed its cutover tests.
+litellm_mcp_site: all
+litellm_mcp_retained_servers: []
+litellm_mcp_site_owners:
+  mealie: local
+  dozzle: local
+  diyfpv: remote
+  fetch: remote
+  tavily: remote
+  hamcp: local
+  home_assistant: local
+  immich: local
+  n8n: remote
+  shopping: remote
+  todoist: remote
+  github: remote
+  t3_code: local  # Existing AI-Lab instance; a future Dashserv instance needs its own ID.
+  regfish: remote
+  craft: remote
+  craft_family: remote
+  google_maps: remote
+  notion: remote
+  comfyui: local
+  wangp: local
+litellm_mcp_selected_servers: >-
+  {{ litellm_mcp_servers | litellm_mcp_for_site(litellm_mcp_site_owners, litellm_mcp_site, litellm_mcp_retained_servers) }}
+
 litellm_mcp_servers:
+  mealie:
+    transport: stdio
+    command: mealie-mcp-server
+    env:
+      MEALIE_BASE_URL: https://mealie.kirelabs.org
+      MEALIE_API_KEY: "{{ vault_mealie_mcp_api_key }}"
+      MEALIE_ENABLE_AI_IMPORT: "true"
+    access_groups: "{{ access_policy | access_server_groups('mealie') }}"
+    timeout: 330
+    connect_timeout: 60
+    allowed_tools:
+      - get_recipes
+      - get_recipe
+      - create_recipe
+      - import_recipe_from_url
+      - import_recipe_with_ai
+      - update_recipe
+      - duplicate_recipe
+      - mark_recipe_last_made
+      - set_recipe_image_from_url
+      - update_recipe_categories_and_tags
+      - delete_recipe
+      - get_categories
+      - create_category
+      - get_category
+      - get_tags
+      - create_tag
+      - get_tag
+      - get_foods
+      - get_units
+      - get_tools
+      - parse_ingredients
+      - get_all_mealplans
+      - create_mealplan
+      - create_mealplan_bulk
+      - update_mealplan
+      - delete_mealplan
+      - get_todays_mealplan
+    install:
+      manager: uv
+      args: ["https://github.com/rldiao/mealie-mcp-server/archive/86ebf379536cf2b3a07c2007798db02894c51f21.tar.gz"]
+  dozzle:
+    url: "http://100.124.155.112:18019/api/mcp"
+    transport: http
+    auth_type: bearer_token
+    auth_value: "{{ vault_hermes_monitoring_dozzle_token | trim }}"
+    access_groups: "{{ access_policy | access_server_groups('dozzle') }}"
   diyfpv:
     url: "https://api.diyfpv.com/mcp"
     transport: http
@@ -108,26 +190,12 @@ litellm_mcp_servers:
     # Encrypted in group_vars/all/diyfpv.yml; handed over through 1Password.
     auth_value: "{{ vault_diyfpv_mcp_key | string }}"
     # Shared with every existing MCP capability group; retain group-based access.
-    access_groups:
-      - web
-      - maps
-      - home_control
-      - home_admin
-      - shopping
-      - photos
-      - notes
-      - workflow_admin
-      - code
-      - coding_agents
-      - media_generation
-      - comfyui
-      - craft_personal_pilot
-      - craft_family
+    access_groups: "{{ access_policy | access_server_groups('diyfpv') }}"
   fetch:
     transport: stdio
     command: mcp-server-fetch
     args: ["--ignore-robots-txt"]
-    access_groups: ["web"]
+    access_groups: "{{ access_policy | access_server_groups('fetch') }}"
     install:
       manager: uv
       # mcp-server-fetch 2026.7.10 imports the pre-2.0 McpError symbol but
@@ -138,25 +206,25 @@ litellm_mcp_servers:
     command: tavily-mcp
     env:
       TAVILY_API_KEY: "{{ TAVILY_API_KEY }}"
-    access_groups: ["web"]
+    access_groups: "{{ access_policy | access_server_groups('tavily') }}"
     install:
       manager: npm
       package: tavily-mcp
   hamcp:
     url: "http://{{ ha_mcp_container_name }}:{{ ha_mcp_port }}/mcp"
-    access_groups: ["home_admin"]
+    access_groups: "{{ access_policy | access_server_groups('hamcp') }}"
   home_assistant:
     url: "https://{{ services['homeassistant'].domain }}/api/mcp"
     auth_type: bearer_token
     auth_value: "{{ ha_access_token }}"
-    access_groups: ["home_control"]
+    access_groups: "{{ access_policy | access_server_groups('home_assistant') }}"
   immich:
     transport: stdio
     command: immich-photo-manager
     env:
       IMMICH_BASE_URL: "https://{{ services['immich'].domain }}"
       IMMICH_API_KEY: "{{ immich_mcp_api_key }}"
-    access_groups: ["photos"]
+    access_groups: "{{ access_policy | access_server_groups('immich') }}"
     install:
       manager: uv
       args:
@@ -176,7 +244,7 @@ litellm_mcp_servers:
       WEBHOOK_SECURITY_MODE: permissive
       DISABLE_CONSOLE_OUTPUT: "true"
       NODE_TLS_REJECT_UNAUTHORIZED: "0"
-    access_groups: ["workflow_admin", "coding_agents"]
+    access_groups: "{{ access_policy | access_server_groups('n8n') }}"
     install:
       manager: npm
       package: n8n-mcp
@@ -185,46 +253,52 @@ litellm_mcp_servers:
     url: "https://n8n.kirelabs.org/mcp/shopping-experiment"
     auth_type: bearer_token
     auth_value: "{{ vault_n8n_shopping_mcp_token | trim }}"
-    access_groups: ["shopping"]
+    access_groups: "{{ access_policy | access_server_groups('shopping') }}"
   todoist:
     url: "https://ai.todoist.net/mcp"
     auth_type: bearer_token
     auth_value: "{{ todoist_api_token }}"
-    access_groups: ["shopping"]
+    access_groups: "{{ access_policy | access_server_groups('todoist') }}"
   github:
     url: "https://api.githubcopilot.com/mcp/"
     auth_type: bearer_token
     auth_value: "{{ github_mcp_token }}"
-    access_groups: ["code", "coding_agents"]
+    access_groups: "{{ access_policy | access_server_groups('github') }}"
+  t3_code:
+    url: "https://t3-ubuntu-ailab.kirelabs.org/mcp"
+    transport: http
+    auth_type: oauth2
+    oauth2_flow: authorization_code
+    access_groups: "{{ access_policy | access_server_groups('t3_code') }}"
   regfish:
     url: "https://api.regfish.com/mcp"
     transport: http
     auth_type: oauth2
     oauth2_flow: authorization_code
-    access_groups: ["code", "coding_agents"]
+    access_groups: "{{ access_policy | access_server_groups('regfish') }}"
   craft:
     url: "https://mcp.craft.do/my/mcp"
     transport: http
     auth_type: oauth2
     oauth2_flow: authorization_code
-    access_groups: ["craft_personal_pilot"]
+    access_groups: "{{ access_policy | access_server_groups('craft') }}"
   craft_family:
     url: "https://mcp.craft.do/my/mcp"
     transport: http
     auth_type: oauth2
     oauth2_flow: authorization_code
-    access_groups: ["craft_family"]
+    access_groups: "{{ access_policy | access_server_groups('craft_family') }}"
   google_maps:
     url: "https://mapstools.googleapis.com/mcp"
     static_headers:
       X-Goog-Api-Key: "{{ google_maps_api_key }}"
-    access_groups: ["maps"]
+    access_groups: "{{ access_policy | access_server_groups('google_maps') }}"
   notion:
     transport: stdio
     command: notion-mcp-server
     env:
       OPENAPI_MCP_HEADERS: '{"Authorization": "Bearer {{ notion_api_token }}", "Notion-Version": "2022-06-28"}'
-    access_groups: ["notes"]
+    access_groups: "{{ access_policy | access_server_groups('notion') }}"
     install:
       manager: npm
       package: "@notionhq/notion-mcp-server"
@@ -235,14 +309,14 @@ litellm_mcp_servers:
     env:
       COMFYUI_MCP_TOOL_MODE: compact
       PATH: /usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
-    access_groups: ["comfyui"]
+    access_groups: "{{ access_policy | access_server_groups('comfyui') }}"
     install:
       manager: npm
       package: "comfyui-mcp@{{ comfyui_mcp_version }}"
   wangp:
     url: "http://{{ wan2gp_mcp_host_for_litellm }}:{{ wan2gp_mcp_port }}/mcp/"
     timeout: 300
-    access_groups: ["media_generation"]
+    access_groups: "{{ access_policy | access_server_groups('wangp') }}"
 # Virtual keys that are not owned by a service-specific role. This currently
 # covers the manually installed bare-metal Hermes agent; its runtime remains
 # unmanaged while LiteLLM access is declarative.

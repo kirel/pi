@@ -1,0 +1,110 @@
+---
+# Run after the private Claude credential and consistent keeper DB transfer.
+- name: Publish consolidated CPA on the existing remote stack
+  hosts: dashserv
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Load owning CPA defaults
+      ansible.builtin.include_vars:
+        file: roles/cpa/defaults/main.yml
+        name: cpa_defaults
+    - name: Require migrated Keeper history
+      ansible.builtin.stat:
+        path: /opt/litellm-remote/cpa-usage-data/app.db
+      register: keeper_db
+    - name: Refuse an empty replacement for existing history
+      ansible.builtin.assert:
+        that: keeper_db.stat.exists
+    - name: Render private native Keeper Compose
+      ansible.builtin.template:
+        src: roles/litellm_remote/templates/cpa-keeper.yml.j2
+        dest: /opt/litellm-remote/cpa-keeper.yml
+        mode: '0600'
+      no_log: true
+      diff: false
+    - name: Start only Keeper preserving CPA and neighbors
+      community.docker.docker_compose_v2:
+        project_src: /opt/litellm-remote
+        project_name: cpa-keeper
+        files: [cpa-keeper.yml]
+        services: [cpa-usage-keeper]
+        pull: missing
+        state: present
+      no_log: true
+    - name: Publish only CPA's Tailnet listener with its current image
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import json, os, subprocess, tempfile
+            from pathlib import Path
+            r=Path('/opt/litellm-remote'); p=r/'compose.json'; c=json.loads(p.read_text())
+            ports=['{{ services.cpa.target }}:{{ cpa_http_port }}:8317']
+            if c['services']['cpa'].get('ports') == ports:
+                print('unchanged'); raise SystemExit
+            fd, backup=tempfile.mkstemp(prefix='compose.before-cpa-ingress-',suffix='.json',dir=r)
+            with os.fdopen(fd,'w') as f:f.write(p.read_text())
+            c['services']['cpa']['ports']=ports
+            p.write_text(json.dumps(c,indent=2)+'\n')
+            before=json.loads(subprocess.check_output(['docker','inspect','litellm-remote-cpa-1']))[0]
+            fd, override=tempfile.mkstemp(prefix='.cpa-image-',suffix='.json',dir=r)
+            try:
+                with os.fdopen(fd,'w') as f:json.dump({'services':{'cpa':{'image':before['Image']}}},f)
+                cmd=['docker','compose','-f',str(p),'-f',str(r/'dns.override.yml'),'-f',override]
+                subprocess.run(cmd+['config','--quiet'],check=True,capture_output=True)
+                subprocess.run(cmd+['up','-d','--no-deps','--pull','never','--no-build','cpa'],check=True,capture_output=True)
+            except Exception:
+                p.write_text(Path(backup).read_text());raise RuntimeError('CPA listener update failed; Compose restored') from None
+            finally:os.unlink(override)
+            print('changed')
+      register: cpa_listener
+      changed_when: cpa_listener.stdout == 'changed'
+    - name: Render remote Caddy from the service catalog
+      ansible.builtin.template:
+        src: roles/litellm_remote/templates/Caddyfile.j2
+        dest: /opt/litellm-remote/Caddyfile
+        mode: '0600'
+        backup: true
+      register: cpa_ingress
+      no_log: true
+      diff: false
+    - name: Validate and reload Caddy through stdin to preserve the running mount
+      ansible.builtin.shell: |
+        set -eu
+        docker exec -i litellm-remote-caddy-1 caddy validate --config /dev/stdin --adapter caddyfile < /opt/litellm-remote/Caddyfile
+        docker exec -i litellm-remote-caddy-1 caddy reload --config /dev/stdin --adapter caddyfile < /opt/litellm-remote/Caddyfile
+      when: cpa_ingress.changed
+      no_log: true
+    - name: Keep remote Caddy mounts and Docker hostname aliases consistent
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import json, os, subprocess, tempfile
+            from pathlib import Path
+            r=Path('/opt/litellm-remote'); p=r/'compose.json'; c=json.loads(p.read_text())
+            aliases=c['services']['caddy']['networks']['remote'].setdefault('aliases',[])
+            changed=False
+            for name in ['{{ services.cpa.domain }}','{{ services["cpa-usage"].domain }}']:
+                if name not in aliases: aliases.append(name); changed=True
+            mounted=subprocess.check_output(['docker','exec','litellm-remote-caddy-1','cat','/etc/caddy/Caddyfile'])
+            if not changed and mounted==(r/'Caddyfile').read_bytes():
+                print('unchanged');raise SystemExit
+            subprocess.run(['docker','exec','-i','litellm-remote-caddy-1','caddy','validate','--config','/dev/stdin','--adapter','caddyfile'],input=(r/'Caddyfile').read_bytes(),capture_output=True,check=True)
+            p.write_text(json.dumps(c,indent=2)+'\n')
+            image=json.loads(subprocess.check_output(['docker','inspect','litellm-remote-caddy-1']))[0]['Image']
+            fd,override=tempfile.mkstemp(prefix='.cpa-caddy-image-',suffix='.json',dir=r)
+            try:
+                with os.fdopen(fd,'w') as f:json.dump({'services':{'caddy':{'image':image}}},f)
+                subprocess.run(['docker','compose','-f',str(p),'-f',str(r/'dns.override.yml'),'-f',override,'up','-d','--no-deps','--force-recreate','--pull','never','--no-build','caddy'],check=True,capture_output=True)
+            finally:os.unlink(override)
+            print('changed')
+      register: cpa_caddy_mount
+      changed_when: cpa_caddy_mount.stdout == 'changed'
+    - name: Reload existing remote split DNS without recreating applications
+      ansible.builtin.include_role:
+        name: split_dns
+        tasks_from: config_only.yml

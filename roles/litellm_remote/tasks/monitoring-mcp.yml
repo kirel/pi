@@ -1,0 +1,32 @@
+---
+# The remote snapshot is independent: reconcile only this declared MCP entry.
+- name: Load the central MCP catalog
+  ansible.builtin.include_vars:
+    file: "{{ playbook_dir }}/roles/llm_tools/defaults/main.yml"
+    name: monitoring_catalog
+
+- name: Reconcile Dozzle in the remote snapshot
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - |
+        import json, os, sys, tempfile, yaml
+        from pathlib import Path
+        path = Path('/opt/litellm-remote/config.yaml')
+        config = yaml.safe_load(path.read_text())
+        desired = json.load(sys.stdin)
+        servers = config.setdefault('mcp_servers', {})
+        if servers.get('dozzle') != desired:
+            servers['dozzle'] = desired
+            fd, temp = tempfile.mkstemp(dir=path.parent)
+            with os.fdopen(fd, 'w') as output:
+                yaml.safe_dump(config, output, sort_keys=False)
+            os.replace(temp, path)
+            print('CHANGED')
+    stdin: "{{ monitoring_catalog.litellm_mcp_servers.dozzle | to_json }}"
+  notify: Recreate remote proxy to load the changed config mount
+  register: monitoring_remote_mcp
+  changed_when: "'CHANGED' in monitoring_remote_mcp.stdout"
+  no_log: true
+  diff: false

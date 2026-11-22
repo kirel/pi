@@ -1,0 +1,1340 @@
+{
+  "captured_at_utc": "2026-10-31T13:54:00Z",
+  "note": "Sanitized live configuration and authenticated API inventory; configured does not mean used.",
+  "local": {
+    "configured_model_count": 53,
+    "models": [
+      {
+        "name": "Qwen3.6-35B-A3B-Instruct",
+        "provider_model": "openai/Qwen3.6-35B-A3B-Instruct",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.6-35B-A3B-Instruct-nothink",
+        "provider_model": "openai/Qwen3.6-35B-A3B-Instruct",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "provider_model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+        "provider_model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-IQ2_XS-Strata",
+        "provider_model": "openai/Qwen3.8-Flash-Next-IQ2_XS-Strata",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+        "provider_model": "openai/Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-IQ3_XXS-Strata-nothink",
+        "provider_model": "openai/Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-IQ2_XS-Strata-3GPU",
+        "provider_model": "openai/Qwen3.8-Flash-Next-IQ2_XS-Strata-3GPU",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-Q3-3GPU",
+        "provider_model": "openai/Qwen3.8-Flash-Next-Q3-3GPU",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-Q3-3GPU-nothink",
+        "provider_model": "openai/Qwen3.8-Flash-Next-Q3-3GPU",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "qwen3-embedding",
+        "provider_model": "openai/qwen3-embedding",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "whisper-large-v3-turbo-q8-crispasr",
+        "provider_model": "openai/whisper-large-v3-turbo-q8-crispasr",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "qwen3-tts",
+        "provider_model": "openai/qwen3-tts",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "qwen3-tts-design",
+        "provider_model": "openai/qwen3-tts-design",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "openai/gpt-5.5",
+        "provider_model": "openrouter/openai/gpt-5.5",
+        "endpoint": ""
+      },
+      {
+        "name": "anthropic/claude-haiku-4.5",
+        "provider_model": "openrouter/anthropic/claude-haiku-4.5",
+        "endpoint": ""
+      },
+      {
+        "name": "anthropic/claude-sonnet-4.6",
+        "provider_model": "openrouter/anthropic/claude-sonnet-4.6",
+        "endpoint": ""
+      },
+      {
+        "name": "anthropic/claude-opus-4.8",
+        "provider_model": "openrouter/anthropic/claude-opus-4.8",
+        "endpoint": ""
+      },
+      {
+        "name": "deepseek/deepseek-v4-flash",
+        "provider_model": "openrouter/deepseek/deepseek-v4-flash",
+        "endpoint": ""
+      },
+      {
+        "name": "deepseek/deepseek-v4-pro",
+        "provider_model": "openrouter/deepseek/deepseek-v4-pro",
+        "endpoint": ""
+      },
+      {
+        "name": "google/gemini-3.5-flash",
+        "provider_model": "openrouter/google/gemini-3.5-flash",
+        "endpoint": ""
+      },
+      {
+        "name": "google/gemini-3.1-flash-lite",
+        "provider_model": "openrouter/google/gemini-3.1-flash-lite",
+        "endpoint": ""
+      },
+      {
+        "name": "home-asr-stream",
+        "provider_model": "openai/whisper-large-v3-turbo-q8-crispasr",
+        "endpoint": "http://ailab-ubuntu.lan:10303/v1"
+      },
+      {
+        "name": "gpt-6-astra-cpa",
+        "provider_model": "openai/gpt-6-astra",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-6.1-sol-cpa",
+        "provider_model": "openai/gpt-6.1-sol",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-6-sol-cpa",
+        "provider_model": "openai/gpt-6-sol",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-6-luna-cpa",
+        "provider_model": "openai/gpt-6-luna",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gemini-4-argon-high-cpa",
+        "provider_model": "openai/gemini-4-argon-high",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gemini-3.8-flash-high-cpa",
+        "provider_model": "openai/gemini-3.8-flash-high",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "glm-5.3-flash-openrouter",
+        "provider_model": "openrouter/z-ai/glm-5.3-flash",
+        "endpoint": ""
+      },
+      {
+        "name": "gpt-5.6-sol-cpa",
+        "provider_model": "openai/gpt-5.6-sol",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-5.6-terra-cpa",
+        "provider_model": "openai/gpt-5.6-terra",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-5.6-luna-cpa",
+        "provider_model": "openai/gpt-5.6-luna",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-5.5-cpa",
+        "provider_model": "openai/gpt-5.5",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "claude-opus-5-5-high-cpa",
+        "provider_model": "openai/claude-opus-5-5-high",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "claude-sonnet-5-5-high-cpa",
+        "provider_model": "openai/claude-sonnet-5-5-high",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gemini-3.1-pro-low-cpa",
+        "provider_model": "openai/gemini-3.1-pro-low",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gemini-3.6-flash-high-cpa",
+        "provider_model": "openai/gemini-3.6-flash-high",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "grok-4.5-cpa",
+        "provider_model": "openai/grok-4.5",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-image-2-cpa",
+        "provider_model": "openai/gpt-image-2",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-image-2",
+        "provider_model": "openai/gpt-image-2",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-image-2.5-sunburst-cpa",
+        "provider_model": "openai/gpt-image-2.5-sunburst",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-image-2.5-sunburst",
+        "provider_model": "openai/gpt-image-2.5-sunburst",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-image-2.5-flare-cpa",
+        "provider_model": "openai/gpt-image-2.5-flare",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gpt-image-2.5-flare",
+        "provider_model": "openai/gpt-image-2.5-flare",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "gemini-3.1-flash-image-cpa",
+        "provider_model": "openai/gemini-3.1-flash-image",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "grok-imagine-image-cpa",
+        "provider_model": "openai/grok-imagine-image",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "grok-imagine-image-quality-cpa",
+        "provider_model": "openai/grok-imagine-image-quality",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "grok-imagine-video-cpa",
+        "provider_model": "openai/grok-imagine-video",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "grok-imagine-video-1.5-preview-cpa",
+        "provider_model": "openai/grok-imagine-video-1.5-preview",
+        "endpoint": "http://192.168.50.5:8317/v1"
+      },
+      {
+        "name": "glm-5.3",
+        "provider_model": "openai/glm-5.3",
+        "endpoint": "https://api.z.ai/api/coding/paas/v4"
+      },
+      {
+        "name": "glm-5.3-flash",
+        "provider_model": "openai/glm-5.3-flash",
+        "endpoint": "https://api.z.ai/api/coding/paas/v4"
+      },
+      {
+        "name": "*",
+        "provider_model": "*",
+        "endpoint": ""
+      }
+    ],
+    "runtime_model_ids": [
+      "Qwen3.6-35B-A3B-Instruct",
+      "Qwen3.6-35B-A3B-Instruct-nothink",
+      "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+      "Qwen3.8-Flash-Next-IQ2_XS-Strata",
+      "Qwen3.8-Flash-Next-IQ2_XS-Strata-3GPU",
+      "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+      "Qwen3.8-Flash-Next-IQ3_XXS-Strata-nothink",
+      "Qwen3.8-Flash-Next-Q3-3GPU",
+      "Qwen3.8-Flash-Next-Q3-3GPU-nothink",
+      "anthropic/claude-haiku-4.5",
+      "anthropic/claude-opus-4.8",
+      "anthropic/claude-sonnet-4.6",
+      "claude-opus-5-5-high-cpa",
+      "claude-sonnet-5-5-high-cpa",
+      "deepseek/deepseek-v4-flash",
+      "deepseek/deepseek-v4-pro",
+      "gemini-3.1-flash-image-cpa",
+      "gemini-3.1-pro-low-cpa",
+      "gemini-3.6-flash-high-cpa",
+      "gemini-3.8-flash-high-cpa",
+      "gemini-4-argon-high-cpa",
+      "glm-5.3-flash",
+      "glm-5.3-flash-openrouter",
+      "google/gemini-3.1-flash-lite",
+      "google/gemini-3.5-flash",
+      "gpt-5.5-cpa",
+      "gpt-5.6-luna-cpa",
+      "gpt-5.6-sol-cpa",
+      "gpt-5.6-terra-cpa",
+      "gpt-6-astra-cpa",
+      "gpt-6-luna-cpa",
+      "gpt-6-sol-cpa",
+      "gpt-6.1-sol-cpa",
+      "gpt-image-2",
+      "gpt-image-2-cpa",
+      "gpt-image-2.5-flare",
+      "gpt-image-2.5-flare-cpa",
+      "gpt-image-2.5-sunburst",
+      "gpt-image-2.5-sunburst-cpa",
+      "grok-4.5-cpa",
+      "grok-imagine-image-cpa",
+      "grok-imagine-image-quality-cpa",
+      "grok-imagine-video-1.5-preview-cpa",
+      "grok-imagine-video-cpa",
+      "home",
+      "home-asr",
+      "home-asr-stream",
+      "home-embed",
+      "home-fast",
+      "home-ha",
+      "home-hermes",
+      "home-smart",
+      "home-tts",
+      "home-tts-design",
+      "home-vision",
+      "openai/gpt-5.5",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "qwen3-tts-design",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ],
+    "aliases": {
+      "home": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+      "home-asr": "whisper-large-v3-turbo-q8-crispasr",
+      "home-embed": "qwen3-embedding",
+      "home-fast": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+      "home-ha": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+      "home-hermes": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+      "home-remote": "google/gemini-3-flash-preview",
+      "home-smart": "Qwen3.8-Flash-Next-IQ3_XXS-Strata-nothink",
+      "home-tts": "qwen3-tts",
+      "home-tts-design": "qwen3-tts-design",
+      "home-vision": "Qwen3.8-Flash-Next-IQ3_XXS-Strata-nothink"
+    },
+    "fallbacks": [
+      {
+        "home": [
+          "home-remote"
+        ]
+      },
+      {
+        "home-fast": [
+          "home-remote"
+        ]
+      },
+      {
+        "home-smart": [
+          "home-remote"
+        ]
+      }
+    ],
+    "mcp": [
+      {
+        "name": "dozzle",
+        "endpoint": "http://100.124.155.112:18019/api/mcp",
+        "command": null,
+        "access_groups": [
+          "home_admin"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "diyfpv",
+        "endpoint": "https://api.diyfpv.com/mcp",
+        "command": null,
+        "access_groups": [
+          "web",
+          "maps",
+          "home_control",
+          "home_admin",
+          "shopping",
+          "photos",
+          "notes",
+          "workflow_admin",
+          "code",
+          "coding_agents",
+          "media_generation",
+          "comfyui",
+          "craft_personal_pilot",
+          "craft_family"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "fetch",
+        "endpoint": "",
+        "command": "mcp-server-fetch",
+        "access_groups": [
+          "web"
+        ],
+        "auth_type": null,
+        "env_names": []
+      },
+      {
+        "name": "tavily",
+        "endpoint": "",
+        "command": "tavily-mcp",
+        "access_groups": [
+          "web"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "TAVILY_API_KEY"
+        ]
+      },
+      {
+        "name": "hamcp",
+        "endpoint": "http://ha-mcp:8086/mcp",
+        "command": null,
+        "access_groups": [
+          "home_admin"
+        ],
+        "auth_type": null,
+        "env_names": []
+      },
+      {
+        "name": "home_assistant",
+        "endpoint": "https://homeassistant.kirelabs.org/api/mcp",
+        "command": null,
+        "access_groups": [
+          "home_control"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "immich",
+        "endpoint": "",
+        "command": "immich-photo-manager",
+        "access_groups": [
+          "photos"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "IMMICH_BASE_URL",
+          "IMMICH_API_KEY"
+        ]
+      },
+      {
+        "name": "n8n",
+        "endpoint": "",
+        "command": "n8n-mcp",
+        "access_groups": [
+          "workflow_admin",
+          "coding_agents"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "N8N_MODE",
+          "MCP_MODE",
+          "LOG_LEVEL",
+          "N8N_API_KEY",
+          "N8N_API_URL",
+          "WEBHOOK_SECURITY_MODE",
+          "DISABLE_CONSOLE_OUTPUT",
+          "NODE_TLS_REJECT_UNAUTHORIZED"
+        ]
+      },
+      {
+        "name": "shopping",
+        "endpoint": "https://n8n.kirelabs.org/mcp/shopping-experiment",
+        "command": null,
+        "access_groups": [
+          "shopping"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "todoist",
+        "endpoint": "https://ai.todoist.net/mcp",
+        "command": null,
+        "access_groups": [
+          "shopping"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "github",
+        "endpoint": "https://api.githubcopilot.com/mcp/",
+        "command": null,
+        "access_groups": [
+          "code",
+          "coding_agents"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "t3_code",
+        "endpoint": "https://t3-ubuntu-ailab.kirelabs.org/mcp",
+        "command": null,
+        "access_groups": [
+          "code"
+        ],
+        "auth_type": "oauth2",
+        "env_names": []
+      },
+      {
+        "name": "regfish",
+        "endpoint": "https://api.regfish.com/mcp",
+        "command": null,
+        "access_groups": [
+          "code",
+          "coding_agents"
+        ],
+        "auth_type": "oauth2",
+        "env_names": []
+      },
+      {
+        "name": "craft",
+        "endpoint": "https://mcp.craft.do/my/mcp",
+        "command": null,
+        "access_groups": [
+          "craft_personal_pilot"
+        ],
+        "auth_type": "oauth2",
+        "env_names": []
+      },
+      {
+        "name": "craft_family",
+        "endpoint": "https://mcp.craft.do/my/mcp",
+        "command": null,
+        "access_groups": [
+          "craft_family"
+        ],
+        "auth_type": "oauth2",
+        "env_names": []
+      },
+      {
+        "name": "google_maps",
+        "endpoint": "https://mapstools.googleapis.com/mcp",
+        "command": null,
+        "access_groups": [
+          "maps"
+        ],
+        "auth_type": null,
+        "env_names": []
+      },
+      {
+        "name": "notion",
+        "endpoint": "",
+        "command": "notion-mcp-server",
+        "access_groups": [
+          "notes"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "OPENAPI_MCP_HEADERS"
+        ]
+      },
+      {
+        "name": "comfyui",
+        "endpoint": "",
+        "command": "comfyui-mcp",
+        "access_groups": [
+          "comfyui"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "COMFYUI_MCP_TOOL_MODE",
+          "PATH"
+        ]
+      },
+      {
+        "name": "wangp",
+        "endpoint": "http://192.168.50.10:7860/mcp/",
+        "command": null,
+        "access_groups": [
+          "media_generation"
+        ],
+        "auth_type": null,
+        "env_names": []
+      }
+    ],
+    "runtime_mcp": [
+      {
+        "name": "fetch",
+        "id": "ec8975ab73b1b4f41a36113c44217f9d"
+      },
+      {
+        "name": "home_assistant",
+        "id": "30a87a363cabc675f5991b261901cb05"
+      },
+      {
+        "name": "shopping",
+        "id": "47923832f80afabc03685076c0fcde09"
+      },
+      {
+        "name": "notion",
+        "id": "1582ca5d3ad200808a8bd9f5467a7769"
+      },
+      {
+        "name": "tavily",
+        "id": "bf6cfec8246927f93eb0e17a7e02dec9"
+      },
+      {
+        "name": "todoist",
+        "id": "23af35fa0740034c68bde977c17685ba"
+      },
+      {
+        "name": "craft",
+        "id": "6b0c22d994ef87244fdb8ae082868bf9"
+      },
+      {
+        "name": "t3_code",
+        "id": "3cc924ee716bc371375d59f4fae4fd35"
+      },
+      {
+        "name": "wangp",
+        "id": "97491ed6af00f97f6016a369c107867c"
+      },
+      {
+        "name": "immich",
+        "id": "618a9b431166bab7cc09ec57b643aa85"
+      },
+      {
+        "name": "google_maps",
+        "id": "9b5eecffc5076d3214587e3513f8c05b"
+      },
+      {
+        "name": "dozzle",
+        "id": "005f3c9d5d386b5ca853212b799e7658"
+      },
+      {
+        "name": "regfish",
+        "id": "62ea913cf17cbb576fb8bc41386588a8"
+      },
+      {
+        "name": "n8n",
+        "id": "1b39768491d118fa9e834c41eb28fd82"
+      },
+      {
+        "name": "craft_family",
+        "id": "398b4a4c7e5ec4ece902824c5a48000c"
+      },
+      {
+        "name": "github",
+        "id": "a82837993624df7a84b5bdd86033f1e7"
+      },
+      {
+        "name": "diyfpv",
+        "id": "60c8d375595dacfda7206377069cc88c"
+      },
+      {
+        "name": "comfyui",
+        "id": "b0f98c21fef7a88679347c1cc8e3004f"
+      },
+      {
+        "name": "hamcp",
+        "id": "6c9c2d7fae94a52aa5bbbff026a224f5"
+      }
+    ]
+  },
+  "remote": {
+    "configured_model_count": 53,
+    "models": [
+      {
+        "name": "gemini-4-argon-high-cpa",
+        "provider_model": "openai/gemini-4-argon-high",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "Qwen3.6-35B-A3B-Instruct",
+        "provider_model": "openai/Qwen3.6-35B-A3B-Instruct",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.6-35B-A3B-Instruct-nothink",
+        "provider_model": "openai/Qwen3.6-35B-A3B-Instruct",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "provider_model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+        "provider_model": "openai/Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-IQ2_XS-Strata",
+        "provider_model": "openai/Qwen3.8-Flash-Next-IQ2_XS-Strata",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+        "provider_model": "openai/Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-IQ3_XXS-Strata-nothink",
+        "provider_model": "openai/Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-IQ2_XS-Strata-3GPU",
+        "provider_model": "openai/Qwen3.8-Flash-Next-IQ2_XS-Strata-3GPU",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-Q3-3GPU",
+        "provider_model": "openai/Qwen3.8-Flash-Next-Q3-3GPU",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-Q3-3GPU-nothink",
+        "provider_model": "openai/Qwen3.8-Flash-Next-Q3-3GPU",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "qwen3-embedding",
+        "provider_model": "openai/qwen3-embedding",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "whisper-large-v3-turbo-q8-crispasr",
+        "provider_model": "openai/whisper-large-v3-turbo-q8-crispasr",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "qwen3-tts",
+        "provider_model": "openai/qwen3-tts",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "qwen3-tts-design",
+        "provider_model": "openai/qwen3-tts-design",
+        "endpoint": "http://ailab-ubuntu.lan:9292/v1"
+      },
+      {
+        "name": "openai/gpt-5.5",
+        "provider_model": "openrouter/openai/gpt-5.5",
+        "endpoint": ""
+      },
+      {
+        "name": "anthropic/claude-haiku-4.5",
+        "provider_model": "openrouter/anthropic/claude-haiku-4.5",
+        "endpoint": ""
+      },
+      {
+        "name": "anthropic/claude-sonnet-4.6",
+        "provider_model": "openrouter/anthropic/claude-sonnet-4.6",
+        "endpoint": ""
+      },
+      {
+        "name": "anthropic/claude-opus-4.8",
+        "provider_model": "openrouter/anthropic/claude-opus-4.8",
+        "endpoint": ""
+      },
+      {
+        "name": "deepseek/deepseek-v4-flash",
+        "provider_model": "openrouter/deepseek/deepseek-v4-flash",
+        "endpoint": ""
+      },
+      {
+        "name": "deepseek/deepseek-v4-pro",
+        "provider_model": "openrouter/deepseek/deepseek-v4-pro",
+        "endpoint": ""
+      },
+      {
+        "name": "google/gemini-3.5-flash",
+        "provider_model": "openrouter/google/gemini-3.5-flash",
+        "endpoint": ""
+      },
+      {
+        "name": "google/gemini-3.1-flash-lite",
+        "provider_model": "openrouter/google/gemini-3.1-flash-lite",
+        "endpoint": ""
+      },
+      {
+        "name": "home-asr-stream",
+        "provider_model": "openai/whisper-large-v3-turbo-q8-crispasr",
+        "endpoint": "http://ailab-ubuntu.lan:10303/v1"
+      },
+      {
+        "name": "gpt-6-astra-cpa",
+        "provider_model": "openai/gpt-6-astra",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-6.1-sol-cpa",
+        "provider_model": "openai/gpt-6.1-sol",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-6-sol-cpa",
+        "provider_model": "openai/gpt-6-sol",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-6-luna-cpa",
+        "provider_model": "openai/gpt-6-luna",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gemini-3.8-flash-high-cpa",
+        "provider_model": "openai/gemini-3.8-flash-high",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "glm-5.3-flash-openrouter",
+        "provider_model": "openrouter/z-ai/glm-5.3-flash",
+        "endpoint": ""
+      },
+      {
+        "name": "gpt-5.6-sol-cpa",
+        "provider_model": "openai/gpt-5.6-sol",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-5.6-terra-cpa",
+        "provider_model": "openai/gpt-5.6-terra",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-5.6-luna-cpa",
+        "provider_model": "openai/gpt-5.6-luna",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-5.5-cpa",
+        "provider_model": "openai/gpt-5.5",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "claude-opus-5-5-high-cpa",
+        "provider_model": "openai/claude-opus-5-5-high",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "claude-sonnet-5-5-high-cpa",
+        "provider_model": "openai/claude-sonnet-5-5-high",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gemini-3.1-pro-low-cpa",
+        "provider_model": "openai/gemini-3.1-pro-low",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gemini-3.6-flash-high-cpa",
+        "provider_model": "openai/gemini-3.6-flash-high",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "grok-4.5-cpa",
+        "provider_model": "openai/grok-4.5",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-image-2-cpa",
+        "provider_model": "openai/gpt-image-2",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-image-2",
+        "provider_model": "openai/gpt-image-2",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-image-2.5-sunburst-cpa",
+        "provider_model": "openai/gpt-image-2.5-sunburst",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-image-2.5-sunburst",
+        "provider_model": "openai/gpt-image-2.5-sunburst",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-image-2.5-flare-cpa",
+        "provider_model": "openai/gpt-image-2.5-flare",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gpt-image-2.5-flare",
+        "provider_model": "openai/gpt-image-2.5-flare",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "gemini-3.1-flash-image-cpa",
+        "provider_model": "openai/gemini-3.1-flash-image",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "grok-imagine-image-cpa",
+        "provider_model": "openai/grok-imagine-image",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "grok-imagine-image-quality-cpa",
+        "provider_model": "openai/grok-imagine-image-quality",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "grok-imagine-video-cpa",
+        "provider_model": "openai/grok-imagine-video",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "grok-imagine-video-1.5-preview-cpa",
+        "provider_model": "openai/grok-imagine-video-1.5-preview",
+        "endpoint": "http://cpa:8317/v1"
+      },
+      {
+        "name": "glm-5.3",
+        "provider_model": "openai/glm-5.3",
+        "endpoint": "https://api.z.ai/api/coding/paas/v4"
+      },
+      {
+        "name": "glm-5.3-flash",
+        "provider_model": "openai/glm-5.3-flash",
+        "endpoint": "https://api.z.ai/api/coding/paas/v4"
+      },
+      {
+        "name": "*",
+        "provider_model": "*",
+        "endpoint": ""
+      }
+    ],
+    "runtime_model_ids": [
+      "Qwen3.6-35B-A3B-Instruct",
+      "Qwen3.6-35B-A3B-Instruct-nothink",
+      "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+      "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+      "Qwen3.8-Flash-Next-IQ2_XS-Strata",
+      "Qwen3.8-Flash-Next-IQ2_XS-Strata-3GPU",
+      "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+      "Qwen3.8-Flash-Next-IQ3_XXS-Strata-nothink",
+      "Qwen3.8-Flash-Next-Q3-3GPU",
+      "Qwen3.8-Flash-Next-Q3-3GPU-nothink",
+      "anthropic/claude-haiku-4.5",
+      "anthropic/claude-opus-4.8",
+      "anthropic/claude-sonnet-4.6",
+      "claude-opus-5-5-high-cpa",
+      "claude-sonnet-5-5-high-cpa",
+      "deepseek/deepseek-v4-flash",
+      "deepseek/deepseek-v4-pro",
+      "gemini-3.1-flash-image-cpa",
+      "gemini-3.1-pro-low-cpa",
+      "gemini-3.6-flash-high-cpa",
+      "gemini-3.8-flash-high-cpa",
+      "gemini-4-argon-high-cpa",
+      "glm-5.3-flash",
+      "glm-5.3-flash-openrouter",
+      "google/gemini-3.1-flash-lite",
+      "google/gemini-3.5-flash",
+      "gpt-5.5-cpa",
+      "gpt-5.6-luna-cpa",
+      "gpt-5.6-sol-cpa",
+      "gpt-5.6-terra-cpa",
+      "gpt-6-astra-cpa",
+      "gpt-6-luna-cpa",
+      "gpt-6-sol-cpa",
+      "gpt-6.1-sol-cpa",
+      "gpt-image-2",
+      "gpt-image-2-cpa",
+      "gpt-image-2.5-flare",
+      "gpt-image-2.5-flare-cpa",
+      "gpt-image-2.5-sunburst",
+      "gpt-image-2.5-sunburst-cpa",
+      "grok-4.5-cpa",
+      "grok-imagine-image-cpa",
+      "grok-imagine-image-quality-cpa",
+      "grok-imagine-video-1.5-preview-cpa",
+      "grok-imagine-video-cpa",
+      "home",
+      "home-asr",
+      "home-asr-stream",
+      "home-embed",
+      "home-fast",
+      "home-ha",
+      "home-hermes",
+      "home-smart",
+      "home-tts",
+      "home-tts-design",
+      "home-vision",
+      "openai/gpt-5.5",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "qwen3-tts-design",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ],
+    "aliases": {
+      "home": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+      "home-asr": "whisper-large-v3-turbo-q8-crispasr",
+      "home-embed": "qwen3-embedding",
+      "home-fast": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+      "home-ha": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+      "home-hermes": "Qwen3.8-Flash-Next-IQ3_XXS-Strata",
+      "home-remote": "google/gemini-3-flash-preview",
+      "home-smart": "Qwen3.8-Flash-Next-IQ3_XXS-Strata-nothink",
+      "home-tts": "qwen3-tts",
+      "home-tts-design": "qwen3-tts-design",
+      "home-vision": "Qwen3.8-Flash-Next-IQ3_XXS-Strata-nothink"
+    },
+    "fallbacks": [
+      {
+        "home": [
+          "home-remote"
+        ]
+      },
+      {
+        "home-fast": [
+          "home-remote"
+        ]
+      },
+      {
+        "home-smart": [
+          "home-remote"
+        ]
+      }
+    ],
+    "mcp": [
+      {
+        "name": "diyfpv",
+        "endpoint": "https://api.diyfpv.com/mcp",
+        "command": null,
+        "access_groups": [
+          "web",
+          "maps",
+          "home_control",
+          "home_admin",
+          "shopping",
+          "photos",
+          "notes",
+          "workflow_admin",
+          "code",
+          "coding_agents",
+          "media_generation",
+          "comfyui",
+          "craft_personal_pilot",
+          "craft_family"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "fetch",
+        "endpoint": "",
+        "command": "mcp-server-fetch",
+        "access_groups": [
+          "web"
+        ],
+        "auth_type": null,
+        "env_names": []
+      },
+      {
+        "name": "tavily",
+        "endpoint": "",
+        "command": "tavily-mcp",
+        "access_groups": [
+          "web"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "TAVILY_API_KEY"
+        ]
+      },
+      {
+        "name": "hamcp",
+        "endpoint": "http://ha-mcp:8086/mcp",
+        "command": null,
+        "access_groups": [
+          "home_admin"
+        ],
+        "auth_type": null,
+        "env_names": []
+      },
+      {
+        "name": "home_assistant",
+        "endpoint": "https://homeassistant.kirelabs.org/api/mcp",
+        "command": null,
+        "access_groups": [
+          "home_control"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "immich",
+        "endpoint": "",
+        "command": "immich-photo-manager",
+        "access_groups": [
+          "photos"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "IMMICH_BASE_URL",
+          "IMMICH_API_KEY"
+        ]
+      },
+      {
+        "name": "n8n",
+        "endpoint": "",
+        "command": "n8n-mcp",
+        "access_groups": [
+          "workflow_admin",
+          "coding_agents"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "N8N_MODE",
+          "MCP_MODE",
+          "LOG_LEVEL",
+          "N8N_API_KEY",
+          "N8N_API_URL",
+          "WEBHOOK_SECURITY_MODE",
+          "DISABLE_CONSOLE_OUTPUT",
+          "NODE_TLS_REJECT_UNAUTHORIZED"
+        ]
+      },
+      {
+        "name": "shopping",
+        "endpoint": "https://n8n.kirelabs.org/mcp/shopping-experiment",
+        "command": null,
+        "access_groups": [
+          "shopping"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "todoist",
+        "endpoint": "https://ai.todoist.net/mcp",
+        "command": null,
+        "access_groups": [
+          "shopping"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "github",
+        "endpoint": "https://api.githubcopilot.com/mcp/",
+        "command": null,
+        "access_groups": [
+          "code",
+          "coding_agents"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "regfish",
+        "endpoint": "https://api.regfish.com/mcp",
+        "command": null,
+        "access_groups": [
+          "code",
+          "coding_agents"
+        ],
+        "auth_type": "oauth2",
+        "env_names": []
+      },
+      {
+        "name": "craft",
+        "endpoint": "https://mcp.craft.do/my/mcp",
+        "command": null,
+        "access_groups": [
+          "craft_personal_pilot"
+        ],
+        "auth_type": "oauth2",
+        "env_names": []
+      },
+      {
+        "name": "craft_family",
+        "endpoint": "https://mcp.craft.do/my/mcp",
+        "command": null,
+        "access_groups": [
+          "craft_family"
+        ],
+        "auth_type": "oauth2",
+        "env_names": []
+      },
+      {
+        "name": "google_maps",
+        "endpoint": "https://mapstools.googleapis.com/mcp",
+        "command": null,
+        "access_groups": [
+          "maps"
+        ],
+        "auth_type": null,
+        "env_names": []
+      },
+      {
+        "name": "notion",
+        "endpoint": "",
+        "command": "notion-mcp-server",
+        "access_groups": [
+          "notes"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "OPENAPI_MCP_HEADERS"
+        ]
+      },
+      {
+        "name": "comfyui",
+        "endpoint": "",
+        "command": "comfyui-mcp",
+        "access_groups": [
+          "comfyui"
+        ],
+        "auth_type": null,
+        "env_names": [
+          "COMFYUI_MCP_TOOL_MODE",
+          "PATH"
+        ]
+      },
+      {
+        "name": "wangp",
+        "endpoint": "http://192.168.50.10:7860/mcp/",
+        "command": null,
+        "access_groups": [
+          "media_generation"
+        ],
+        "auth_type": null,
+        "env_names": []
+      },
+      {
+        "name": "dozzle",
+        "endpoint": "http://100.124.155.112:18019/api/mcp",
+        "command": null,
+        "access_groups": [
+          "home_admin"
+        ],
+        "auth_type": "bearer_token",
+        "env_names": []
+      },
+      {
+        "name": "t3_code",
+        "endpoint": "https://t3-ubuntu-ailab.kirelabs.org/mcp",
+        "command": null,
+        "access_groups": [
+          "code"
+        ],
+        "auth_type": "oauth2",
+        "env_names": []
+      }
+    ],
+    "runtime_mcp": [
+      {
+        "name": "tavily",
+        "id": "bf6cfec8246927f93eb0e17a7e02dec9"
+      },
+      {
+        "name": "fetch",
+        "id": "ec8975ab73b1b4f41a36113c44217f9d"
+      },
+      {
+        "name": "home_assistant",
+        "id": "30a87a363cabc675f5991b261901cb05"
+      },
+      {
+        "name": "notion",
+        "id": "1582ca5d3ad200808a8bd9f5467a7769"
+      },
+      {
+        "name": "wangp",
+        "id": "97491ed6af00f97f6016a369c107867c"
+      },
+      {
+        "name": "github",
+        "id": "a82837993624df7a84b5bdd86033f1e7"
+      },
+      {
+        "name": "shopping",
+        "id": "47923832f80afabc03685076c0fcde09"
+      },
+      {
+        "name": "hamcp",
+        "id": "6c9c2d7fae94a52aa5bbbff026a224f5"
+      },
+      {
+        "name": "n8n",
+        "id": "1b39768491d118fa9e834c41eb28fd82"
+      },
+      {
+        "name": "comfyui",
+        "id": "b0f98c21fef7a88679347c1cc8e3004f"
+      },
+      {
+        "name": "google_maps",
+        "id": "9b5eecffc5076d3214587e3513f8c05b"
+      },
+      {
+        "name": "dozzle",
+        "id": "005f3c9d5d386b5ca853212b799e7658"
+      },
+      {
+        "name": "diyfpv",
+        "id": "60c8d375595dacfda7206377069cc88c"
+      },
+      {
+        "name": "todoist",
+        "id": "23af35fa0740034c68bde977c17685ba"
+      },
+      {
+        "name": "immich",
+        "id": "618a9b431166bab7cc09ec57b643aa85"
+      },
+      {
+        "name": "craft",
+        "id": "6b0c22d994ef87244fdb8ae082868bf9"
+      },
+      {
+        "name": "craft_family",
+        "id": "398b4a4c7e5ec4ece902824c5a48000c"
+      },
+      {
+        "name": "regfish",
+        "id": "62ea913cf17cbb576fb8bc41386588a8"
+      },
+      {
+        "name": "t3_code",
+        "id": "3cc924ee716bc371375d59f4fae4fd35"
+      }
+    ]
+  }
+}

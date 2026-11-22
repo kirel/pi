@@ -1,6 +1,6 @@
 # Ansible-managed; credentials remain in the private snapshot Compose file.
 services:
-{% for service in ['proxy', 'cpa', 'ha-mcp', 'caddy'] %}
+{% for service in ['proxy', 'cpa', 'caddy'] + (['ha-mcp'] if litellm_remote_mcp_site | default('all') != 'remote' else []) %}
   {{ service }}:
     dns: !override
       - {{ split_dns_container_address | default('172.30.80.1') }}

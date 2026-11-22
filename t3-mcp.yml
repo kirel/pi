@@ -1,0 +1,30 @@
+- name: Prepare AI-Lab T3 on local LiteLLM without copying OAuth
+  hosts: homelab
+  become: true
+  gather_facts: false
+  tasks:
+  - name: Load central definition
+    ansible.builtin.include_vars:
+      file: roles/llm_tools/defaults/main.yml
+      name: t3_catalog
+  - name: Add reviewed local T3 identity
+    ansible.builtin.command:
+      argv:
+      - python3
+      - -c
+      - "import json, os, sys, tempfile, yaml\nfrom pathlib import Path\npath = Path('/home/nuc/config/litellm/config.yaml')\nconfig = yaml.safe_load(path.read_text())\ndesired = json.load(sys.stdin)\nservers = config.setdefault('mcp_servers', {})\nif 't3_code' in servers and servers['t3_code'] != desired:\n    raise RuntimeError('Existing identity differs')\nif servers.get('t3_code') != desired:\n    if '--apply' not in sys.argv:\n        print('CHANGED'); sys.exit(0)\n    original = path.read_bytes()\n    fd, backup = tempfile.mkstemp(prefix='config.before-local-t3-', dir=path.parent)\n    with os.fdopen(fd, 'wb') as output:\n        output.write(original)\n    servers['t3_code'] = desired\n    fd, temp = tempfile.mkstemp(dir=path.parent)\n    with os.fdopen(fd, 'w') as output:\n        yaml.safe_dump(config, output, sort_keys=False)\n    assert path.read_bytes() == original, 'Concurrent config edit'\n    os.replace(temp, path)\n    print('BACKUP ' + backup)\n    print('CHANGED')\n"
+      - '{{ ''--check'' if ansible_check_mode else ''--apply'' }}'
+      stdin: '{{ t3_catalog.litellm_mcp_servers.t3_code | to_json }}'
+    check_mode: false
+    no_log: true
+    diff: false
+    register: local_t3_result
+    changed_when: '''CHANGED'' in local_t3_result.stdout'
+  - name: Report change and backup only
+    ansible.builtin.debug:
+      msg: '{{ local_t3_result.stdout }}'
+  - name: Reload local proxy
+    ansible.builtin.include_tasks: roles/llm_tools/tasks/reload-proxy.yml
+    when:
+    - not ansible_check_mode
+    - '''CHANGED'' in local_t3_result.stdout'

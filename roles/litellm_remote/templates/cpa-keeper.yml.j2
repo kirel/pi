@@ -1,0 +1,27 @@
+# Ansible-managed; reuse the existing CPA network and the migrated SQLite history.
+services:
+  cpa-usage-keeper:
+    image: "{{ cpa_defaults.cpa_usage_keeper_image }}"
+    container_name: cpa-usage-keeper
+    restart: unless-stopped
+    ports:
+      - "{{ services.cpa.target }}:{{ cpa_usage_keeper_http_port }}:8080"
+    environment:
+      TZ: "{{ system_timezone }}"
+      CPA_BASE_URL: http://cpa:8317
+      CPA_MANAGEMENT_KEY: "{{ vault_cpa_management_key }}"
+      CPA_PUBLIC_URL: "https://{{ services.cpa.domain }}"
+      REDIS_QUEUE_ADDR: cpa:8317
+      AUTH_ENABLED: "true"
+      LOGIN_PASSWORD: "{{ vault_cpa_keeper_login_password }}"
+      BACKUP_ENABLED: "true"
+      BACKUP_INTERVAL: 24h
+      BACKUP_RETENTION_DAYS: "7"
+    volumes:
+      - /opt/litellm-remote/cpa-usage-data:/data
+    networks:
+      - remote
+networks:
+  remote:
+    external: true
+    name: litellm-remote_remote

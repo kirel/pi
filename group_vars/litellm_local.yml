@@ -1,0 +1,41 @@
+---
+# Cloud clients use Dashserv; keep LAN inference, embeddings and speech here.
+# Frozen existing MCP runtimes; rebuild normally once Wolfi package installs work.
+# Runtime layer preserves existing MCP dependencies and adds the pinned Mealie tool.
+litellm_mcp_runtime_image: local/litellm-mealie-runtime:86ebf379536c-r1
+litellm_model_site: local
+litellm_mcp_site: local
+# Remote GitHub/n8n verified after T3 restart. Retain only unresolved upstreams:
+# DIYFPV remote 502, Regfish remote 401; remove after real remote calls pass.
+litellm_mcp_retained_servers: [diyfpv, regfish]
+litellm_local_mcp_approved_removals:
+  - github
+  - n8n
+  - craft
+  - craft_family
+  - fetch
+  - google_maps
+  - notion
+  - shopping
+  - tavily
+  - todoist
+
+# Preserve the verified runtime during the host move; upgrade separately.
+litellm_proxy_runtime_image: sha256:8db2589e2be687ba0dba4eb2a9a1a3f18a01bb1af62d66cef134c1d404654d7a
+litellm_ca_dir: "{{ config_root }}/litellm/ca"
+litellm_trusted_proxy_ranges: ["{{ homelab_nuc_ip }}/32"]
+
+# Published through the local proxy model API and retained in its database.
+litellm_managed_db_model:
+  model_name: Inkling-2-Mini
+  litellm_params:
+    model: openai/Inkling-2-Mini
+    api_key: llama-swap
+    api_base: "http://{{ llm_inference_host }}:{{ llamaswap_port }}/v1"
+    use_chat_completions_api: true
+  model_info:
+    id: 9d81cf88-fc02-41b2-b7ea-b44889052ace
+    mode: chat
+    max_tokens: 65536
+    max_input_tokens: 65536
+    supports_function_calling: true

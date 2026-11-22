@@ -1,0 +1,21 @@
+---
+- name: Retire the remote LAN backend after its gateway consumers moved
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - "{{ lookup('ansible.builtin.file', playbook_dir + '/roles/litellm_remote/files/retire-ha-mcp.py') }}"
+  register: remote_ha_retirement
+  changed_when: (remote_ha_retirement.stdout | from_json).changed
+  no_log: true
+  diff: false
+  when:
+    - not ansible_check_mode
+    - litellm_remote_mcp_site | default('all') == 'remote'
+
+- name: Report retired backend without private Compose values
+  ansible.builtin.debug:
+    msg: "{{ remote_ha_retirement.stdout | from_json }}"
+  when:
+    - not ansible_check_mode
+    - litellm_remote_mcp_site | default('all') == 'remote'

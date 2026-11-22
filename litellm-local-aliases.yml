@@ -1,0 +1,61 @@
+---
+- name: Reconcile local chat aliases without replacing credentials or catalogs
+  hosts: litellm_local
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Update existing local aliases and 27B behavior only
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import copy, datetime, json, os, shutil, sys, yaml
+            manifest = json.load(sys.stdin)
+            path = '{{ config_root }}/litellm/config.yaml'
+            with open(path) as f:
+                old = yaml.safe_load(f)
+            new = copy.deepcopy(old)
+            aliases = new['router_settings']['model_group_alias']
+            for name in ('home-smart', 'home-vision', 'home-ha', 'home-hermes'):
+                assert name in aliases
+                aliases[name] = manifest['aliases'][name]
+            model = manifest['model']
+            entries = [m for m in new['model_list'] if m['model_name'] == model['alias']]
+            assert len(entries) == 1
+            entries[0]['litellm_params'].update(model['litellm_params'])
+            names = {m['model_name'] for m in new['model_list']}
+            assert all(aliases[n] in names for n in ('home-smart','home-vision','home-ha','home-hermes'))
+            changed = old != new
+            if changed and manifest['apply']:
+                backup = path + '.before-aliases-' + datetime.datetime.now().strftime('%Y%m%dT%H%M%S')
+                shutil.copy2(path, backup)
+                os.chmod(backup, 0o600)
+                with open(path, 'w') as f:
+                    yaml.safe_dump(new, f, sort_keys=False)
+            print(json.dumps({'changed': changed}))
+        stdin: >-
+          {{ {'aliases': model_group_alias,
+          'model': (llamaswap_models | selectattr('alias', 'equalto', 'Qwen3.8-27B-Instruct-AutoRound-vLLM') | first),
+          'apply': not ansible_check_mode} | to_json }}
+      register: local_alias_update
+      changed_when: (local_alias_update.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+    - name: Reload changed aliases
+      ansible.builtin.import_tasks: roles/llm_tools/tasks/reload-proxy.yml
+      when: not ansible_check_mode and local_alias_update is changed
+
+- name: Keep local inference preload aligned with the default alias
+  hosts: ailab_ubuntus
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Update only the chat preload in the existing LlamaSwap configuration
+      ansible.builtin.replace:
+        path: "{{ config_root }}/llama-swap/config.yaml"
+        regexp: '(?m)^(      - )Qwen3\.8-Flash-Next-[^\n]+$'
+        replace: '\g<1>{{ model_group_alias["home-hermes"] }}'
+        after: '# Preload models on startup'
+        backup: true
+        unsafe_writes: true
