@@ -3,17 +3,27 @@
 linkding_oidc_provider: pocket_id
 dozzle_auth_provider: forward-proxy
 pocket_id_clients:
+  mealie:
+    name: Mealie
+    url: https://mealie.kirelabs.org
+    callbacks: [https://mealie.kirelabs.org/login, "ghee://oauth/callback"]
+    groups: "{{ access_policy.login.service_groups.mealie }}"
+    pkce: true
   litellm:
     name: LiteLLM
     url: https://litellm.kirelabs.org/ui
-    callbacks: [https://litellm.kirelabs.org/sso/callback]
-    groups: [admins, family]
+    callbacks:
+      - https://litellm.kirelabs.org/sso/callback
+      - https://litellm-remote.kirelabs.org/sso/callback
+    groups: "{{ access_policy.login.service_groups.litellm }}"
     pkce: true
   linkding:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: Linkding
     url: https://linkding.kirelabs.org
     callbacks: [https://linkding.kirelabs.org/oidc/callback/]
   beszel:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: Beszel
     url: https://beszel.kirelabs.org
     callbacks:
@@ -22,19 +32,23 @@ pocket_id_clients:
       - https://beszel.kirelabs.org
     pkce: true
   readeck:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: Readeck
     url: https://readeck.kirelabs.org
     callbacks: [https://readeck.kirelabs.org/login/oidc]
   grafana:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: TeslaMate Grafana
     url: https://teslamate-grafana.kirelabs.org
     callbacks: [https://teslamate-grafana.kirelabs.org/login/generic_oauth]
     pkce: true
   open-webui:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: Open WebUI
     url: https://open-webui.kirelabs.org
     callbacks: [https://open-webui.kirelabs.org/oauth/oidc/callback]
   immich:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: Immich
     url: https://immich.kirelabs.org
     callbacks:
@@ -42,35 +56,42 @@ pocket_id_clients:
       - https://immich.kirelabs.org/user-settings
       - app.immich:///oauth-callback
   dockhand:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: Dockhand
     url: https://dockhand.kirelabs.org
     callbacks: [https://dockhand.kirelabs.org/api/auth/oidc/callback]
   homepage:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: Homepage
     url: https://homepage.kirelabs.org
     callbacks: [https://homepage.kirelabs.org/oauth2/callback]
     pkce: true
   prunemate:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: PruneMate
     url: https://prunemate.kirelabs.org
     callbacks: [https://prunemate.kirelabs.org/oauth2/callback]
     pkce: true
   leases:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: DHCP Leases
     url: https://leases-homelab.kirelabs.org
     callbacks: [https://leases-homelab.kirelabs.org/oauth2/callback]
     pkce: true
   dozzle:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: Dozzle
     url: https://dozzle.kirelabs.org
     callbacks: [https://dozzle.kirelabs.org/oauth2/callback]
     pkce: true
   teslamate:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: TeslaMate
     url: https://teslamate.kirelabs.org
     callbacks: [https://teslamate.kirelabs.org/oauth2/callback]
     pkce: true
   changedetection:
+    groups: "{{ access_policy.login.service_groups.default }}"
     name: ChangeDetection
     url: https://changedetection.kirelabs.org
     callbacks: [https://changedetection.kirelabs.org/oauth2/callback]

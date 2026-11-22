@@ -56,7 +56,7 @@ Vault-Wert.
 ### OpenID Connect in Beszel aktivieren
 
 1. `https://beszel.kirelabs.org/_/#/settings` öffnen.
-2. Mit `danishkirel@gmail.com` und dem Beszel-Superuser-Passwort anmelden.
+2. Mit `private daniel email` und dem Beszel-Superuser-Passwort anmelden.
 3. `Hide collection create and edit controls` vorübergehend deaktivieren.
 4. Bei der Collection `users` das Zahnrad öffnen und `Options` wählen.
 5. Unter `OAuth2` die Funktion aktivieren und `Add Provider` →

@@ -11,7 +11,7 @@ beszel_public_url: "https://{{ services.beszel.domain }}"
 beszel_data_folder: "{{ config_root }}/beszel"
 beszel_agent_data_folder: "{{ config_root }}/beszel-agent"
 
-beszel_superuser_email: danishkirel@gmail.com
+beszel_superuser_email: "{{ vault_access_identity_emails.daniel }}"
 beszel_superuser_password: "{{ vault_beszel_superuser_password }}"
 beszel_oidc_client_id: beszel-pocket-id
 beszel_user_creation: true

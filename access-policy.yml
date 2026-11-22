@@ -1,0 +1,46 @@
+---
+# Only authorization APIs; no images, containers, service restarts or key generation.
+# --check gives the read-only live plan. Normal execution applies the declared grants.
+- name: Reconcile centrally declared LiteLLM permissions
+  hosts: litellm_local:dashserv
+  gather_facts: false
+  become: true
+  vars:
+    access_site: "{{ 'local' if inventory_hostname in groups['litellm_local'] else 'remote' }}"
+  tasks:
+    - name: Check or apply only existing managed keys and teams
+      ansible.builtin.command:
+        argv: >-
+          {{ ['python3', '-c', lookup('file', 'scripts/reconcile_access_policy.py'),
+              '--site', access_site, '--config-root', config_root ~ '/litellm' if access_site == 'local' else '/opt/litellm-remote'] + ([] if ansible_check_mode else ['--apply']) }}
+        stdin: "{{ access_policy | access_manifest(access_site) | to_json }}"
+      register: access_result
+      changed_when: (access_result.stdout | from_json).changed | default(false)
+      failed_when: false
+      check_mode: false
+      no_log: true
+      diff: false
+    - name: Show only public change names and private backup location
+      ansible.builtin.debug:
+        msg: "{{ access_result.stdout | from_json }}"
+    - name: Require verified reconciliation
+      ansible.builtin.assert:
+        that: access_result.rc == 0
+
+- name: Reconcile declared Pocket ID memberships without touching clients or passkeys
+  hosts: homelab
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Check or apply exact managed identity group membership
+      ansible.builtin.command:
+        argv: >-
+          {{ ['python3', '-c', lookup('file', 'roles/pocket_id/files/family-users.py'),
+              config_root ~ '/pocket-id', 'http://127.0.0.1:1411'] +
+              (['--check'] if ansible_check_mode else []) }}
+        stdin: "{{ access_policy | access_pocket_payload | to_json }}"
+      check_mode: false
+      register: access_identity_result
+      changed_when: "'FAMILY_CHANGED' in access_identity_result.stdout"
+      no_log: true
+      diff: false

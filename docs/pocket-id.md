@@ -1,14 +1,17 @@
 # Pocket ID
 
-Pocket ID at <https://id.kirelabs.org> is the identity provider for the following
-13 applications. Daniel's existing passkey and `admins` membership are reused.
+Pocket ID is the identity provider. The current native clients, callbacks and
+group restrictions are defined in [pocket_id.yml](../group_vars/all/pocket_id.yml);
+proxy clients are derived from [services.yml](../group_vars/all/services.yml).
+The table below describes integration patterns rather than a complete client inventory. Daniel's existing passkey and `admins` membership are reused.
 The Linkding pilot was accepted by Daniel; other applications still require a
 real browser login to confirm account linking and the desired user experience.
 
-## Deployed integrations
+## Application integrations
 
 | Application | Integration | Notes |
 | --- | --- | --- |
+| LiteLLM | Native OIDC | [Local SSO](litellm-pocket-id.md), [remote SSO](t3-mcp-litellm.md); API keys have an independent lifecycle |
 | [Linkding](https://linkding.kirelabs.org) | Native OIDC | Existing admin and bookmarks retained; user-tested |
 | [Beszel](https://beszel.kirelabs.org) | Native OIDC | Existing user and agent credentials preserved; PKCE |
 | [Readeck](https://readeck.kirelabs.org) | Native OIDC | Pocket ID button on login form |
@@ -23,7 +26,8 @@ real browser login to confirm account linking and the desired user experience.
 | [ChangeDetection](https://changedetection.kirelabs.org) | OAuth2 Proxy | `/api/v1/` retains native API-key authentication |
 | [TeslaMate](https://teslamate.kirelabs.org) | OAuth2 Proxy | Vehicle ingestion is independent of browser login |
 
-Every client currently requires `admins`. Application roles and authorization
+Client access is controlled by each client's `groups` setting (default `admins`);
+read the configuration for exceptions and current membership. Application roles and authorization
 remain separate from permission to start an OIDC login. In particular, granting
 access to a client does not automatically grant an application's administrator
 role, except where explicitly configured (Grafana and Dockhand).
@@ -40,7 +44,7 @@ requires access to the LAN or VPN, including from a mobile browser.
 - Pocket ID UI: users, passkeys and membership in groups. Ansible does not reset
   user memberships during reconciliation.
 - Application roles: OIDC consumer settings and application-specific permissions.
-- `roles/pocket_id_proxy`: OAuth2 Proxy v7.15.4, one instance and independent
+- `roles/pocket_id_proxy`: OAuth2 Proxy (version in [role defaults](../roles/pocket_id_proxy/defaults/main.yml)), one instance and independent
   host-only secure cookie per application. No cookie shared across subdomains.
 
 Native client definitions optionally accept `groups`; the default is `admins`.
@@ -104,7 +108,8 @@ stacks. Their normal roles also include that reconciliation.
 
 ## Verification and remaining coverage
 
-Verified: client credentials accepted for all 13 clients; all client group
+Historical migration verification (not a fresh check of the current catalog):
+client credentials accepted for the original 13 clients; all client group
 restrictions read back as `admins`; application OIDC endpoints/login buttons;
 all six proxies reject anonymous auth and forged identity headers; all six
 backend bindings read back as loopback-only. Browser callbacks, account linking,
@@ -118,7 +123,7 @@ The following services were not put behind blanket browser SSO:
 | Jellyfin | Pocket ID's example uses an archived plugin and documents mobile/TV limitations; evaluate a maintained integration first |
 | Home Assistant, Music Assistant | App/device authentication and callbacks; no verified native OIDC integration in this rollout |
 | Node-RED, Portainer | Retired; no migration planned |
-| LiteLLM, CPA, CPA Usage, Phoenix, Google Workspace MCP | API/MCP consumers; assess UI-only authentication separately |
+| CPA, CPA Usage, Phoenix, Google Workspace MCP | API/MCP consumers; assess UI-only authentication separately |
 | ComfyUI, Wan2GP, LlamaSwap | Cross-host inference/MCP/file workflows; require backend allowlists and explicit machine paths before a proxy rollout |
 | T3 Code and Hermes dashboards/WebUIs | Cross-host browser/WebSocket and agent publishing paths need separate validation |
 | qBittorrent, Prowlarr, Sonarr, Radarr, Seerr | Automation/download/native-token flows; inventory API/indexer exceptions before adding a proxy |

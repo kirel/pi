@@ -1,0 +1,381 @@
+---
+# Client permissions and login identities are independent. No credentials.
+# Client owner is documentation only and never inherits permissions.
+access_policy:
+  clients:
+    hermes:
+      owner: daniel
+      kind: bot
+      team_id: hermes-baremetal
+    hermes-multipurpose:
+      owner: hausfee
+      kind: bot
+      team_id: hermes-hausfee
+      docker_agent: multipurpose
+    hermes-sabine:
+      owner: sabine
+      kind: bot
+      team_id: hermes-sabine-personal
+      docker_agent: sabine
+    hermes-anna:
+      owner: anna
+      kind: bot
+      team_id: hermes-docker
+      docker_agent: anna
+    hermes-marian:
+      owner: marian
+      kind: bot
+      team_id: hermes-docker
+      docker_agent: marian
+    hermes-nele:
+      owner: nele
+      kind: bot
+      team_id: hermes-docker
+      docker_agent: nele
+    hermes-ailab-local:
+      owner: daniel
+      kind: bot
+      team_id: hermes-ailab
+      docker_agent: local
+    mealie:
+      owner: daniel
+      kind: service
+      team_id: mealie
+      sites:
+      - remote
+    daniel-coding-agents:
+      owner: daniel
+      kind: service
+      team_id: null
+      sites: [remote]
+      manage_mcp: false
+    pi-local:
+      owner: daniel
+      kind: service
+      team_id: hermes-baremetal
+      sites:
+      - local
+      manage_mcp: false
+    pi-remote:
+      allowed_routes: '{{ pi_litellm_remote_routes }}'
+      owner: daniel
+      kind: service
+      team_id: hermes-baremetal
+      sites:
+      - remote
+      manage_mcp: false
+  client_groups:
+    household_agents:
+      members:
+      - hermes
+      - hermes-sabine
+      - hermes-multipurpose
+      capabilities:
+      - recipes
+      - web
+      - maps
+      - shopping
+      - craft_family
+    admin_agents:
+      members:
+      - hermes
+      capabilities:
+      - home_admin
+      - workflow_admin
+      - code
+      - comfyui
+      - craft_personal_pilot
+      - models_all_models
+    household_control:
+      members:
+      - hermes-sabine
+      - hermes-multipurpose
+      capabilities:
+      - home_control
+    personal_library:
+      members:
+      - hermes
+      - hermes-sabine
+      - hermes-multipurpose
+      capabilities:
+      - photos
+      - notes
+    extended_family_agents:
+      display_name: Erweiterte Familie
+      members:
+      - hermes-anna
+      - hermes-marian
+      - hermes-nele
+      capabilities:
+      - web
+      - maps
+    media_creators:
+      members:
+      - hermes
+      - hermes-anna
+      - hermes-marian
+      - hermes-nele
+      capabilities:
+      - media_generation
+    cloud_assistants:
+      members:
+      - hermes-multipurpose
+      - hermes-sabine
+      - hermes-anna
+      - hermes-marian
+      - hermes-nele
+      capabilities:
+      - models_docker_chat
+    local_assistant:
+      members:
+      - hermes-ailab-local
+      capabilities:
+      - web
+      - maps
+      - home_control
+      - shopping
+      - models_local_hermes
+    recipe_ai:
+      members:
+      - mealie
+      capabilities:
+      - models_mealie
+    personal_local_coding:
+      members:
+      - pi-local
+      capabilities:
+      - models_pi_local
+    personal_remote_coding:
+      members:
+      - pi-remote
+      capabilities:
+      - models_pi_remote
+  capabilities:
+    recipes:
+      mcp_servers:
+      - mealie
+    home_admin:
+      mcp_servers:
+      - dozzle
+      - hamcp
+    web:
+      mcp_servers:
+      - fetch
+      - tavily
+    home_control:
+      mcp_servers:
+      - home_assistant
+    photos:
+      mcp_servers:
+      - immich
+    workflow_admin:
+      mcp_servers:
+      - n8n
+    coding_agents:
+      mcp_servers:
+      - n8n
+      - github
+      - regfish
+    shopping:
+      mcp_servers:
+      - shopping
+      - todoist
+      tool_permissions:
+        todoist: '{{ access_tool_profiles.shopping.todoist }}'
+    code:
+      mcp_servers:
+      - github
+      - t3_code
+      - regfish
+    craft_personal_pilot:
+      mcp_servers:
+      - craft
+    craft_family:
+      mcp_servers:
+      - craft_family
+    maps:
+      mcp_servers:
+      - google_maps
+    notes:
+      mcp_servers:
+      - notion
+    comfyui:
+      mcp_servers:
+      - comfyui
+    media_generation:
+      mcp_servers:
+      - wangp
+    models_local_hermes:
+      models: '{{ access_model_profiles.local_hermes }}'
+    models_voice_only:
+      models: '{{ access_model_profiles.voice_only }}'
+    models_all_models:
+      models: '{{ access_model_profiles.all_models }}'
+    models_docker_chat:
+      models: '{{ access_model_profiles.docker_chat }}'
+    models_mealie:
+      models:
+      - gpt-6.1-sol-cpa
+    models_pi_remote:
+      models: '{{ (access_model_profiles.docker_chat | reject(''search'', ''home-|image'') | list + access_model_profiles.all_models | reject(''search'',
+        ''all-team-models|home-'') | list) | unique | list }}'
+    models_pi_local:
+      models: '{{ (pi_litellm_local_chat_models + (model_group_alias | dict2items | selectattr(''value'', ''in'', pi_litellm_local_chat_models)
+        | map(attribute=''key'') | list)) | unique | list }}'
+  login:
+    identities:
+      daniel:
+        id: fa559a90-e4e0-4793-8aaa-594bce6fbe06
+        user_role: proxy_admin_viewer
+        email: "{{ vault_access_identity_emails.daniel }}"
+        firstName: Daniel
+      hausfee:
+        id: 2abf7dd6-4ec3-59f1-8b7e-2a2f8d6f942c
+        email: "{{ vault_access_identity_emails.hausfee }}"
+        firstName: Hausfee
+      sabine:
+        id: 12edb7b3-5b26-56ea-bdbc-30e7ae1270a6
+        email: "{{ vault_access_identity_emails.sabine }}"
+        firstName: Sabine
+    groups:
+      family:
+      - daniel
+      - sabine
+      - hausfee
+      admins:
+      - daniel
+    service_groups:
+      default:
+      - admins
+      mealie:
+      - admins
+      - family
+      litellm:
+      - admins
+      - family
+    oauth_bindings:
+      hermes: daniel
+      hermes-multipurpose: hausfee
+      hermes-sabine: sabine
+  team_capabilities:
+    hermes-docker:
+    - web
+    - maps
+    - home_control
+    - home_admin
+    - shopping
+    - photos
+    - notes
+    - media_generation
+    - models_docker_chat
+  server_ids:
+    23af35fa0740034c68bde977c17685ba: todoist
+  shared_mcp_servers:
+  - diyfpv
+  team_explicit_servers:
+    hermes-baremetal:
+    - todoist
+    - craft_family
+    - craft
+    hermes-hausfee:
+    - todoist
+    - craft_family
+    hermes-sabine-personal:
+    - todoist
+    - craft_family
+    hermes-docker:
+    - todoist
+    hermes-ailab:
+    - todoist
+  discovery_exclusions:
+    hermes-sabine:
+    - craft_family
+  teams_with_tool_restrictions:
+  - hermes-hausfee
+  - hermes-sabine-personal
+  retired_clients:
+    Shrimp: 59559598-0fe5-4822-a2ae-ad2361e06951
+    daniels-productivity-system: 59559598-0fe5-4822-a2ae-ad2361e06951
+  retired_openclaw_ssh_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGOtmOfi47EnpdA/9ciKYhLI2b9+aGCWby3aRWgRb5D7 shrimp-openclaw@github.com
+  absent_clients:
+    Hausfee: c6b418c7-4197-4e97-9bbb-4a797864746d
+  unassigned_clients:
+  - n8n
+  - agentgateway
+  # Remote-only: team-bound keys inherit the whole team catalog; a standalone
+  # key with an empty model restriction sees all published proxy models.
+  remote_catalog_clients: [hermes, hermes-ailab-local, pi-remote, daniel-coding-agents]
+  team_clients:
+    hermes-baremetal: hermes
+    hermes-hausfee: hermes-multipurpose
+    hermes-sabine-personal: hermes-sabine
+    hermes-docker: team:hermes-docker
+    hermes-ailab: hermes-ailab-local
+    mealie: mealie
+access_model_profiles:
+  local_hermes: "{{ ((access_model_profiles.docker_chat | reject('match', '^gpt-5') | list) + ['home-hermes', 'Qwen3.8-27B-Instruct-AutoRound-vLLM', 'Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink', 'Inkling-2-Mini']) | unique | list }}"
+  voice_only:
+  - home-asr
+  - home-asr-stream
+  - home-tts
+  - home-tts-design
+  all_models:
+  - gpt-6.2-astra-cpa
+  - gpt-6.2-sol-cpa
+  - gemini-4-neon-xhigh
+  - gemini-4-carbon-high
+  - gemini-4-argon-high
+  - all-team-models
+  - gemini-4-argon-high-cpa
+  - claude-opus-5-5-high-cpa
+  - claude-sonnet-5-5-high-cpa
+  - glm-5.3
+  - home-asr-stream
+  docker_chat:
+  - gpt-6.2-astra-cpa
+  - gpt-6.2-sol-cpa
+  - gemini-4-neon-xhigh
+  - gemini-4-carbon-high
+  - gemini-4-argon-high
+  - gpt-image-2.6-sunburst
+  - gpt-image-2.6-sunburst-cpa
+  - gpt-image-2.6-flare
+  - gpt-image-2.6-flare-cpa
+  - gpt-image-2.5-flare
+  - gpt-image-2.5-flare-cpa
+  - gpt-6-astra-cpa
+  - gpt-6-sol-cpa
+  - gpt-6.1-sol-cpa
+  - gpt-6-luna-cpa
+  - gemini-3.8-flash-high-cpa
+  - gemini-4-argon-high-cpa
+  - glm-5.3-flash-openrouter
+  - glm-5.3-flash
+  - gpt-5.6-sol-cpa
+  - gpt-5.6-terra-cpa
+  - gpt-5.6-luna-cpa
+  - gpt-5.5-cpa
+  - grok-4.5-cpa
+  - gpt-image-2
+  - gpt-image-2-cpa
+  - gemini-3.1-flash-image-cpa
+  - grok-imagine-image-cpa
+  - grok-imagine-image-quality-cpa
+  - home-asr
+  - home-asr-stream
+  - home-tts
+  - home-tts-design
+access_tool_profiles:
+  shopping:
+    shopping:
+    - shopping_snapshot
+    - shopping_apply
+    todoist:
+    - find-sections
+    - find-tasks
+    - fetch
+    - add-tasks
+    - update-tasks
+    - complete-tasks
+    - delete-object
+access_mcp_site_owners: '{{ (lookup(''file'', playbook_dir ~ ''/roles/llm_tools/defaults/main.yml'') | from_yaml).litellm_mcp_site_owners }}'

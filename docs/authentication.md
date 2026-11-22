@@ -19,7 +19,7 @@ authorization code returned `invalid_grant`, confirming client authentication.
 The existing Linkding admin (ID 1) and two bookmarks were retained.
 
 - Bootstrap: open `https://id.kirelabs.org/setup`, create `daniel` using the
-  existing Linkding email `danishkirel@gmail.com`, and register a passkey.
+  existing Linkding email `private daniel email`, and register a passkey.
 - In Pocket ID, add that user to the `admins` group. Linkding is restricted
   to this group; Pocket ID administrator status alone is not group membership.
 - In a private browser window, open Linkding and use its OIDC login. Verify

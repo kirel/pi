@@ -13,7 +13,7 @@
       - "{{ pocket_id_config_folder }}/family-users.py"
       - "{{ pocket_id_config_folder }}"
       - "http://127.0.0.1:{{ pocket_id_http_port }}"
-    stdin: "{{ litellm_family_users | default({}) | to_json }}"
+    stdin: "{{ access_policy | access_pocket_payload | to_json }}"
   register: pocket_id_family_result
   changed_when: "'CHANGED' in pocket_id_family_result.stdout"
   when: not ansible_check_mode

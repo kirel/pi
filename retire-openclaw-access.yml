@@ -1,0 +1,13 @@
+---
+- name: Remove only the verified retired OpenClaw public key
+  hosts: hetzner:ailab_ubuntus
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Remove retired OpenClaw key while preserving all other SSH keys
+      ansible.posix.authorized_key:
+        user: daniel
+        key: "{{ access_policy.retired_openclaw_ssh_key }}"
+        state: absent
+        exclusive: false
+        manage_dir: false

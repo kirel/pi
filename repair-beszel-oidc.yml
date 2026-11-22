@@ -17,7 +17,7 @@
             method: POST
             body_format: json
             body:
-              identity: danishkirel@gmail.com
+              identity: "{{ vault_access_identity_emails.daniel }}"
               password: "{{ vault_beszel_superuser_password }}"
           register: beszel_repair_auth
 
@@ -31,7 +31,7 @@
         - name: Verify user identity
           ansible.builtin.assert:
             that:
-              - beszel_repair_before.json.email == 'danishkirel@gmail.com'
+              - beszel_repair_before.json.email == '{{ vault_access_identity_emails.daniel }}'
 
         - name: Read external identity links
           ansible.builtin.uri:
