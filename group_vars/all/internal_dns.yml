@@ -11,3 +11,12 @@ internal_dns_split_routes:
   kirelabs.org: "{{ internal_dns_resolvers | map(attribute='tailnet') | list }}"
   # More-specific cloud route must keep working when the home site is offline.
   litellm-remote.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  cpa.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  cpa-usage.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  n8n.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  dashboard.multipurpose.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  dashboard.anna.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  dashboard.sabine.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  dashboard.marian.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  dashboard.nele.kirelabs.org: "{{ internal_dns_public_resolvers }}"
+  hermes-baremetal.kirelabs.org: "{{ internal_dns_public_resolvers }}"

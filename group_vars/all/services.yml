@@ -1,5 +1,23 @@
 ---
 services:
+  jitsi:
+    name: Jitsi Private
+    target: ailab-ubuntu.lan
+    http_port: 17870
+    domain: jitsi.kirelabs.org
+    proxy_host: ailab-ubuntu
+    dns_target: ailab-ubuntu.lan
+    group: Communication
+    icon: jitsi.png
+  mealie:
+    name: Mealie
+    target: homelab-nuc.lan
+    http_port: 9925
+    domain: mealie.kirelabs.org
+    tls_resolvers: [1.1.1.1]
+    group: Productivity
+    icon: mealie.png
+    public: false
   homepage:
     monitoring:
       docker: true
@@ -317,7 +335,7 @@ services:
     icon: evcc.png
   litellm:
     name: LiteLLM
-    target: homelab-nuc.lan
+    target: ailab-ubuntu.lan
     http_port: "{{ litellm_proxy_port }}"
     domain: litellm.kirelabs.org
     group: AI
@@ -554,7 +572,7 @@ services:
       password_hash: "$2y$05$E7.emRlW0JVHweO08JKGu.1gOwnmqIplqI2S97vu269VeRoEs0puS"
   google-workspace-mcp:
     name: Google Workspace MCP
-    target: homelab-nuc.lan
+    target: ailab-ubuntu.lan
     http_port: "{{ google_workspace_mcp_port_host }}"
     domain: google-workspace-mcp.kirelabs.org
     group: AI

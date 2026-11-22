@@ -1,0 +1,80 @@
+---
+# Scoped existing-stack ingress update: no snapshot restore, image pulls or DB tasks.
+- name: Configure existing Dashserv HTTPS ingress
+  hosts: dashserv
+  become: true
+  gather_facts: false
+  vars:
+    litellm_remote_root: /opt/litellm-remote
+  tasks:
+    - name: Create private ingress rollback directory
+      ansible.builtin.tempfile:
+        state: directory
+        path: /var/backups
+        prefix: dashserv-ingress-
+      register: ingress_backup
+    - name: Back up current ingress and firewall files
+      ansible.builtin.shell: |
+        set -eu
+        cp -a {{ litellm_remote_root }}/compose.json {{ ingress_backup.path }}/compose.json
+        cp -a {{ litellm_remote_root }}/Caddyfile {{ ingress_backup.path }}/Caddyfile
+        cp -a /usr/local/sbin/cloud-security-docker-user-firewall {{ ingress_backup.path }}/firewall
+        chmod 600 {{ ingress_backup.path }}/*
+      changed_when: false
+    - name: Render candidate Caddy configuration
+      ansible.builtin.template:
+        src: roles/litellm_remote/templates/Caddyfile.j2
+        dest: "{{ litellm_remote_root }}/Caddyfile.candidate"
+        mode: '0600'
+    - name: Validate candidate using the already running Caddy image and environment
+      ansible.builtin.shell: |
+        set -eu
+        docker cp {{ litellm_remote_root }}/Caddyfile.candidate litellm-remote-caddy-1:/tmp/Caddyfile.candidate
+        docker exec litellm-remote-caddy-1 caddy validate --config /tmp/Caddyfile.candidate --adapter caddyfile
+      changed_when: false
+      no_log: true
+    - name: Install narrowly scoped Docker ingress policy
+      ansible.builtin.template:
+        src: roles/cloud_security/templates/docker-user-firewall.sh.j2
+        dest: /usr/local/sbin/cloud-security-docker-user-firewall
+        mode: '0755'
+        validate: bash -n %s
+      vars:
+        cloud_security_docker_allowed_input_interfaces: [tailscale0]
+        cloud_security_docker_allowed_source_cidrs: []
+        cloud_security_docker_log_dropped: false
+      register: ingress_firewall
+    - name: Apply ingress policy without touching UFW or other chains
+      ansible.builtin.command: /usr/local/sbin/cloud-security-docker-user-firewall
+      when: ingress_firewall.changed
+    - name: Update only existing Caddy port publications and candidate configuration
+      ansible.builtin.shell: |
+        set -eu
+        python3 - <<'PY'
+        import json, pathlib
+        root = pathlib.Path('{{ litellm_remote_root }}')
+        path = root / 'compose.json'
+        config = json.loads(path.read_text())
+        private = '{{ services["litellm-remote"].target }}:443:443'
+        public = '{{ ansible_host }}:443:443'
+        ports = config['services']['caddy']['ports']
+        assert set(ports) <= {private, public}, 'Unexpected unmanaged Caddy publication'
+        has_public_service = {{ (services | dict2items | selectattr('value.proxy_host', 'defined') | selectattr('value.proxy_host', 'equalto', inventory_hostname) | selectattr('value.public', 'defined') | selectattr('value.public', 'equalto', true) | list | length > 0) | ternary('True', 'False') }}
+        config['services']['caddy']['ports'] = [private] + ([public] if has_public_service else [])
+        # Same-network consumers use Docker DNS directly, avoiding host-port hairpin.
+        aliases = config['services']['caddy']['networks']['remote'].setdefault('aliases', [])
+        for hostname in {{ services | dict2items | selectattr('value.proxy_host', 'defined') | selectattr('value.proxy_host', 'equalto', inventory_hostname) | map(attribute='value.domain') | list | to_json }}:
+            if hostname not in aliases:
+                aliases.append(hostname)
+        candidate = root / 'compose.ingress.json'
+        candidate.write_text(json.dumps(config, indent=2) + '\n')
+        candidate.chmod(0o600)
+        PY
+        docker compose -f {{ litellm_remote_root }}/compose.ingress.json config --quiet
+        mv {{ litellm_remote_root }}/compose.ingress.json {{ litellm_remote_root }}/compose.json
+        mv {{ litellm_remote_root }}/Caddyfile.candidate {{ litellm_remote_root }}/Caddyfile
+        docker compose -f {{ litellm_remote_root }}/compose.json -f {{ litellm_remote_root }}/dns.override.yml up -d --no-deps --force-recreate --pull never --no-build caddy
+      no_log: true
+    - name: Report private rollback location
+      ansible.builtin.debug:
+        msg: "Ingress rollback files: {{ ingress_backup.path }}; only Caddy and CLOUD-DOCKER-IN changed."

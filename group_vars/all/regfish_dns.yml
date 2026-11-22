@@ -190,6 +190,14 @@ regfish_dns_zones:
       type: TXT
       data: "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com"
       ttl: 86400
+    - name: dashboard.nele
+      type: A
+      data: "{{ hostvars['ubuntu-8gb-fsn1-1'].hermes_docker_agent_tailnet_ips.nele }}"
+      ttl: 300
+    - name: webapp.nele
+      type: A
+      data: "{{ hostvars['ubuntu-8gb-fsn1-1'].hermes_docker_agent_tailnet_ips.nele }}"
+      ttl: 300
     - name: "*.multipurpose"
       type: A
       data: "{{ hostvars['ubuntu-8gb-fsn1-1'].hermes_docker_agent_tailnet_ips.multipurpose }}"

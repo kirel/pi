@@ -16,7 +16,9 @@
     src: Caddyfile.j2
     dest: "{{ caddy_folder }}/Caddyfile"
     owner: "{{ username }}"
-    mode: "0644"
+    mode: "0600"
+  no_log: true
+  diff: false
   register: caddy_config_template
 
 - name: Copy Dockerfile

@@ -11,8 +11,10 @@ class AutoKumaLabelsTest(unittest.TestCase):
                                   'group_vars/all/services.yml').read_text())['services']
         static = {key for key, value in catalog.items()
                   if (value.get('homepage') or {}).get('source') == 'static'}
-        self.assertEqual(static, {'hermes-local',
-                                  'hermes-baremetal-daniel', 'syncthing-ailab', 'strata'})
+        self.assertEqual(static, {
+            'cpa', 'cpa-usage', 'frigate', 'hermes-baremetal-daniel',
+            'hermes-local', 'strata', 'syncthing-ailab', 't3-code-dashserv',
+        })
         for key, service in catalog.items():
             autokuma_labels(service, key, 'validation-only')
 

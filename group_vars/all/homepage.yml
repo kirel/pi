@@ -1,0 +1,58 @@
+---
+# Direct links have no proxy-service entry. Generate fleet links from their
+# owning configuration; adding an agent there also adds its dashboard here.
+homepage_hermes_dashboard_services: >-
+  {%- set result = [] -%}
+  {%- for hostname in groups.get('hetzner', []) -%}
+    {%- set fleet = hostvars[hostname] -%}
+    {%- for agent in fleet.hermes_docker_agent_order | default([]) -%}
+      {%- set _ = result.append({
+        'service': 'hermes-' ~ agent,
+        'name': 'Hermes ' ~ (agent | replace('-', ' ') | title),
+        'group': 'Hermes',
+        'icon': 'hermes-icon.png',
+        'href': 'https://dashboard.' ~ agent ~ '.' ~ (fleet.hermes_docker_agent_domain_suffix | default('kirelabs.org')),
+        'description': 'Hetzner · Tailnet'
+      }) -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {{ result }}
+
+homepage_hermes_webapp_services: >-
+  {%- set result = [] -%}
+  {%- for hostname in (groups.get('hetzner', []) + groups.get('ailab_ubuntus', [])) | unique -%}
+    {%- set fleet = hostvars[hostname] -%}
+    {%- for agent in fleet.hermes_docker_agent_order | default([]) -%}
+      {%- set webapp = (fleet.hermes_docker_agents_config_overrides | default({})).get(agent, {}).get('webapp', {}) -%}
+      {%- if webapp.enabled | default(false) and webapp.public_url | default('') -%}
+        {%- set _ = result.append({
+          'service': 'hermes-' ~ agent ~ '-webapp',
+          'name': 'Hermes ' ~ (agent | replace('-', ' ') | title) ~ ' Webapp',
+          'group': 'Hermes',
+          'icon': 'hermes-icon.png',
+          'href': webapp.public_url,
+          'description': 'Native Workspace · ' ~ ('AI Lab · LAN' if agent == 'local' else 'Hetzner · Tailnet')
+        }) -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if fleet.hermes_baremetal_webapp_public_url | default('') -%}
+      {%- set _ = result.append({
+        'service': 'hermes-baremetal-webapp',
+        'name': 'Hermes Daniel Webapp',
+        'group': 'Hermes',
+        'icon': 'hermes-icon.png',
+        'href': fleet.hermes_baremetal_webapp_public_url,
+        'description': 'Native Workspace · Main · Hetzner · Tailnet'
+      }) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{ result }}
+
+homepage_static_services: "{{ homepage_direct_services + homepage_hermes_dashboard_services + homepage_hermes_webapp_services }}"
+homepage_direct_services:
+  - service: uptime-kuma-cloud
+    name: Uptime Kuma Cloud
+    group: Monitoring
+    icon: uptime-kuma.png
+    href: http://100.121.44.75:3001
+    description: Cloud monitoring on Dashserv (Tailnet)

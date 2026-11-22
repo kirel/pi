@@ -1,10 +1,27 @@
 ---
+basic_swap_size_mib: 8192
+
+# LAN clients now connect directly to the local gateway; keep remote OAuth IDs/state.
+litellm_remote_mcp_site: remote
+# AI-Lab T3 now uses local LiteLLM with verified personal OAuth.
+litellm_remote_mcp_retained_servers: []
+litellm_remote_mcp_approved_removals:
+  - t3_code
+  - dozzle
+  - hamcp
+  - home_assistant
+  - immich
+  - comfyui
+  - wangp
+
 # Public VPS: accept subnet routes; the split_dns role owns host/container DNS
 # so public lookups remain available during home outages.
 tailscale_args: "--accept-dns=false --accept-routes=true"
 
 # Beszel reads Docker metrics locally; never publish the proxy on the public IP.
 dockerproxy_bind_address: "127.0.0.1"
+# Keep local clients and expose Dockhand access only over the Tailnet.
+dockerproxy_ports: ["127.0.0.1:2375:2375", "100.121.44.75:2375:2375"]
 beszel_agent_data_folder: /var/lib/beszel-agent
 
 cloud_security_users:
@@ -24,3 +41,23 @@ cloud_security_ssh_kbd_interactive_authentication: "no"
 # Docker host on a public VPS: allow container ingress only via trusted paths
 # such as tailscale0 unless explicitly opened later.
 cloud_security_docker_user_firewall_enabled: true
+cloud_security_docker_published_tcp_services: []
+
+# Permit direct encrypted Tailscale transport, including IPv6 from the mobile LAN.
+cloud_security_ufw_allow_udp_ports: [41641]
+
+# Dashserv Caddy owns n8n ingress; never publish the backend publicly.
+n8n_config_folder: /opt/n8n/state
+# Docker's containerd store identifies this unchanged image by its OCI manifest.
+# Original config digest and all seven layers are verified against the source.
+n8n_image: sha256:624bbeb5e3e3d254db7216af4928156b865113a75e4268643d6c0758155c1d91
+n8n_ca_folder: /opt/n8n/ca
+n8n_tmp_folder: /opt/n8n/tmp-data
+n8n_bind_address: "100.121.44.75"
+n8n_dns_servers: ["172.30.80.1"]
+# DNS-only access from Docker default bridge; no broader forwarding grant.
+split_dns_additional_container_subnets: ["172.17.0.0/16"]
+split_dns_local_services: [n8n, litellm-remote, t3-code-dashserv, cpa, cpa-usage]
+# Sole active instance; the retained NUC source is disabled.
+n8n_enabled: true
+n8n_backup_enabled: true

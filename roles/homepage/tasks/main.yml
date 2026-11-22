@@ -21,9 +21,10 @@
     state: present
 
 - name: Start homepage
+  tags: [homepage-runtime]
   community.docker.docker_compose_v2:
     project_name: homepage
-    pull: always # Set to "always", "missing", "never", or "policy" based on your needs
+    pull: "{{ homepage_compose_pull | default('always') }}"
     state: present # Ensure the services are started
     definition:
       networks:
@@ -42,8 +43,8 @@
             PUID: "{{ uid }}"
             PGID: "{{ uid }}"
           dns:
-            - "{{ nameserver_pi_ip }}"
             - "{{ homelab_nuc_ip }}"
+            - "{{ nameserver_pi_ip }}"
           ports:
             - "127.0.0.1:{{ homepage_http_port }}:3000"
           volumes:

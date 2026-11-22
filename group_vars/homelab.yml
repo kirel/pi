@@ -57,3 +57,14 @@ beszel_agent_smart_devices:
 # Advertise the homelab LAN to Tailnet clients and accept approved remote
 # subnet routes, while keeping local DNS on the server.
 tailscale_args: "--accept-dns=false --accept-routes=true --advertise-routes={{ tailscale_lan_cidr }}"
+
+# Keep the existing Dozzle hub version when enabling its native read-only MCP.
+dozzle_image: amir20/dozzle@sha256:2875e3c1f31f2244ee99d6067b53852b30666b3e2fb293d179bc8be94b1da5eb
+dozzle_enable_mcp: true
+
+# Retained migration source: never reactivate alongside Dashserv.
+n8n_enabled: false
+n8n_bind_address: "0.0.0.0"
+
+# Cloud subscription proxy is consolidated on Dashserv; retain local rollback state.
+cpa_enabled: false

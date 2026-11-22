@@ -1,5 +1,5 @@
 {
-        email danishkirel@gmail.com
+        email {{ vault_access_identity_emails.daniel }}
         order wake_on_lan before respond
         log {
                 output stdout
@@ -77,6 +77,9 @@ danishkirel.asuscomm.com {
             {% if domain.endswith(".kirelabs.org") %}
         tls {
             dns regfish {env.REGFISH_TOKEN}
+{% if props.tls_resolvers is defined %}
+            resolvers {{ props.tls_resolvers | join(" ") }}
+{% endif %}
         }
             {% elif domain.endswith(".lan") or props.force_tls_internal | default(false) %}
         tls internal
@@ -103,3 +106,28 @@ danishkirel.asuscomm.com {
         log
 }
 {% endfor %}
+
+# Machine-only Dozzle MCP for LiteLLM, encrypted by Tailscale.
+http://100.124.155.112:18019 {
+        bind 100.124.155.112
+        @read {
+                remote_ip 192.168.32.0/24 100.124.155.112 100.121.44.75
+                header Authorization "Bearer {{ vault_hermes_monitoring_dozzle_token }}"
+                method GET POST DELETE
+                path /api/mcp
+        }
+        handle @read {
+                reverse_proxy 127.0.0.1:{{ dozzle_http_port }} {
+                        header_up -Authorization
+                        header_up X-Forwarded-User hermes-monitoring
+                        header_up X-Forwarded-Email hermes-monitoring@kirelabs.org
+                        header_up X-Forwarded-Preferred-Username "Hermes Monitoring"
+                        header_up -Remote-Filter
+                        header_up Remote-Roles read-only
+                        flush_interval -1
+                }
+        }
+        handle {
+                respond "Forbidden" 403
+        }
+}
