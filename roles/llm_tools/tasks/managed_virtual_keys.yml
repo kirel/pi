@@ -46,6 +46,21 @@
 - name: Manage LiteLLM virtual keys
   no_log: true
   block:
+    - name: Read deployed LiteLLM model catalog for virtual key projection
+      ansible.builtin.uri:
+        url: "{{ litellm_managed_keys_api_base_url }}/model/info"
+        method: GET
+        headers:
+          Authorization: "Bearer {{ litellm_master_key }}"
+        return_content: true
+        status_code: 200
+      register: llm_tools_managed_model_catalog
+
+    - name: Set deployed LiteLLM model catalog fact
+      ansible.builtin.set_fact:
+        llm_tools_managed_live_models: >-
+          {{ llm_tools_managed_model_catalog.json.data | default([]) | map(attribute='model_name') | unique | list }}
+
     - name: Look up managed LiteLLM virtual-key teams
       ansible.builtin.uri:
         url: "{{ litellm_managed_keys_api_base_url }}/team/info?team_id={{ item.value.team_id | urlencode }}"
@@ -68,7 +83,7 @@
         headers:
           Authorization: "Bearer {{ litellm_master_key }}"
         body_format: json
-        body: "{{ item.item.value }}"
+        body: "{{ item.item.value | combine({'models': item.item.value.models | access_models_for_catalog(llm_tools_managed_live_models)}) }}"
         return_content: true
         status_code: 200
       loop: "{{ llm_tools_managed_team_lookups.results }}"
@@ -83,7 +98,7 @@
         headers:
           Authorization: "Bearer {{ litellm_master_key }}"
         body_format: json
-        body: "{{ item.item.value }}"
+        body: "{{ item.item.value | combine({'models': item.item.value.models | access_models_for_catalog(llm_tools_managed_live_models)}) }}"
         return_content: true
         status_code: 200
       loop: "{{ llm_tools_managed_team_lookups.results }}"
@@ -117,7 +132,7 @@
           team_id: "{{ item.item.value.team_id }}"
           agent_id: "{{ item.item.value.agent_id | default(none) }}"
           user_id: "{{ item.item.value.user_id | default(omit) }}"
-          models: "{{ item.item.value.models }}"
+          models: "{{ item.item.value.models | access_models_for_catalog(llm_tools_managed_live_models) }}"
           allowed_routes: "{{ item.item.value.allowed_routes | default(omit) }}"
           object_permission:
             mcp_access_groups: "{{ item.item.value.mcp_access_groups }}"
@@ -151,7 +166,7 @@
           team_id: "{{ item.value.team_id }}"
           agent_id: "{{ item.value.agent_id | default(none) }}"
           user_id: "{{ item.value.user_id | default(omit) }}"
-          models: "{{ item.value.models }}"
+          models: "{{ item.value.models | access_models_for_catalog(llm_tools_managed_live_models) }}"
           allowed_routes: "{{ item.value.allowed_routes | default(omit) }}"
           object_permission:
             mcp_access_groups: "{{ item.value.mcp_access_groups }}"

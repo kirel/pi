@@ -182,6 +182,32 @@ class CatalogProjectionTest(unittest.TestCase):
         remote = for_catalog(manifest, {'todoist': {'access_groups': ['shopping']}})
         self.assertEqual(remote['keys']['family']['object_permission']['mcp_access_groups'], ['shopping'])
 
+    def test_model_catalog_projection_drops_absent_models_and_fails_closed(self):
+        from filter_plugins.access_policy import access_models_for_catalog
+        from scripts.reconcile_access_policy import for_catalog
+        manifest = {
+            'keys': {
+                'local_hermes': {'models': ['home-hermes', 'gpt-6.2-sol-cpa', 'home-asr']},
+                'admin': {'models': ['all-team-models', 'gpt-6.2-sol-cpa']},
+                'unrestricted': {'models': []},
+            },
+            'teams': {
+                'hermes-ailab': {'models': ['home-hermes', 'gpt-6.2-sol-cpa']},
+            },
+        }
+        local = for_catalog(manifest, {}, {'home-hermes', 'home-asr'})
+        self.assertEqual(local['keys']['local_hermes']['models'], ['home-hermes', 'home-asr'])
+        self.assertEqual(local['keys']['admin']['models'], ['all-team-models'])
+        self.assertEqual(local['keys']['unrestricted']['models'], [])
+        self.assertEqual(local['teams']['hermes-ailab']['models'], ['home-hermes'])
+
+        self.assertEqual(access_models_for_catalog(['home-asr', 'gpt-6.2-sol-cpa'], ['home-asr']), ['home-asr'])
+        self.assertEqual(access_models_for_catalog([], ['home-asr']), [])
+        with self.assertRaises(RuntimeError):
+            for_catalog({'keys': {'cloud_only': {'models': ['gpt-6.2-sol-cpa']}}, 'teams': {}}, {}, {'home-asr'})
+        with self.assertRaises(AnsibleFilterError):
+            access_models_for_catalog(['gpt-6.2-sol-cpa'], ['home-asr'])
+
 
 if __name__ == '__main__':
     unittest.main()

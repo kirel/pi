@@ -126,6 +126,19 @@ def access_pocket_payload(policy):
     return {'users': policy['login']['identities'], 'groups': policy['login']['groups']}
 
 
+MODEL_SENTINELS = {'all-team-models', 'all-proxy-models'}
+
+
+def access_models_for_catalog(models, available):
+    if not models:
+        return list(models)
+    allowed = set(available) | MODEL_SENTINELS
+    present = [m for m in models if m in allowed]
+    if not present:
+        raise AnsibleFilterError('Model catalog projection emptied a restricted model grant')
+    return present
+
+
 def access_clients_for_capability(policy, capability):
     if capability not in policy['capabilities']:
         raise AnsibleFilterError('Unknown access capability: ' + capability)
@@ -136,4 +149,6 @@ def access_clients_for_capability(policy, capability):
 class FilterModule:
     def filters(self):
         return {fn.__name__: fn for fn in (access_grants, access_users, access_bindings,
-                                          access_server_groups, access_selection, access_manifest, access_pocket_payload, access_clients_for_capability)}
+                                          access_server_groups, access_selection, access_manifest,
+                                          access_pocket_payload, access_models_for_catalog,
+                                          access_clients_for_capability)}

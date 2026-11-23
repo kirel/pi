@@ -57,12 +57,21 @@ def deletion_candidates(wanted, existing, managed):
     return result
 
 
-def for_catalog(manifest, catalog):
-    """Absent servers have no tools to authorize on this gateway."""
+MODEL_SENTINELS = {'all-team-models', 'all-proxy-models'}
+
+
+def for_catalog(manifest, catalog, model_catalog=None):
+    """Absent servers/models have no tools or routes to authorize on this gateway."""
     result = copy.deepcopy(manifest)
     groups = {g for server in catalog.values() for g in server.get('access_groups', [])}
+    allowed_models = (set(model_catalog) | MODEL_SENTINELS) if model_catalog is not None else None
     for collection in ('keys', 'teams'):
-        for desired in result[collection].values():
+        for name, desired in result[collection].items():
+            if allowed_models is not None and desired.get('models'):
+                present_models = [m for m in desired['models'] if m in allowed_models]
+                if not present_models:
+                    raise RuntimeError('Model catalog projection emptied restricted grant: ' + name)
+                desired['models'] = present_models
             permission = desired.get('object_permission', {})
             if 'mcp_access_groups' in permission:
                 permission['mcp_access_groups'] = [g for g in permission['mcp_access_groups'] if g in groups]
@@ -132,7 +141,10 @@ def main():
         print(json.dumps({'restored': True, 'objects': len(changes)}))
         return
 
-    manifest = for_catalog(json.load(sys.stdin), config.get('mcp_servers', {}))
+    live_models = ({m['model_name'] for m in api('/model/info').get('data', []) if m.get('model_name')} |
+                   {m['model_name'] for m in config.get('model_list', []) if m.get('model_name')} |
+                   set((config.get('router_settings') or {}).get('model_group_alias', {})))
+    manifest = for_catalog(json.load(sys.stdin), config.get('mcp_servers', {}), live_models)
     for alias, expected_team in manifest.get('retired_clients', {}).items():
         matches = [k for k in keys() if k.get('key_alias') == alias]
         if not matches:

@@ -87,10 +87,11 @@ This play only uses existing LiteLLM keys/teams and Pocket ID group APIs. It nev
 creates keys, pulls images or restarts containers. It checks both gateways,
 backs up changed grants privately on each gateway, checks for concurrent edits,
 and verifies the readback. Repeating it should show `changed=0`.
-It projects MCP grants onto the actual server catalog on each gateway: absent
-servers have no tool restrictions to enforce there. Mealie remains local and
-Todoist remote. It preserves unrelated permission fields and reports unassigned
-live key aliases.
+It projects MCP and model grants onto the actual server/model catalog on each gateway:
+absent servers have no tool restrictions to enforce there, and absent cross-site model names
+are omitted without ever turning a restricted grant into an empty unrestricted list. Mealie
+remains local and Todoist remote. It preserves unrelated permission fields and reports
+unassigned live key aliases.
 A newly introduced alias must be provisioned through its existing owning role
 and secure key workflow first. Missing or ambiguous aliases fail closed.
 

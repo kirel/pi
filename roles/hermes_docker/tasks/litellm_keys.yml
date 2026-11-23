@@ -8,6 +8,21 @@
   when: not ansible_check_mode
   no_log: true
   block:
+    - name: Read deployed LiteLLM model catalog for Hermes key projection
+      ansible.builtin.uri:
+        url: "{{ hermes_docker_litellm_api_base_url }}/model/info"
+        method: GET
+        headers:
+          Authorization: "Bearer {{ litellm_master_key }}"
+        return_content: true
+        status_code: 200
+      register: hermes_docker_litellm_model_catalog
+
+    - name: Set deployed LiteLLM model catalog fact for Hermes
+      ansible.builtin.set_fact:
+        hermes_docker_litellm_live_models: >-
+          {{ hermes_docker_litellm_model_catalog.json.data | default([]) | map(attribute='model_name') | unique | list }}
+
     - name: Look up Hermes LiteLLM team
       ansible.builtin.uri:
         url: "{{ hermes_docker_litellm_api_base_url }}/team/info?team_id={{ hermes_docker_litellm_team.team_id | urlencode }}"
@@ -27,7 +42,7 @@
         headers:
           Authorization: "Bearer {{ litellm_master_key }}"
         body_format: json
-        body: "{{ hermes_docker_litellm_team }}"
+        body: "{{ hermes_docker_litellm_team | combine({'models': (hermes_docker_litellm_team.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models)}) }}"
         return_content: true
         status_code: 200
       when: hermes_docker_litellm_team_lookup.status == 404
@@ -39,7 +54,7 @@
         headers:
           Authorization: "Bearer {{ litellm_master_key }}"
         body_format: json
-        body: "{{ hermes_docker_litellm_team }}"
+        body: "{{ hermes_docker_litellm_team | combine({'models': (hermes_docker_litellm_team.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models)}) }}"
         return_content: true
         status_code: 200
       when: hermes_docker_litellm_team_lookup.status == 200
@@ -72,7 +87,7 @@
           team_id: "{{ item.item.value.team_id | default(hermes_docker_litellm_team.team_id) }}"
           agent_id: "{{ item.item.value.agent_id | default(none) }}"
           user_id: "{{ item.item.value.user_id | default(omit) }}"
-          models: "{{ item.item.value.models | default([]) }}"
+          models: "{{ (item.item.value.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models) }}"
           object_permission:
             mcp_access_groups: "{{ item.item.value.mcp_access_groups | default([]) }}"
             mcp_servers: "{{ item.item.value.mcp_servers | default([]) }}"
@@ -107,7 +122,7 @@
           team_id: "{{ item.value.team_id | default(hermes_docker_litellm_team.team_id) }}"
           agent_id: "{{ item.value.agent_id | default(none) }}"
           user_id: "{{ item.value.user_id | default(omit) }}"
-          models: "{{ item.value.models | default([]) }}"
+          models: "{{ (item.value.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models) }}"
           object_permission:
             mcp_access_groups: "{{ item.value.mcp_access_groups | default([]) }}"
             mcp_servers: "{{ item.value.mcp_servers | default([]) }}"
