@@ -1,0 +1,34 @@
+---
+# Shared Hermes LLM routing defaults; session /reasoning takes precedence in Hermes.
+hermes_litellm_base_url: https://litellm.kirelabs.org
+hermes_litellm_providers:
+  kirelabs-litellm:
+    name: KireLabs LiteLLM
+    api: "{{ hermes_litellm_base_url }}/v1"
+    key_env: LITELLM_API_KEY
+    transport: codex_responses
+    discover_models: true
+
+hermes_litellm_cloud_default_model: gpt-6.2-sol-cpa
+hermes_litellm_cloud_delegation:
+  model: gpt-6.2-sol-cpa
+  provider: custom:kirelabs-litellm
+  reasoning_effort: low
+  request_overrides:
+    reasoning:
+      effort: low
+
+hermes_litellm_reasoning_defaults:
+  reasoning_effort: low
+  reasoning_overrides:
+    glm-5.3-flash: high
+    glm-5.3-flash-openrouter: high
+    glm-5.3: high
+
+hermes_litellm_cloud_fallbacks:
+  - provider: custom:kirelabs-litellm
+    model: grok-4.5-cpa
+  - provider: custom:kirelabs-litellm
+    model: glm-5.3-flash
+  - provider: custom:kirelabs-litellm
+    model: glm-5.3-flash-openrouter

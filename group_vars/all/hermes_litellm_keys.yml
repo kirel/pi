@@ -1,6 +1,8 @@
 ---
+# LiteLLM managed virtual keys, teams and profile projections derived from access.yml.
 hermes_litellm_model_profiles: "{{ access_model_profiles }}"
 hermes_mcp_tool_profiles: "{{ access_tool_profiles }}"
+
 litellm_managed_virtual_keys:
   baremetal_daniel:
     key: "{{ vault_hermes_baremetal_litellm_api_key | trim }}"
@@ -27,6 +29,7 @@ litellm_managed_virtual_keys:
     models: "{{ (access_policy | access_grants('hermes')).models }}"
     mcp_access_groups: "{{ (access_policy | access_grants('hermes')).mcp_access_groups }}"
     mcp_tool_permissions: "{{ (access_policy | access_grants('hermes')).mcp_tool_permissions }}"
+
 litellm_managed_virtual_key_teams:
   baremetal:
     team_id: "{{ access_policy.clients['hermes'].team_id }}"
@@ -66,35 +69,3 @@ litellm_managed_virtual_key_teams:
       mcp_servers: "{{ access_policy.team_explicit_servers['hermes-sabine-personal'] }}"
       mcp_access_groups: "{{ (access_policy | access_grants('hermes-sabine')).mcp_access_groups }}"
       mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-sabine')).mcp_tool_permissions }}"
-# Shared routing defaults; session /reasoning takes precedence in Hermes.
-hermes_litellm_cloud_default_model: gpt-6.2-sol-cpa
-hermes_litellm_cloud_delegation:
-  model: gpt-6.2-sol-cpa
-  provider: custom:kirelabs-litellm
-  reasoning_effort: low
-  request_overrides:
-    reasoning:
-      effort: low
-hermes_litellm_base_url: https://litellm.kirelabs.org
-hermes_litellm_providers:
-  kirelabs-litellm:
-    name: KireLabs LiteLLM
-    api: "{{ hermes_litellm_base_url }}/v1"
-    key_env: LITELLM_API_KEY
-    transport: codex_responses
-    discover_models: true
-
-hermes_litellm_reasoning_defaults:
-  reasoning_effort: low
-  reasoning_overrides:
-    glm-5.3-flash: high
-    glm-5.3-flash-openrouter: high
-    glm-5.3: high
-
-hermes_litellm_cloud_fallbacks:
-  - provider: custom:kirelabs-litellm
-    model: gemini-3.8-flash-high-cpa
-  - provider: custom:kirelabs-litellm
-    model: glm-5.3-flash
-  - provider: custom:kirelabs-litellm
-    model: glm-5.3-flash-openrouter

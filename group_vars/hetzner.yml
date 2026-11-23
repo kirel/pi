@@ -1,4 +1,8 @@
 ---
+# =============================================================================
+# Host baseline (Tailscale, security, monitoring, storage, users, tooling)
+# =============================================================================
+
 # Hetzner VPS is a Tailnet client: consume homelab split DNS and subnet routes,
 # but do not advertise any routes of its own.
 tailscale_args: "--accept-dns=true --accept-routes=true --operator=daniel"
@@ -13,9 +17,89 @@ cloud_security_docker_user_firewall_enabled: true
 dockerproxy_bind_address: "{{ ansible_host }}"
 beszel_agent_docker_host: "tcp://{{ dockerproxy_bind_address }}:2375"
 beszel_agent_data_folder: /var/lib/beszel-agent
+
+hetzner_storage_mount: /mnt/HC_Volume_107098820
+hetzner_storage_uuid: c42a3e4a-d140-487c-bc9c-383501869bc9
+hetzner_storage_bind_mounts:
+  - directory: daniel-home
+    target: /home/daniel
+  - directory: hermes-agents
+    target: /opt/hermes-agents
+hetzner_storage_dependent_units:
+  - docker.service
+  - docker.socket
+  - user@1000.service
+
+hetzner_users:
+  - name: daniel
+    shell: /usr/bin/zsh
+    sudo: true
+    passwordless_sudo: true
+    authorized_keys: "{{ hetzner_daniel_authorized_keys }}"
+
+hetzner_daniel_authorized_keys:
+  # Local public key from the Ansible control machine.
+  - "{{ lookup('ansible.builtin.file', lookup('ansible.builtin.env', 'HOME') + '/.ssh/id_rsa.pub') }}"
+
+hetzner_homebrew_user: daniel
+hetzner_homebrew_group: linuxbrew
+hetzner_homebrew_users:
+  - daniel
+hetzner_homebrew_prefix: /home/linuxbrew/.linuxbrew
+hetzner_homebrew_formulae:
+  - mise
+  - agent-browser
+  - gh
+hetzner_github_cli_token: "{{ hermes_github_token }}"
+hetzner_github_cli_user: kirel
+
+# System Node.js for OpenClaw. Keep this outside mise so non-interactive
+# sessions and service accounts get a stable, predictable node binary.
+nodesource_nodejs_major_version: 22
+nodesource_nodejs_npm_prefix_user: daniel
+nodesource_nodejs_npm_prefix: /home/daniel/.local
+
+# =============================================================================
+# Hermes shared (Caddy & LiteLLM gateway)
+# =============================================================================
+
 hermes_caddy_version: 2.11.4
-hermes_docker_base_image: nousresearch/hermes-agent:v0.23.1
+# Temporary move-day gateway; other hosts retain the home instance.
+hermes_litellm_base_url: https://litellm-remote.kirelabs.org
+
+# =============================================================================
+# Hermes Bare-Metal (Daniel)
+# =============================================================================
+
+hermes_baremetal_users:
+  - daniel
+hermes_baremetal_install_url: https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh
+hermes_baremetal_caddy_version: "{{ hermes_caddy_version }}"
 hermes_baremetal_webapp_public_url: https://webapp.hermes.kirelabs.org
+hermes_baremetal_publish_static_roots:
+  - /home/daniel
+hermes_baremetal_static_hosts:
+  litellm-remote.kirelabs.org: "100.121.44.75"
+hermes_baremetal_manage_litellm_oauth_header: true
+hermes_baremetal_env:
+  OPENAI_BASE_URL: "{{ hermes_litellm_base_url }}/v1"
+  STT_OPENAI_BASE_URL: https://litellm.kirelabs.org/v1
+  DANIELS_SYNTHESIS_CRON_OPENAI_BASE_URL: "{{ hermes_litellm_base_url }}/v1"
+  API_SERVER_ENABLED: "true"
+  API_SERVER_HOST: "{{ ansible_host }}"
+  API_SERVER_KEY: "{{ vault_hermes_baremetal_api_server_key | trim }}"
+  API_SERVER_MODEL_NAME: hermes-agent
+  API_SERVER_PORT: "8642"
+  HERMES_DASHBOARD: "1"
+  HERMES_DASHBOARD_HOST: "127.0.0.1"
+  HERMES_DASHBOARD_PORT: "9119"
+  HERMES_DASHBOARD_TUI: "1"
+
+# =============================================================================
+# Hermes Docker fleet (runtime, networking, workspaces & environment)
+# =============================================================================
+
+hermes_docker_base_image: nousresearch/hermes-agent:v0.23.1
 hermes_docker_agent_caddy_version: "{{ hermes_caddy_version }}"
 hermes_docker_watchdog_enabled: true
 hermes_hausfee_enabled: true
@@ -31,15 +115,29 @@ hermes_docker_agent_tailnet_ips:
   nele: 100.114.158.10
   anna: 100.115.175.58
   sabine: 100.83.173.54
+# Cloud agents use MagicDNS/private routes first and public DNS without the retired Pi.
+hermes_docker_dns_servers: ["{{ tailscale_dns_ip }}", "1.1.1.1"]
+hermes_docker_extra_host_services:
+  - litellm
+  - comfyui
+  - litellm-remote
+hermes_docker_extra_host_service_ips:
+  litellm-remote: "100.121.44.75"
 hermes_docker_agent_extra_host_services:
   multipurpose:
     - homeassistant
+# Parallel gateway for the house move; retain the existing NUC access.
+hermes_docker_additional_proxy_ips:
+  - "100.121.44.75"
 hermes_docker_shared_workspaces:
   - name: marian-nele-shared
     owner: marian
     agents:
       - marian
       - nele
+hermes_docker_family_oauth_agents: [multipurpose, sabine]
+hermes_docker_global_env:
+  STT_OPENAI_BASE_URL: https://litellm.kirelabs.org/v1
 hermes_docker_agents_env:
   multipurpose:
     WHATSAPP_ENABLED: "true"
@@ -55,17 +153,48 @@ hermes_docker_agents_env:
     API_SERVER_HOST: "0.0.0.0"
     API_SERVER_PORT: "8642"
     API_SERVER_MODEL_NAME: hermes-multipurpose
-# Temporary move-day gateway; other hosts retain the home instance.
-hermes_litellm_base_url: https://litellm-remote.kirelabs.org
-hermes_docker_extra_host_services:
-  - litellm
-  - comfyui
-  - litellm-remote
-hermes_docker_extra_host_service_ips:
-  litellm-remote: "100.121.44.75"
+
+# =============================================================================
+# Hermes Docker LiteLLM keys & MCP discovery
+# =============================================================================
+
 hermes_docker_litellm_manage_keys: true
-hermes_docker_global_env:
-  STT_OPENAI_BASE_URL: https://litellm.kirelabs.org/v1
+hermes_docker_litellm_team:
+  team_id: "{{ access_policy.clients['hermes-anna'].team_id }}"
+  metadata:
+    allowed_passthrough_routes: [/v1/audio/speech/stream]
+  team_alias: Hermes Docker
+  models: "{{ (access_policy | access_grants('team:hermes-docker')).models }}"
+  object_permission:
+    mcp_servers: "{{ access_policy.team_explicit_servers['hermes-docker'] }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('team:hermes-docker')).mcp_access_groups }}"
+hermes_docker_litellm_keys:
+  multipurpose:
+    key_alias: hermes-multipurpose
+    user_id: "{{ litellm_family_users.hausfee.id }}"
+    team_id: "{{ access_policy.clients['hermes-multipurpose'].team_id }}"
+    models: "{{ (access_policy | access_grants('hermes-multipurpose')).models }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes-multipurpose')).mcp_access_groups }}"
+    mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-multipurpose')).mcp_tool_permissions }}"
+  marian:
+    key_alias: hermes-marian
+    models: "{{ (access_policy | access_grants('hermes-marian')).models }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes-marian')).mcp_access_groups }}"
+  nele:
+    key_alias: hermes-nele
+    models: "{{ (access_policy | access_grants('hermes-nele')).models }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes-nele')).mcp_access_groups }}"
+  anna:
+    key_alias: hermes-anna
+    models: "{{ (access_policy | access_grants('hermes-anna')).models }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes-anna')).mcp_access_groups }}"
+  sabine:
+    key_alias: hermes-sabine
+    user_id: "{{ litellm_family_users.sabine.id }}"
+    team_id: "{{ access_policy.clients['hermes-sabine'].team_id }}"
+    models: "{{ (access_policy | access_grants('hermes-sabine')).models }}"
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes-sabine')).mcp_access_groups }}"
+    mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-sabine')).mcp_tool_permissions }}"
 # These clients use the existing remote model gateway and direct local media MCP.
 hermes_docker_agents_managed_mcp_servers:
   anna:
@@ -124,45 +253,10 @@ hermes_docker_agents_managed_mcp_servers:
       timeout: 180
       url: https://litellm.kirelabs.org/mcp/
 
-# Parallel gateway for the house move; retain the existing NUC access.
-hermes_docker_additional_proxy_ips:
-  - "100.121.44.75"
-hermes_docker_litellm_team:
-  team_id: "{{ access_policy.clients['hermes-anna'].team_id }}"
-  metadata:
-    allowed_passthrough_routes: [/v1/audio/speech/stream]
-  team_alias: Hermes Docker
-  models: "{{ (access_policy | access_grants('team:hermes-docker')).models }}"
-  object_permission:
-    mcp_servers: "{{ access_policy.team_explicit_servers['hermes-docker'] }}"
-    mcp_access_groups: "{{ (access_policy | access_grants('team:hermes-docker')).mcp_access_groups }}"
-hermes_docker_litellm_keys:
-  multipurpose:
-    key_alias: hermes-multipurpose
-    user_id: "{{ litellm_family_users.hausfee.id }}"
-    team_id: "{{ access_policy.clients['hermes-multipurpose'].team_id }}"
-    models: "{{ (access_policy | access_grants('hermes-multipurpose')).models }}"
-    mcp_access_groups: "{{ (access_policy | access_grants('hermes-multipurpose')).mcp_access_groups }}"
-    mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-multipurpose')).mcp_tool_permissions }}"
-  marian:
-    key_alias: hermes-marian
-    models: "{{ (access_policy | access_grants('hermes-marian')).models }}"
-    mcp_access_groups: "{{ (access_policy | access_grants('hermes-marian')).mcp_access_groups }}"
-  nele:
-    key_alias: hermes-nele
-    models: "{{ (access_policy | access_grants('hermes-nele')).models }}"
-    mcp_access_groups: "{{ (access_policy | access_grants('hermes-nele')).mcp_access_groups }}"
-  anna:
-    key_alias: hermes-anna
-    models: "{{ (access_policy | access_grants('hermes-anna')).models }}"
-    mcp_access_groups: "{{ (access_policy | access_grants('hermes-anna')).mcp_access_groups }}"
-  sabine:
-    key_alias: hermes-sabine
-    user_id: "{{ litellm_family_users.sabine.id }}"
-    team_id: "{{ access_policy.clients['hermes-sabine'].team_id }}"
-    models: "{{ (access_policy | access_grants('hermes-sabine')).models }}"
-    mcp_access_groups: "{{ (access_policy | access_grants('hermes-sabine')).mcp_access_groups }}"
-    mcp_tool_permissions: "{{ (access_policy | access_grants('hermes-sabine')).mcp_tool_permissions }}"
+# =============================================================================
+# Hermes Docker skills & per-agent config overrides
+# =============================================================================
+
 hermes_docker_agents_external_skill_dirs:
   multipurpose:
     - host_dir: /home/daniel/projects/agent-skills/skills/household
@@ -192,6 +286,7 @@ hermes_docker_agents_external_skill_dirs:
       container_dir: /skills/global
     - host_dir: /home/daniel/projects/agent-skills/skills/family
       container_dir: /skills/family
+
 hermes_docker_kirelabs_providers: "{{ hermes_litellm_providers }}"
 hermes_docker_fallback_providers: "{{ hermes_litellm_cloud_fallbacks }}"
 
@@ -271,17 +366,7 @@ hermes_docker_agents_config_overrides:
     agent:
       reasoning_effort: medium
     delegation: "{{ hermes_litellm_cloud_delegation }}"
-    moa:
-      presets:
-        default:
-          reference_models:
-            - provider: custom:kirelabs-litellm
-              model: gpt-6.2-astra-cpa
-            - provider: custom:kirelabs-litellm
-              model: gemini-3.8-flash-high-cpa
-          aggregator:
-            provider: custom:kirelabs-litellm
-            model: gpt-6.2-astra-cpa
+    moa: "{{ hermes_docker_config_delete_marker }}"
     skills:
       external_dirs:
         - /skills/global
@@ -342,70 +427,3 @@ hermes_docker_agents_config_overrides:
         - /skills/global
         - /skills/friends
         - /skills/caddy-proxy
-hetzner_users:
-  - name: daniel
-    shell: /usr/bin/zsh
-    sudo: true
-    passwordless_sudo: true
-    authorized_keys: "{{ hetzner_daniel_authorized_keys }}"
-
-hermes_baremetal_users:
-  - daniel
-hermes_baremetal_static_hosts:
-  litellm-remote.kirelabs.org: "100.121.44.75"
-hermes_baremetal_install_url: https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh
-hermes_baremetal_caddy_version: "{{ hermes_caddy_version }}"
-hermes_baremetal_publish_static_roots:
-  - /home/daniel
-hermes_baremetal_env:
-  OPENAI_BASE_URL: "{{ hermes_litellm_base_url }}/v1"
-  STT_OPENAI_BASE_URL: https://litellm.kirelabs.org/v1
-  DANIELS_SYNTHESIS_CRON_OPENAI_BASE_URL: "{{ hermes_litellm_base_url }}/v1"
-  API_SERVER_ENABLED: "true"
-  API_SERVER_HOST: "{{ ansible_host }}"
-  API_SERVER_KEY: "{{ vault_hermes_baremetal_api_server_key | trim }}"
-  API_SERVER_MODEL_NAME: hermes-agent
-  API_SERVER_PORT: "8642"
-  HERMES_DASHBOARD: "1"
-  HERMES_DASHBOARD_HOST: "127.0.0.1"
-  HERMES_DASHBOARD_PORT: "9119"
-  HERMES_DASHBOARD_TUI: "1"
-
-hetzner_homebrew_user: daniel
-hetzner_homebrew_group: linuxbrew
-hetzner_homebrew_users:
-  - daniel
-hetzner_homebrew_prefix: /home/linuxbrew/.linuxbrew
-hetzner_homebrew_formulae:
-  - mise
-  - agent-browser
-  - gh
-hetzner_github_cli_token: "{{ hermes_github_token }}"
-hetzner_github_cli_user: kirel
-
-# System Node.js for OpenClaw. Keep this outside mise so non-interactive
-# sessions and service accounts get a stable, predictable node binary.
-nodesource_nodejs_major_version: 22
-nodesource_nodejs_npm_prefix_user: daniel
-nodesource_nodejs_npm_prefix: /home/daniel/.local
-
-hetzner_daniel_authorized_keys:
-  # Local public key from the Ansible control machine.
-  - "{{ lookup('ansible.builtin.file', lookup('ansible.builtin.env', 'HOME') + '/.ssh/id_rsa.pub') }}"
-
-hermes_docker_family_oauth_agents: [multipurpose, sabine]
-hermes_baremetal_manage_litellm_oauth_header: true
-hetzner_storage_mount: /mnt/HC_Volume_107098820
-hetzner_storage_uuid: c42a3e4a-d140-487c-bc9c-383501869bc9
-hetzner_storage_bind_mounts:
-  - directory: daniel-home
-    target: /home/daniel
-  - directory: hermes-agents
-    target: /opt/hermes-agents
-hetzner_storage_dependent_units:
-  - docker.service
-  - docker.socket
-  - user@1000.service
-
-# Cloud agents use MagicDNS/private routes first and public DNS without the retired Pi.
-hermes_docker_dns_servers: ["{{ tailscale_dns_ip }}", "1.1.1.1"]
