@@ -101,64 +101,6 @@ litellm_extra_models:
       api_key: os.environ/CPA_API_KEY
       api_base: http://cpa:8317/v1
 
-  - model_name: gemini-4-neon-xhigh
-    route_set: subscription
-    litellm_params:
-      model: openai/gemini-4-neon-xhigh
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-    model_info:
-      base_model: gemini/gemini-4-neon
-      supports_reasoning: true
-      supports_function_calling: true
-      supports_vision: true
-
-  - model_name: gemini-4-carbon-high
-    route_set: subscription
-    litellm_params:
-      model: openai/gemini-4-carbon-high
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-    model_info:
-      base_model: gemini/gemini-4-carbon
-      supports_reasoning: true
-      supports_function_calling: true
-      supports_vision: true
-
-  - model_name: gemini-4-argon-high
-    route_set: subscription
-    litellm_params:
-      model: openai/gemini-4-argon-high
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-    model_info:
-      base_model: gemini/gemini-4-argon
-      supports_reasoning: true
-      supports_function_calling: true
-      supports_vision: true
-
-  - model_name: gemini-4-argon-high-cpa
-    litellm_params:
-      model: openai/gemini-4-argon-high
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-    model_info:
-      base_model: gemini/gemini-4-argon
-      supports_reasoning: true
-      supports_function_calling: true
-      supports_vision: true
-
-  - model_name: gemini-3.8-flash-high-cpa
-    litellm_params:
-      model: openai/gemini-3.8-flash-high
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-    model_info:
-      base_model: gemini/gemini-3.8-flash
-      supports_reasoning: true
-      supports_function_calling: true
-      supports_vision: true
-
   - model_name: glm-5.3-flash-openrouter
     litellm_params:
       model: openrouter/z-ai/glm-5.3-flash
@@ -222,34 +164,6 @@ litellm_extra_models:
       api_key: os.environ/CPA_API_KEY
       api_base: http://cpa:8317/v1
     model_info: {base_model: anthropic/claude-fable-5-2}
-
-  - model_name: claude-opus-5-5-high-cpa
-    litellm_params:
-      model: openai/claude-opus-5-5-high
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-    model_info:
-      base_model: anthropic/claude-opus-5-5
-
-  - model_name: claude-sonnet-5-5-high-cpa
-    litellm_params:
-      model: openai/claude-sonnet-5-5-high
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-    model_info:
-      base_model: anthropic/claude-sonnet-5-5
-
-  - model_name: gemini-3.1-pro-low-cpa
-    litellm_params:
-      model: openai/gemini-3.1-pro-low
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-
-  - model_name: gemini-3.6-flash-high-cpa
-    litellm_params:
-      model: openai/gemini-3.6-flash-high
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
 
   - model_name: grok-4.5-cpa
     litellm_params:
@@ -341,14 +255,6 @@ litellm_extra_models:
   - model_name: gpt-image-2.6-flare
     litellm_params:
       model: openai/gpt-image-2.6-flare
-      api_key: os.environ/CPA_API_KEY
-      api_base: http://cpa:8317/v1
-    model_info:
-      mode: image_generation
-
-  - model_name: gemini-3.1-flash-image-cpa
-    litellm_params:
-      model: openai/gemini-3.1-flash-image
       api_key: os.environ/CPA_API_KEY
       api_base: http://cpa:8317/v1
     model_info:

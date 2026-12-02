@@ -17,7 +17,6 @@
   loop:
     - borgmatic-homelab
     - cpa-openai-quota
-    - cpa-google-quota
   no_log: true
   diff: false
 

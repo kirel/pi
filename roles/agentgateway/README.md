@@ -34,7 +34,6 @@ In der UI unter **LLM → Providers / Models** die beiden vorbereiteten Provider
 Startmodelle sind:
 
 - `gpt-6.1-sol-cpa`: Remote LiteLLM, Chat Completions und Responses.
-- `gemini-3.8-flash-high-cpa`: Remote LiteLLM.
 - `home-hermes`: beim ersten Deploy aus `model_group_alias` übernommen,
   Reasoning-Default `low`.
 - `home-embed`: lokales Embedding-Modell aus `model_group_alias`.

@@ -322,21 +322,12 @@ access_model_profiles:
   all_models:
   - gpt-6.2-astra-cpa
   - gpt-6.2-sol-cpa
-  - gemini-4-neon-xhigh
-  - gemini-4-carbon-high
-  - gemini-4-argon-high
   - all-team-models
-  - gemini-4-argon-high-cpa
-  - claude-opus-5-5-high-cpa
-  - claude-sonnet-5-5-high-cpa
   - glm-5.3
   - home-asr-stream
   docker_chat:
   - gpt-6.2-astra-cpa
   - gpt-6.2-sol-cpa
-  - gemini-4-neon-xhigh
-  - gemini-4-carbon-high
-  - gemini-4-argon-high
   - gpt-image-2.6-sunburst
   - gpt-image-2.6-sunburst-cpa
   - gpt-image-2.6-flare
@@ -347,8 +338,6 @@ access_model_profiles:
   - gpt-6-sol-cpa
   - gpt-6.1-sol-cpa
   - gpt-6-luna-cpa
-  - gemini-3.8-flash-high-cpa
-  - gemini-4-argon-high-cpa
   - glm-5.3-flash-openrouter
   - glm-5.3-flash
   - gpt-5.6-sol-cpa
@@ -358,7 +347,6 @@ access_model_profiles:
   - grok-4.5-cpa
   - gpt-image-2
   - gpt-image-2-cpa
-  - gemini-3.1-flash-image-cpa
   - grok-imagine-image-cpa
   - grok-imagine-image-quality-cpa
   - home-asr

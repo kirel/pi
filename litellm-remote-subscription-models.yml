@@ -15,7 +15,7 @@
         stdin: >-
           {{ {'models': litellm_extra_models | selectattr('route_set', 'defined')
           | selectattr('route_set', 'equalto', 'subscription') | list,
-          'require_catalog': false, 'template_model': 'gemini-4-argon-high-cpa',
+          'require_catalog': false, 'template_model': 'gpt-6.2-sol-cpa',
           'catalog_url': litellm_remote_cpa_model_catalog | default('')} | to_json }}
       register: subscription_routes
       changed_when: (subscription_routes.stdout | from_json).changed

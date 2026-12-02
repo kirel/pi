@@ -1,4 +1,4 @@
-"""Migrate the two original CPA routes, preserving all unrelated UI settings."""
+"""Migrate the remaining CPA route while preserving unrelated UI settings."""
 import copy
 import json
 import os
@@ -11,6 +11,12 @@ import yaml
 
 def migrate(config, base_url, models):
     updated = copy.deepcopy(config)
+    updated['llm']['models'] = [
+        model for model in updated['llm']['models']
+        if not (model['name'] == 'gemini-3.8-flash-high-cpa'
+                and model['provider'].get('reference') in ('cpa', 'remote-litellm')
+                and model['params']['model'] in ('gemini-3.8-flash-high', 'gemini-3.8-flash-high-cpa'))
+    ]
     providers = updated['llm']['providers']
     legacy = [p for p in providers if p['name'] == 'cpa']
     if not legacy:
@@ -40,6 +46,8 @@ if __name__ == '__main__':
     updated = migrate(config, desired['base_url'], desired['models'])
     if updated == config:
         print('OK')
+    elif '--check' in sys.argv[2:]:
+        print('CHANGED')
     else:
         fd, backup = tempfile.mkstemp(prefix='config.pre-remote-', suffix='.yaml', dir=path.parent)
         with os.fdopen(fd, 'w') as output:
