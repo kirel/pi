@@ -1,0 +1,41 @@
+---
+# Dedicated SSH identity: no shell or forwarding, only missing recipe-image uploads.
+- name: Prepare the VPS Hermes upload identity
+  hosts: ubuntu-8gb-fsn1-1
+  gather_facts: false
+  tasks:
+    - name: Create a dedicated upload key without replacing an existing key
+      community.crypto.openssh_keypair:
+        path: /home/daniel/.ssh/id_ed25519_mealie_upload
+        type: ed25519
+        regenerate: never
+        mode: '0600'
+      register: mealie_upload_identity
+      no_log: true
+    - name: Install the VPS upload command
+      ansible.builtin.template:
+        src: roles/llm_tools/templates/mealie-image-upload-client.py.j2
+        dest: /home/daniel/.local/bin/mealie-image-upload
+        mode: '0755'
+    - name: Retain only the public key for the gateway host
+      ansible.builtin.set_fact:
+        mealie_upload_public_key: '{{ mealie_upload_identity.public_key }}'
+
+- name: Install only the restricted Mealie upload transport
+  hosts: litellm_local
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Install image upload helper
+      ansible.builtin.copy:
+        src: roles/llm_tools/files/mealie-image-upload.py
+        dest: /usr/local/sbin/mealie-image-upload
+        owner: root
+        group: root
+        mode: '0755'
+    - name: Authorize only the upload command using the dedicated identity
+      ansible.posix.authorized_key:
+        user: daniel
+        key: "{{ hostvars['ubuntu-8gb-fsn1-1'].mealie_upload_public_key }}"
+        key_options: 'restrict,command="sudo -n /usr/local/sbin/mealie-image-upload"'
+        comment: hermes-mealie-image-upload

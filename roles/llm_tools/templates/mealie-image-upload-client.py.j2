@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+"""Upload a local image to an existing Mealie recipe without exposing credentials."""
+import argparse
+import base64
+import json
+from pathlib import Path
+import subprocess
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('slug')
+parser.add_argument('image', type=Path)
+args = parser.parse_args()
+with args.image.open('rb') as image:
+    data = image.read(12 * 1024 * 1024 + 1)
+if not data or len(data) > 12 * 1024 * 1024:
+    parser.error('Image must be 1 byte to 12 MiB')
+body = json.dumps({'slug': args.slug, 'image_base64': base64.b64encode(data).decode()}).encode()
+result = subprocess.run([
+    'ssh', '-T', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes',
+    '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=10',
+    '-i', str(Path.home() / '.ssh/id_ed25519_mealie_upload'),
+    'daniel@{{ hostvars[groups["litellm_local"][0]].ansible_host }}',
+], input=body, timeout=180)
+raise SystemExit(result.returncode)
