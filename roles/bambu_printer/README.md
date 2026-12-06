@@ -9,7 +9,10 @@ site and its two private DNS aliases, preserving the unmerged CAD configuration.
 backup and reloads the existing LiteLLM container without rebuilding its image.
 
 Browser: https://orcaslicer.kirelabs.org (private LAN/Tailnet access). Login is
-`daniel`; the generated password remains in `/opt/bambu-printer/browser` on AI Lab.
+`daniel`; retrieve the password from **OrcaSlicer Homelab** in the **homelab**
+1Password vault. This item is the source of truth. Deployment resolves its password
+locally on AI Lab into a root-only runtime file and reloads only the desktop when
+the item revision changes. Users never need host-file access.
 The printer access code is encrypted in `group_vars/all/bambu_printer_secrets.yml`.
 Ansible renders it to a root-only `printer.env`, with logging and diff disabled.
 No printer credential is embedded in an image or the LiteLLM catalog.
