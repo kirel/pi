@@ -1,0 +1,69 @@
+---
+- name: Enable private CAD on the local LiteLLM gateway
+  hosts: litellm_local
+  become: true
+  gather_facts: false
+  vars:
+    cad_server_names: "{{ access_policy.capabilities.cad_desktops.mcp_servers }}"
+    cad_gateway_config: "{{ config_root }}/litellm/config.yaml"
+  tasks:
+    - name: Load catalog definitions
+      ansible.builtin.include_vars:
+        file: roles/llm_tools/defaults/main.yml
+        name: catalog
+
+    - name: Select the two CAD entries from the local catalog
+      ansible.builtin.set_fact:
+        cad_catalog: "{{ cad_catalog | default({}) | combine({item: catalog.litellm_mcp_servers[item]}) }}"
+      loop: "{{ cad_server_names }}"
+      no_log: true
+
+    - name: Read the current private config
+      ansible.builtin.slurp:
+        src: "{{ cad_gateway_config }}"
+      register: cad_current_config
+      no_log: true
+
+    - name: Check the insertion point and existing CAD identities
+      vars:
+        current: "{{ cad_current_config.content | b64decode }}"
+      block:
+        - name: Select existing CAD definitions
+          ansible.builtin.set_fact:
+            existing_cad: >-
+              {{ (current | from_yaml).mcp_servers | dict2items
+              | selectattr('key', 'in', cad_server_names) | items2dict }}
+        - name: Require a single catalog and an empty or matching installation
+          ansible.builtin.assert:
+            that:
+              - (current | regex_findall('(?m)^mcp_servers:$') | length) == 1
+              - existing_cad == {} or existing_cad == cad_catalog
+              - cad_server_names | map('extract', catalog.litellm_mcp_site_owners) | unique == ['local']
+      no_log: true
+
+    - name: Insert only new CAD entries and keep a private backup
+      ansible.builtin.blockinfile:
+        path: "{{ cad_gateway_config }}"
+        insertafter: '^mcp_servers:$'
+        marker: '# {mark} private CAD servers'
+        block: "{{ cad_catalog | to_nice_yaml(indent=2, sort_keys=false) | indent(2, true) }}"
+        backup: true
+        mode: '0600'
+      when: existing_cad == {}
+      register: cad_config_update
+      no_log: true
+      diff: false
+
+    - name: Reload only the local proxy
+      ansible.builtin.include_tasks: roles/llm_tools/tasks/reload-proxy.yml
+      when: cad_config_update.changed and not ansible_check_mode
+
+    - name: Provision only the dedicated CAD key and team
+      ansible.builtin.include_tasks: roles/llm_tools/tasks/managed_virtual_keys.yml
+      vars:
+        litellm_managed_keys_api_base_url: "{{ catalog.litellm_managed_keys_api_base_url }}"
+        litellm_managed_virtual_key_teams:
+          baremetal_cad: "{{ hostvars[inventory_hostname].litellm_managed_virtual_key_teams.baremetal_cad }}"
+        litellm_managed_virtual_keys:
+          baremetal_cad: "{{ hostvars[inventory_hostname].litellm_managed_virtual_keys.baremetal_cad }}"
+      when: not ansible_check_mode

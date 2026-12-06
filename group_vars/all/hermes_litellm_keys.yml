@@ -4,6 +4,13 @@ hermes_litellm_model_profiles: "{{ access_model_profiles }}"
 hermes_mcp_tool_profiles: "{{ access_tool_profiles }}"
 
 litellm_managed_virtual_keys:
+  baremetal_cad:
+    key: "{{ vault_cad_hermes_key }}"
+    key_alias: hermes-cad
+    team_id: "{{ access_policy.clients['hermes-cad'].team_id }}"
+    allowed_routes: "{{ access_policy.clients['hermes-cad'].allowed_routes }}"
+    models: []
+    mcp_access_groups: "{{ (access_policy | access_grants('hermes-cad')).mcp_access_groups }}"
   baremetal_daniel:
     key: "{{ vault_hermes_baremetal_litellm_api_key | trim }}"
     key_alias: hermes
@@ -31,6 +38,12 @@ litellm_managed_virtual_keys:
     mcp_tool_permissions: "{{ (access_policy | access_grants('hermes')).mcp_tool_permissions }}"
 
 litellm_managed_virtual_key_teams:
+  baremetal_cad:
+    team_id: "{{ access_policy.clients['hermes-cad'].team_id }}"
+    team_alias: Hermes Private CAD
+    models: []
+    object_permission:
+      mcp_access_groups: "{{ (access_policy | access_grants('hermes-cad')).mcp_access_groups }}"
   baremetal:
     team_id: "{{ access_policy.clients['hermes'].team_id }}"
     metadata:

@@ -67,7 +67,8 @@ def access_server_groups(policy, server):
     validate(policy)
     result = [name for name, cap in policy['capabilities'].items()
               if cap.get('mcp_servers') and
-              (server in cap['mcp_servers'] or server in policy['shared_mcp_servers'])]
+              (server in cap['mcp_servers'] or
+               (cap.get('include_shared_servers', True) and server in policy['shared_mcp_servers']))]
     if not result:
         raise AnsibleFilterError('MCP server has no declared capability: ' + server)
     return result
@@ -75,7 +76,9 @@ def access_server_groups(policy, server):
 
 def access_selection(policy, client, owners, site):
     grants = access_grants(policy, client)
-    servers = list(policy['shared_mcp_servers']) if grants['mcp_access_groups'] else []
+    include_shared = any(policy['capabilities'][name].get('include_shared_servers', True)
+                         for name in grants['mcp_access_groups'])
+    servers = list(policy['shared_mcp_servers']) if include_shared else []
     for cap in grants['mcp_access_groups']:
         servers.extend(policy['capabilities'][cap]['mcp_servers'])
     if set(servers) - set(owners):

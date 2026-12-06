@@ -1,0 +1,16 @@
+[Unit]
+Description=Private Caddy upstreams for the AI Lab SolidCraft desktop
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/ssh -NT -i /opt/cad-desktops/solidcraft-forward/identity -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/opt/cad-desktops/solidcraft-forward/known_hosts -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -L 127.0.0.1:18572:127.0.0.1:18472 -L 127.0.0.1:18574:127.0.0.1:18474 solidcraft-forward@192.168.50.10
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

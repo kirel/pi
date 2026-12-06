@@ -1,0 +1,103 @@
+---
+- name: Create private installation and project folders
+  ansible.builtin.file:
+    path: "/opt/cad-desktops/{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner | default('root') }}"
+    mode: "{{ item.mode | default('0700') }}"
+  loop:
+    - {path: ''}
+    - {path: freecad}
+    - {path: freecad/config, owner: '1000'}
+    - {path: freecad/config/.config/FreeCAD/v1-1, owner: '1000'}
+    - {path: freecad/projects, owner: '1000'}
+    - {path: freecad/pair, owner: '1000'}
+    - {path: workbench-source}
+
+- name: Fetch checksum-pinned distributions
+  ansible.builtin.get_url:
+    url: "{{ item.url }}"
+    checksum: "sha256:{{ item.sha }}"
+    dest: "/opt/cad-desktops/{{ item.archive }}"
+    mode: '0600'
+  loop:
+    - archive: workbench.tar.gz
+      url: https://codeload.github.com/spkane/freecad-addon-robust-mcp-server/tar.gz/f8cecd2b45ee517961f21b4925db1df7604aaf72
+      sha: 2d1facf8c62082d25ad474154a3c35ad7a87e4746c38e132dcb762affe8cf503
+
+- name: Extract pinned CAD software
+  ansible.builtin.unarchive:
+    remote_src: true
+    src: "/opt/cad-desktops/{{ item.archive }}.tar.gz"
+    dest: "/opt/cad-desktops/{{ item.dest }}"
+    extra_opts: [--strip-components=1, --no-same-owner]
+    creates: "/opt/cad-desktops/{{ item.dest }}/{{ item.marker }}"
+  loop:
+    - {archive: workbench, dest: workbench-source, marker: scripts/install_workbench.py}
+
+- name: Install matching FreeCAD workbench
+  ansible.builtin.command:
+    cmd: python3 workbench-source/scripts/install_workbench.py --mod-dir workbench
+    chdir: /opt/cad-desktops
+    creates: /opt/cad-desktops/workbench/RobustMCPBridge/package.xml
+
+- name: Seed the new FreeCAD profile with GUI bridge autostart
+  ansible.builtin.copy:
+    src: user.cfg
+    dest: /opt/cad-desktops/freecad/config/.config/FreeCAD/v1-1/user.cfg
+    force: false
+    owner: '1000'
+    mode: '0600'
+
+- name: Install compose and desktop startup files
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "/opt/cad-desktops/{{ item }}"
+    mode: '0644'
+  loop: [compose.yaml]
+
+- name: Create private CAD credentials once
+  ansible.builtin.shell: |
+    set -eu
+    umask 077
+    tmp=$(mktemp)
+    trap 'rm -f "$tmp"' EXIT
+    password=$(openssl rand -hex 32)
+    printf %s "$password" > "$tmp"
+    install -m 0400 "$tmp" "{{ item }}/browser"
+  args:
+    chdir: /opt/cad-desktops
+    creates: "/opt/cad-desktops/{{ item }}/browser"
+  loop: [freecad]
+  no_log: true
+  diff: false
+
+- name: Install the upstream credentials shared only with the local gateway
+  ansible.builtin.copy:
+    content: "{{ item.content }}"
+    dest: "/opt/cad-desktops/{{ item.path }}"
+    owner: "{{ item.owner }}"
+    mode: '0400'
+  loop:
+    - path: freecad/http.env
+      content: "FREECAD_HTTP_API_KEY={{ vault_cad_freecad_token }}\n"
+      owner: root
+  no_log: true
+  diff: false
+
+- name: Pair FreeCAD under the GUI user identity
+  ansible.builtin.command:
+    cmd: docker run --rm --network none -v /opt/cad-desktops/freecad/pair:/home/mcpuser/.freecad-robust-mcp:rw spkane/freecad-robust-mcp:0.8.0@sha256:337390278f472a27c98136b5566f33a00334d685d93fb6ac9bee29b619584c13 --pair-bridge
+    chdir: /opt/cad-desktops
+    creates: /opt/cad-desktops/freecad/pair/bridge-credential.json
+  no_log: true
+
+- name: Validate isolated Compose configuration
+  ansible.builtin.command:
+    cmd: docker compose config --quiet
+    chdir: /opt/cad-desktops
+  changed_when: false
+
+- name: Run CAD desktops
+  community.docker.docker_compose_v2:
+    project_src: /opt/cad-desktops

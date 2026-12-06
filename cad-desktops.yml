@@ -1,0 +1,72 @@
+---
+- name: Install private CAD desktops
+  hosts: homelab-nuc
+  become: true
+  roles:
+    - cad_desktops
+
+- name: Maintain the GPU SolidCraft desktop on AI Lab
+  hosts: litellm_local
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Require migrated project storage and browser identity
+      ansible.builtin.command: test -s /opt/cad-desktops/solidcraft/browser
+      changed_when: false
+    - name: Require the persistent production project directory
+      ansible.builtin.command: test -d /opt/cad-desktops/solidcraft/projects
+      changed_when: false
+    - name: Prepare SolidCraft software directories
+      ansible.builtin.file:
+        path: "/opt/cad-desktops/{{ item.name }}"
+        state: directory
+        mode: "{{ item.mode }}"
+      loop:
+        - {name: solidcraft-dist, mode: '0755'}
+        - {name: solidcraft-bridge, mode: '0700'}
+    - name: Check for the migrated SolidCraft distribution
+      ansible.builtin.stat:
+        path: /opt/cad-desktops/solidcraft-dist/bin/solidcraft
+      register: solidcraft_executable
+    - name: Restore the pinned distribution when missing
+      when: not solidcraft_executable.stat.exists
+      block:
+        - name: Download the production SolidCraft release
+          ansible.builtin.get_url:
+            url: https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-linux-x86_64.tar.gz
+            checksum: sha256:308cf5f1500101ebab97ea12fd9a92e35ab227e6096d86ae6eacd860c9cf4072
+            dest: /opt/cad-desktops/solidcraft.tar.gz
+            mode: '0600'
+        - name: Extract the production application and CLI
+          ansible.builtin.unarchive:
+            remote_src: true
+            src: /opt/cad-desktops/solidcraft.tar.gz
+            dest: /opt/cad-desktops/solidcraft-dist
+            extra_opts: [--strip-components=1, --no-same-owner]
+    - name: Install SolidCraft Compose definition
+      ansible.builtin.copy:
+        src: roles/cad_desktops/files/compose.solidcraft.yaml
+        dest: /opt/cad-desktops/compose.yaml
+        mode: '0644'
+    - name: Install SolidCraft desktop startup
+      ansible.builtin.copy:
+        src: roles/cad_desktops/files/solidcraft-start
+        dest: /opt/cad-desktops/solidcraft-start
+        mode: '0644'
+    - name: Maintain the MCP gateway build definition
+      ansible.builtin.copy:
+        src: roles/cad_desktops/files/Dockerfile.solidcraft-bridge
+        dest: /opt/cad-desktops/solidcraft-bridge/Dockerfile
+        mode: '0644'
+    - name: Maintain the existing private upstream credential
+      ansible.builtin.copy:
+        content: "{{ vault_cad_solidcraft_token }}"
+        dest: /opt/cad-desktops/solidcraft/mcp
+        owner: '1000'
+        mode: '0400'
+      no_log: true
+      diff: false
+    - name: Start the GPU desktop and private MCP pair
+      community.docker.docker_compose_v2:
+        project_src: /opt/cad-desktops
+        pull: missing

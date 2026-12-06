@@ -1,0 +1,7 @@
+FROM ghcr.io/supercorp-ai/supergateway:4.3.0@sha256:1715ae31aaa25792d8751b207428e0297a33e10fc36803a4309c41b420aab558 AS gateway
+FROM node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+
+# The upstream gateway image uses musl. The SolidCraft CLI needs glibc.
+COPY --from=gateway /usr/local/lib/node_modules/supergateway /opt/supergateway
+USER node
+ENTRYPOINT ["node", "/opt/supergateway/dist/index.js"]

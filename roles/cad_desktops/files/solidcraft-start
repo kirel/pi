@@ -1,0 +1,1 @@
+(umask 077; exec /opt/solidcraft/bin/solidcraft --control 27878 > /tmp/solidcraft-render.log 2>&1)

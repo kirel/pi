@@ -64,9 +64,21 @@ class AccessPolicyTest(unittest.TestCase):
     def test_catalog_has_exact_declared_groups_and_shared_helper(self):
         self.assertEqual(access_server_groups(self.policy, 'mealie'), ['recipes'])
         groups = {n for n, c in self.policy['capabilities'].items() if c.get('mcp_servers')}
-        self.assertEqual(set(access_server_groups(self.policy, 'diyfpv')), groups)
+        self.assertEqual(set(access_server_groups(self.policy, 'diyfpv')), groups - {'cad_desktops'})
         for server in self.owners:
             self.assertTrue(access_server_groups(self.policy, server))
+
+    def test_private_cad_is_local_and_exclusive_to_its_baremetal_credential(self):
+        from filter_plugins.access_policy import access_manifest
+        self.assertEqual(access_selection(self.policy, 'hermes-cad', self.owners, 'local'),
+                         'freecad,solidcraft')
+        self.assertEqual(access_selection(self.policy, 'hermes-cad', self.owners, 'remote'), '')
+        for site in ('local', 'remote'):
+            manifest = access_manifest(self.policy, site)
+            for subjects in (manifest['keys'], manifest['teams']):
+                granted = {name for name, spec in subjects.items()
+                           if 'cad_desktops' in spec.get('object_permission', {}).get('mcp_access_groups', [])}
+                self.assertEqual(granted, {'hermes-cad'} if site == 'local' else set())
 
     def test_discovery_preserves_direct_craft_exception_and_site_partition(self):
         self.assertNotIn('craft_family', access_selection(self.policy, 'hermes-sabine', self.owners, 'remote'))

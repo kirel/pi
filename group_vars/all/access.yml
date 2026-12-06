@@ -3,6 +3,12 @@
 # Client owner is documentation only and never inherits permissions.
 access_policy:
   clients:
+    hermes-cad:
+      owner: daniel
+      kind: bot
+      team_id: hermes-cad
+      sites: [local]
+      allowed_routes: [/mcp, /mcp/]
     hermes:
       owner: daniel
       kind: bot
@@ -65,6 +71,9 @@ access_policy:
       - remote
       manage_mcp: false
   client_groups:
+    cad_desktop_client:
+      members: [hermes-cad]
+      capabilities: [cad_desktops]
     household_agents:
       members:
       - hermes
@@ -199,6 +208,9 @@ access_policy:
     notes:
       mcp_servers:
       - notion
+    cad_desktops:
+      include_shared_servers: false
+      mcp_servers: [freecad, solidcraft]
     comfyui:
       mcp_servers:
       - comfyui
@@ -306,6 +318,7 @@ access_policy:
   # key with an empty model restriction sees all published proxy models.
   remote_catalog_clients: [hermes, hermes-ailab-local, pi-remote, daniel-coding-agents]
   team_clients:
+    hermes-cad: hermes-cad
     hermes-baremetal: hermes
     hermes-hausfee: hermes-multipurpose
     hermes-sabine-personal: hermes-sabine

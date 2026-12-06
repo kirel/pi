@@ -80,6 +80,21 @@
     owner: "{{ username }}"
   notify: Reload pihole dns
 
+- name: Install private CAD aliases
+  ansible.builtin.template:
+    src: cad-desktops.conf.j2
+    dest: "{{ dnsmasq_config_folder }}/06-cad-desktops.conf"
+    mode: '0644'
+  register: cad_dns_file
+  notify: Reload pihole dns
+  tags: [cad-dns]
+
+- name: Validate changed CAD DNS configuration before restarting Pi-hole
+  ansible.builtin.command: docker exec pihole pihole-FTL dnsmasq-test
+  changed_when: false
+  when: cad_dns_file.changed and not ansible_check_mode
+  tags: [cad-dns]
+
 - name: Configure dnsmasq offline resilience
   ansible.builtin.template:
     src: offline-resilience.conf.j2
@@ -147,7 +162,7 @@
   ansible.builtin.set_fact:
     custom_cname_list: >-
       {%- set entries = [] -%}
-      {%- for service_name, props in services.items() -%}
+      {%- for service_name, props in services.items() if props.cad_mcp_port is not defined -%}
         {%- set cname = props.domain | default(service_name ~ '.lan') -%}
         {%- set proxy = props.dns_target | default("homelab-nuc.lan") -%}
         {%- set _ = entries.append(cname ~ ',' ~ proxy) -%}

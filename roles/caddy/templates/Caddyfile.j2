@@ -35,6 +35,15 @@ danishkirel.asuscomm.com {
         {% set backend_host = 'localhost' %}
         {% set backend_port = props.auth.proxy_port %}
 {% endif %}
+{% if props.cad_mcp_port is defined %}
+        route /mcp {
+                @cad_gateway remote_ip {{ hostvars[groups['litellm_local'] | first].ansible_host }}
+                reverse_proxy @cad_gateway 127.0.0.1:{{ props.cad_mcp_port }} {
+                        header_up Host 127.0.0.1:{{ props.cad_mcp_port }}
+                }
+                respond 403
+        }
+{% endif %}
         reverse_proxy {% if props.upstream_scheme is defined %}{{ props.upstream_scheme }}://{% elif props.tls_skip | default(false) %}http://{% endif %}{{ backend_host }}:{{ backend_port }} {
 {% if props.upstream_path is defined %}
                 rewrite {{ props.upstream_path }}{uri}
@@ -77,6 +86,9 @@ danishkirel.asuscomm.com {
             {% if domain.endswith(".kirelabs.org") %}
         tls {
             dns regfish {env.REGFISH_TOKEN}
+{% if props.cad_mcp_port is defined %}
+            propagation_delay 180s
+{% endif %}
 {% if props.tls_resolvers is defined %}
             resolvers {{ props.tls_resolvers | join(" ") }}
 {% endif %}

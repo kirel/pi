@@ -1,0 +1,95 @@
+name: cad-desktops
+x-desktop: &desktop
+  image: lscr.io/linuxserver/freecad:1.1.4-ls161@sha256:3a0209bdef32bd783a4ca9d06c46a06c14ea01bcb576090c5823ae45016632ce
+  shm_size: 512m
+  environment:
+    CUSTOM_USER: daniel
+    NVIDIA_VISIBLE_DEVICES: GPU-070fdafb-63c8-9e3e-635e-9c29ba36f82f
+    NVIDIA_DRIVER_CAPABILITIES: graphics,display,utility,video
+    VK_DRIVER_FILES: /etc/vulkan/icd.d/solidcraft-nvidia.json
+    SOLIDCRAFT_GPU: hardware
+    SOLIDCRAFT_GPU_STARTUP: "1"
+    VK_LOADER_DEBUG: driver
+    WGPU_ADAPTER_NAME: NVIDIA GeForce RTX 5060 Ti
+    PUID: 1000
+    PGID: 1000
+    FILE__PASSWORD: /run/secrets/browser
+    HARDEN_DESKTOP: "true"
+    DISABLE_SUDO: "true"
+    SELKIES_FILE_TRANSFERS: ""
+    SELKIES_COMMAND_ENABLED: "false"
+    SELKIES_ENABLE_SHARING: "false"
+    PIXELFLUX_WAYLAND: "false"
+  restart: unless-stopped
+services:
+  solidcraft:
+    <<: *desktop
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: [GPU-070fdafb-63c8-9e3e-635e-9c29ba36f82f]
+              capabilities: [gpu]
+    devices:
+      - source: /dev/dri/by-path/pci-0000:0d:00.0-render
+        target: /dev/dri/renderD130
+        permissions: rwm
+    group_add: ["993"]
+    networks: [solidcraft]
+    ports: ["127.0.0.1:18472:3000", "127.0.0.1:18474:8000"]
+    volumes:
+      - /usr/share/vulkan/icd.d/nvidia_icd.json:/etc/vulkan/icd.d/solidcraft-nvidia.json:ro
+      - ./solidcraft/config:/config
+      - ./solidcraft/projects:/projects
+      - ./solidcraft/browser:/run/secrets/browser:ro
+      - ./solidcraft-dist:/opt/solidcraft:ro
+      - ./solidcraft-start:/defaults/autostart:ro
+      - ./solidcraft-start:/config/.config/openbox/autostart:ro
+      - ./solidcraft-start:/defaults/autostart_wayland:ro
+  solidcraft-mcp:
+    build:
+      context: ./solidcraft-bridge
+    network_mode: service:solidcraft
+    restart: unless-stopped
+    # supergateway (PID 1) spawns one solidcraft-cli per session but does not reap it.
+    init: true
+    working_dir: /projects
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command:
+      - --stdio
+      - /opt/solidcraft/bin/solidcraft-cli mcp --connect 127.0.0.1:27878 --allow-path /projects --require-allow-path --param-check strict
+      - --outputTransport
+      - streamableHttp
+      - --stateful
+      - --sessionTimeout
+      - "300000"
+      - --logLevel
+      - none
+      - --apiKeyFile
+      - /run/secrets/mcp
+      - --tools
+      - inspect_design
+      - --tools
+      - measure
+      - --tools
+      - body_topology
+      - --tools
+      - set_parameter
+      - --tools
+      - check_parameters
+      - --tools
+      - open
+      - --tools
+      - save
+    volumes:
+      - ./solidcraft-dist/bin/solidcraft-cli:/opt/solidcraft/bin/solidcraft-cli:ro
+      - ./solidcraft/config/.local/share/solidcraft/control:/home/node/.local/share/solidcraft/control:ro
+      - ./solidcraft/mcp:/run/secrets/mcp:ro
+      - ./solidcraft/projects:/projects:ro
+networks:
+  solidcraft: {}

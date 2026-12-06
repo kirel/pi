@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Run the production SolidCraft CLI from the modeling workspace."""
+import os
+import shlex
+import sys
+
+command = [
+    "docker", "exec", "-i", "--user", "1000", "-e", "HOME=/config",
+    "-w", "/projects", "cad-desktops-solidcraft-1",
+    "/opt/solidcraft/bin/solidcraft-cli", *sys.argv[1:],
+]
+os.execvp("ssh", ["ssh", "-T", "-o", "BatchMode=yes", "daniel@192.168.50.10", shlex.join(command)])

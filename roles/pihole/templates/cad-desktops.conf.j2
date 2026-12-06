@@ -1,0 +1,3 @@
+{% for name, props in services.items() if props.cad_mcp_port is defined %}
+cname={{ props.domain }},{{ props.dns_target | default("homelab-nuc.lan") }}
+{% endfor %}

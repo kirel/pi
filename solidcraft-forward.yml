@@ -1,0 +1,43 @@
+---
+- hosts: homelab-nuc
+  become: true
+  gather_facts: false
+  tasks:
+    - file: {path: /opt/cad-desktops/solidcraft-forward, state: directory, mode: '0700'}
+    - name: Generate a dedicated tunnel identity on its source
+      command: ssh-keygen -q -t ed25519 -N '' -f /opt/cad-desktops/solidcraft-forward/identity
+      args: {creates: /opt/cad-desktops/solidcraft-forward/identity}
+    - slurp: {src: /opt/cad-desktops/solidcraft-forward/identity.pub}
+      register: tunnel_public
+- hosts: litellm_local
+  become: true
+  gather_facts: false
+  tasks:
+    - user: {name: solidcraft-forward, system: true, create_home: true, shell: /bin/sh}
+    - name: Accept the dedicated NUC key only for two local TCP destinations
+      ansible.posix.authorized_key:
+        user: solidcraft-forward
+        key: "{{ hostvars['homelab-nuc'].tunnel_public.content | b64decode }}"
+        key_options: 'from="192.168.50.5",restrict,port-forwarding,command="/bin/false",permitopen="127.0.0.1:18472",permitopen="127.0.0.1:18474",permitlisten="localhost:1"'
+        exclusive: true
+    - slurp: {src: /etc/ssh/ssh_host_ed25519_key.pub}
+      register: backend_host_public
+- hosts: homelab-nuc
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Pin the backend host key received over the managed connection
+      copy:
+        dest: /opt/cad-desktops/solidcraft-forward/known_hosts
+        content: "192.168.50.10 {{ hostvars[groups['litellm_local'][0]].backend_host_public.content | b64decode | trim }}\n"
+        mode: '0600'
+    - copy:
+        src: roles/cad_desktops/files/solidcraft-forward.service
+        dest: /etc/systemd/system/solidcraft-forward.service
+        mode: '0644'
+      register: forward_unit
+    - systemd:
+        name: solidcraft-forward
+        daemon_reload: "{{ forward_unit.changed }}"
+        enabled: true
+        state: "{{ 'restarted' if forward_unit.changed else 'started' }}"

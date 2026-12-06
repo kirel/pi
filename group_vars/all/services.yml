@@ -1,5 +1,23 @@
 ---
 services:
+  freecad:
+    name: FreeCAD
+    target: homelab-nuc.lan
+    http_port: 18471
+    cad_mcp_port: 18473
+    domain: freecad.kirelabs.org
+    tls_resolvers: [1.1.1.1]
+    group: Productivity
+    public: false
+  solidcraft:
+    name: SolidCraft
+    target: homelab-nuc.lan
+    http_port: 18572
+    cad_mcp_port: 18574
+    domain: solidcraft.kirelabs.org
+    tls_resolvers: [1.1.1.1]
+    group: Productivity
+    public: false
   jitsi:
     name: Jitsi Private
     target: ailab-ubuntu.lan

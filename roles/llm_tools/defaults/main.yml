@@ -112,6 +112,8 @@ litellm_mcp_stdio_default_commands:
 litellm_mcp_site: all
 litellm_mcp_retained_servers: []
 litellm_mcp_site_owners:
+  freecad: local
+  solidcraft: local
   mealie: local
   dozzle: local
   diyfpv: remote
@@ -136,6 +138,20 @@ litellm_mcp_selected_servers: >-
   {{ litellm_mcp_servers | litellm_mcp_for_site(litellm_mcp_site_owners, litellm_mcp_site, litellm_mcp_retained_servers) }}
 
 litellm_mcp_servers:
+  freecad:
+    transport: http
+    url: "https://{{ services.freecad.domain }}/mcp"
+    static_headers:
+      Authorization: "Bearer {{ vault_cad_freecad_token }}"
+    allowed_tools: [list_documents, list_objects, inspect_object, create_box, edit_object, recompute_document, fit_all]
+    access_groups: "{{ access_policy | access_server_groups('freecad') }}"
+  solidcraft:
+    transport: http
+    url: "https://{{ services.solidcraft.domain }}/mcp"
+    static_headers:
+      Authorization: "Bearer {{ vault_cad_solidcraft_token }}"
+    allowed_tools: [inspect_design, measure, body_topology, set_parameter, check_parameters, open, save]
+    access_groups: "{{ access_policy | access_server_groups('solidcraft') }}"
   mealie:
     transport: stdio
     command: mealie-mcp-server
