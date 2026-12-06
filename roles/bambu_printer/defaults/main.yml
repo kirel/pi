@@ -1,0 +1,19 @@
+---
+bambu_printer_root: /opt/bambu-printer
+bambu_printer_version: '1.1.109'
+bambu_printer_host: "{{ ip_prefix }}{{ static_dhcp['p1s-1'].ip_suffix }}"
+bambu_printer_serial: '01P00A390900526'
+bambu_printer_model: p1s
+bambu_printer_network: litellm_llm-network
+bambu_printer_allowed_tools:
+  - get_printer_status
+  - get_printer_filaments
+  - get_stl_info
+  - get_slice_settings
+  - slice_stl
+  - list_printer_files
+  - list_3mf_plates
+  - resolve_3mf_ams_slots
+  - upload_file
+  - print_3mf
+bambu_slicer_image: lscr.io/linuxserver/orcaslicer:2.5.3@sha256:b5b913a9c34214064724c744c2e44c1c2064f116b3c648845d7733ff142ba3f5

@@ -77,6 +77,9 @@ danishkirel.asuscomm.com {
             {% if domain.endswith(".kirelabs.org") %}
         tls {
             dns regfish {env.REGFISH_TOKEN}
+{% if props.tls_propagation_delay is defined %}
+            propagation_delay {{ props.tls_propagation_delay }}
+{% endif %}
 {% if props.tls_resolvers is defined %}
             resolvers {{ props.tls_resolvers | join(" ") }}
 {% endif %}

@@ -169,6 +169,7 @@ access_policy:
       - mealie
     home_admin:
       mcp_servers:
+      - bambu
       - dozzle
       - hamcp
     web:

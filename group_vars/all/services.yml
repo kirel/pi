@@ -1,5 +1,14 @@
 ---
 services:
+  orcaslicer:
+    name: OrcaSlicer
+    target: homelab-nuc.lan
+    http_port: 18576
+    domain: orcaslicer.kirelabs.org
+    tls_propagation_delay: 60s
+    tls_resolvers: [1.1.1.1]
+    group: Productivity
+    public: false
   jitsi:
     name: Jitsi Private
     target: ailab-ubuntu.lan

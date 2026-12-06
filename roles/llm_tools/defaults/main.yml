@@ -112,6 +112,7 @@ litellm_mcp_stdio_default_commands:
 litellm_mcp_site: all
 litellm_mcp_retained_servers: []
 litellm_mcp_site_owners:
+  bambu: local
   mealie: local
   dozzle: local
   diyfpv: remote
@@ -136,6 +137,12 @@ litellm_mcp_selected_servers: >-
   {{ litellm_mcp_servers | litellm_mcp_for_site(litellm_mcp_site_owners, litellm_mcp_site, litellm_mcp_retained_servers) }}
 
 litellm_mcp_servers:
+  bambu:
+    url: http://bambu-printer-mcp:8000/mcp
+    transport: http
+    access_groups: "{{ access_policy | access_server_groups('bambu') }}"
+    timeout: 600
+    connect_timeout: 60
   mealie:
     transport: stdio
     command: mealie-mcp-server
