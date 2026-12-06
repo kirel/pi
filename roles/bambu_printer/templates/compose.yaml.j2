@@ -1,0 +1,77 @@
+name: bambu-printer
+x-common: &common
+  image: homelab/bambu-printer:{{ bambu_printer_version }}
+  build: .
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: '3'}
+services:
+  slicer:
+    <<: *common
+    shm_size: 512m
+    ports: ['127.0.0.1:18476:3000']
+    environment:
+      CUSTOM_USER: daniel
+      PUID: '1000'
+      PGID: '1000'
+      FILE__PASSWORD: /run/secrets/browser
+      HARDEN_DESKTOP: 'true'
+      DISABLE_SUDO: 'true'
+      SELKIES_FILE_TRANSFERS: ''
+      SELKIES_COMMAND_ENABLED: 'false'
+      SELKIES_ENABLE_SHARING: 'false'
+      PIXELFLUX_WAYLAND: 'false'
+    volumes:
+      - ./config:/config
+      - ./jobs:/jobs
+      - ./browser:/run/secrets/browser:ro
+  mcp:
+    <<: *common
+    user: '1000:1000'
+    init: true
+    entrypoint: [node, /opt/supergateway/dist/index.js]
+    command:
+      - --stdio
+      - node /opt/bambu/node_modules/bambu-printer-mcp/dist/index.js
+      - --outputTransport
+      - streamableHttp
+      - --stateful
+      - --sessionTimeout
+      - '300000'
+      - --logLevel
+      - none
+{% for tool in bambu_printer_allowed_tools %}
+      - --tools
+      - {{ tool }}
+{% endfor %}
+    working_dir: /jobs
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      HOME: /config
+      XDG_CONFIG_HOME: /config/.config
+      TEMP_DIR: /jobs/.mcp-temp
+      MCP_TRANSPORT: stdio
+      PRINTER_HOST: '{{ bambu_printer_host }}'
+      BAMBU_SERIAL: '{{ bambu_printer_serial }}'
+      BAMBU_MODEL: '{{ bambu_printer_model }}'
+      SLICER_TYPE: orcaslicer
+      SLICER_PATH: /usr/local/bin/slicer-cli
+      BAMBU_PROFILES_ROOT: /opt/orcaslicer/resources/profiles
+    env_file: [printer.env]
+    volumes:
+      - ./config:/config
+      - ./jobs:/jobs
+    networks:
+      gateway:
+        aliases: [bambu-printer-mcp]
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  gateway:
+    external: true
+    name: '{{ bambu_printer_network }}'

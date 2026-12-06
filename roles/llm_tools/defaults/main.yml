@@ -114,6 +114,7 @@ litellm_mcp_retained_servers: []
 litellm_mcp_site_owners:
   freecad: local
   solidcraft: local
+  bambu: local
   mealie: local
   dozzle: local
   diyfpv: remote
@@ -152,6 +153,12 @@ litellm_mcp_servers:
       Authorization: "Bearer {{ vault_cad_solidcraft_token }}"
     allowed_tools: [inspect_design, measure, body_topology, set_parameter, check_parameters, open, save]
     access_groups: "{{ access_policy | access_server_groups('solidcraft') }}"
+  bambu:
+    url: http://bambu-printer-mcp:8000/mcp
+    transport: http
+    access_groups: "{{ access_policy | access_server_groups('bambu') }}"
+    timeout: 600
+    connect_timeout: 60
   mealie:
     transport: stdio
     command: mealie-mcp-server

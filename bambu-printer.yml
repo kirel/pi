@@ -1,0 +1,7 @@
+---
+- name: Maintain the private printer desktop and MCP
+  hosts: litellm_local
+  become: true
+  roles:
+    - role: bambu_printer
+      tags: [bambu-printer]

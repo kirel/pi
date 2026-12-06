@@ -1,0 +1,70 @@
+---
+- name: Create private Bambu directories
+  ansible.builtin.file:
+    path: '{{ bambu_printer_root }}/{{ item }}'
+    state: directory
+    owner: '1000'
+    group: '1000'
+    mode: '0700'
+  loop: ['', config, jobs, jobs/.mcp-temp]
+
+- name: Render pinned build and Compose definitions
+  ansible.builtin.template:
+    src: '{{ item.src }}'
+    dest: '{{ bambu_printer_root }}/{{ item.dest }}'
+    mode: '0644'
+  loop:
+    - {src: Dockerfile.j2, dest: Dockerfile}
+    - {src: compose.yaml.j2, dest: compose.yaml}
+
+- name: Install headless slicer launcher
+  ansible.builtin.copy:
+    src: slicer-cli
+    dest: '{{ bambu_printer_root }}/slicer-cli'
+    mode: '0755'
+
+- name: Install private printer credentials
+  ansible.builtin.copy:
+    content: "BAMBU_TOKEN={{ vault_bambu_printer_token }}\n"
+    dest: '{{ bambu_printer_root }}/printer.env'
+    mode: '0600'
+  no_log: true
+  diff: false
+
+- name: Install host-local 1Password credential sync
+  ansible.builtin.copy:
+    src: sync-browser-password.py
+    dest: '{{ bambu_printer_root }}/sync-browser-password.py'
+    owner: root
+    mode: '0700'
+
+- name: Materialize the browser password from its 1Password item
+  ansible.builtin.command:
+    argv:
+      - python3
+      - '{{ bambu_printer_root }}/sync-browser-password.py'
+      - '{{ bambu_browser_password_ref }}'
+      - '{{ bambu_printer_root }}/browser'
+  register: bambu_browser_sync
+  changed_when: bambu_browser_sync.stdout == 'changed'
+  no_log: true
+  diff: false
+
+- name: Validate Bambu Compose
+  ansible.builtin.command: docker compose config --quiet
+  args:
+    chdir: '{{ bambu_printer_root }}'
+  changed_when: false
+  no_log: true
+
+- name: Deploy Bambu desktop and gateway
+  community.docker.docker_compose_v2:
+    project_src: '{{ bambu_printer_root }}'
+    build: always
+
+- name: Reload the desktop when its 1Password revision changes
+  community.docker.docker_compose_v2:
+    project_src: '{{ bambu_printer_root }}'
+    services: [slicer]
+    state: restarted
+  when: bambu_browser_sync.changed

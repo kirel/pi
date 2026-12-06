@@ -36,7 +36,7 @@
   diff: false
   tags: [agentgateway-remote-key]
 
-- name: Migrate only the original CPA model routes
+- name: Migrate the remaining CPA route and remove the retired Gemini route
   ansible.builtin.command:
     argv:
       - python3

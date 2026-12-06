@@ -1,0 +1,59 @@
+---
+- name: Enable Bambu printer on the local LiteLLM gateway
+  hosts: litellm_local
+  become: true
+  gather_facts: false
+  vars:
+    bambu_server_names: "{{ ['bambu'] }}"
+    bambu_gateway_config: "{{ config_root }}/litellm/config.yaml"
+  tasks:
+    - name: Load catalog definitions
+      ansible.builtin.include_vars:
+        file: roles/llm_tools/defaults/main.yml
+        name: catalog
+
+    - name: Select the Bambu entries from the local catalog
+      ansible.builtin.set_fact:
+        bambu_catalog: "{{ bambu_catalog | default({}) | combine({item: catalog.litellm_mcp_servers[item]}) }}"
+      loop: "{{ bambu_server_names }}"
+      no_log: true
+
+    - name: Read the current private config
+      ansible.builtin.slurp:
+        src: "{{ bambu_gateway_config }}"
+      register: bambu_current_config
+      no_log: true
+
+    - name: Check the insertion point and existing Bambu identities
+      vars:
+        current: "{{ bambu_current_config.content | b64decode }}"
+      block:
+        - name: Select existing Bambu definitions
+          ansible.builtin.set_fact:
+            existing_cad: >-
+              {{ (current | from_yaml).mcp_servers | dict2items
+              | selectattr('key', 'in', bambu_server_names) | items2dict }}
+        - name: Require a single catalog and an empty or matching installation
+          ansible.builtin.assert:
+            that:
+              - (current | regex_findall('(?m)^mcp_servers:$') | length) == 1
+              - existing_cad == {} or existing_cad == bambu_catalog
+              - bambu_server_names | map('extract', catalog.litellm_mcp_site_owners) | unique == ['local']
+      no_log: true
+
+    - name: Insert only new Bambu entries and keep a private backup
+      ansible.builtin.blockinfile:
+        path: "{{ bambu_gateway_config }}"
+        insertafter: '^mcp_servers:$'
+        marker: '# {mark} Bambu printer servers'
+        block: "{{ bambu_catalog | to_nice_yaml(indent=2, sort_keys=false) | indent(2, true) }}"
+        backup: true
+        mode: '0600'
+      when: existing_cad == {}
+      register: bambu_config_update
+      no_log: true
+      diff: false
+
+    - name: Reload only the local proxy
+      ansible.builtin.include_tasks: roles/llm_tools/tasks/reload-proxy.yml
+      when: bambu_config_update.changed and not ansible_check_mode

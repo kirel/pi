@@ -43,6 +43,8 @@ for their recorded setup, not current defaults.
 
 ## Secret Handover through 1Password
 
+User-facing credentials are handed over only via a 1Password item in the homelab vault, never as a file path on a host.
+
 - The 1Password vault `homelab` is the preferred secure handover channel when Daniel needs to provide an agent with a password, token, key, or other secret. Ask for or accept an `op://homelab/...` reference instead of asking Daniel to paste the resolved value into chat.
 - `ailab-ubuntu` has the 1Password CLI at `/usr/bin/op` and the authenticated service-account wrapper `/usr/local/bin/op-sa`. Verify availability before use; when the active execution environment lacks `op`, run the complete secret-consuming operation remotely on `ailab-ubuntu` rather than returning the secret over SSH.
 - Resolve and consume a secret within the same shell or process. Never run `op-sa read` in a way that emits the resolved value into tool output, logs, command arguments, diffs, facts, debug tasks, or the conversation context. Pass it directly through stdin, a narrowly scoped environment variable, or a temporary `0600` file that is removed immediately after use, according to what the target tool safely supports.
@@ -51,6 +53,8 @@ for their recorded setup, not current defaults.
 - The `op-sa` service account requires network access. It is a handover and runtime-secret mechanism, not the offline recovery path for Ansible Vault; controller-local Vault password files remain separate.
 
 ## Deployments
+
+Commit and push homelab changes directly to the default branch; do not create pull requests.
 
 ```bash
 # Full deploy

@@ -1,4 +1,4 @@
-# CPA OpenAI and Google quota monitoring
+# CPA OpenAI quota monitoring
 
 Uptime Kuma's `CPA OpenAI Restquote (%)` HTTP JSON Query monitor calls CPA
 directly every 300 seconds. No polling script or Usage Keeper session is needed.
@@ -43,29 +43,3 @@ The expression was checked against the running Kuma engine with single and
 dual windows, the exact threshold, low remaining quota, missing windows,
 missing percentages, an invalid second window, expired reset times, blocked
 accounts and an upstream error.
-
-## Google / Antigravity
-
-`CPA Google Restquote (%)` uses the same threshold, polling interval, retry and
-notification selections as OpenAI, including the default Hermes notification.
-It checks every returned model group (currently Gemini and Claude/GPT), taking
-the lowest remaining percentage across their weekly and five-hour buckets.
-Every group must contain both windows. Missing fractions, invalid values,
-missing or expired reset times and upstream failures fail the check.
-
-The request goes through CPA `POST /v0/management/api-call` with server-side
-`$TOKEN$` substitution to
-`https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary`.
-`monitoring_cpa_google_auth_index` and `monitoring_cpa_google_project_id` identify
-the account and project; update them when replacing the Google account.
-These identifiers are not credentials. The management key remains vaulted.
-
-On 2026-09-07 the Daily endpoint returned both weekly and 5h quota buckets.
-The production endpoint returned HTTP 403 `SUBSCRIPTION_REQUIRED` for the same
-account. The older `fetchAvailableModels` endpoint returned model quotas but
-did not expose both windows, so it is not used as a fallback.
-
-The expression was tested in the running Kuma JSONata engine for healthy
-responses, exactly 20 percent, low third-party quota, zero quota, missing windows,
-missing/out-of-range fractions, expired resets, empty groups and upstream errors.
-No synthetic alerts were sent to notification channels.

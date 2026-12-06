@@ -4,6 +4,7 @@ services:
     name: FreeCAD
     target: homelab-nuc.lan
     http_port: 18471
+    tls_propagation_delay: 180s
     cad_mcp_port: 18473
     domain: freecad.kirelabs.org
     tls_resolvers: [1.1.1.1]
@@ -13,8 +14,18 @@ services:
     name: SolidCraft
     target: homelab-nuc.lan
     http_port: 18572
+    tls_propagation_delay: 180s
     cad_mcp_port: 18574
     domain: solidcraft.kirelabs.org
+    tls_resolvers: [1.1.1.1]
+    group: Productivity
+    public: false
+  orcaslicer:
+    name: OrcaSlicer
+    target: homelab-nuc.lan
+    http_port: 18576
+    domain: orcaslicer.kirelabs.org
+    tls_propagation_delay: 60s
     tls_resolvers: [1.1.1.1]
     group: Productivity
     public: false

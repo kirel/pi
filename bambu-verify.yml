@@ -1,0 +1,38 @@
+- hosts: litellm_local
+  gather_facts: false
+  tasks:
+    - name: Run read-only gateway checks with the existing Hermes identity
+      ansible.builtin.shell: |
+        python3 - <<'PY'
+        import os,json,urllib.request
+        url='https://litellm.kirelabs.org/mcp/'
+        sid=None
+        def rpc(method,params):
+          global sid
+          h={'Authorization':'Bearer '+os.environ['PROBE_KEY'],'Content-Type':'application/json','Accept':'application/json, text/event-stream','x-mcp-servers':'bambu'}
+          if sid: h['mcp-session-id']=sid
+          req=urllib.request.Request(url,data=json.dumps(dict(jsonrpc='2.0',id=1,method=method,params=params)).encode(),headers=h)
+          with urllib.request.urlopen(req,timeout=90) as r:
+            sid=r.headers.get('mcp-session-id') or sid
+            t=r.read().decode()
+          try:return json.loads(t)
+          except ValueError:return json.loads(next(x[5:] for x in t.splitlines() if x.startswith('data:')))
+        rpc('initialize',dict(protocolVersion='2024-11-05',capabilities={},clientInfo=dict(name='bambu-readonly',version='1')))
+        listing=rpc('tools/list',{})
+        names=[x['name'] for x in listing['result']['tools']]
+        out={'tools':names}
+        for suffix in ['get_printer_status','get_printer_filaments']:
+          name=next(x for x in names if x.endswith(suffix))
+          r=rpc('tools/call',dict(name=name,arguments={}))['result']
+          d=r.get('structuredContent') or json.loads(r['content'][0]['text'])
+          if suffix=='get_printer_status':out['status']={k:d.get(k) for k in ['status','connected','temperatures']}
+          else:out['ams']=[{k:t.get(k) for k in ['slot','loaded','tray_type','tray_color','remain_percent','profile_resolution']} for t in d['trays']]
+        print(json.dumps(out))
+        PY
+      environment:
+        PROBE_KEY: '{{ vault_hermes_baremetal_litellm_api_key | trim }}'
+      register: result
+      changed_when: false
+      no_log: true
+    - debug:
+        var: result.stdout

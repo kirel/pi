@@ -129,6 +129,7 @@
     - { role: trust_internal_ca, become: true, tags: [caddy, ca] }
 
     - { role: llm_tools, become: true, tags: [llm, llm-tools] }
+    - { role: bambu_printer, become: true, tags: [bambu-printer] }
     - { role: llm_inference, become: true, tags: [llm, llm-inference] }
     - { role: wolf, become: true, tags: [wolf] }
     - { role: comfyui, become: true, tags: [comfyui] }
