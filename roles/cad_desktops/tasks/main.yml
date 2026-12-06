@@ -56,22 +56,6 @@
     mode: '0644'
   loop: [compose.yaml]
 
-- name: Create private CAD credentials once
-  ansible.builtin.shell: |
-    set -eu
-    umask 077
-    tmp=$(mktemp)
-    trap 'rm -f "$tmp"' EXIT
-    password=$(openssl rand -hex 32)
-    printf %s "$password" > "$tmp"
-    install -m 0400 "$tmp" "{{ item }}/browser"
-  args:
-    chdir: /opt/cad-desktops
-    creates: "/opt/cad-desktops/{{ item }}/browser"
-  loop: [freecad]
-  no_log: true
-  diff: false
-
 - name: Install the upstream credentials shared only with the local gateway
   ansible.builtin.copy:
     content: "{{ item.content }}"

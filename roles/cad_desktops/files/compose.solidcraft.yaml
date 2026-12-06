@@ -3,7 +3,6 @@ x-desktop: &desktop
   image: lscr.io/linuxserver/freecad:1.1.4-ls161@sha256:3a0209bdef32bd783a4ca9d06c46a06c14ea01bcb576090c5823ae45016632ce
   shm_size: 512m
   environment:
-    CUSTOM_USER: daniel
     NVIDIA_VISIBLE_DEVICES: GPU-070fdafb-63c8-9e3e-635e-9c29ba36f82f
     NVIDIA_DRIVER_CAPABILITIES: graphics,display,utility,video
     VK_DRIVER_FILES: /etc/vulkan/icd.d/solidcraft-nvidia.json
@@ -13,7 +12,6 @@ x-desktop: &desktop
     WGPU_ADAPTER_NAME: NVIDIA GeForce RTX 5060 Ti
     PUID: 1000
     PGID: 1000
-    FILE__PASSWORD: /run/secrets/browser
     HARDEN_DESKTOP: "true"
     DISABLE_SUDO: "true"
     SELKIES_FILE_TRANSFERS: ""
@@ -43,7 +41,6 @@ services:
       - /usr/share/vulkan/icd.d/nvidia_icd.json:/etc/vulkan/icd.d/solidcraft-nvidia.json:ro
       - ./solidcraft/config:/config
       - ./solidcraft/projects:/projects
-      - ./solidcraft/browser:/run/secrets/browser:ro
       - ./solidcraft-dist:/opt/solidcraft:ro
       - ./solidcraft-start:/defaults/autostart:ro
       - ./solidcraft-start:/config/.config/openbox/autostart:ro

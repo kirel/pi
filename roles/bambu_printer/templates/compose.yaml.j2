@@ -12,10 +12,8 @@ services:
     shm_size: 512m
     ports: ['127.0.0.1:18476:3000']
     environment:
-      CUSTOM_USER: daniel
       PUID: '1000'
       PGID: '1000'
-      FILE__PASSWORD: /run/secrets/browser
       HARDEN_DESKTOP: 'true'
       DISABLE_SUDO: 'true'
       SELKIES_FILE_TRANSFERS: ''
@@ -25,7 +23,6 @@ services:
     volumes:
       - ./config:/config
       - ./jobs:/jobs
-      - ./browser:/run/secrets/browser:ro
   mcp:
     <<: *common
     user: '1000:1000'

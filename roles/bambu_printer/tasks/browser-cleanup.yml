@@ -1,0 +1,7 @@
+---
+- name: Remove retired browser password synchronization files
+  ansible.builtin.file:
+    path: '{{ bambu_printer_root }}/{{ item }}'
+    state: absent
+  loop: [browser, browser.op-revision, sync-browser-password.py]
+  no_log: true

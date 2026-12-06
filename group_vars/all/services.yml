@@ -7,6 +7,11 @@ services:
     tls_propagation_delay: 180s
     cad_mcp_port: 18473
     domain: freecad.kirelabs.org
+    auth:
+      provider: pocket_id
+      client: freecad
+      proxy_port: 14208
+      groups: "{{ access_policy.login.service_groups.default }}"
     tls_resolvers: [1.1.1.1]
     group: Productivity
     public: false
@@ -17,6 +22,11 @@ services:
     tls_propagation_delay: 180s
     cad_mcp_port: 18574
     domain: solidcraft.kirelabs.org
+    auth:
+      provider: pocket_id
+      client: solidcraft
+      proxy_port: 14209
+      groups: "{{ access_policy.login.service_groups.default }}"
     tls_resolvers: [1.1.1.1]
     group: Productivity
     public: false
@@ -26,7 +36,7 @@ services:
     http_port: 18576
     domain: orcaslicer.kirelabs.org
     auth:
-      provider: "{{ 'pocket_id' if orcaslicer_oidc_enabled | bool else 'none' }}"
+      provider: pocket_id
       client: orcaslicer
       proxy_port: 14207
       groups: "{{ access_policy.login.service_groups.default }}"

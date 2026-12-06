@@ -10,9 +10,6 @@
   become: true
   gather_facts: false
   tasks:
-    - name: Require migrated project storage and browser identity
-      ansible.builtin.command: test -s /opt/cad-desktops/solidcraft/browser
-      changed_when: false
     - name: Require the persistent production project directory
       ansible.builtin.command: test -d /opt/cad-desktops/solidcraft/projects
       changed_when: false

@@ -1,0 +1,47 @@
+---
+- name: Read current Caddy configuration to preserve unrelated live routes
+  ansible.builtin.slurp:
+    src: "{{ caddy_folder }}/Caddyfile"
+  register: orca_caddy_live
+  no_log: true
+- name: Render the owning service catalog and select the desktop site
+  ansible.builtin.set_fact:
+    orca_site_pattern: '(?ms)^{{ services[desktop_service].domain | regex_escape }} \{\n.*?^\}'
+    orca_caddy_rendered: "{{ lookup('ansible.builtin.template', 'roles/caddy/templates/Caddyfile.j2') }}"
+  no_log: true
+- name: Require exactly one existing and rendered desktop site
+  ansible.builtin.assert:
+    that:
+      - (orca_caddy_live.content | b64decode | regex_findall(orca_site_pattern) | length) == 1
+      - (orca_caddy_rendered | regex_findall(orca_site_pattern) | length) == 1
+  no_log: true
+- name: Prepare the scoped Caddy candidate
+  ansible.builtin.copy:
+    content: "{{ orca_caddy_live.content | b64decode | regex_replace(orca_site_pattern, orca_caddy_rendered | regex_search(orca_site_pattern)) }}"
+    dest: "{{ caddy_config_folder }}/orcaslicer-candidate.caddy"
+    owner: "{{ uid }}"
+    mode: '0600'
+  no_log: true
+  diff: false
+- name: Validate the candidate before changing the front door
+  ansible.builtin.command: docker exec caddy caddy validate --config /config/orcaslicer-candidate.caddy --adapter caddyfile
+  changed_when: false
+  when: not ansible_check_mode
+  no_log: true
+- name: Persist the validated configuration with a private rollback backup
+  ansible.builtin.copy:
+    src: "{{ caddy_config_folder }}/orcaslicer-candidate.caddy"
+    remote_src: true
+    dest: "{{ caddy_folder }}/Caddyfile"
+    owner: "{{ uid }}"
+    mode: '0600'
+    backup: true
+  register: orca_route
+  when: not ansible_check_mode
+  no_log: true
+  diff: false
+- name: Reload Caddy without restarting other services
+  ansible.builtin.command: docker exec caddy caddy reload --config /config/orcaslicer-candidate.caddy --adapter caddyfile
+  when: not ansible_check_mode and orca_route.changed
+  no_log: true
+  changed_when: true

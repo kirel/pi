@@ -3,10 +3,8 @@ x-desktop: &desktop
   image: lscr.io/linuxserver/freecad:1.1.4-ls161@sha256:3a0209bdef32bd783a4ca9d06c46a06c14ea01bcb576090c5823ae45016632ce
   shm_size: 512m
   environment:
-    CUSTOM_USER: daniel
     PUID: 1000
     PGID: 1000
-    FILE__PASSWORD: /run/secrets/browser
     HARDEN_DESKTOP: "true"
     DISABLE_SUDO: "true"
     SELKIES_FILE_TRANSFERS: ""
@@ -24,7 +22,6 @@ services:
       - ./freecad/projects:/projects
       - ./workbench/RobustMCPBridge:/config/.local/share/FreeCAD/v1-1/Mod/RobustMCPBridge:ro
       - ./freecad/pair:/config/.freecad-robust-mcp:ro
-      - ./freecad/browser:/run/secrets/browser:ro
   freecad-mcp:
     image: spkane/freecad-robust-mcp:0.8.0@sha256:337390278f472a27c98136b5566f33a00334d685d93fb6ac9bee29b619584c13
     network_mode: service:freecad

@@ -1,0 +1,67 @@
+---
+- name: Protect desktop front doors before removing backend Basic Auth
+  hosts: homelab
+  become: true
+  gather_facts: false
+  vars:
+    desktop_auth_services: [orcaslicer, solidcraft, freecad]
+  tasks:
+    - ansible.builtin.include_role:
+        name: pocket_id
+        tasks_from: oidc-clients.yml
+    - ansible.builtin.include_role:
+        name: pocket_id_proxy
+        tasks_from: instance.yml
+      vars:
+        auth_service:
+          key: "{{ desktop_service }}"
+          value: "{{ services[desktop_service] }}"
+      loop: "{{ desktop_auth_services }}"
+      loop_control:
+        loop_var: desktop_service
+    - ansible.builtin.include_role:
+        name: pocket_id_proxy
+        tasks_from: desktop-route.yml
+      loop: "{{ desktop_auth_services }}"
+      loop_control:
+        loop_var: desktop_service
+
+- name: Remove backend Basic Auth from protected desktops
+  hosts: homelab:litellm_local
+  become: true
+  gather_facts: false
+  vars:
+    desktop_auth_services: [orcaslicer, solidcraft, freecad]
+  tasks:
+    - name: Update OrcaSlicer Compose without rebuilding or changing its MCP
+      when: inventory_hostname in groups['litellm_local'] and 'orcaslicer' in desktop_auth_services
+      block:
+        - ansible.builtin.include_vars: roles/bambu_printer/defaults/main.yml
+        - ansible.builtin.template:
+            src: roles/bambu_printer/templates/compose.yaml.j2
+            dest: "{{ bambu_printer_root }}/compose.yaml"
+            mode: '0644'
+            backup: true
+        - community.docker.docker_compose_v2:
+            project_src: "{{ bambu_printer_root }}"
+            services: [slicer]
+            dependencies: false
+            build: never
+            pull: never
+    - name: Remove retired Orca browser inputs
+      ansible.builtin.include_role:
+        name: bambu_printer
+        tasks_from: browser-cleanup.yml
+      when: inventory_hostname in groups['litellm_local'] and 'orcaslicer' in desktop_auth_services
+    - name: Update CAD desktop and its shared-network MCP companion
+      when: (inventory_hostname in groups['homelab'] and 'freecad' in desktop_auth_services) or (inventory_hostname in groups['litellm_local'] and 'solidcraft' in desktop_auth_services)
+      block:
+        - ansible.builtin.copy:
+            src: "roles/cad_desktops/files/{{ 'compose.yaml' if inventory_hostname in groups['homelab'] else 'compose.solidcraft.yaml' }}"
+            dest: /opt/cad-desktops/compose.yaml
+            mode: '0644'
+            backup: true
+        - community.docker.docker_compose_v2:
+            project_src: /opt/cad-desktops
+            build: never
+            pull: never

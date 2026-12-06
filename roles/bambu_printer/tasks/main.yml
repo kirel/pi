@@ -31,25 +31,6 @@
   no_log: true
   diff: false
 
-- name: Install host-local 1Password credential sync
-  ansible.builtin.copy:
-    src: sync-browser-password.py
-    dest: '{{ bambu_printer_root }}/sync-browser-password.py'
-    owner: root
-    mode: '0700'
-
-- name: Materialize the browser password from its 1Password item
-  ansible.builtin.command:
-    argv:
-      - python3
-      - '{{ bambu_printer_root }}/sync-browser-password.py'
-      - '{{ bambu_browser_password_ref }}'
-      - '{{ bambu_printer_root }}/browser'
-  register: bambu_browser_sync
-  changed_when: bambu_browser_sync.stdout == 'changed'
-  no_log: true
-  diff: false
-
 - name: Validate Bambu Compose
   ansible.builtin.command: docker compose config --quiet
   args:
@@ -62,9 +43,5 @@
     project_src: '{{ bambu_printer_root }}'
     build: always
 
-- name: Reload the desktop when its 1Password revision changes
-  community.docker.docker_compose_v2:
-    project_src: '{{ bambu_printer_root }}'
-    services: [slicer]
-    state: restarted
-  when: bambu_browser_sync.changed
+- name: Retire obsolete Basic Auth inputs
+  ansible.builtin.import_tasks: browser-cleanup.yml
