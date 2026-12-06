@@ -35,7 +35,8 @@
   ansible.builtin.shell: |
     set -eu
     umask 077
-    openssl rand -hex 32 > browser
+    password=$(openssl rand -hex 32)
+    printf %s "$password" > browser
   args:
     chdir: '{{ bambu_printer_root }}'
     creates: '{{ bambu_printer_root }}/browser'

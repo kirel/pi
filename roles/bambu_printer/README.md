@@ -61,3 +61,10 @@ Rollback: remove only the Bambu gateway block and reload the proxy; stop the
 Caddy block and DNS alias files and reload the affected services. Retain config,
 jobs, credentials and private backups. Do not restore whole shared config files
 over concurrent changes.
+
+Private HTTPS was verified from AI Lab with normal DNS and certificate validation:
+anonymous access returned 401, the stored desktop identity returned 200. Both
+resolver aliases were deployed. The Caddy/DNS reconciliation repeated with zero
+changes; the stack check likewise reported zero changes. Browser WebSocket/video
+rendering and access from Daniel's device were not exercised. A separate unrelated
+LiteLLM key denial test was not performed.
