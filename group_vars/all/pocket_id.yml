@@ -1,5 +1,6 @@
 ---
 # Pocket ID is the active identity provider.
+orcaslicer_oidc_enabled: true
 linkding_oidc_provider: pocket_id
 dozzle_auth_provider: forward-proxy
 pocket_id_clients:

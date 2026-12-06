@@ -12,7 +12,7 @@ The CAD identity on Daniel's Hetzner host discovered seven tools per application
 
 ## Access and operation
 
-Use the two catalog URLs from a private client. The browser login is `daniel`. Its application-specific password is the root-readable file `/opt/cad-desktops/<application>/browser` on the host running that desktop. Copy it directly to a password manager or clipboard from a trusted client. The two GUI sessions are shared with their respective MCP tools.
+Use the two catalog URLs from a private client. The browser login is `daniel`. User-facing credentials must be handed over through the homelab 1Password vault. Host-local credential files are runtime inputs, not a user handover channel. The two GUI sessions are shared with their respective MCP tools.
 
 Maintain one desktop host at a time with `cad-desktops.yml --limit homelab-nuc` or `cad-desktops.yml --limit litellm_local`. The AI Lab play expects the migrated persistent data and browser credential. Maintain the authenticated forwards with `solidcraft-forward.yml` across its two inventory hosts. The isolated historical `cad-smoke` project is stopped and retains its separate files. The owning Pi-hole role renders the CAD aliases to `06-cad-desktops.conf` and excludes them from the Compose CNAME environment. Use the `cad-dns` tag on one resolver at a time. It checks dnsmasq syntax before restarting that Pi-hole. Preserve the live baseline for unrelated Caddy sites and resolver settings. The local gateway playbook inserts only the two server entries, retains a private backup and provisions only the dedicated team and key.
 

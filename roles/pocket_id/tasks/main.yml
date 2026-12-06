@@ -70,50 +70,8 @@
   retries: 20
   delay: 3
 
-- name: Install Pocket ID pilot client reconciler
-  ansible.builtin.copy:
-    src: linkding-client.py
-    dest: "{{ pocket_id_config_folder }}/linkding-client.py"
-    owner: root
-    group: root
-    mode: '0700'
-
-- name: Collect native OIDC client definitions
-  ansible.builtin.set_fact:
-    pocket_id_effective_clients: "{{ pocket_id_clients }}"
-
-- name: Derive proxy clients from the service registry
-  ansible.builtin.set_fact:
-    pocket_id_effective_clients: >-
-      {{ pocket_id_effective_clients | combine({item.value.auth.client: {
-        'name': item.value.name | default(item.key),
-        'url': 'https://' ~ item.value.domain,
-        'callbacks': ['https://' ~ item.value.domain ~ '/oauth2/callback'],
-        'groups': item.value.auth.groups,
-        'pkce': true
-      }}) }}
-  loop: "{{ services | dict2items | selectattr('value.auth', 'defined') | selectattr('value.auth.provider', 'equalto', 'pocket_id') | list }}"
-  loop_control:
-    label: "{{ item.key }}"
-
-- name: Render managed OIDC client manifest
-  ansible.builtin.copy:
-    content: "{{ pocket_id_effective_clients | to_nice_json }}"
-    dest: "{{ pocket_id_config_folder }}/clients.json"
-    owner: root
-    group: root
-    mode: '0600'
-
-- name: Reconcile OIDC clients and admins group
-  ansible.builtin.command:
-    argv:
-      - python3
-      - "{{ pocket_id_config_folder }}/linkding-client.py"
-      - "{{ pocket_id_config_folder }}"
-      - "http://127.0.0.1:{{ pocket_id_http_port }}"
-      - "{{ pocket_id_config_folder }}/clients.json"
-  register: pocket_id_client_result
-  changed_when: "'CLIENT_CHANGED' in pocket_id_client_result.stdout"
+- name: Maintain OIDC client registrations
+  ansible.builtin.import_tasks: oidc-clients.yml
 
 - name: Reconcile declared family identities
   ansible.builtin.import_tasks: family-users.yml

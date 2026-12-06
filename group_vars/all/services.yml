@@ -25,6 +25,11 @@ services:
     target: homelab-nuc.lan
     http_port: 18576
     domain: orcaslicer.kirelabs.org
+    auth:
+      provider: "{{ 'pocket_id' if orcaslicer_oidc_enabled | bool else 'none' }}"
+      client: orcaslicer
+      proxy_port: 14207
+      groups: "{{ access_policy.login.service_groups.default }}"
     tls_propagation_delay: 60s
     tls_resolvers: [1.1.1.1]
     group: Productivity
