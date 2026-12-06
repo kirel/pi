@@ -52,6 +52,8 @@ for their recorded setup, not current defaults.
 
 ## Deployments
 
+Commit and push homelab changes directly to the default branch; do not create pull requests.
+
 ```bash
 # Full deploy
 uv run ansible-playbook setup.yml
