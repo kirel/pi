@@ -57,4 +57,3 @@
     - name: Reload only the local proxy
       ansible.builtin.include_tasks: roles/llm_tools/tasks/reload-proxy.yml
       when: bambu_config_update.changed and not ansible_check_mode
-

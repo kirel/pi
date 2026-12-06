@@ -20,15 +20,25 @@
               }
           }
       register: slicer_site
+    - name: Hash the source configuration
+      ansible.builtin.stat:
+        path: '{{ caddy_folder }}/Caddyfile'
+        checksum_algorithm: sha256
+      register: source_config
+    - name: Hash the existing file bind mount
+      ansible.builtin.command: docker exec caddy sha256sum /etc/caddy/Caddyfile
+      register: mounted_config
+      changed_when: false
     - name: Synchronize the existing file bind mount after atomic replacement
       ansible.builtin.shell: docker exec -i caddy sh -c 'cat > /etc/caddy/Caddyfile' < '{{ caddy_folder }}/Caddyfile'
-      changed_when: false
+      when: source_config.stat.checksum != mounted_config.stdout.split()[0]
       no_log: true
     - name: Validate Caddy configuration
       ansible.builtin.command: docker exec caddy caddy validate --config /etc/caddy/Caddyfile
       changed_when: false
       no_log: true
     - name: Reload Caddy
+      when: slicer_site.changed or source_config.stat.checksum != mounted_config.stdout.split()[0]
       ansible.builtin.command: docker exec caddy caddy reload --config /etc/caddy/Caddyfile
       no_log: true
 - name: Maintain private slicer DNS on both resolvers
