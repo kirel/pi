@@ -1,0 +1,23 @@
+---
+- name: Read Bambu transfer public key
+  ansible.builtin.command: /usr/local/bin/op-sa read op://homelab/hermes-bambu-ssh/public_key
+  become: false
+  register: bambu_transfer_public
+  changed_when: false
+  no_log: true
+  diff: false
+
+- name: Remove obsolete manual Bambu transfer identity
+  ansible.builtin.lineinfile:
+    path: /home/daniel/.ssh/authorized_keys
+    regexp: '.* hermes-bambu-jobs$'
+    state: absent
+
+- name: Authorize restricted Bambu transfer
+  ansible.posix.authorized_key:
+    user: daniel
+    key: '{{ bambu_transfer_public.stdout }}'
+    key_options: 'command="docker exec -i bambu-printer-mcp-1 sh -c \"$SSH_ORIGINAL_COMMAND\"",restrict'
+    exclusive: false
+  no_log: true
+  diff: false

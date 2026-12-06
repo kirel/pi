@@ -1,0 +1,7 @@
+---
+# Run this play on AI Lab: secrets stay on the op-sa host and target.
+- name: Deploy each private identity
+  ansible.builtin.include_tasks: identity.yml
+  loop: [bambu, wangp]
+  loop_control:
+    loop_var: transfer_identity

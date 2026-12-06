@@ -42,7 +42,6 @@ wan2gp_compile: false
 wan2gp_preload: 0
 wan2gp_perc_reserved_mem_max: "0.2"
 wan2gp_rebuild_image: false
-wan2gp_openclaw_ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPDUljPF2X+7jVxeXfEMO6DN4kNXQfovYzMGcpCxZKhU hermes-wangp-ssh-key"
 wan2gp_openclaw_ssh_enabled: true
 
 # Durable AI-generated media archive. Only visuals/ and music/ are synced;

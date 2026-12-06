@@ -513,11 +513,4 @@
   changed_when: false
 
 - name: Configure restricted SSH key for Wan2GP
-  ansible.posix.authorized_key:
-    user: "{{ ansible_user }}"
-    key: "{{ wan2gp_openclaw_ssh_key }}"
-    key_options: 'command="docker exec -i {{ wan2gp_container_name }} sh -c \"$SSH_ORIGINAL_COMMAND\"",restrict'
-    state: present
-    exclusive: false
-    manage_dir: true
-  when: wan2gp_openclaw_ssh_enabled | default(true)
+  ansible.builtin.import_tasks: ssh-key.yml

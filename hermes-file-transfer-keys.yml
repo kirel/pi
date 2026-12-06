@@ -1,0 +1,16 @@
+---
+- name: Provision Hermes container transfer identities from 1Password
+  hosts: ailab_ubuntus
+  gather_facts: false
+  tags: [hermes-file-transfer-keys]
+  roles:
+    - hermes_file_transfer_keys
+  tasks:
+    - name: Install Bambu public identity
+      ansible.builtin.import_role:
+        name: bambu_printer
+        tasks_from: ssh-key
+    - name: Install WanGP public identity
+      ansible.builtin.import_role:
+        name: wan2gp
+        tasks_from: ssh-key

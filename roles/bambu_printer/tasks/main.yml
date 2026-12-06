@@ -45,3 +45,6 @@
 
 - name: Retire obsolete Basic Auth inputs
   ansible.builtin.import_tasks: browser-cleanup.yml
+
+- name: Configure restricted Hermes file transfer
+  ansible.builtin.import_tasks: ssh-key.yml

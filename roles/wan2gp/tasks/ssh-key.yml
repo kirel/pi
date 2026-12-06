@@ -1,0 +1,20 @@
+---
+- name: Read WanGP transfer public key
+  ansible.builtin.command: /usr/local/bin/op-sa read op://homelab/hermes-wangp-ssh/public_key
+  become: false
+  register: wangp_transfer_public
+  changed_when: false
+  no_log: true
+  diff: false
+
+- name: Configure restricted SSH key for Wan2GP
+  ansible.posix.authorized_key:
+    user: "{{ ansible_user }}"
+    key: "{{ wangp_transfer_public.stdout }}"
+    key_options: 'command="docker exec -i {{ wan2gp_container_name }} sh -c \"$SSH_ORIGINAL_COMMAND\"",restrict'
+    state: present
+    exclusive: false
+    manage_dir: true
+  when: wan2gp_openclaw_ssh_enabled | default(true)
+  no_log: true
+  diff: false
