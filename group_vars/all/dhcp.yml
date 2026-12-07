@@ -54,15 +54,9 @@ static_dhcp:
   receiver:
     mac: "00:09:B0:F2:F4:A4"
     ip_suffix: 15
-  echo-show-5:
-    mac: "44:42:01:7E:50:53"
-    ip_suffix: 16
   dashboard-10:
     mac: 10:CE:02:F5:67:BC
     ip_suffix: 17
-  dashboard-8:
-    mac: A0:D0:DC:24:C9:E7
-    ip_suffix: 18
   # # Smart Home
   # Espresence .20-.29
   # BT proxy .30-.39
@@ -181,6 +175,16 @@ static_dhcp:
   fan:
     mac: CC:B5:D1:6A:45:8F
     ip_suffix: 81
+  # Kiosk displays .82-.84 (outside both dynamic DHCP pools)
+  kiosk-kueche:
+    mac: "00:F4:8D:91:22:0D"
+    ip_suffix: 82
+  kiosk-flur:
+    mac: "A0:D0:DC:24:C9:E7"
+    ip_suffix: 83
+  kiosk-buero:
+    mac: "44:42:01:7E:50:53"
+    ip_suffix: 84
   maveo-connect:
     mac: "40:22:D8:40:68:FC"
     ip_suffix: 249
