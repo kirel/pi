@@ -37,10 +37,17 @@ class AccessPolicyTest(unittest.TestCase):
         self.assertEqual(set(access_bindings(self.policy, 'family')), {'hermes', 'hermes-sabine', 'hermes-multipurpose'})
 
     def test_family_has_recipes_and_friends_do_not(self):
-        for person in ('hermes', 'hermes-sabine', 'hermes-multipurpose'):
+        for person in ('hermes', 'hermes-sabine', 'hermes-multipurpose', 'hermes-ailab-local'):
             self.assertIn('recipes', access_grants(self.policy, person)['mcp_access_groups'])
-        for person in ('hermes-anna', 'hermes-marian', 'hermes-nele', 'hermes-ailab-local', 'mealie', 'pi-local', 'pi-remote'):
+        for person in ('hermes-anna', 'hermes-marian', 'hermes-nele', 'mealie', 'pi-local', 'pi-remote'):
             self.assertNotIn('recipes', access_grants(self.policy, person)['mcp_access_groups'])
+
+    def test_local_mealie_tools_are_exact(self):
+        self.assertEqual(set(access_grants(self.policy, 'hermes-ailab-local')['mcp_tool_permissions']['mealie']), {
+            'get_recipes', 'get_recipe', 'get_categories', 'get_category',
+            'get_tags', 'get_tag', 'get_all_mealplans', 'get_todays_mealplan',
+            'create_mealplan', 'create_mealplan_bulk', 'update_mealplan', 'delete_mealplan',
+        })
 
     def test_admin_and_model_scopes_do_not_leak_through_ownership(self):
         self.assertNotIn('home_admin', access_grants(self.policy, 'hermes-multipurpose')['mcp_access_groups'])
@@ -59,7 +66,7 @@ class AccessPolicyTest(unittest.TestCase):
         self.assertEqual(access_server_groups(self.policy, 'new_recipe_server'), ['recipes'])
         self.assertIn('new_recipe_server', access_selection(self.policy, 'hermes-multipurpose', owners, 'local'))
         self.assertNotIn('new_recipe_server', access_selection(self.policy, 'hermes-anna', owners, 'local'))
-        self.assertNotIn('new_recipe_server', access_selection(self.policy, 'hermes-ailab-local', owners, 'local'))
+        self.assertIn('new_recipe_server', access_selection(self.policy, 'hermes-ailab-local', owners, 'local'))
 
     def test_catalog_has_exact_declared_groups_and_shared_helper(self):
         self.assertEqual(access_server_groups(self.policy, 'mealie'), ['recipes'])
