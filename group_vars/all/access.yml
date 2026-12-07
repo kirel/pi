@@ -145,7 +145,7 @@ access_policy:
       - shopping
       - models_local_hermes
       - recipes
-      - recipes_read_only
+      - recipes_mealplan
     recipe_ai:
       members:
       - mealie
@@ -162,7 +162,7 @@ access_policy:
       capabilities:
       - models_pi_remote
   capabilities:
-    recipes_read_only:
+    recipes_mealplan:
       tool_permissions:
         mealie:
         - get_recipes
@@ -173,6 +173,10 @@ access_policy:
         - get_tag
         - get_all_mealplans
         - get_todays_mealplan
+        - create_mealplan
+        - create_mealplan_bulk
+        - update_mealplan
+        - delete_mealplan
     recipes:
       mcp_servers:
       - mealie
