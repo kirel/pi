@@ -1,0 +1,13 @@
+---
+- name: Reconcile only the Home Assistant Assist gateway team and key
+  hosts: homelab
+  gather_facts: false
+  tasks:
+    - name: Reconcile the restricted local LiteLLM key used by HA's conversation agent
+      ansible.builtin.include_role:
+        name: llm_tools
+        tasks_from: managed_virtual_keys.yml
+      vars:
+        litellm_managed_virtual_keys: "{{ {'homeassistant_assist': homeassistant_assist_key} }}"
+        litellm_managed_virtual_key_teams: "{{ {'homeassistant_assist': homeassistant_assist_team} }}"
+      when: not ansible_check_mode

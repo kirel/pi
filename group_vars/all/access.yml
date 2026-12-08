@@ -49,6 +49,12 @@ access_policy:
       team_id: mealie
       sites:
       - remote
+    homeassistant-assist:
+      owner: daniel
+      kind: service
+      team_id: homeassistant-assist
+      sites: [local]
+      manage_mcp: false
     daniel-coding-agents:
       owner: daniel
       kind: service
@@ -154,6 +160,9 @@ access_policy:
       - mealie
       capabilities:
       - models_mealie
+    home_voice_assistant:
+      members: [homeassistant-assist]
+      capabilities: [models_home_assist]
     personal_local_coding:
       members:
       - pi-local
@@ -252,6 +261,8 @@ access_policy:
     models_mealie:
       models:
       - gpt-6.1-sol-cpa
+    models_home_assist:
+      models: [home-ha]
     models_pi_remote:
       models: '{{ (access_model_profiles.docker_chat | reject(''search'', ''home-|image'') | list + access_model_profiles.all_models | reject(''search'',
         ''all-team-models|home-'') | list) | unique | list }}'
@@ -353,6 +364,7 @@ access_policy:
     hermes-docker: team:hermes-docker
     hermes-ailab: hermes-ailab-local
     mealie: mealie
+    homeassistant-assist: homeassistant-assist
 access_model_profiles:
   local_hermes: "{{ ((access_model_profiles.docker_chat | reject('match', '^gpt-5') | list) + ['home-hermes', 'Qwen3.8-27B-Instruct-AutoRound-vLLM', 'Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink', 'Inkling-2-Mini']) | unique | list }}"
   voice_only:

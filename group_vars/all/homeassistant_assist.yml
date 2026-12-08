@@ -1,0 +1,18 @@
+---
+# Native Home Assistant Assist conversation agent. HA reaches only the local
+# gateway and only the home-ha voice alias; device tools come from HA itself.
+homeassistant_assist_litellm_base_url: "https://litellm.kirelabs.org/v1"
+homeassistant_assist_key:
+  key: "{{ vault_homeassistant_assist_litellm_api_key }}"
+  key_alias: homeassistant-assist
+  team_id: "{{ access_policy.clients['homeassistant-assist'].team_id }}"
+  models: "{{ (access_policy | access_grants('homeassistant-assist')).models }}"
+  allowed_routes: [llm_api_routes]
+  mcp_access_groups: []
+homeassistant_assist_team:
+  team_id: "{{ access_policy.clients['homeassistant-assist'].team_id }}"
+  team_alias: Home Assistant Assist
+  models: "{{ (access_policy | access_grants('homeassistant-assist')).models }}"
+  object_permission:
+    mcp_access_groups: []
+    mcp_servers: []
