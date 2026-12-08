@@ -1,9 +1,9 @@
-# Preserve the deployed gateway and all existing MCP runtimes.
-FROM {{ mealie_mcp_base_image }}
-USER root
-RUN python -m venv /opt/mealie-mcp \
-    && /opt/mealie-mcp/bin/pip install --no-cache-dir {{ mealie_mcp_install_url }} \
-    && ln -s /opt/mealie-mcp/bin/mealie-mcp-server /usr/local/bin/mealie-mcp-server
-
-COPY restrict-mcp-files.py /tmp/restrict-mcp-files.py
-RUN /opt/mealie-mcp/bin/python /tmp/restrict-mcp-files.py && rm /tmp/restrict-mcp-files.py
+# Preserve the exact existing proxy and every existing MCP runtime; add better-mealie-mcp.
+FROM ghcr.io/astral-sh/uv:0.9.17@sha256:5cb6b54d2bc3fe2eb9a8483db958a0b9eebf9edff68adedb369df8e7b98711a2 AS uv
+FROM {{ mealie_mcp_base_tag }}
+COPY --from=uv /uv /opt/better-mealie/uv
+COPY source/ /opt/better-mealie/src/
+RUN UV_PYTHON_INSTALL_DIR=/opt/better-mealie/python UV_LINK_MODE=copy \
+    /opt/better-mealie/uv sync --project /opt/better-mealie/src \
+    --frozen --python 3.14 --no-dev --no-editable \
+    && rm -rf /root/.cache/uv

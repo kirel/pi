@@ -47,11 +47,10 @@ uv run ansible-playbook mealie-skills.yml --check
 ```
 
 
-Bare Metal rollout: `mealie-mcp-trial.yml --tags grant-baremetal` adds the existing
-trial capability only to its existing key/team. `mealie-baremetal.yml` hides the
-legacy upstream tool prefix through native `tools.exclude: ["mealie-*"]`, preserving
-other tools and the connection's credential reference. Its central discovery
-projection also excludes the old server. Neither Local nor Sabine is migrated.
+Since 2026-12-09 all runtimes use the single better-mealie server `mealie`
+([docs/mealie-mcp.md](mealie-mcp.md)); the tool prefix is `mealie_` and Bare Metal no
+longer excludes `mealie-*`. The table above and the notes below describe the
+2026-12-08 pilot state.
 
 The earlier failed Bare Metal probe used the stale `.venv` without the MCP SDK.
 The real user service runs the managed Python launcher with `hermes_bootstrap`.

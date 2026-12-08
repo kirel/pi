@@ -116,7 +116,6 @@ litellm_mcp_site_owners:
   solidcraft: local
   bambu: local
   mealie: local
-  mealie_trial: local
   dozzle: local
   diyfpv: remote
   fetch: remote
@@ -160,49 +159,8 @@ litellm_mcp_servers:
     access_groups: "{{ access_policy | access_server_groups('bambu') }}"
     timeout: 600
     connect_timeout: 60
+  # better-mealie-mcp (djwmarcx, pinned in mealie-mcp.yml); runtime from litellm_mcp_runtime_image.
   mealie:
-    transport: stdio
-    command: mealie-mcp-server
-    env:
-      MEALIE_BASE_URL: https://mealie.kirelabs.org
-      MEALIE_API_KEY: "{{ vault_mealie_mcp_api_key }}"
-      MEALIE_ENABLE_AI_IMPORT: "true"
-    access_groups: "{{ access_policy | access_server_groups('mealie') }}"
-    timeout: 330
-    connect_timeout: 60
-    allowed_tools:
-      - get_recipes
-      - get_recipe
-      - create_recipe
-      - import_recipe_from_url
-      - import_recipe_with_ai
-      - update_recipe
-      - duplicate_recipe
-      - mark_recipe_last_made
-      - set_recipe_image_from_url
-      - update_recipe_categories_and_tags
-      - delete_recipe
-      - get_categories
-      - create_category
-      - get_category
-      - get_tags
-      - create_tag
-      - get_tag
-      - get_foods
-      - get_units
-      - get_tools
-      - parse_ingredients
-      - get_all_mealplans
-      - create_mealplan
-      - create_mealplan_bulk
-      - update_mealplan
-      - delete_mealplan
-      - get_todays_mealplan
-    install:
-      manager: uv
-      args: ["https://github.com/rldiao/mealie-mcp-server/archive/86ebf379536cf2b3a07c2007798db02894c51f21.tar.gz"]
-  # Hausfee-only trial; retain the old server for every other consumer.
-  mealie_trial:
     transport: stdio
     command: /opt/better-mealie/src/.venv/bin/better-mealie-mcp
     args: []
@@ -211,7 +169,7 @@ litellm_mcp_servers:
       MEALIE_API_TOKEN: "{{ vault_mealie_mcp_api_key }}"
       MEALIE_INCLUDE_TAGS: recipes,organizers,foods,units,households,parser
       MEALIE_VERIFY_SSL: "true"
-    access_groups: "{{ access_policy | access_server_groups('mealie_trial') }}"
+    access_groups: "{{ access_policy | access_server_groups('mealie') }}"
     timeout: 330
     connect_timeout: 60
     # Explicit operations: no admin/auth/users, sharing, exports or file paths.

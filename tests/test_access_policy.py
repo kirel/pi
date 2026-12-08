@@ -44,10 +44,14 @@ class AccessPolicyTest(unittest.TestCase):
 
     def test_local_mealie_tools_are_exact(self):
         self.assertEqual(set(access_grants(self.policy, 'hermes-ailab-local')['mcp_tool_permissions']['mealie']), {
-            'get_recipes', 'get_recipe', 'get_categories', 'get_category',
-            'get_tags', 'get_tag', 'get_all_mealplans', 'get_todays_mealplan',
-            'create_mealplan', 'create_mealplan_bulk', 'update_mealplan', 'delete_mealplan',
+            'list_recipes', 'get_recipes_by_slug', 'list_organizers_categories',
+            'get_organizers_categories_by_item', 'list_organizers_tags', 'get_organizers_tags_by_item',
+            'list_households_mealplans', 'list_households_mealplans_today', 'create_households_mealplans',
+            'update_households_mealplans_by_item', 'delete_households_mealplans_by_item',
         })
+        catalog = yaml.safe_load((ROOT / 'roles/llm_tools/defaults/main.yml').read_text())
+        self.assertLessEqual(set(access_grants(self.policy, 'hermes-ailab-local')['mcp_tool_permissions']['mealie']),
+                             set(catalog['litellm_mcp_servers']['mealie']['allowed_tools']))
 
     def test_admin_and_model_scopes_do_not_leak_through_ownership(self):
         self.assertNotIn('home_admin', access_grants(self.policy, 'hermes-multipurpose')['mcp_access_groups'])
@@ -57,7 +61,7 @@ class AccessPolicyTest(unittest.TestCase):
 
     def test_membership_change_drives_grants_and_discovery(self):
         self.policy['client_groups']['household_agents']['members'].remove('hermes-multipurpose')
-        self.policy['discovery_exclusions'].pop('hermes-multipurpose')
+        self.policy['discovery_exclusions'].pop('hermes-multipurpose', None)
         self.assertNotIn('recipes', access_grants(self.policy, 'hermes-multipurpose')['mcp_access_groups'])
         self.assertNotIn('mealie', access_selection(self.policy, 'hermes-multipurpose', self.owners, 'local').split(','))
 
@@ -77,17 +81,16 @@ class AccessPolicyTest(unittest.TestCase):
         for server in self.owners:
             self.assertTrue(access_server_groups(self.policy, server))
 
-    def test_mealie_trial_is_exclusive_to_full_household_agents(self):
-        recipients = {name for name in self.policy['clients']
-                      if 'recipes_hausfee_trial' in access_grants(self.policy, name)['mcp_access_groups']}
-        self.assertEqual(recipients, {'hermes-multipurpose', 'hermes'})
-        selected = access_selection(self.policy, 'hermes-multipurpose', self.owners, 'local').split(',')
-        self.assertIn('mealie_trial', selected)
-        self.assertNotIn('mealie', selected)
-        self.assertIn('mealie', access_selection(self.policy, 'hermes-sabine', self.owners, 'local').split(','))
-        self.assertEqual(access_server_groups(self.policy, 'mealie_trial'), ['recipes_hausfee_trial'])
+    def test_better_mealie_is_the_only_recipe_server(self):
+        self.assertEqual(self.policy['capabilities']['recipes']['mcp_servers'], ['mealie'])
+        self.assertNotIn('mealie_trial', self.owners)
+        for client in ('hermes', 'hermes-multipurpose', 'hermes-sabine', 'hermes-ailab-local'):
+            self.assertIn('mealie', access_selection(self.policy, client, self.owners, 'local').split(','))
         catalog = yaml.safe_load((ROOT / 'roles/llm_tools/defaults/main.yml').read_text())
-        tools = catalog['litellm_mcp_servers']['mealie_trial']['allowed_tools']
+        server = catalog['litellm_mcp_servers']['mealie']
+        self.assertEqual(server['command'], '/opt/better-mealie/src/.venv/bin/better-mealie-mcp')
+        self.assertNotIn('install', server)
+        tools = server['allowed_tools']
         self.assertEqual(len(tools), len(set(tools)))
         self.assertIn('list_recipes', tools)
         self.assertIn('create_households_mealplans', tools)

@@ -43,7 +43,7 @@ def main():
     slug, data, ext = decode_request(raw)
     config = yaml.safe_load(Path('/home/daniel/config/litellm/config.yaml').read_text())
     env = config['mcp_servers']['mealie']['env']
-    key = env['MEALIE_API_KEY']
+    key = env['MEALIE_API_TOKEN']
     if key.startswith('os.environ/'):
         raise ValueError('Unsupported credential reference')
     base = env['MEALIE_BASE_URL'].rstrip('/')

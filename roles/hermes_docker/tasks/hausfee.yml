@@ -86,6 +86,17 @@
       register: hermes_hausfee_ownership
       changed_when: "'changed' in hermes_hausfee_ownership.stdout"
 
+    - name: Read MCP access groups known to the Hausfee key gateway
+      ansible.builtin.uri:
+        url: "{{ hermes_docker_litellm_api_base_url }}/v1/mcp/access_groups"
+        method: GET
+        headers:
+          Authorization: "Bearer {{ litellm_master_key }}"
+        return_content: true
+        status_code: 200
+      register: hermes_hausfee_mcp_groups_lookup
+      no_log: true
+
     - name: Apply only the existing Multipurpose LiteLLM key permissions
       ansible.builtin.uri:
         url: "{{ hermes_docker_litellm_api_base_url }}/key/update"
@@ -96,7 +107,7 @@
         body:
           key: "{{ hermes_docker_agents_env_secret.multipurpose.LITELLM_API_KEY }}"
           object_permission:
-            mcp_access_groups: "{{ hermes_docker_litellm_keys.multipurpose.mcp_access_groups }}"
+            mcp_access_groups: "{{ hermes_docker_litellm_keys.multipurpose.mcp_access_groups | intersect(hermes_hausfee_mcp_groups_lookup.json.access_groups | default([])) }}"
             mcp_servers: []
             mcp_tool_permissions: "{{ hermes_docker_litellm_keys.multipurpose.mcp_tool_permissions }}"
         status_code: 200

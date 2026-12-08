@@ -1,83 +1,214 @@
 ---
-- name: Add only the local Mealie MCP runtime and family permissions
+# better-mealie-mcp is the only Mealie MCP server (`mealie`, capability `recipes`).
+# Stages: build (default), then --tags cutover, grant, hermes. See docs/mealie-mcp.md.
+- name: Build the local MCP runtime with pinned better-mealie-mcp without restarting services
   hosts: litellm_local
-  gather_facts: false
   become: true
+  gather_facts: false
   vars:
-    mealie_mcp_base_image: "{{ litellm_proxy_runtime_image }}"
+    mealie_mcp_ref: e3d92af177655d2c63209e7f049b7fcb9e62e588
+    mealie_mcp_archive_sha256: 7fa32e3700ad985f4810ab6d31ea21ea6383dc89bc1f4b39cbf12123546c9108
+    # Frozen proxy + existing MCP runtimes this layer extends (Wolfi package installs fail).
+    mealie_mcp_base_image: sha256:8db2589e2be687ba0dba4eb2a9a1a3f18a01bb1af62d66cef134c1d404654d7a
+    mealie_mcp_base_tag: local/litellm-mcp-runtime-base:8db2589e2be6
+    mealie_mcp_build: "{{ config_root }}/litellm/mealie-mcp-build"
   tasks:
-    - name: Read the owning MCP catalog
+    - name: Check for the existing runtime image
+      community.docker.docker_image_info:
+        name: "{{ litellm_mcp_runtime_image }}"
+      register: mealie_mcp_runtime_info
+    - name: Build the runtime image when it is missing
+      when: mealie_mcp_runtime_info.images | length == 0
+      block:
+        - name: Create the operator-owned build directory
+          ansible.builtin.file:
+            path: "{{ mealie_mcp_build }}/source"
+            state: directory
+            mode: '0755'
+        - name: Download the exact upstream archive
+          ansible.builtin.get_url:
+            url: "https://github.com/djwmarcx/better-mealie-mcp/archive/{{ mealie_mcp_ref }}.tar.gz"
+            dest: "{{ mealie_mcp_build }}/source.tar.gz"
+            checksum: "sha256:{{ mealie_mcp_archive_sha256 }}"
+            mode: '0644'
+        - name: Unpack the pinned source with its dependency lock
+          ansible.builtin.unarchive:
+            src: "{{ mealie_mcp_build }}/source.tar.gz"
+            dest: "{{ mealie_mcp_build }}/source"
+            remote_src: true
+            extra_opts: [--strip-components=1]
+        - name: Render the additive runtime image
+          ansible.builtin.template:
+            src: roles/mealie/templates/Dockerfile.mcp.j2
+            dest: "{{ mealie_mcp_build }}/Dockerfile"
+            mode: '0644'
+        - name: Name the exact local base for BuildKit
+          ansible.builtin.command:
+            argv: [docker, tag, "{{ mealie_mcp_base_image }}", "{{ mealie_mcp_base_tag }}"]
+          changed_when: false
+          when: not ansible_check_mode
+        - name: Build without changing a running container
+          ansible.builtin.command:
+            argv: [docker, build, --pull=false, -t, "{{ litellm_mcp_runtime_image }}", "{{ mealie_mcp_build }}"]
+          changed_when: true
+          when: not ansible_check_mode
+
+- name: Make better-mealie the only Mealie server on the local gateway
+  hosts: litellm_local
+  become: true
+  gather_facts: false
+  tags: [never, cutover]
+  tasks:
+    - name: Load the owning MCP definitions
       ansible.builtin.include_vars:
         file: roles/llm_tools/defaults/main.yml
         name: catalog
-    - name: Prepare isolated MCP build directory
-      ansible.builtin.file:
-        path: "{{ config_root }}/mealie/mcp-build"
-        state: directory
-        mode: '0700'
-    - name: Render pinned runtime layer
-      ansible.builtin.template:
-        src: roles/mealie/templates/Dockerfile.mcp.j2
-        dest: "{{ config_root }}/mealie/mcp-build/Dockerfile"
-        mode: '0644'
-      vars:
-        mealie_mcp_install_url: "{{ catalog.litellm_mcp_servers.mealie.install.args[0] }}"
-    - name: Copy the narrow filesystem argument restriction
-      ansible.builtin.copy:
-        src: roles/mealie/files/restrict-mcp-files.py
-        dest: "{{ config_root }}/mealie/mcp-build/restrict-mcp-files.py"
-        mode: '0644'
-    - name: Build the Mealie runtime layer without upgrading the gateway
-      community.docker.docker_image:
-        name: "{{ litellm_mcp_runtime_image }}"
-        source: build
-        build:
-          path: "{{ config_root }}/mealie/mcp-build"
-          pull: false
-      when: not ansible_check_mode
-    - name: Reconcile only Mealie catalog runtime and family grants
+      no_log: true
+    - name: Validate or apply the catalog entry and runtime image only
       ansible.builtin.command:
-        argv: [python3, -c, "{{ lookup('file', 'roles/mealie/files/deploy-mcp.py') }}"]
-        stdin: >-
-          {{ {'apply': not ansible_check_mode, 'config_root': config_root, 'image': litellm_mcp_runtime_image,
-          'server': catalog.litellm_mcp_servers.mealie | dict2items | rejectattr('key', 'equalto', 'install') | items2dict,
-          'aliases': access_policy | access_clients_for_capability('recipes')} | to_json }}
+        argv: "{{ ['python3', '-c', lookup('file', 'roles/mealie/files/cutover-mcp.py'), '--root', config_root ~ '/litellm'] + ([] if ansible_check_mode else ['--apply']) }}"
+        stdin: "{{ {'server': catalog.litellm_mcp_servers.mealie, 'image': litellm_proxy_runtime_image} | to_json(vault_to_text=True) }}"
+      register: mealie_cutover
+      check_mode: false
+      failed_when: false
+      no_log: true
+      diff: false
+      changed_when: (mealie_cutover.stdout | from_json).changed | default(false)
+    - name: Report only sanitized cutover status
+      ansible.builtin.debug:
+        msg: "{{ mealie_cutover.stdout | from_json }}"
+    - name: Require successful cutover preflight or apply
+      ansible.builtin.assert:
+        that: mealie_cutover.rc == 0
+
+# Only the MCP permissions of recipe recipients; other pending key/model drift stays untouched.
+- name: Reconcile only recipe recipients' MCP permissions on the local gateway
+  hosts: litellm_local
+  become: true
+  gather_facts: false
+  tags: [never, grant]
+  vars:
+    mealie_manifest_full: "{{ access_policy | access_manifest('local') }}"
+    mealie_recipients: "{{ access_policy | access_clients_for_capability('recipes') }}"
+    mealie_teams: "{{ mealie_recipients | map('extract', access_policy.clients) | map(attribute='team_id') | select | unique | list }}"
+    mealie_manifest:
+      keys: >-
+        {{ dict(mealie_recipients | zip(mealie_recipients | map('extract', mealie_manifest_full['keys'])
+           | map(attribute='object_permission') | map('community.general.dict_kv', 'object_permission'))) }}
+      teams: >-
+        {{ dict(mealie_teams | zip(mealie_teams | map('extract', mealie_manifest_full['teams'])
+           | map(attribute='object_permission') | map('community.general.dict_kv', 'object_permission'))) }}
+  tasks:
+    - name: Check or apply only recipe recipients and their teams
+      ansible.builtin.command:
+        argv: "{{ ['python3', '-c', lookup('file', 'scripts/reconcile_access_policy.py'), '--site', 'local', '--config-root', config_root ~ '/litellm'] + ([] if ansible_check_mode else ['--apply']) }}"
+        stdin: "{{ mealie_manifest | to_json }}"
+      register: mealie_grants
       check_mode: false
       no_log: true
       diff: false
-      register: mealie_mcp_deploy
-      failed_when: false
-      changed_when: (mealie_mcp_deploy.stdout | from_json).changed
-    - name: Report sanitized deployment plan and rollback location
+      changed_when: (mealie_grants.stdout | from_json).changed | default(false)
+    - name: Report only public change names
       ansible.builtin.debug:
-        msg: "{{ mealie_mcp_deploy.stdout | from_json }}"
-    - name: Require successful MCP reconciliation
-      ansible.builtin.assert:
-        that: mealie_mcp_deploy.rc == 0
+        msg:
+          changed: "{{ (mealie_grants.stdout | from_json).changed }}"
+          applied: "{{ (mealie_grants.stdout | from_json).applied }}"
+          changes: "{{ (mealie_grants.stdout | from_json).changes }}"
 
-- name: Add Mealie to the existing family Hermes local-gateway selection
+- name: Point Hetzner Hermes runtimes at the single Mealie server
   hosts: hetzner
-  gather_facts: false
   become: true
+  gather_facts: false
+  tags: [never, hermes]
+  vars:
+    mealie_docker_agents: >-
+      {{ access_policy.clients | dict2items
+         | selectattr('key', 'in', access_policy | access_clients_for_capability('recipes'))
+         | selectattr('value.docker_agent', 'defined')
+         | selectattr('value.docker_agent', 'in', hermes_docker_agent_order) | list }}
   tasks:
-    - name: Append only the Mealie selection to family Docker agent configs
+    - name: Align only the local-gateway selection of Docker agents with the policy
       ansible.builtin.command:
-        argv: [docker, exec, -i, --user, hermes, "hermes-{{ item }}", /opt/hermes/.venv/bin/python, -]
-        stdin: "{{ lookup('file', 'roles/mealie/files/hermes-mcp-select.py') }}"
-      loop: >-
-        {{ access_policy.clients | dict2items |
-           selectattr('key', 'in', access_policy | access_clients_for_capability('recipes')) |
-           selectattr('value.docker_agent', 'defined') | map(attribute='value.docker_agent') | list }}
-      register: mealie_hermes_selection
-      changed_when: "'MEALIE_SELECTION_ADDED' in mealie_hermes_selection.stdout"
+        argv:
+          - docker
+          - exec
+          - --user
+          - '10000'
+          - "hermes-{{ item.value.docker_agent }}"
+          - /opt/hermes/.venv/bin/python
+          - -c
+          - |
+            import json, site, sys
+            from pathlib import Path
+            site.addsitedir('/opt/hermes/.venv/lib/python3.14/site-packages')
+            from ruamel.yaml import YAML
+            yaml = YAML()
+            yaml.preserve_quotes = True
+            path = Path('/opt/data/config.yaml')
+            config = yaml.load(path.read_text())
+            headers = config['mcp_servers']['litellm_local']['headers']
+            wanted, current = sys.argv[1], headers['x-mcp-servers']
+            changed = current != wanted
+            if changed:
+                assert set(current.split(',')) ^ set(wanted.split(',')) <= {'mealie', 'mealie_trial'}
+                if sys.argv[2] == 'apply':
+                    headers['x-mcp-servers'] = wanted
+                    yaml.dump(config, path)
+            print(json.dumps({'changed': changed}))
+          - "{{ access_policy | access_selection(item.key, access_mcp_site_owners, 'local') }}"
+          - "{{ 'check' if ansible_check_mode else 'apply' }}"
+      loop: "{{ mealie_docker_agents }}"
+      loop_control:
+        label: "{{ item.key }}"
+      register: mealie_docker_selection
+      check_mode: false
+      changed_when: (mealie_docker_selection.stdout | from_json).changed
+    - name: Restart only Docker agents whose selection changed
+      ansible.builtin.command:
+        argv: [docker, restart, "hermes-{{ item.item.value.docker_agent }}"]
+      loop: "{{ mealie_docker_selection.results | selectattr('changed') | list }}"
+      loop_control:
+        label: "{{ item.item.key }}"
       when: not ansible_check_mode
-    - name: Append only Mealie to Daniel's manual local gateway selection
+    - name: Drop the legacy Mealie tool exclusion from Daniel's Bare Metal connection
       ansible.builtin.command:
-        argv: [/home/daniel/.hermes/hermes-agent/venv/bin/python, -]
-        stdin: "{{ lookup('file', 'roles/mealie/files/hermes-mcp-select.py') }}"
-      environment:
-        HERMES_HOME: /home/daniel/.hermes
+        argv:
+          - /home/daniel/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3
+          - -c
+          - |
+            import json, sys
+            from pathlib import Path
+            sys.path.insert(0, '/home/daniel/.hermes/hermes-agent')
+            import hermes_bootstrap
+            from ruamel.yaml import YAML
+            yaml = YAML()
+            yaml.preserve_quotes = True
+            path = Path('/home/daniel/.hermes/config.yaml')
+            before = path.read_text()
+            config = yaml.load(before)
+            tools = config['mcp_servers']['litellm_local'].get('tools') or {}
+            excludes = tools.get('exclude') or []
+            changed = 'mealie-*' in excludes
+            if changed and sys.argv[1] == 'apply':
+                assert path.read_text() == before
+                excludes.remove('mealie-*')
+                if not excludes:
+                    del tools['exclude']
+                if not tools:
+                    del config['mcp_servers']['litellm_local']['tools']
+                yaml.dump(config, path)
+            print(json.dumps({'changed': changed}))
+          - "{{ 'check' if ansible_check_mode else 'apply' }}"
       become_user: daniel
-      register: mealie_daniel_selection
-      changed_when: "'MEALIE_SELECTION_ADDED' in mealie_daniel_selection.stdout"
-      when: not ansible_check_mode
+      register: mealie_baremetal_filter
+      check_mode: false
+      changed_when: (mealie_baremetal_filter.stdout | from_json).changed
+    - name: Restart the Bare Metal gateway after the filter change
+      ansible.builtin.systemd_service:
+        name: hermes-gateway
+        scope: user
+        state: restarted
+      become_user: daniel
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1000
+      when: mealie_baremetal_filter is changed and not ansible_check_mode

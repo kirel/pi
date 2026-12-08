@@ -125,50 +125,14 @@ Official version-compatible guide:
 
 ## Family MCP access through Hermes
 
-The pinned `rldiao/mealie-mcp-server` declaration, package source, tool allowlist
-and `recipes` capability live in `roles/llm_tools/defaults/main.yml`. Its owning
-site is local. It runs as stdio inside the existing LiteLLM proxy, not as an
-unauthenticated HTTP service. The frozen MCP image and the ordinary Dockerfile
-both preserve the isolated runtime and filesystem restriction.
+Hermes agents use the `better-mealie-mcp` server `mealie` on the local LiteLLM
+gateway. Ownership, deployment, limits and verification are in
+[docs/mealie-mcp.md](../../docs/mealie-mcp.md). The Mealie service token is
+encrypted in `group_vars/all/mealie_mcp_secrets.yml`; the non-admin `hermes-family`
+Mealie user belongs to the existing Home/Family household and cannot administer
+Mealie or invite users.
 
-```sh
-uv run ansible-playbook mealie-mcp.yml --check --diff
-uv run ansible-playbook mealie-mcp.yml
-```
-
-The scoped migration builds on the retained pre-change gateway image and retains
-the previous container plus private config/permission snapshots for rollback.
-It upgrades no other service. Future ordinary `llm-tools` deployments also render
-the server and preinstall it from the central catalog. The Mealie service token
-is encrypted in `group_vars/all/mealie_mcp_secrets.yml`; the non-admin
-`hermes-family` Mealie user belongs to the existing Home/Family household and
-cannot administer Mealie or invite users. Its bootstrap password and token are
-root-readable within the existing backed-up service directory.
-
-The capability is explicitly assigned only to Daniel, Hausfee and Sabine's
-existing Hermes keys AND their teams, matching `litellm_family_users`. Pocket ID's `family` group is an
-identity group; LiteLLM's `recipes` is a separate capability, not an automatic
-OIDC-group synchronization. New family agents must receive the capability and
-add `mealie` to their `litellm_local` server-selection header. The play appends
-only that header selection and preserves manual Craft and other configuration.
-Active Hermes sessions may need `/reload-mcp` to refresh their tool list.
-
-Allowed tools cover recipes, text/URL AI import, organizers, ingredient parsing
-and meal planning. Shopping tools stay excluded; Todoist remains authoritative.
-Direct file-upload tools are not exposed. The upstream AI importer also accepts
-arbitrary server filesystem paths, so a small checked patch rejects non-empty
-`image_paths` before reading files. Text and URL imports remain upstream-native.
-This is a filesystem-argument restriction, not a general process sandbox. Photos
-can be uploaded directly in Mealie; no shared upload directory is provisioned.
-
-For rollback, stop the replacement proxy, restore the relevant private
-`before-mealie-*` config snapshot, rename/start its retained prior container,
-and restore only the recorded permission changes. Choose the initial snapshot
-to remove MCP entirely (later snapshots may already contain Mealie). Revert only
-this server's catalog/grants/header additions, preserving subsequent edits.
-Do not restore a whole shared file over later unrelated changes.
-
-MCP live verification (2026-11-07): all five family Docker runtimes discovered
+Historical (rldiao server, retired 2026-12-09): MCP live verification (2026-11-07): all five family Docker runtimes discovered
 27 allowed tools and successfully read recipes using their own restricted keys.
 Sabine's runtime additionally created/read/deleted a scratch recipe and imported
 then deleted a scratch AI recipe. Server filesystem arguments were rejected.

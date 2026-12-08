@@ -152,9 +152,6 @@ access_policy:
       - models_local_hermes
       - recipes
       - recipes_mealplan
-    hausfee_recipe_trial:
-      members: [hermes-multipurpose, hermes]
-      capabilities: [recipes_hausfee_trial]
     recipe_ai:
       members:
       - mealie
@@ -174,24 +171,20 @@ access_policy:
       capabilities:
       - models_pi_remote
   capabilities:
-    recipes_hausfee_trial:
-      include_shared_servers: false
-      mcp_servers: [mealie_trial]
     recipes_mealplan:
       tool_permissions:
         mealie:
-        - get_recipes
-        - get_recipe
-        - get_categories
-        - get_category
-        - get_tags
-        - get_tag
-        - get_all_mealplans
-        - get_todays_mealplan
-        - create_mealplan
-        - create_mealplan_bulk
-        - update_mealplan
-        - delete_mealplan
+        - list_recipes
+        - get_recipes_by_slug
+        - list_organizers_categories
+        - get_organizers_categories_by_item
+        - list_organizers_tags
+        - get_organizers_tags_by_item
+        - list_households_mealplans
+        - list_households_mealplans_today
+        - create_households_mealplans
+        - update_households_mealplans_by_item
+        - delete_households_mealplans_by_item
     recipes:
       mcp_servers:
       - mealie
@@ -335,10 +328,6 @@ access_policy:
     hermes-ailab:
     - todoist
   discovery_exclusions:
-    hermes:
-    - mealie
-    hermes-multipurpose:
-    - mealie
     hermes-sabine:
     - craft_family
   teams_with_tool_restrictions:

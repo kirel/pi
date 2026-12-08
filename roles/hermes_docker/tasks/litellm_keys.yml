@@ -23,6 +23,21 @@
         hermes_docker_litellm_live_models: >-
           {{ hermes_docker_litellm_model_catalog.json.data | default([]) | map(attribute='model_name') | unique | list }}
 
+    - name: Read MCP access groups known to the target LiteLLM gateway
+      ansible.builtin.uri:
+        url: "{{ hermes_docker_litellm_api_base_url }}/v1/mcp/access_groups"
+        method: GET
+        headers:
+          Authorization: "Bearer {{ litellm_master_key }}"
+        return_content: true
+        status_code: 200
+      register: hermes_docker_litellm_mcp_groups_lookup
+
+    # Like scripts/reconcile_access_policy.py: grant only groups this gateway serves.
+    - name: Set gateway MCP access group fact for Hermes
+      ansible.builtin.set_fact:
+        hermes_docker_litellm_live_mcp_groups: "{{ hermes_docker_litellm_mcp_groups_lookup.json.access_groups | default([]) }}"
+
     - name: Look up Hermes LiteLLM team
       ansible.builtin.uri:
         url: "{{ hermes_docker_litellm_api_base_url }}/team/info?team_id={{ hermes_docker_litellm_team.team_id | urlencode }}"
@@ -42,7 +57,7 @@
         headers:
           Authorization: "Bearer {{ litellm_master_key }}"
         body_format: json
-        body: "{{ hermes_docker_litellm_team | combine({'models': (hermes_docker_litellm_team.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models)}) }}"
+        body: "{{ hermes_docker_litellm_team | combine({'models': (hermes_docker_litellm_team.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models), 'object_permission': {'mcp_access_groups': (hermes_docker_litellm_team.object_permission.mcp_access_groups | default([])) | intersect(hermes_docker_litellm_live_mcp_groups)}}, recursive=true) }}"
         return_content: true
         status_code: 200
       when: hermes_docker_litellm_team_lookup.status == 404
@@ -54,7 +69,7 @@
         headers:
           Authorization: "Bearer {{ litellm_master_key }}"
         body_format: json
-        body: "{{ hermes_docker_litellm_team | combine({'models': (hermes_docker_litellm_team.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models)}) }}"
+        body: "{{ hermes_docker_litellm_team | combine({'models': (hermes_docker_litellm_team.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models), 'object_permission': {'mcp_access_groups': (hermes_docker_litellm_team.object_permission.mcp_access_groups | default([])) | intersect(hermes_docker_litellm_live_mcp_groups)}}, recursive=true) }}"
         return_content: true
         status_code: 200
       when: hermes_docker_litellm_team_lookup.status == 200
@@ -89,7 +104,7 @@
           user_id: "{{ item.item.value.user_id | default(omit) }}"
           models: "{{ (item.item.value.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models) }}"
           object_permission:
-            mcp_access_groups: "{{ item.item.value.mcp_access_groups | default([]) }}"
+            mcp_access_groups: "{{ (item.item.value.mcp_access_groups | default([])) | intersect(hermes_docker_litellm_live_mcp_groups) }}"
             mcp_servers: "{{ item.item.value.mcp_servers | default([]) }}"
             mcp_tool_permissions: "{{ item.item.value.mcp_tool_permissions | default({}) }}"
         return_content: true
@@ -124,7 +139,7 @@
           user_id: "{{ item.value.user_id | default(omit) }}"
           models: "{{ (item.value.models | default([])) | access_models_for_catalog(hermes_docker_litellm_live_models) }}"
           object_permission:
-            mcp_access_groups: "{{ item.value.mcp_access_groups | default([]) }}"
+            mcp_access_groups: "{{ (item.value.mcp_access_groups | default([])) | intersect(hermes_docker_litellm_live_mcp_groups) }}"
             mcp_servers: "{{ item.value.mcp_servers | default([]) }}"
             mcp_tool_permissions: "{{ item.value.mcp_tool_permissions | default({}) }}"
         return_content: true

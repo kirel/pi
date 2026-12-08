@@ -3,11 +3,9 @@
 FROM {{ litellm_mcp_runtime_image }} AS mcp_runtime
 FROM {{ litellm_proxy_image }}
 COPY --from=mcp_runtime /root/.local/share/uv/tools/immich-photo-manager /root/.local/share/uv/tools/immich-photo-manager
-COPY --from=mcp_runtime /opt/mealie-mcp /opt/mealie-mcp
-{% if 'mealie_trial' in litellm_mcp_selected_servers %}
+{% if 'mealie' in litellm_mcp_selected_servers %}
 COPY --from=mcp_runtime /opt/better-mealie /opt/better-mealie
 {% endif %}
-RUN ln -s /opt/mealie-mcp/bin/mealie-mcp-server /usr/local/bin/mealie-mcp-server
 COPY --from=mcp_runtime /usr/local/lib/node_modules/comfyui-mcp /usr/local/lib/node_modules/comfyui-mcp
 RUN ln -s /root/.local/share/uv/tools/immich-photo-manager/bin/immich-photo-manager /usr/local/bin/immich-photo-manager \
     && ln -s /usr/local/lib/node_modules/comfyui-mcp/dist/index.js /usr/local/bin/comfyui-mcp \
@@ -66,9 +64,6 @@ RUN npm install -g {{ package }}
 {% for _name, server in litellm_mcp_selected_servers.items() %}
 {% if server.install is defined and server.install.manager == 'uv' %}
 RUN uv tool install {{ server.install.args | join(' ') }}
-{% if _name == 'mealie' %}
-RUN /root/.local/share/uv/tools/mealie-mcp-server/bin/python -c "import base64; exec(base64.b64decode('{{ lookup('file', playbook_dir ~ '/roles/mealie/files/restrict-mcp-files.py') | b64encode }}'))"
-{% endif %}
 {% endif %}
 {% endfor %}
 
