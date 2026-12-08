@@ -152,3 +152,36 @@
     - name: Report selection result
       ansible.builtin.debug:
         msg: "{{ trial_cutover.stdout | from_json }}"
+
+- name: Add only the Bare Metal trial capability on the local gateway
+  hosts: litellm_local
+  become: true
+  gather_facts: false
+  tags: [never, grant-baremetal]
+  vars:
+    trial_groups: "{{ (access_policy | access_grants('hermes')).mcp_access_groups }}"
+    trial_manifest:
+      keys:
+        hermes:
+          object_permission:
+            mcp_access_groups: "{{ trial_groups }}"
+      teams:
+        hermes-baremetal:
+          object_permission:
+            mcp_access_groups: "{{ trial_groups }}"
+  tasks:
+    - name: Check or apply only the two existing Bare Metal grant objects
+      ansible.builtin.command:
+        argv: "{{ ['python3', '-c', lookup('file', 'scripts/reconcile_access_policy.py'), '--site', 'local', '--config-root', config_root ~ '/litellm'] + ([] if ansible_check_mode else ['--apply']) }}"
+        stdin: "{{ trial_manifest | to_json }}"
+      register: trial_grants
+      check_mode: false
+      no_log: true
+      diff: false
+      changed_when: (trial_grants.stdout | from_json).changed | default(false)
+    - name: Report only grant status
+      ansible.builtin.debug:
+        msg:
+          changed: "{{ (trial_grants.stdout | from_json).changed }}"
+          applied: "{{ (trial_grants.stdout | from_json).applied }}"
+          objects: "{{ (trial_grants.stdout | from_json).changes | length }}"

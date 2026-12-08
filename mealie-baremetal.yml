@@ -1,0 +1,33 @@
+---
+# Run only after native Better-Mealie registration and read tests pass.
+- name: Hide only legacy Mealie tools in the existing Bare Metal connection
+  hosts: hetzner
+  gather_facts: false
+  tasks:
+    - name: Apply the native per-server exclusion without changing credentials
+      ansible.builtin.command:
+        argv:
+          - /home/daniel/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3
+          - -c
+          - |
+            import sys, json
+            from pathlib import Path
+            sys.path.insert(0, '/home/daniel/.hermes/hermes-agent')
+            import hermes_bootstrap
+            from ruamel.yaml import YAML
+            yaml = YAML(); yaml.preserve_quotes = True
+            path = Path('/home/daniel/.hermes/config.yaml')
+            before = path.read_text(); cfg = yaml.load(before)
+            filt = cfg['mcp_servers']['litellm_local'].setdefault('tools', {})
+            assert 'include' not in filt, 'An existing include list requires review'
+            excludes = filt.setdefault('exclude', [])
+            changed = 'mealie-*' not in excludes
+            if changed and sys.argv[1] == 'apply':
+                assert path.read_text() == before
+                excludes.append('mealie-*')
+                yaml.dump(cfg, path)
+            print(json.dumps({'changed': changed}))
+          - "{{ 'check' if ansible_check_mode else 'apply' }}"
+      register: result
+      check_mode: false
+      changed_when: (result.stdout | from_json).changed

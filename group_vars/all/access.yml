@@ -147,7 +147,7 @@ access_policy:
       - recipes
       - recipes_mealplan
     hausfee_recipe_trial:
-      members: [hermes-multipurpose]
+      members: [hermes-multipurpose, hermes]
       capabilities: [recipes_hausfee_trial]
     recipe_ai:
       members:
@@ -324,6 +324,8 @@ access_policy:
     hermes-ailab:
     - todoist
   discovery_exclusions:
+    hermes:
+    - mealie
     hermes-multipurpose:
     - mealie
     hermes-sabine:

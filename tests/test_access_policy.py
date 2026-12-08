@@ -77,10 +77,10 @@ class AccessPolicyTest(unittest.TestCase):
         for server in self.owners:
             self.assertTrue(access_server_groups(self.policy, server))
 
-    def test_mealie_trial_is_exclusive_to_hausfee(self):
+    def test_mealie_trial_is_exclusive_to_full_household_agents(self):
         recipients = {name for name in self.policy['clients']
                       if 'recipes_hausfee_trial' in access_grants(self.policy, name)['mcp_access_groups']}
-        self.assertEqual(recipients, {'hermes-multipurpose'})
+        self.assertEqual(recipients, {'hermes-multipurpose', 'hermes'})
         selected = access_selection(self.policy, 'hermes-multipurpose', self.owners, 'local').split(',')
         self.assertIn('mealie_trial', selected)
         self.assertNotIn('mealie', selected)
