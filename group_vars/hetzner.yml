@@ -99,7 +99,7 @@ hermes_baremetal_env:
 # Hermes Docker fleet (runtime, networking, workspaces & environment)
 # =============================================================================
 
-hermes_docker_base_image: nousresearch/hermes-agent:v0.23.1
+hermes_docker_base_image: nousresearch/hermes-agent:v1.0.0
 hermes_docker_agent_caddy_version: "{{ hermes_caddy_version }}"
 hermes_docker_watchdog_enabled: true
 hermes_hausfee_enabled: true

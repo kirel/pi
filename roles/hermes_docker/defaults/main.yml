@@ -134,6 +134,8 @@ hermes_docker_agent_caddy_enabled: true
 hermes_docker_agent_domain_suffix: kirelabs.org
 hermes_docker_agent_caddy_email: "{{ vault_access_identity_emails.daniel }}"
 hermes_docker_agent_caddy_version: 2.11.4
+# Newer caddy-dns/regfish commits require Caddy >= 2.11.9; bump together.
+hermes_docker_agent_caddy_regfish_version: v0.0.0-20260304102646-e8c40e7e99ad
 hermes_docker_agent_caddy_image: "hermes-agent-caddy:{{ hermes_docker_agent_caddy_version }}"
 hermes_docker_agent_caddy_admin: 127.0.0.1:2019
 hermes_docker_agent_caddy_dashboard_subdomain: dashboard

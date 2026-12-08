@@ -14,6 +14,8 @@ hermes_baremetal_publish_reserved_names:
 hermes_baremetal_publish_static_roots: []
 
 hermes_baremetal_caddy_version: 2.11.4
+# Newer caddy-dns/regfish commits require Caddy >= 2.11.9; bump together.
+hermes_baremetal_caddy_regfish_version: v0.0.0-20260304102646-e8c40e7e99ad
 hermes_baremetal_caddy_image_name: hermes-baremetal-caddy
 hermes_baremetal_caddy_build_dir: /opt/hermes-baremetal/caddy-image
 hermes_baremetal_caddy_install_dir: /usr/local/lib/hermes-baremetal

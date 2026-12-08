@@ -148,4 +148,4 @@ hermes_hausfee_transport_config:
 
 # Resolve only on Ailab and transfer directly into the private container data.
 hermes_hausfee_onepassword_reference: op://homelab/y2h5jcyffdhf2pn4syn6rebxk4/credential
-hermes_hausfee_onepassword_cli_version: "2.38.1"
+hermes_hausfee_onepassword_cli_version: "2.39.0"
