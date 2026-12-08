@@ -16,7 +16,7 @@
 - name: Reject unsupported frozen MCP runtime selection
   ansible.builtin.assert:
     that:
-      - (litellm_mcp_selected_servers | dict2items | selectattr('value.transport', 'defined') | selectattr('value.transport', 'equalto', 'stdio') | map(attribute='key') | sort | list) == ['comfyui', 'immich', 'mealie']
+      - (litellm_mcp_selected_servers | dict2items | selectattr('value.transport', 'defined') | selectattr('value.transport', 'equalto', 'stdio') | map(attribute='key') | sort | list) == ['comfyui', 'immich', 'mealie', 'mealie_trial']
     fail_msg: Frozen runtime must be rebuilt before changing local stdio MCP packages
   when: litellm_mcp_runtime_image | default('') | length > 0
 
@@ -178,6 +178,7 @@
                  | selectattr('value.transport', 'defined')
                  | selectattr('value.transport', 'equalto', 'stdio')
                  | map(attribute='value.command')
+                 | map('basename')
                  | reject('in', litellm_mcp_stdio_default_commands)
                  | unique
                  | join(',') }}

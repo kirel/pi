@@ -4,6 +4,9 @@ FROM {{ litellm_mcp_runtime_image }} AS mcp_runtime
 FROM {{ litellm_proxy_image }}
 COPY --from=mcp_runtime /root/.local/share/uv/tools/immich-photo-manager /root/.local/share/uv/tools/immich-photo-manager
 COPY --from=mcp_runtime /opt/mealie-mcp /opt/mealie-mcp
+{% if 'mealie_trial' in litellm_mcp_selected_servers %}
+COPY --from=mcp_runtime /opt/better-mealie /opt/better-mealie
+{% endif %}
 RUN ln -s /opt/mealie-mcp/bin/mealie-mcp-server /usr/local/bin/mealie-mcp-server
 COPY --from=mcp_runtime /usr/local/lib/node_modules/comfyui-mcp /usr/local/lib/node_modules/comfyui-mcp
 RUN ln -s /root/.local/share/uv/tools/immich-photo-manager/bin/immich-photo-manager /usr/local/bin/immich-photo-manager \

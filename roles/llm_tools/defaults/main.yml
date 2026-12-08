@@ -116,6 +116,7 @@ litellm_mcp_site_owners:
   solidcraft: local
   bambu: local
   mealie: local
+  mealie_trial: local
   dozzle: local
   diyfpv: remote
   fetch: remote
@@ -200,6 +201,48 @@ litellm_mcp_servers:
     install:
       manager: uv
       args: ["https://github.com/rldiao/mealie-mcp-server/archive/86ebf379536cf2b3a07c2007798db02894c51f21.tar.gz"]
+  # Hausfee-only trial; retain the old server for every other consumer.
+  mealie_trial:
+    transport: stdio
+    command: /opt/better-mealie/src/.venv/bin/better-mealie-mcp
+    args: []
+    env:
+      MEALIE_BASE_URL: https://mealie.kirelabs.org
+      MEALIE_API_TOKEN: "{{ vault_mealie_mcp_api_key }}"
+      MEALIE_INCLUDE_TAGS: recipes,organizers,foods,units,households,parser
+      MEALIE_VERIFY_SSL: "true"
+    access_groups: "{{ access_policy | access_server_groups('mealie_trial') }}"
+    timeout: 330
+    connect_timeout: 60
+    # Explicit operations: no admin/auth/users, sharing, exports or file paths.
+    # Binary image PUT is excluded: upstream sends a text field, not a file.
+    allowed_tools:
+      - list_recipes
+      - get_recipes_by_slug
+      - create_recipes
+      - create_recipes_create_url
+      - create_recipes_create_ai
+      - update_recipes_by_slug
+      - patch_recipes_by_slug
+      - create_recipes_by_slug_duplicate
+      - patch_recipes_by_slug_last_made
+      - create_recipes_by_slug_image
+      - delete_recipes_by_slug
+      - list_organizers_categories
+      - create_organizers_categories
+      - get_organizers_categories_by_item
+      - list_organizers_tags
+      - create_organizers_tags
+      - get_organizers_tags_by_item
+      - list_foods
+      - list_units
+      - list_organizers_tools
+      - create_parser_ingredients
+      - list_households_mealplans
+      - list_households_mealplans_today
+      - create_households_mealplans
+      - update_households_mealplans_by_item
+      - delete_households_mealplans_by_item
   dozzle:
     url: "http://100.124.155.112:18019/api/mcp"
     transport: http

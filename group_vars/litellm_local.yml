@@ -2,7 +2,7 @@
 # Cloud clients use Dashserv; keep LAN inference, embeddings and speech here.
 # Frozen existing MCP runtimes; rebuild normally once Wolfi package installs work.
 # Runtime layer preserves existing MCP dependencies and adds the pinned Mealie tool.
-litellm_mcp_runtime_image: local/litellm-mealie-runtime:86ebf379536c-r1
+litellm_mcp_runtime_image: local/litellm-mealie-trial:e3d92af-r1
 litellm_model_site: local
 litellm_mcp_site: local
 # Remote GitHub/n8n verified after T3 restart. Retain only unresolved upstreams:
@@ -21,7 +21,7 @@ litellm_local_mcp_approved_removals:
   - todoist
 
 # Preserve the verified runtime during the host move; upgrade separately.
-litellm_proxy_runtime_image: sha256:8db2589e2be687ba0dba4eb2a9a1a3f18a01bb1af62d66cef134c1d404654d7a
+litellm_proxy_runtime_image: local/litellm-mealie-trial:e3d92af-r1
 litellm_ca_dir: "{{ config_root }}/litellm/ca"
 litellm_trusted_proxy_ranges: ["{{ homelab_nuc_ip }}/32"]
 

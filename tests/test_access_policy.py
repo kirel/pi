@@ -57,8 +57,9 @@ class AccessPolicyTest(unittest.TestCase):
 
     def test_membership_change_drives_grants_and_discovery(self):
         self.policy['client_groups']['household_agents']['members'].remove('hermes-multipurpose')
+        self.policy['discovery_exclusions'].pop('hermes-multipurpose')
         self.assertNotIn('recipes', access_grants(self.policy, 'hermes-multipurpose')['mcp_access_groups'])
-        self.assertNotIn('mealie', access_selection(self.policy, 'hermes-multipurpose', self.owners, 'local'))
+        self.assertNotIn('mealie', access_selection(self.policy, 'hermes-multipurpose', self.owners, 'local').split(','))
 
     def test_new_server_in_existing_capability_follows_group_grants(self):
         self.policy['capabilities']['recipes']['mcp_servers'].append('new_recipe_server')
@@ -70,10 +71,28 @@ class AccessPolicyTest(unittest.TestCase):
 
     def test_catalog_has_exact_declared_groups_and_shared_helper(self):
         self.assertEqual(access_server_groups(self.policy, 'mealie'), ['recipes'])
-        groups = {n for n, c in self.policy['capabilities'].items() if c.get('mcp_servers')}
-        self.assertEqual(set(access_server_groups(self.policy, 'diyfpv')), groups - {'cad_desktops'})
+        groups = {n for n, c in self.policy['capabilities'].items()
+                  if c.get('mcp_servers') and c.get('include_shared_servers', True)}
+        self.assertEqual(set(access_server_groups(self.policy, 'diyfpv')), groups)
         for server in self.owners:
             self.assertTrue(access_server_groups(self.policy, server))
+
+    def test_mealie_trial_is_exclusive_to_hausfee(self):
+        recipients = {name for name in self.policy['clients']
+                      if 'recipes_hausfee_trial' in access_grants(self.policy, name)['mcp_access_groups']}
+        self.assertEqual(recipients, {'hermes-multipurpose'})
+        selected = access_selection(self.policy, 'hermes-multipurpose', self.owners, 'local').split(',')
+        self.assertIn('mealie_trial', selected)
+        self.assertNotIn('mealie', selected)
+        self.assertIn('mealie', access_selection(self.policy, 'hermes-sabine', self.owners, 'local').split(','))
+        self.assertEqual(access_server_groups(self.policy, 'mealie_trial'), ['recipes_hausfee_trial'])
+        catalog = yaml.safe_load((ROOT / 'roles/llm_tools/defaults/main.yml').read_text())
+        tools = catalog['litellm_mcp_servers']['mealie_trial']['allowed_tools']
+        self.assertEqual(len(tools), len(set(tools)))
+        self.assertIn('list_recipes', tools)
+        self.assertIn('create_households_mealplans', tools)
+        self.assertNotIn('update_recipes_by_slug_image', tools)
+        self.assertFalse(any(x in tool for tool in tools for x in ('admin', 'auth', 'token', 'export', 'assets', 'shared')))
 
     def test_private_cad_is_local_and_exclusive_to_its_baremetal_credential(self):
         from filter_plugins.access_policy import access_manifest
