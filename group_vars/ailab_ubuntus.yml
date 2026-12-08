@@ -178,6 +178,7 @@ hermes_docker_agents_config_overrides:
             hermes-bench-qwen-nothink:
               model: Qwen3.8-27B-Instruct-nothink
     skills:
+      disabled: [essensplan, recipe-research-workflows, rezept-skill]
       auto_load:
         - einkaufsliste
         - einkaufsliste-patches

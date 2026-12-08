@@ -1,0 +1,22 @@
+---
+- name: Deploy exact Mealie skills without restarting agents
+  hosts: ailab_ubuntus:hetzner
+  gather_facts: false
+  vars:
+    mealie_skill_repo: /home/daniel/projects/agent-skills
+    mealie_targets: "{{ [{'profile': 'local', 'container': 'hermes-local'}] if inventory_hostname in groups['ailab_ubuntus'] else [{'profile': 'hausfee', 'container': 'hermes-multipurpose'}, {'profile': 'baremetal', 'container': ''}] }}"
+  tasks:
+    - name: Install only the selected skill and native disabled names
+      ansible.builtin.command:
+        argv: >-
+          {{ (['sudo', '-n', 'docker', 'exec', '-i', '--user', '10000', item.container,
+               '/opt/hermes/.venv/bin/python'] if item.container else
+              ['/home/daniel/.hermes/hermes-agent/.venv/bin/python']) +
+              ['-c', lookup('file', 'roles/hermes_docker/files/install-mealie-skill.py')] }}
+        stdin: "{{ {'home': '/opt/data' if item.container else '/home/daniel/.hermes', 'content': lookup('file', mealie_skill_repo ~ '/deployments/mealie/' ~ item.profile ~ '/SKILL.md', rstrip=False), 'apply': not ansible_check_mode} | to_json }}"
+      loop: "{{ mealie_targets }}"
+      loop_control:
+        label: "{{ item.profile }}"
+      register: mealie_skill_install
+      check_mode: false
+      changed_when: (mealie_skill_install.stdout | from_json).changed

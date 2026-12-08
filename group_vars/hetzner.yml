@@ -317,6 +317,7 @@ hermes_docker_agents_config_overrides:
       reasoning_effort: medium
     delegation: "{{ hermes_litellm_cloud_delegation }}"
     skills:
+      disabled: [essensplan, recipe-research-workflows, rezept-skill]
       external_dirs:
         - /skills/global
         - /skills/family
