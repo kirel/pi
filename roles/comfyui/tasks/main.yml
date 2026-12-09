@@ -27,7 +27,7 @@
     name: "{{ comfyui_container_name }}"
     image: "{{ comfyui_image }}"
     image_name_mismatch: recreate
-    pull: "{{ 'autokuma-labels' not in ansible_run_tags }}"
+    pull: "{{ not comfyui_image.startswith('local/') and 'autokuma-labels' not in ansible_run_tags }}"
     state: started
     # user: "{{ comfyui_user }}"
     restart_policy: unless-stopped

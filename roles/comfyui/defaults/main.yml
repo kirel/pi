@@ -2,7 +2,7 @@
 # defaults file for comfyui
 comfyui_config_dir: /etc/comfyui # Static default config dir
 comfyui_storage_path: /opt/comfyui/storage # Static default storage path
-comfyui_image: yanwk/comfyui-boot:cu130-slim
+comfyui_image: local/comfyui:update-20261205
 comfyui_cli_args: "--preview-method latent2rgb --reserve-vram 1.0"
 comfyui_container_name: comfyui
 comfyui_custom_python_packages:

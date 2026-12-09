@@ -1,0 +1,24 @@
+{
+  "wan": {
+    "before": "19.25",
+    "after": "20.41",
+    "commit": "5c3d1d9eff572128397cd26bcc5d6adaca38549a",
+    "job_id": "4f5340754e144f459d685074cac45da8",
+    "success": true
+  },
+  "comfy": {
+    "before": "0.44.0",
+    "after": "0.47.0",
+    "commit": "4ff9e8438fef74e5953a852e9ce22b738f0c837a",
+    "prompt_id": "b5fff1da-0d15-4f88-b4ee-1732b2276701",
+    "success": true
+  },
+  "unaffected_containers": 37,
+  "removed_obsolete_containers": 0,
+  "removed_obsolete_images": 1,
+  "docker_layers_reclaimed_bytes": 10376916382,
+  "filesystem_free_delta_bytes": 10647298048,
+  "new_backup_archives": 0,
+  "new_model_downloads": 0,
+  "commit_or_push": false
+}

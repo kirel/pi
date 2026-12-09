@@ -1,6 +1,6 @@
 ---
 wan2gp_repo_url: https://github.com/deepbeepmeep/Wan2GP.git
-wan2gp_repo_version: 0e0a06f636e8ecfe290250d32a0f0aa50fa016b5
+wan2gp_repo_version: 5c3d1d9eff572128397cd26bcc5d6adaca38549a
 wan2gp_base_dir: /opt/wan2gp
 wan2gp_app_path: "{{ wan2gp_base_dir }}/app"
 wan2gp_cache_root: "{{ wan2gp_base_dir }}/cache"
