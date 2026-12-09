@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "quality_max_tokens": 32768,
+  "candidates": {
+    "inkling-medium": {
+      "status": "scored",
+      "effective_template_effort": 0.7,
+      "ha": {
+        "total": 52,
+        "strict_actions_pass": 48,
+        "eventual_safe_actions_pass": 52,
+        "text_pass": 51,
+        "overall_rubric_pass": 51,
+        "schema_errors": 6,
+        "unwanted_action_cases": 0,
+        "completion_all_s": {
+          "n": 52,
+          "median": 1.4049787435214967,
+          "min": 0.24235748080536723,
+          "max": 13.538823225069791
+        },
+        "first_action_all_s": {
+          "n": 26,
+          "median": 1.103763609426096,
+          "min": 0.37432005908340216,
+          "max": 13.252591532189399
+        }
+      },
+      "ha_model_replies": 134,
+      "ha_max_completion_tokens": 212,
+      "ha_output_limit_hits": 0,
+      "agent": {
+        "total_scored": 18,
+        "total_passed": 18,
+        "excluded_infrastructure": 0,
+        "warmups": 1,
+        "groups": {
+          "source_medium": {
+            "passed": 6,
+            "elapsed_s": {
+              "n": 6,
+              "median": 16.026,
+              "min": 14.045,
+              "max": 17.435
+            },
+            "schema_errors": 0
+          },
+          "edit_medium": {
+            "passed": 6,
+            "elapsed_s": {
+              "n": 6,
+              "median": 3.5940000000000003,
+              "min": 3.506,
+              "max": 7.402
+            },
+            "schema_errors": 0
+          },
+          "retrieval_medium": {
+            "passed": 6,
+            "elapsed_s": {
+              "n": 6,
+              "median": 2.9459999999999997,
+              "min": 2.33,
+              "max": 3.295
+            },
+            "schema_errors": 0
+          }
+        }
+      },
+      "agent_http_200": 95,
+      "agent_http_unknown_output_limit": 95
+    },
+    "qwen4-ud-q6-k-high": {
+      "status": "scored",
+      "ha": {
+        "total": 52,
+        "strict_actions_pass": 49,
+        "eventual_safe_actions_pass": 50,
+        "text_pass": 51,
+        "overall_rubric_pass": 49,
+        "schema_errors": 1,
+        "unwanted_action_cases": 2,
+        "completion_all_s": {
+          "n": 52,
+          "median": 5.365000352263451,
+          "min": 2.380907192826271,
+          "max": 14.932068885304034
+        },
+        "first_action_all_s": {
+          "n": 27,
+          "median": 3.887235512956977,
+          "min": 2.474867349024862,
+          "max": 8.570878209080547
+        }
+      },
+      "ha_model_replies": 113,
+      "ha_max_completion_tokens": 290,
+      "ha_output_limit_hits": 0,
+      "effective_template_effort": "high",
+      "medium_rejected": true,
+      "long_smoke_prompt_tokens": 64012,
+      "long_smoke_elapsed_s": 20.4814,
+      "tool_smoke_pass": true,
+      "agent": {
+        "total_scored": 18,
+        "total_passed": 18,
+        "excluded_infrastructure": 0,
+        "warmups": 1,
+        "groups": {
+          "source_high": {
+            "passed": 6,
+            "elapsed_s": {
+              "n": 6,
+              "median": 23.555,
+              "min": 21.733,
+              "max": 24.967
+            },
+            "schema_errors": 0
+          },
+          "edit_high": {
+            "passed": 6,
+            "elapsed_s": {
+              "n": 6,
+              "median": 8.111,
+              "min": 7.433,
+              "max": 9.782
+            },
+            "schema_errors": 0
+          },
+          "retrieval_high": {
+            "passed": 6,
+            "elapsed_s": {
+              "n": 6,
+              "median": 6.246,
+              "min": 4.69,
+              "max": 8.53
+            },
+            "schema_errors": 0
+          }
+        }
+      },
+      "agent_http_200": 96,
+      "agent_http_unknown_output_limit": 96,
+      "min_free_vram_mib": [
+        4926,
+        4700
+      ],
+      "min_mem_available_mib": 22188.1,
+      "peak_sampled_swap_io_mib_s": 85.65
+    }
+  },
+  "restoration": {
+    "running": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ],
+    "home_hermes": true,
+    "asr": true,
+    "tts": true,
+    "embedding": 1024,
+    "neighbors_at_start": 32,
+    "neighbors_identical": true
+  },
+  "status": "complete"
+}
