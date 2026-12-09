@@ -17,6 +17,17 @@
     - {src: Dockerfile.j2, dest: Dockerfile}
     - {src: compose.yaml.j2, dest: compose.yaml}
 
+- name: Configure desktop text rendering
+  ansible.builtin.copy:
+    src: '{{ item.src }}'
+    dest: '{{ bambu_printer_root }}/{{ item.dest }}'
+    owner: '1000'
+    group: '1000'
+    mode: '0644'
+  loop:
+    - {src: fonts.conf, dest: fonts.conf}
+    - {src: Xresources, dest: config/.Xresources}
+
 - name: Install headless slicer launcher
   ansible.builtin.copy:
     src: slicer-cli
@@ -38,10 +49,14 @@
   changed_when: false
   no_log: true
 
+- name: Maintain the desktop LAN binding
+  ansible.builtin.include_tasks: desktop-lan.yml
+
 - name: Deploy Bambu desktop and gateway
   community.docker.docker_compose_v2:
     project_src: '{{ bambu_printer_root }}'
     build: always
+    services: '{{ bambu_printer_services | default(omit) }}'
 
 - name: Retire obsolete Basic Auth inputs
   ansible.builtin.import_tasks: browser-cleanup.yml

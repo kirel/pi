@@ -70,3 +70,32 @@ resolver aliases were deployed. The Caddy/DNS reconciliation repeated with zero
 changes; the stack check likewise reported zero changes. Browser WebSocket/video
 rendering and access from Daniel's device were not exercised. A separate unrelated
 LiteLLM key denial test was not performed.
+
+## Desktop rendering and LAN setup
+
+The desktop uses only the reserved media GPU via the same NVIDIA runtime/DRI
+mapping as SolidCraft. The MCP/headless slicer does not receive GPUs. Orca's own
+log verified NVIDIA OpenGL on the RTX 5060 Ti; Selkies verified NVENC H.264 and
+DRI3 zero-copy capture. EGL remains Mesa software under this X11 stack; do not
+claim every WebKit surface is GPU accelerated. There is no container CPU quota.
+
+The Bambu networking plugin is required by the GUI even for LAN-only operation;
+it is separate from the MCP's own MQTT/FTPS implementation. The role installs a
+checksum-pinned compatible plugin and seeds only the configured printer's local
+binding, preserving other app settings and a private initial backup. This avoids
+depending on multicast discovery across Docker bridges. Printer credentials stay
+in the existing encrypted variable and private runtime config. No host networking
+or printer-side settings changes are required.
+
+Noto Sans, Noto Mono and Noto Color Emoji were already installed, as on SolidCraft.
+The inherited 192 DPI produced oversized/clipped wx controls. The desktop now
+uses 96 DPI, unit GTK scale, antialiasing and slight hinting. Grayscale glyphs avoid
+subpixel color fringes in H.264 4:2:0. Selkies uses native client resolution rather
+than CSS stretching, with a higher-quality CRF and still-frame refinement. The
+installed Selkies CLI offers no 4:4:4 selector. Existing client-side stream options
+may override defaults; reset those options if an old browser session retains them.
+
+For desktop-only maintenance, use `bambu-printer.yml -e
+'{"bambu_printer_services":["slicer"]}'`. During the font change, the MCP container
+ID and start timestamp were verified unchanged. AMS diagnosis was explicitly
+cancelled; no concurrent-client test or MCP stop was performed for it.

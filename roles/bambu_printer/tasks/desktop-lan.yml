@@ -1,0 +1,81 @@
+---
+- name: Create the persistent Orca networking plugin directory
+  ansible.builtin.file:
+    path: '{{ bambu_printer_root }}/config/.config/OrcaSlicer/plugins'
+    state: directory
+    owner: '1000'
+    group: '1000'
+    mode: '0700'
+- name: Fetch the supported pinned P1S networking plugin
+  ansible.builtin.get_url:
+    url: '{{ bambu_network_plugin_url }}'
+    checksum: 'sha256:{{ bambu_network_plugin_sha256 }}'
+    dest: '{{ bambu_printer_root }}/network-plugin.zip'
+    mode: '0600'
+  register: bambu_plugin_archive
+- name: Inspect the installed plugin revision
+  ansible.builtin.stat:
+    path: '{{ bambu_printer_root }}/config/.config/OrcaSlicer/plugins/.installed-{{ bambu_network_plugin_sha256 }}'
+  register: bambu_plugin_revision
+- name: Stop the desktop before replacing loaded plugin libraries
+  community.docker.docker_compose_v2:
+    project_src: '{{ bambu_printer_root }}'
+    services: [slicer]
+    state: stopped
+  when: bambu_plugin_archive.changed or not bambu_plugin_revision.stat.exists
+- name: Ensure ZIP extraction is available
+  ansible.builtin.apt:
+    name: unzip
+    state: present
+
+- name: Extract the networking plugin
+  ansible.builtin.unarchive:
+    src: '{{ bambu_printer_root }}/network-plugin.zip'
+    dest: '{{ bambu_printer_root }}/config/.config/OrcaSlicer/plugins'
+    remote_src: true
+    creates: '{{ bambu_printer_root }}/config/.config/OrcaSlicer/plugins/.installed-{{ bambu_network_plugin_sha256 }}'
+    owner: '1000'
+    group: '1000'
+- name: Install the versioned networking library selected by Orca
+  ansible.builtin.copy:
+    src: '{{ bambu_printer_root }}/config/.config/OrcaSlicer/plugins/libbambu_networking.so'
+    dest: '{{ bambu_printer_root }}/config/.config/OrcaSlicer/plugins/libbambu_networking_{{ bambu_network_plugin_version }}.so'
+    remote_src: true
+    owner: '1000'
+    group: '1000'
+    mode: '0755'
+- name: Record the installed plugin archive
+  ansible.builtin.copy:
+    content: '{{ bambu_network_plugin_sha256 }}'
+    dest: '{{ bambu_printer_root }}/config/.config/OrcaSlicer/plugins/.installed-{{ bambu_network_plugin_sha256 }}'
+    mode: '0644'
+- name: Install the narrow LAN configuration helper
+  ansible.builtin.copy:
+    src: configure-lan.py
+    dest: '{{ bambu_printer_root }}/configure-lan.py'
+    mode: '0700'
+- name: Configure only the known LAN printer
+  environment:
+    PRINTER_HOST: '{{ bambu_printer_host }}'
+    PRINTER_SERIAL: '{{ bambu_printer_serial }}'
+    PRINTER_TOKEN: '{{ vault_bambu_printer_token }}'
+    PLUGIN_VERSION: '{{ bambu_network_plugin_version }}'
+  no_log: true
+  diff: false
+  block:
+    - name: Check whether LAN setup is needed
+      ansible.builtin.command:
+        argv: [python3, '{{ bambu_printer_root }}/configure-lan.py', '{{ bambu_printer_root }}/config/.config/OrcaSlicer/OrcaSlicer.conf', --check]
+      register: bambu_lan_check
+      changed_when: false
+    - name: Stop only the desktop before editing its configuration
+      community.docker.docker_compose_v2:
+        project_src: '{{ bambu_printer_root }}'
+        services: [slicer]
+        state: stopped
+      when: bambu_lan_check.stdout | default('') == 'changed'
+    - name: Save the LAN binding with private backup
+      ansible.builtin.command:
+        argv: [python3, '{{ bambu_printer_root }}/configure-lan.py', '{{ bambu_printer_root }}/config/.config/OrcaSlicer/OrcaSlicer.conf']
+      when: bambu_lan_check.stdout | default('') == 'changed'
+      changed_when: true

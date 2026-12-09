@@ -5,5 +5,5 @@ COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
 COPY --from=gateway /usr/local/lib/node_modules/supergateway /opt/supergateway
 RUN node /usr/local/lib/node_modules/npm/bin/npm-cli.js install --prefix /opt/bambu bambu-printer-mcp@{{ bambu_printer_version }} && \
-    apt-get update && apt-get install -y --no-install-recommends xvfb && rm -rf /var/lib/apt/lists/*
+    apt-get update && apt-get install -y --no-install-recommends xvfb mesa-utils python3-pil && rm -rf /var/lib/apt/lists/*
 COPY slicer-cli /usr/local/bin/slicer-cli

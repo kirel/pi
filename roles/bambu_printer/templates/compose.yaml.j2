@@ -9,9 +9,30 @@ x-common: &common
 services:
   slicer:
     <<: *common
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['{{ bambu_desktop_gpu_uuid }}']
+              capabilities: [gpu]
+    devices:
+      - source: '{{ bambu_desktop_render_device }}'
+        target: /dev/dri/renderD130
+        permissions: rwm
+    group_add: ['{{ bambu_desktop_render_gid }}']
     shm_size: 512m
     ports: ['127.0.0.1:18476:3000']
     environment:
+      NVIDIA_VISIBLE_DEVICES: '{{ bambu_desktop_gpu_uuid }}'
+      NVIDIA_DRIVER_CAPABILITIES: graphics,display,utility,video
+      SELKIES_SCALING_DPI: '96'
+      SELKIES_USE_CSS_SCALING: 'false'
+      SELKIES_VIDEO_CRF: '18,5-50'
+      SELKIES_VIDEO_PAINTOVER_CRF: '12,5-50'
+      GDK_SCALE: '1'
+      GDK_DPI_SCALE: '1'
       PUID: '1000'
       PGID: '1000'
       HARDEN_DESKTOP: 'true'
@@ -23,6 +44,7 @@ services:
     volumes:
       - ./config:/config
       - ./jobs:/jobs
+      - ./fonts.conf:/etc/fonts/conf.d/99-orca-stream.conf:ro
   mcp:
     <<: *common
     user: '1000:1000'

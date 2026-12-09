@@ -17,3 +17,9 @@ bambu_printer_allowed_tools:
   - upload_file
   - print_3mf
 bambu_slicer_image: lscr.io/linuxserver/orcaslicer:2.5.3@sha256:b5b913a9c34214064724c744c2e44c1c2064f116b3c648845d7733ff142ba3f5
+bambu_desktop_gpu_uuid: GPU-070fdafb-63c8-9e3e-635e-9c29ba36f82f
+bambu_desktop_render_device: /dev/dri/by-path/pci-0000:0d:00.0-render
+bambu_desktop_render_gid: '993'
+bambu_network_plugin_version: '02.08.04'
+bambu_network_plugin_url: https://public-cdn.bblmw.com/upgrade/studio/plugins/02.08.04.60/fd41e5cc78/linux_02.08.04.60.zip
+bambu_network_plugin_sha256: f73d12ec8a179160b78bc58e28dcb71f04bbee3669f3ef45375164ae7d3b8c59
