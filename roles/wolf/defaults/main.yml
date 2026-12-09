@@ -1,0 +1,3 @@
+---
+# Official Steam Fedora linux/amd64 image, checked 2026-11-24.
+wolf_steam_image: ghcr.io/games-on-whales/steam@sha256:0041c8ac97394c8c0f50561e6a62d3568d881197283a22de4fa73546589caa1a

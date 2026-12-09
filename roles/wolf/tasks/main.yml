@@ -73,6 +73,41 @@
   diff: false
   notify: Restart wolf
 
+- name: Install Steam Fedora configuration helper
+  ansible.builtin.copy:
+    src: configure-steam-fedora.py
+    dest: /usr/local/bin/wolf-configure-steam-fedora
+    mode: "0755"
+
+- name: Install scoped Steam sandbox policies
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - { src: apparmor-steam, dest: /etc/apparmor.d/wolf-steam }
+    - { src: steam-seccomp.json, dest: /etc/wolf/steam-seccomp.json }
+
+- name: Load scoped Steam AppArmor policy
+  ansible.builtin.command: apparmor_parser -r /etc/apparmor.d/wolf-steam
+  changed_when: false
+
+- name: Configure existing Steam profiles for Fedora
+  ansible.builtin.command:
+    argv:
+      - /usr/local/bin/wolf-configure-steam-fedora
+      - /etc/wolf/cfg/config.toml
+      - /etc/wolf
+      - "{{ wolf_steam_image }}"
+      - /etc/wolf/steam-seccomp.json
+  register: wolf_steam_config
+  changed_when: "wolf_steam_config.stdout == 'changed'"
+  no_log: true
+  diff: false
+  notify: Restart wolf
+
 - name: Start wolf
   community.docker.docker_compose_v2:
     project_name: wolf
@@ -81,7 +116,8 @@
     definition:
       services:
         wolf:
-          image: ghcr.io/games-on-whales/wolf:stable
+          # Official v2026.11 stable release, pinned to the linux/amd64 manifest.
+          image: ghcr.io/games-on-whales/wolf@sha256:944dcff8039ba905db0c9db86bc9b049abe06a2d1d88acb1dd70665c5c31d659
           privileged: false
           security_opt:
             - apparmor:unconfined
@@ -94,6 +130,8 @@
             WOLF_RENDER_NODE: "{{ wolf_gpu_render_node.stdout }}"
           volumes:
             - /etc/wolf/:/etc/wolf
+            # Dynamic hidraw nodes live directly in /dev; Wolf needs their device numbers for hotplug.
+            - /dev:/dev:ro
             - /tmp/sockets:/tmp/sockets:rw
             - /var/run/docker.sock:/var/run/docker.sock:rw
             - /run/udev:/run/udev:rw
