@@ -10,7 +10,7 @@
     # Tool rollouts rebuild all Hermes services without updating network/proxy sidecars.
     services: >-
       {{ hermes_docker_deploy_services | default(
-        hermes_docker_effective_agent_names | map('regex_replace', '^', 'hermes-') | list
+        hermes_docker_effective_agent_names | difference(hermes_docker_retired_agents) | map('regex_replace', '^', 'hermes-') | list
         if 'hermes-tools' in ansible_run_tags else omit) }}
     dependencies: "{{ false if hermes_docker_deploy_services is defined or 'hermes-tools' in ansible_run_tags else omit }}"
     build: "{{ 'never' if hermes_docker_deploy_services is defined else 'always' }}"

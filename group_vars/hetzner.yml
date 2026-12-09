@@ -103,6 +103,7 @@ hermes_docker_base_image: nousresearch/hermes-agent:v1.0.0
 hermes_docker_agent_caddy_version: "{{ hermes_caddy_version }}"
 hermes_docker_watchdog_enabled: true
 hermes_hausfee_enabled: true
+hermes_docker_retired_agents: [sabine]
 hermes_docker_agent_order:
   - multipurpose
   - marian

@@ -11,7 +11,7 @@ readonly lock_file=/run/lock/hermes-docker-watchdog.lock
 readonly log_tag=hermes-docker-watchdog
 
 agents=(
-{% for agent_name in hermes_docker_effective_agent_names %}
+{% for agent_name in hermes_docker_effective_agent_names | difference(hermes_docker_retired_agents) %}
   {{ agent_name | to_json }}
 {% endfor %}
 )

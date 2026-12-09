@@ -873,7 +873,7 @@
       - https://github.com/Homebrew/brew
       - /home/linuxbrew/.linuxbrew
     creates: "{{ hermes_docker_base_dir }}/{{ item }}/brew/bin/brew"
-  loop: "{{ hermes_docker_effective_agent_names }}"
+  loop: "{{ hermes_docker_effective_agent_names | difference(hermes_docker_retired_agents) }}"
   when: hermes_docker_ensure_running | bool
 
 - name: Apply Hermes config overrides
@@ -927,7 +927,7 @@
             print('ok')
       - "{{ (hermes_docker_config_overrides | combine(hermes_docker_agents_config_overrides.get(agent_name, {}), recursive=True)) | to_json }}"
       - "{{ hermes_docker_config_delete_marker }}"
-  loop: "{{ hermes_docker_effective_agent_names }}"
+  loop: "{{ hermes_docker_effective_agent_names | difference(hermes_docker_retired_agents) }}"
   loop_control:
     loop_var: agent_name
     label: "{{ agent_name }}"
@@ -994,7 +994,7 @@
         (hermes_docker_agent_order | default([])) +
         (hermes_docker_agents_env.keys() | list) +
         (hermes_docker_agents_env_secret.keys() | list)
-      ) | unique
+      ) | unique | difference(hermes_docker_retired_agents)
     }}
   loop_control:
     loop_var: agent_name

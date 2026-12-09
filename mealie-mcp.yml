@@ -130,7 +130,8 @@
       {{ access_policy.clients | dict2items
          | selectattr('key', 'in', access_policy | access_clients_for_capability('recipes'))
          | selectattr('value.docker_agent', 'defined')
-         | selectattr('value.docker_agent', 'in', hermes_docker_agent_order) | list }}
+         | selectattr('value.docker_agent', 'in', hermes_docker_agent_order)
+         | rejectattr('value.docker_agent', 'in', hermes_docker_retired_agents | default([])) | list }}
   tasks:
     - name: Align only the local-gateway selection of Docker agents with the policy
       ansible.builtin.command:

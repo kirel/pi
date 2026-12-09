@@ -1,6 +1,8 @@
 ---
 # Host directory where one isolated Hermes data directory per agent is stored.
 hermes_docker_base_dir: /opt/hermes-agents
+# Retain state and service definitions, but exclude these runtimes from normal starts.
+hermes_docker_retired_agents: []
 
 # Host port publishing for dashboards when hermes_docker_tailscale_enabled is false.
 # Agent N gets hermes_dashboard_base_port + N. Leave bind address empty to publish
