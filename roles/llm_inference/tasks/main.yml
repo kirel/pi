@@ -77,6 +77,18 @@
   become: true
   when: llamaswap_enabled | bool
 
+- name: Install checksum-pinned Silero VAD model
+  tags: [crispasr-vad-model]
+  ansible.builtin.get_url:
+    url: "https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v6.2.0.bin"
+    dest: "{{ llamaswap_crispasr_cache_path }}/ggml-silero-v6.2.0.bin"
+    checksum: "sha256:2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987"
+    owner: "1000"
+    group: "1000"
+    mode: "0644"
+  become: true
+  when: llamaswap_enabled | bool
+
 - name: Ensure CrispASR TTS directories exist
   ansible.builtin.file:
     path: "{{ item }}"

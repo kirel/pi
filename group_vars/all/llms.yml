@@ -747,6 +747,10 @@ llamaswap_models:
       --hf-repo {{ llamaswap_crispasr_model_repo }}:{{ llamaswap_crispasr_model_file }}
       --server-workers {{ llamaswap_crispasr_workers }}
       --language de
+      --vad
+      --vad-model /cache/ggml-silero-v6.2.0.bin
+      --require-vad
+      --vad-speech-pad-ms 1500
     cmd_stop: >-
       docker stop --time 15 {{ llamaswap_crispasr_container_name }}
     proxy: "http://{{ llamaswap_crispasr_container_name }}:{{ llamaswap_crispasr_internal_port }}"
@@ -787,6 +791,10 @@ llamaswap_models:
       -m auto
       --voice-dir {{ llamaswap_crispasr_tts_voices_container_path }}
       --language de
+      --vad
+      --vad-model /cache/ggml-silero-v6.2.0.bin
+      --require-vad
+      --vad-speech-pad-ms 1500
       --i-have-rights
     cmd_stop: >-
       docker stop --time 15 {{ llamaswap_crispasr_tts_container_name }}
@@ -837,6 +845,10 @@ llamaswap_models:
       --backend {{ llamaswap_crispasr_tts_design_backend }}
       -m auto
       --language de
+      --vad
+      --vad-model /cache/ggml-silero-v6.2.0.bin
+      --require-vad
+      --vad-speech-pad-ms 1500
     cmd_stop: >-
       docker stop --time 15 {{ llamaswap_crispasr_tts_design_container_name }}
     proxy: "http://{{ llamaswap_crispasr_tts_design_container_name }}:{{ llamaswap_crispasr_tts_internal_port }}"
