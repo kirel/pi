@@ -1,0 +1,918 @@
+{
+  "date": "2026-11-27",
+  "decision": "deployed",
+  "weights": "thinkingmachines/Inkling-2-Mini@b85c3cf",
+  "vllm_version": "0.1.dev25855+g7cb5dae22",
+  "context": 131072,
+  "candidate_kv_tokens": 230604,
+  "baseline_image": "local/peaster-inkling:5246ccd",
+  "candidate_image": "local/peaster-inkling:5c28b63",
+  "measurements": {
+    "baseline": {
+      "speed": {
+        "cold_none_4096": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.9349,
+            "min": 0.9334,
+            "max": 0.9371
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 1.4911,
+            "min": 1.4246,
+            "max": 1.6416
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4570.25,
+            "min": 4563.43,
+            "max": 4575.87
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 194.71,
+            "min": 187.63,
+            "max": 213.46
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 191.22,
+            "min": 185.04,
+            "max": 209.08
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_low_4096": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.9378,
+            "min": 0.9369,
+            "max": 1.107
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 1.4341,
+            "min": 1.3333,
+            "max": 1.5137
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4562.15,
+            "min": 3848.51,
+            "max": 4564.74
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 182.19,
+            "min": 171.61,
+            "max": 199.46
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 178.35,
+            "min": 168.44,
+            "max": 194.29
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_none_16384": {
+          "ttft_s": {
+            "n": 3,
+            "median": 3.7197,
+            "min": 3.712,
+            "max": 3.7492
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 4.2457,
+            "min": 4.2319,
+            "max": 4.327
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4463.68,
+            "min": 4438.38,
+            "max": 4473.23
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 197.92,
+            "min": 186.49,
+            "max": 206.1
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 194.51,
+            "min": 183.55,
+            "max": 202.18
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_low_16384": {
+          "ttft_s": {
+            "n": 3,
+            "median": 3.73,
+            "min": 3.7224,
+            "max": 3.7469
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 4.4714,
+            "min": 4.385,
+            "max": 4.518
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4452.56,
+            "min": 4436.9,
+            "max": 4471.4
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 173.74,
+            "min": 168.4,
+            "max": 180.77
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 171.33,
+            "min": 166.41,
+            "max": 178.52
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_none_65536": {
+          "ttft_s": {
+            "n": 2,
+            "median": 17.3795,
+            "min": 16.988,
+            "max": 17.771
+          },
+          "first_visible_s": {
+            "n": 2,
+            "median": 18.0699,
+            "min": 17.775,
+            "max": 18.3649
+          },
+          "engine_prefill_tps": {
+            "n": 2,
+            "median": 3798.58,
+            "min": 3710.14,
+            "max": 3887.02
+          },
+          "client_decode_tps": {
+            "n": 2,
+            "median": 174.895,
+            "min": 174.31,
+            "max": 175.48
+          },
+          "engine_decode_tps": {
+            "n": 2,
+            "median": 173.595,
+            "min": 171.76,
+            "max": 175.43
+          },
+          "prefix_cache_hits_delta": {
+            "n": 2,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_low_65536": {
+          "ttft_s": {
+            "n": 3,
+            "median": 18.2696,
+            "min": 17.1378,
+            "max": 18.3006
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 18.8585,
+            "min": 17.8697,
+            "max": 19.1379
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 3611.62,
+            "min": 3602.24,
+            "max": 3847.73
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 163.21,
+            "min": 159.13,
+            "max": 185.31
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 161.41,
+            "min": 157.6,
+            "max": 182.27
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "warm_none_16384": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.1048,
+            "min": 0.1041,
+            "max": 0.1112
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 0.7133,
+            "min": 0.6846,
+            "max": 0.7269
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 840.64,
+            "min": 787.27,
+            "max": 844.59
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 176.72,
+            "min": 173.29,
+            "max": 185.64
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 176.09,
+            "min": 170.62,
+            "max": 182.46
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 16384,
+            "min": 16384,
+            "max": 16384
+          }
+        },
+        "warm_low_16384": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.1107,
+            "min": 0.1072,
+            "max": 0.1177
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 0.5774,
+            "min": 0.5562,
+            "max": 0.5849
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 839.17,
+            "min": 723.87,
+            "max": 846.86
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 175.59,
+            "min": 175.39,
+            "max": 182.26
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 171.96,
+            "min": 171.56,
+            "max": 178.29
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 16384,
+            "min": 16384,
+            "max": 16384
+          }
+        },
+        "decode_none_4096": {
+          "ttft_s": {
+            "n": 3,
+            "median": 1.0142,
+            "min": 1.0045,
+            "max": 1.0144
+          },
+          "first_visible_s": {
+            "n": 2,
+            "median": 3.5118,
+            "min": 3.3558,
+            "max": 3.6677
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4251.59,
+            "min": 4245.4,
+            "max": 4279.97
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 115.11,
+            "min": 111.18,
+            "max": 134.78
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 114.97,
+            "min": 111,
+            "max": 134.52
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "decode_low_4096": {
+          "ttft_s": {
+            "n": 3,
+            "median": 1.0262,
+            "min": 0.9996,
+            "max": 1.0363
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 3.5434,
+            "min": 3.3327,
+            "max": 3.5739
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4185.79,
+            "min": 4144.62,
+            "max": 4302.35
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 109.08,
+            "min": 106.31,
+            "max": 122.5
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 108.99,
+            "min": 106.23,
+            "max": 122.35
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "excluded": [
+        [
+          "cold",
+          "none",
+          65536,
+          1
+        ]
+      ],
+      "needle_concurrent": {
+        "found": true,
+        "tokens": 64045,
+        "elapsed_s": 21.549,
+        "companions": {
+          "tts_s": 6.071,
+          "tts_bytes": 117084,
+          "asr_s": 0.302,
+          "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+          "embed_s": 0.063,
+          "embed_dim": 1024,
+          "overlapped_with_llm": true
+        }
+      },
+      "needle_120k": {
+        "found": true,
+        "tokens": 118048,
+        "elapsed_s": 38.154,
+        "companions": null
+      },
+      "concurrency": {
+        "warmup_wall_s": 1.088738553225994,
+        "wall_s": {
+          "n": 3,
+          "median": 1.0786,
+          "min": 1.0773623660206795,
+          "max": 1.081288882996887
+        },
+        "aggregate_tps": {
+          "n": 3,
+          "median": 356.0153,
+          "min": 355.1317377236972,
+          "max": 356.42603836101443
+        },
+        "ttft_s": {
+          "n": 9,
+          "median": 0.4301,
+          "min": 0.07521924888715148,
+          "max": 0.7873507351614535
+        }
+      },
+      "partial_prefix": [
+        {
+          "ttft_s": 3.9132961742579937,
+          "hits": 0
+        },
+        {
+          "ttft_s": 0.15135646564885974,
+          "hits": 16384
+        }
+      ],
+      "gpu": {
+        "0": {
+          "min_free_mib": 4282,
+          "max_temp_c": 90
+        },
+        "1": {
+          "min_free_mib": 3172,
+          "max_temp_c": 92
+        },
+        "2": {
+          "min_free_mib": 14018,
+          "max_temp_c": 49
+        }
+      }
+    },
+    "2048": {
+      "speed": {
+        "cold_none_4096": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.9381,
+            "min": 0.9196,
+            "max": 0.9519
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 1.6062,
+            "min": 1.6029,
+            "max": 1.6319
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4573.87,
+            "min": 4487.47,
+            "max": 4649.9
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 171.3,
+            "min": 165.49,
+            "max": 184.69
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 168.66,
+            "min": 163.22,
+            "max": 181.88
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_low_4096": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.9448,
+            "min": 0.9283,
+            "max": 0.9565
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 1.5111,
+            "min": 1.503,
+            "max": 1.6433
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4527.88,
+            "min": 4478.86,
+            "max": 4610.98
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 160.19,
+            "min": 153.14,
+            "max": 161
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 157.39,
+            "min": 151.21,
+            "max": 158.18
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_none_16384": {
+          "ttft_s": {
+            "n": 3,
+            "median": 3.8681,
+            "min": 3.8203,
+            "max": 3.9183
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 4.5571,
+            "min": 4.3924,
+            "max": 4.8236
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4293.7,
+            "min": 4245.79,
+            "max": 4349.65
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 167.67,
+            "min": 162.31,
+            "max": 186.55
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 165.83,
+            "min": 159.96,
+            "max": 183.19
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_low_16384": {
+          "ttft_s": {
+            "n": 3,
+            "median": 3.8864,
+            "min": 3.858,
+            "max": 3.8921
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 4.5288,
+            "min": 4.517,
+            "max": 4.6202
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4272.65,
+            "min": 4267.6,
+            "max": 4314.64
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 174.09,
+            "min": 172.91,
+            "max": 175.59
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 171.25,
+            "min": 170.29,
+            "max": 173.22
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_none_65536": {
+          "ttft_s": {
+            "n": 3,
+            "median": 16.4831,
+            "min": 16.4362,
+            "max": 17.0784
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 17.1643,
+            "min": 17.0008,
+            "max": 17.8645
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4004.16,
+            "min": 3868.1,
+            "max": 4017.89
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 162.33,
+            "min": 140.09,
+            "max": 188.24
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 160.29,
+            "min": 138.7,
+            "max": 185.07
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "cold_low_65536": {
+          "ttft_s": {
+            "n": 3,
+            "median": 16.235,
+            "min": 16.2062,
+            "max": 16.9713
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 16.9246,
+            "min": 16.8904,
+            "max": 17.7106
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4062.79,
+            "min": 3885.88,
+            "max": 4072.79
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 164.34,
+            "min": 154,
+            "max": 168.97
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 163.93,
+            "min": 152.41,
+            "max": 166.69
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "warm_none_16384": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.1088,
+            "min": 0.0994,
+            "max": 0.1091
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 0.55,
+            "min": 0.5458,
+            "max": 0.5714
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 834.18,
+            "min": 830.9,
+            "max": 853.96
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 174.73,
+            "min": 174.72,
+            "max": 176.97
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 171.25,
+            "min": 171.22,
+            "max": 173.31
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 16384,
+            "min": 16384,
+            "max": 16384
+          }
+        },
+        "warm_low_16384": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.1017,
+            "min": 0.1017,
+            "max": 0.1222
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 0.5461,
+            "min": 0.5227,
+            "max": 0.5526
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 876.26,
+            "min": 725.03,
+            "max": 877.08
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 174.7,
+            "min": 170.39,
+            "max": 175.96
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 170.9,
+            "min": 166.91,
+            "max": 172.05
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 16384,
+            "min": 16384,
+            "max": 16384
+          }
+        },
+        "decode_none_4096": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.9278,
+            "min": 0.9272,
+            "max": 0.9296
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 3.3528,
+            "min": 3.0834,
+            "max": 4.0933
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4648.78,
+            "min": 4640.9,
+            "max": 4651.38
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 127.29,
+            "min": 113.89,
+            "max": 134.32
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 127.11,
+            "min": 113.79,
+            "max": 134.02
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "decode_low_4096": {
+          "ttft_s": {
+            "n": 3,
+            "median": 0.9283,
+            "min": 0.9252,
+            "max": 0.929
+          },
+          "first_visible_s": {
+            "n": 3,
+            "median": 3.2678,
+            "min": 3.0171,
+            "max": 3.4861
+          },
+          "engine_prefill_tps": {
+            "n": 3,
+            "median": 4646.68,
+            "min": 4632.08,
+            "max": 4653.43
+          },
+          "client_decode_tps": {
+            "n": 3,
+            "median": 118.12,
+            "min": 111.5,
+            "max": 125.96
+          },
+          "engine_decode_tps": {
+            "n": 3,
+            "median": 118,
+            "min": 111.4,
+            "max": 125.81
+          },
+          "prefix_cache_hits_delta": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "needle_concurrent": {
+        "found": true,
+        "tokens": 64046,
+        "elapsed_s": 22.856,
+        "companions": {
+          "tts_s": 6.035,
+          "tts_bytes": 117084,
+          "asr_s": 0.299,
+          "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+          "embed_s": 0.035,
+          "embed_dim": 1024,
+          "overlapped_with_llm": true
+        }
+      },
+      "needle_120k": {
+        "found": true,
+        "tokens": 118049,
+        "elapsed_s": 36.0708,
+        "companions": null
+      },
+      "concurrency": {
+        "warmup_wall_s": 5.225891978945583,
+        "wall_s": {
+          "n": 3,
+          "median": 0.8671,
+          "min": 0.7482201899401844,
+          "max": 0.8723330837674439
+        },
+        "aggregate_tps": {
+          "n": 3,
+          "median": 442.8763,
+          "min": 440.19882673895114,
+          "max": 513.2179071921308
+        },
+        "ttft_s": {
+          "n": 9,
+          "median": 0.1513,
+          "min": 0.0778222237713635,
+          "max": 0.22072650818154216
+        }
+      },
+      "partial_prefix": [
+        {
+          "ttft_s": 0.14773680362850428,
+          "hits": 16384
+        },
+        {
+          "ttft_s": 0.14729341212660074,
+          "hits": 16384
+        }
+      ],
+      "gpu": {
+        "0": {
+          "min_free_mib": 4424,
+          "max_temp_c": 91
+        },
+        "1": {
+          "min_free_mib": 3466,
+          "max_temp_c": 92
+        },
+        "2": {
+          "min_free_mib": 14004,
+          "max_temp_c": 50
+        }
+      }
+    }
+  }
+}
