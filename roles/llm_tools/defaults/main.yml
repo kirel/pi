@@ -77,7 +77,7 @@ litellm_pass_through_endpoints:
 # --- WanGP MCP Settings ---
 wan2gp_mcp_host_for_litellm: "192.168.50.10"
 wan2gp_mcp_port: "{{ wan2gp_port | default(7860) }}"
-ha_mcp_version: "8.1.1"
+ha_mcp_version: "9.4.0"
 ha_mcp_image: "ghcr.io/homeassistant-ai/ha-mcp:{{ ha_mcp_version }}"
 ha_mcp_container_name: "ha-mcp"
 ha_mcp_port: 8086
