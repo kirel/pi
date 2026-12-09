@@ -15,7 +15,7 @@
       changed_when: false
 
 - name: Build effective Hermes environment and agent maps
-  tags: [hermes-tools, hermes-skills, hermes-config, hermes-network, hermes-env]
+  tags: [hermes-tools, hermes-skills, hermes-config, hermes-speech, hermes-network, hermes-env]
   ansible.builtin.set_fact:
     hermes_docker_effective_global_env: >-
       {{
@@ -877,7 +877,9 @@
   when: hermes_docker_ensure_running | bool
 
 - name: Apply Hermes config overrides
-  tags: [hermes-config]
+  tags: [hermes-config, hermes-speech]
+  vars:
+    speech_only: "{{ 'hermes-speech' in ansible_run_tags and 'hermes-config' not in ansible_run_tags }}"
   ansible.builtin.command:
     argv:
       - docker
@@ -920,20 +922,23 @@
             config = {}
         updated = merge(copy.deepcopy(config), json.loads(sys.argv[1]))
         if updated != config:
-            path.chmod(path.stat().st_mode | 0o200)
-            yaml.dump(updated, path)
+            if sys.argv[3] == 'apply':
+                path.chmod(path.stat().st_mode | 0o200)
+                yaml.dump(updated, path)
             print('changed')
         else:
             print('ok')
-      - "{{ (hermes_docker_config_overrides | combine(hermes_docker_agents_config_overrides.get(agent_name, {}), recursive=True)) | to_json }}"
+      - "{{ ({'stt': {'openai': {'base_url': hermes_litellm_speech_base_url ~ '/v1'}}, 'tts': {'openai': {'base_url': hermes_litellm_speech_base_url ~ '/v1'}}} if speech_only else (hermes_docker_config_overrides | combine(hermes_docker_agents_config_overrides.get(agent_name, {}), recursive=True))) | to_json }}"
       - "{{ hermes_docker_config_delete_marker }}"
+      - "{{ 'check' if ansible_check_mode else 'apply' }}"
   loop: "{{ hermes_docker_effective_agent_names | difference(hermes_docker_retired_agents) }}"
   loop_control:
     loop_var: agent_name
     label: "{{ agent_name }}"
   register: hermes_docker_config_apply
   changed_when: "'changed' in hermes_docker_config_apply.stdout"
-  notify: Recreate Hermes Docker agents
+  check_mode: false
+  notify: "{{ [] if speech_only else ['Recreate Hermes Docker agents'] }}"
   no_log: true
   when:
     - hermes_docker_ensure_running | bool

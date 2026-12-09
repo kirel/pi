@@ -20,6 +20,19 @@ about backend ownership, not a new permission grant.
 
 ## Fixed
 
+Speech-only rollout uses the existing role task:
+
+```sh
+uv run ansible-playbook setup.yml --tags hermes-speech --limit hetzner,ailab_ubuntus --list-tasks
+uv run ansible-playbook setup.yml --tags hermes-speech --limit hetzner,ailab_ubuntus --check --diff
+uv run ansible-playbook setup.yml --tags hermes-speech --limit hetzner,ailab_ubuntus
+```
+
+The tag selects environment/agent-map preparation and the existing config-override
+task. It changes only `stt.openai.base_url` and `tts.openai.base_url`, skips retired
+agents, supports a real read-only check, and does not notify a restart handler.
+The broader `hermes-config` tag retains its full-config/restart behavior.
+
 Docker STT/TTS defaults inherited `hermes_litellm_base_url`, which Hetzner sets
 to Remote. Remote has no `home-*` speech routes. Speech now has its own local
 base in `group_vars/all/hermes_routing.yml:5`, used by
