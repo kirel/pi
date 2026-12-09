@@ -1,0 +1,5 @@
+---
+kiosk_ground_control_root: /opt/kiosk-ground-control
+kiosk_ground_control_image: ghcr.io/jxlarrea/kiosk-satellite-ground-control@sha256:6b253c6c11dcd9ccde8bbe4f06037f8d61d360a20753db5892cf9943f2339647
+kiosk_ground_control_bind: 192.168.50.5
+kiosk_ground_control_ha_url: https://homeassistant.kirelabs.org

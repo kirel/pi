@@ -44,6 +44,14 @@ services:
     tls_resolvers: [1.1.1.1]
     group: Productivity
     public: false
+  ground-control:
+    name: Ground Control
+    target: "{{ homelab_nuc_ip }}"
+    http_port: 10900
+    domain: ground-control.kirelabs.org
+    group: Smart Home
+    public: false
+    tls_resolvers: [1.1.1.1]
   jitsi:
     name: Jitsi Private
     target: ailab-ubuntu.lan

@@ -1,0 +1,6 @@
+---
+- name: Deploy standalone LAN Ground Control
+  hosts: homelab-nuc
+  become: true
+  roles:
+    - kiosk_ground_control

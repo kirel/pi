@@ -1,0 +1,22 @@
+services:
+  ground-control:
+    image: "{{ kiosk_ground_control_image }}"
+    container_name: kiosk-ground-control
+    restart: unless-stopped
+    ports:
+      - "{{ kiosk_ground_control_bind }}:10900:10900"
+    environment:
+      HA_URL: "{{ kiosk_ground_control_ha_url }}"
+      AUTH: homeassistant
+      MODEL: light
+      THREADS: "2"
+      KEEP_AUDIO: "false"
+      MDNS: "false"
+      UPDATE_CHECK: "false"
+    volumes:
+      - "{{ kiosk_ground_control_root }}/data:/data"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

@@ -1,0 +1,36 @@
+---
+- name: Restrict Ground Control to the approved NUC
+  ansible.builtin.assert:
+    that: inventory_hostname == 'homelab-nuc'
+
+- name: Create private persistent Ground Control data directory
+  ansible.builtin.file:
+    path: "{{ kiosk_ground_control_root }}/data"
+    state: directory
+    mode: "0700"
+
+- name: Render standalone Ground Control Compose
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ kiosk_ground_control_root }}/compose.yml"
+    mode: "0600"
+
+- name: Validate Ground Control Compose
+  ansible.builtin.command:
+    argv: [docker, compose, -f, "{{ kiosk_ground_control_root }}/compose.yml", config, --quiet]
+  changed_when: false
+
+- name: Ensure the pinned official CPU image is available
+  community.docker.docker_image:
+    name: "{{ kiosk_ground_control_image }}"
+    source: pull
+
+- name: Start only Ground Control
+  community.docker.docker_compose_v2:
+    project_src: "{{ kiosk_ground_control_root }}"
+    files: [compose.yml]
+    services: [ground-control]
+    dependencies: false
+    pull: never
+    build: never
+    state: present
