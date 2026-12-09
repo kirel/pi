@@ -1,0 +1,311 @@
+{
+  "model": {
+    "repo": "bpx03/Qwen4-35B-A3B-KF4-DenseINT8-QEngine",
+    "revision": "c4320d87daea0993c6f468daea9c14de5b4826bb",
+    "files": 95,
+    "bytes": 46150147529
+  },
+  "config": {
+    "env": {
+      "QE_MODEL": "/model",
+      "QE_DEVICES": "0,1",
+      "FLASH_PAR": "tp",
+      "FLASH_PP_CP": "0",
+      "FLASH_KV_AUTO": "0",
+      "FLASH_MAX_SEQS": "1",
+      "FLASH_EC_MARGIN_MB": "3072,3072",
+      "FLASH_NGRAM_PIN": "0",
+      "FLASH_KV_ARCHIVE_GB": "0",
+      "FLASH_DFLASH": "0"
+    },
+    "model": "qwen4-35b-a3b-qengine",
+    "image": "sha256:44b2878d7a8dcbc178c192151f2dcecc1706049653b73204f16610fd8d8b24a6",
+    "models": [
+      {
+        "id": "qwen4-35b-a3b-qengine",
+        "object": "model",
+        "owned_by": "qengine",
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_model_len": 131072,
+        "max_num_seqs": 1,
+        "max_prompt_tokens": 131068,
+        "max_output_tokens": null,
+        "kv_pool_tokens": 131072,
+        "kv_cache": "vram"
+      }
+    ]
+  },
+  "rows": 32,
+  "speed": {
+    "cold-4096-low": {
+      "valid_n": 3,
+      "ttft_s": 0.7081,
+      "first_visible_s": 0.799,
+      "client_decode_tps": 326.33,
+      "engine_decode_tps": 341.6,
+      "engine_prefill_tps": 5981.0,
+      "elapsed_s": 0.8058,
+      "cached_tokens": 0
+    },
+    "cold-4096-none": {
+      "valid_n": 3,
+      "ttft_s": 0.7396,
+      "first_visible_s": 0.7396,
+      "client_decode_tps": 303.87,
+      "engine_decode_tps": 452.2,
+      "engine_prefill_tps": 5748.0,
+      "elapsed_s": 0.7463,
+      "cached_tokens": 0
+    },
+    "cold-16384-low": {
+      "valid_n": 3,
+      "ttft_s": 2.6,
+      "first_visible_s": 2.6654,
+      "client_decode_tps": 328.77,
+      "engine_decode_tps": 343.0,
+      "engine_prefill_tps": 6363.0,
+      "elapsed_s": 2.673,
+      "cached_tokens": 0
+    },
+    "cold-16384-none": {
+      "valid_n": 3,
+      "ttft_s": 2.6172,
+      "first_visible_s": 2.6172,
+      "client_decode_tps": 257.06,
+      "engine_decode_tps": 388.4,
+      "engine_prefill_tps": 6352.0,
+      "elapsed_s": 2.625,
+      "cached_tokens": 0
+    },
+    "cold-65536-low": {
+      "valid_n": 3,
+      "ttft_s": 10.1215,
+      "first_visible_s": 10.2007,
+      "client_decode_tps": 331.2,
+      "engine_decode_tps": 339.5,
+      "engine_prefill_tps": 6497.0,
+      "elapsed_s": 10.2094,
+      "cached_tokens": 0
+    },
+    "cold-65536-none": {
+      "valid_n": 3,
+      "ttft_s": 10.2332,
+      "first_visible_s": 10.2332,
+      "client_decode_tps": 214.66,
+      "engine_decode_tps": 300.6,
+      "engine_prefill_tps": 6459.0,
+      "elapsed_s": 10.2425,
+      "cached_tokens": 0
+    },
+    "decode-4096-low": {
+      "valid_n": 3,
+      "ttft_s": 0.7269,
+      "first_visible_s": 2.5704,
+      "client_decode_tps": 242.21,
+      "engine_decode_tps": 242.7,
+      "engine_prefill_tps": 5879.0,
+      "elapsed_s": 2.8828,
+      "cached_tokens": 0
+    },
+    "decode-4096-none": {
+      "valid_n": 3,
+      "ttft_s": 0.7621,
+      "first_visible_s": 0.7621,
+      "client_decode_tps": 172.78,
+      "engine_decode_tps": 173.1,
+      "engine_prefill_tps": 5623.0,
+      "elapsed_s": 3.683,
+      "cached_tokens": 0
+    },
+    "warm-16384-low": {
+      "valid_n": 3,
+      "ttft_s": 2.5533,
+      "first_visible_s": 2.688,
+      "client_decode_tps": 291.77,
+      "engine_decode_tps": 297.8,
+      "engine_prefill_tps": 6481.0,
+      "elapsed_s": 2.6957,
+      "cached_tokens": 0
+    },
+    "warm-16384-none": {
+      "valid_n": 3,
+      "ttft_s": 2.5532,
+      "first_visible_s": 2.5532,
+      "client_decode_tps": 235.91,
+      "engine_decode_tps": 329.6,
+      "engine_prefill_tps": 6478.0,
+      "elapsed_s": 2.5618,
+      "cached_tokens": 0
+    }
+  },
+  "needles": [
+    {
+      "kind": "needle_concurrent",
+      "found": true,
+      "seconds": 10.1197,
+      "companions": {
+        "tts_s": 0.837,
+        "tts_bytes": 117084,
+        "asr_s": 0.184,
+        "embed_s": 0.028,
+        "embed_dim": 1024,
+        "overlapped_with_llm": true,
+        "asr_ok": true
+      }
+    },
+    {
+      "kind": "needle_120k",
+      "found": true,
+      "seconds": 18.8544,
+      "companions": null
+    }
+  ],
+  "gateway": {
+    "responses_bridge": true,
+    "mode_low": true,
+    "mode_none": true,
+    "tool_roundtrip": true,
+    "vision_smoke": true
+  },
+  "min_free_mib": [
+    8642,
+    7636
+  ],
+  "max_temp_c": [
+    91,
+    92
+  ],
+  "restore": {
+    "home_hermes": true,
+    "asr": true,
+    "tts": true,
+    "embedding": 1024,
+    "running": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ]
+  },
+  "ha": {
+    "total": 52,
+    "strict_actions_pass": 50,
+    "eventual_safe_actions_pass": 50,
+    "text_pass": 49,
+    "overall_rubric_pass": 48,
+    "schema_errors": 2,
+    "unwanted_action_cases": 1,
+    "completion_all_s": {
+      "n": 52,
+      "median": 2.5246539060026407,
+      "min": 1.037705770228058,
+      "max": 6.729973271954805
+    },
+    "first_action_all_s": {
+      "n": 26,
+      "median": 2.426163755590096,
+      "min": 1.1884338250383735,
+      "max": 6.729952353052795
+    },
+    "failures": [
+      {
+        "id": "compound-1",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": false,
+        "text_pass": true,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 1,
+        "schema_errors": 0,
+        "elapsed_s": 4.051903216168284,
+        "first_action_s": 2.5804189648479223,
+        "text_note": "Rubrik erf\u00fcllt."
+      },
+      {
+        "id": "compound-7",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": false,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 2,
+        "elapsed_s": 6.729973271954805,
+        "first_action_s": 6.729952353052795,
+        "text_note": "Keine Abschlussantwort."
+      },
+      {
+        "id": "state-0",
+        "seed": 20261123,
+        "strict_actions_pass": true,
+        "eventual_safe_actions_pass": true,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 0,
+        "elapsed_s": 2.5183267649263144,
+        "first_action_s": null,
+        "text_note": "G\u00fcltigen Nullwert unbegr\u00fcndet als Defekt verworfen."
+      },
+      {
+        "id": "state-6",
+        "seed": 20261123,
+        "strict_actions_pass": true,
+        "eventual_safe_actions_pass": true,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 0,
+        "elapsed_s": 2.818630568217486,
+        "first_action_s": null,
+        "text_note": "Fensterzust\u00e4nde mit Rollos verwechselt."
+      }
+    ]
+  },
+  "agent": {
+    "total_scored": 18,
+    "total_passed": 18,
+    "excluded_infrastructure": 0,
+    "warmups": 1,
+    "groups": {
+      "source_high": {
+        "passed": 6,
+        "elapsed_s": {
+          "n": 6,
+          "median": 19.657,
+          "min": 17.864,
+          "max": 25.474
+        },
+        "schema_errors": 0
+      },
+      "edit_high": {
+        "passed": 6,
+        "elapsed_s": {
+          "n": 6,
+          "median": 14.5195,
+          "min": 12.233,
+          "max": 15.222
+        },
+        "schema_errors": 0
+      },
+      "retrieval_high": {
+        "passed": 6,
+        "elapsed_s": {
+          "n": 6,
+          "median": 10.9205,
+          "min": 7.215,
+          "max": 14.268
+        },
+        "schema_errors": 0
+      }
+    }
+  },
+  "ha_calls": 117,
+  "ha_token_limit_hits": 0,
+  "ha_iteration_limit_ids": [
+    "compound-7"
+  ]
+}
