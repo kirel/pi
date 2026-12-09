@@ -1,5 +1,5 @@
 ---
-t3_code_version: "0.1.12-nightly.20261120.5009"
+t3_code_version: "0.1.12-nightly.20261124.5191"
 t3_code_node_image: "node:24-bookworm"
 t3_code_image: "local/t3-code:{{ t3_code_version }}"
 t3_code_codex_version: "0.166.0"

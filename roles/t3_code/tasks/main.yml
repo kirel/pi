@@ -110,6 +110,7 @@
           environment:
             HOME: "{{ t3_code_home_container_path }}"
             T3CODE_HOME: /data
+            T3CODE_TELEMETRY_ENABLED: "false"
             LITELLM_TRUST_PROXY_LIMITS: "1"
             NPM_CONFIG_CACHE: /data/npm-cache
             NODE_ENV: production
