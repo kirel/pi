@@ -49,6 +49,7 @@ def main():
     ap.add_argument('--max-tokens', type=int, default=6000)
     ap.add_argument('--timeout', type=float, default=600)
     ap.add_argument('--extra-body', default='{}', help='JSON merged into every request')
+    ap.add_argument('--allow-cache', action='store_true', help='do not send LiteLLM cache bypass (direct engine)')
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
 
@@ -72,7 +73,8 @@ def main():
             ids = order[b:b + args.batch]
             body = build_request(args.model, fx['sections'], fx['rules'], fx['examples'],
                                  [cases[i] for i in ids], max_tokens=args.max_tokens)
-            body['cache'] = {'no-cache': True}  # repeats must reach the model, not LiteLLM's response cache
+            if not args.allow_cache:
+                body['cache'] = {'no-cache': True}  # repeats must reach the model, not LiteLLM's response cache
             body.update(extra)
             t0 = time.monotonic()
             got, error, usage, finish = {}, None, {}, None
@@ -131,6 +133,7 @@ def main():
         'finished': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'model': args.model, 'base_url': args.base_url, 'seed': args.seed, 'repeats': args.repeats,
         'batch': args.batch, 'max_tokens': args.max_tokens, 'extra_body': extra,
+        'litellm_cache_bypass': not args.allow_cache,
         'fixture': {'path': str(FIXTURE.relative_to(HERE.parent)), 'sha256': sha256(FIXTURE)},
         'harness': {'path': 'scripts/benchmark_shopping_sort.py', 'sha256': sha256(__file__),
                     'sort_prompt_sha256': sha256(HERE / 'shopping' / 'sort_prompt.py')},

@@ -19,5 +19,11 @@
     "tools.json": "bdd4f1a91e6c0b0b73ea675fc40d5aa09f5c67e6f6a5c3bbf76c121410ef5c99"
   },
   "harness_sha256": "fdd6be24800e0b37e9c480c67deeb6c1790d989fc078ae27e5ede67af3e15fdd",
-  "system_prompt_sha256": "c412cbb47b2052d77877966a3b23ba0906bca617adc941ad3996e3cdd95c3308"
+  "system_prompt_sha256": "c412cbb47b2052d77877966a3b23ba0906bca617adc941ad3996e3cdd95c3308",
+  "rescored": {
+    "protocol": "ha-assist/v0.1",
+    "at": "2026-12-09T23:38:05+00:00",
+    "cases_sha256": "ba1f55e38c219d004928adf97532e72347815b6ee5dac3023d82935113611dd7",
+    "harness_sha256": "675b6aed9a3054f304c3f54a3707fe7cd1eedc8a0890d0defc4ceb3a9183fe38"
+  }
 }

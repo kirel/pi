@@ -196,7 +196,7 @@ cover the test; follow the standard protocol and report template in
      separation, vision if supported).
   2. **Decision benchmark (before switching `home-hermes` / `home-ha`):**
      Screening plus the simulated Home Assistant Assist suite
-     (`scripts/benchmark_ha_assist.py`, preliminary `ha-assist/v0`: production
+     (`scripts/benchmark_ha_assist.py`, preliminary `ha-assist/v0.1`: production
      prompt, captured tool schemas, synthetic home; tracking pass rate and
      unrequested actions separately). The legacy 52-case suite is only for
      historical comparison; the Hermes `AIAgent` suite has been removed.

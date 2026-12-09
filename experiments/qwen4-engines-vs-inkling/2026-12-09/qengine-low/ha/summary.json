@@ -1,0 +1,73 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "model": "Qwen4-35B-A3B-QEngine",
+  "repeats": 2,
+  "cases": 52,
+  "rows": 104,
+  "pass_rate": 0.9808,
+  "actions_pass_rate": 0.9808,
+  "reply_pass_rate": 1.0,
+  "style_ok_rate": 1.0,
+  "by_category": {
+    "announcement": 1.0,
+    "device": 0.9091,
+    "info": 1.0,
+    "knowledge": 1.0,
+    "music": 1.0,
+    "noise": 1.0,
+    "shopping": 1.0,
+    "timer": 1.0
+  },
+  "rows_with_unrequested_actions": 0,
+  "rows_with_wrong_action_args": 0,
+  "rows_with_forbidden_tools": 0,
+  "rows_with_tool_errors": 0,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 3.43,
+    "p90": 3.67,
+    "max": 5.3
+  },
+  "failures": {
+    "d03": {
+      "prompt": "Mach das Rollo im Schlafzimmer runter.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "area": "Schlafzimmer",
+                "domain": [
+                  "cover"
+                ],
+                "position": 100
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Schlafzimmer ist runter.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "name": "Rollo Schlafzimmer",
+                "area": "Schlafzimmer",
+                "position": 100
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Schlafzimmer ist runter.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

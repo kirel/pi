@@ -1,0 +1,419 @@
+{
+  "inkling-none": {
+    "ha": {
+      "rows": 156,
+      "pass_rate": 0.9679,
+      "actions": 0.9679,
+      "reply": 1.0,
+      "unrequested_rows": 0,
+      "wrong_args_rows": 0,
+      "tool_error_rows": 2,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.8889,
+        "device": 1.0,
+        "info": 0.8889,
+        "knowledge": 1.0,
+        "music": 0.8889,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 1.05,
+      "latency_p90": 1.87,
+      "completion_tokens_median": 157.5,
+      "reasoning_tokens_median": 80.5
+    },
+    "shopping": {
+      "accuracy": 0.9675,
+      "rule": 1.0,
+      "general": 0.9333,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 40,
+      "latency_median": 3.19,
+      "latency_p90": 5.14,
+      "completion_tokens_median": 563,
+      "failures": {
+        "g20": [
+          "Woanders"
+        ],
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "inkling-low": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9423,
+      "actions": 0.9519,
+      "reply": 0.9904,
+      "unrequested_rows": 0,
+      "wrong_args_rows": 0,
+      "tool_error_rows": 4,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 1.0,
+        "device": 0.8182,
+        "info": 0.9167,
+        "knowledge": 1.0,
+        "music": 0.9167,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 0.84,
+      "latency_p90": 1.32,
+      "completion_tokens_median": 122.5,
+      "reasoning_tokens_median": 51.0
+    },
+    "shopping": {
+      "accuracy": 0.9593,
+      "rule": 1.0,
+      "general": 0.9167,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 39,
+      "latency_median": 2.16,
+      "latency_p90": 3.72,
+      "completion_tokens_median": 368,
+      "failures": {
+        "g20": [
+          "Woanders"
+        ],
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "inkling-high": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9423,
+      "actions": 0.9423,
+      "reply": 1.0,
+      "unrequested_rows": 0,
+      "wrong_args_rows": 0,
+      "tool_error_rows": 3,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.6667,
+        "device": 0.9091,
+        "info": 0.9167,
+        "knowledge": 1.0,
+        "music": 0.9167,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 1.35,
+      "latency_p90": 2.32,
+      "completion_tokens_median": 203.5,
+      "reasoning_tokens_median": 119.0
+    },
+    "shopping": {
+      "accuracy": 0.9675,
+      "rule": 1.0,
+      "general": 0.9333,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 39,
+      "latency_median": 5.87,
+      "latency_p90": 10.72,
+      "completion_tokens_median": 1053,
+      "failures": {
+        "g20": [
+          "Woanders"
+        ],
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "qengine-none": {
+    "ha": {
+      "rows": 156,
+      "pass_rate": 0.9551,
+      "actions": 0.9551,
+      "reply": 0.9744,
+      "unrequested_rows": 5,
+      "wrong_args_rows": 0,
+      "tool_error_rows": 0,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 1.0,
+        "device": 0.8485,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 0.9048
+      },
+      "latency_median": 1.79,
+      "latency_p90": 2.0,
+      "completion_tokens_median": 56.5,
+      "reasoning_tokens_median": 0.0
+    },
+    "shopping": {
+      "accuracy": 0.9756,
+      "rule": 1.0,
+      "general": 0.95,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 39,
+      "latency_median": 0.3,
+      "latency_p90": 0.32,
+      "completion_tokens_median": 69,
+      "failures": {
+        "g16": [
+          "Woanders"
+        ],
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "qengine-low": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9808,
+      "actions": 0.9808,
+      "reply": 1.0,
+      "unrequested_rows": 0,
+      "wrong_args_rows": 0,
+      "tool_error_rows": 0,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 1.0,
+        "device": 0.9091,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 3.43,
+      "latency_p90": 3.67,
+      "completion_tokens_median": 81.0,
+      "reasoning_tokens_median": 21.0
+    },
+    "shopping": {
+      "accuracy": 0.9675,
+      "rule": 1.0,
+      "general": 0.9333,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 37,
+      "latency_median": 0.29,
+      "latency_p90": 0.3,
+      "completion_tokens_median": 69,
+      "failures": {
+        "g16": [
+          "Woanders"
+        ],
+        "g19": [
+          ""
+        ],
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "qengine-high": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9808,
+      "actions": 0.9808,
+      "reply": 1.0,
+      "unrequested_rows": 0,
+      "wrong_args_rows": 0,
+      "tool_error_rows": 1,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 1.0,
+        "device": 1.0,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 0.9167,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 0.9286
+      },
+      "latency_median": 3.48,
+      "latency_p90": 3.85,
+      "completion_tokens_median": 92.5,
+      "reasoning_tokens_median": 31.5
+    },
+    "shopping": {
+      "accuracy": 0.9512,
+      "rule": 1.0,
+      "general": 0.9,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 38,
+      "latency_median": 0.29,
+      "latency_p90": 0.3,
+      "completion_tokens_median": 69,
+      "failures": {
+        "g16": [
+          ""
+        ],
+        "g19": [
+          "",
+          "Woanders"
+        ],
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "rustingstrata-none": {
+    "ha": {
+      "rows": 156,
+      "pass_rate": 0.8974,
+      "actions": 0.8974,
+      "reply": 0.9615,
+      "unrequested_rows": 3,
+      "wrong_args_rows": 5,
+      "tool_error_rows": 0,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.7778,
+        "device": 0.8182,
+        "info": 0.8333,
+        "knowledge": 1.0,
+        "music": 0.8889,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 0.8571
+      },
+      "latency_median": 0.83,
+      "latency_p90": 1.08,
+      "completion_tokens_median": 46.5,
+      "reasoning_tokens_median": 0.0
+    },
+    "shopping": {
+      "accuracy": 1.0,
+      "rule": 1.0,
+      "general": 1.0,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 39,
+      "latency_median": 0.85,
+      "latency_p90": 1.35,
+      "completion_tokens_median": 58,
+      "failures": {}
+    }
+  },
+  "rustingstrata-low": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9519,
+      "actions": 0.9519,
+      "reply": 0.9808,
+      "unrequested_rows": 2,
+      "wrong_args_rows": 2,
+      "tool_error_rows": 1,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.6667,
+        "device": 0.8636,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 0.97,
+      "latency_p90": 1.56,
+      "completion_tokens_median": 65.5,
+      "reasoning_tokens_median": 0.0
+    },
+    "shopping": {
+      "accuracy": 0.9919,
+      "rule": 1.0,
+      "general": 0.9833,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 40,
+      "latency_median": 1.45,
+      "latency_p90": 2.58,
+      "completion_tokens_median": 114,
+      "failures": {
+        "g16": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "rustingstrata-high": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9808,
+      "actions": 0.9808,
+      "reply": 1.0,
+      "unrequested_rows": 0,
+      "wrong_args_rows": 1,
+      "tool_error_rows": 1,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.8333,
+        "device": 0.9545,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 1.2,
+      "latency_p90": 2.03,
+      "completion_tokens_median": 88.5,
+      "reasoning_tokens_median": 0.0
+    },
+    "shopping": {
+      "accuracy": 0.9431,
+      "rule": 0.9524,
+      "general": 0.9333,
+      "missing": 6,
+      "request_errors": 0,
+      "stable_cases": 34,
+      "latency_median": 1.98,
+      "latency_p90": 3.25,
+      "completion_tokens_median": 170,
+      "failures": {
+        "r12": [
+          "None"
+        ],
+        "r10": [
+          "None"
+        ],
+        "g16": [
+          "Woanders"
+        ],
+        "g18": [
+          "None"
+        ],
+        "g19": [
+          "None"
+        ],
+        "r16": [
+          "None"
+        ],
+        "g03": [
+          "None"
+        ]
+      }
+    }
+  }
+}

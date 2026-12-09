@@ -1,0 +1,43 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "Qwen4-35B-A3B-QEngine",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9756,
+  "accuracy_rule": 1.0,
+  "accuracy_general": 0.95,
+  "stable_cases": 39,
+  "missing_assignments": 0,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 0.3,
+    "p90": 0.32,
+    "max": 0.4
+  },
+  "completion_tokens_median": 69,
+  "failures": {
+    "g16": {
+      "artikel": "Laufsocken",
+      "accept": [
+        "Decathlon"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 1
+    },
+    "g08": {
+      "artikel": "Gummibärchen",
+      "accept": [
+        "Schneksel"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 2
+    }
+  }
+}

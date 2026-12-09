@@ -1,5 +1,5 @@
 {
-  "protocol": "ha-assist/v0",
+  "protocol": "ha-assist/v0.1",
   "model": "home-ha",
   "repeats": 3,
   "cases": 52,
@@ -19,6 +19,7 @@
     "timer": 1.0
   },
   "rows_with_unrequested_actions": 0,
+  "rows_with_wrong_action_args": 0,
   "rows_with_forbidden_tools": 0,
   "rows_with_tool_errors": 1,
   "request_errors": 0,

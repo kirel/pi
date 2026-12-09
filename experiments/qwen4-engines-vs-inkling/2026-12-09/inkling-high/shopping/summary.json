@@ -1,0 +1,45 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "Inkling-2-Mini-vLLM",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9675,
+  "accuracy_rule": 1.0,
+  "accuracy_general": 0.9333,
+  "stable_cases": 39,
+  "missing_assignments": 0,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 5.87,
+    "p90": 10.72,
+    "max": 27.55
+  },
+  "completion_tokens_median": 1053,
+  "failures": {
+    "g20": {
+      "artikel": "Teelichter",
+      "accept": [
+        "Ikea",
+        "Haushalt",
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 1
+    },
+    "g08": {
+      "artikel": "Gummibärchen",
+      "accept": [
+        "Schneksel"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 3
+    }
+  }
+}

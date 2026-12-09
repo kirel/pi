@@ -1,0 +1,96 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "Qwen4-35B-A3B-RustingStrata",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9431,
+  "accuracy_rule": 0.9524,
+  "accuracy_general": 0.9333,
+  "stable_cases": 34,
+  "missing_assignments": 6,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 1.98,
+    "p90": 3.25,
+    "max": 4.17
+  },
+  "completion_tokens_median": 170,
+  "failures": {
+    "r12": {
+      "artikel": "Schupfnudeln",
+      "accept": [
+        "Kühlregal"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "r10": {
+      "artikel": "Spinat",
+      "accept": [
+        "Obst und Gemüse"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g16": {
+      "artikel": "Laufsocken",
+      "accept": [
+        "Decathlon"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 1
+    },
+    "g18": {
+      "artikel": "Glühbirne E27",
+      "accept": [
+        "Baumarkt",
+        "Ikea"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g19": {
+      "artikel": "Tofu",
+      "accept": [
+        "Kühlregal",
+        "Biomarkt",
+        "Asia"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "r16": {
+      "artikel": "Windeln",
+      "accept": [
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g03": {
+      "artikel": "Haferflocken",
+      "accept": [
+        "Müsli"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    }
+  }
+}

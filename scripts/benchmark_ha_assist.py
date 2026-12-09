@@ -25,7 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FIX = HERE / 'ha_assist'
-PROTOCOL = 'ha-assist/v0'
+PROTOCOL = 'ha-assist/v0.1'  # v0.1: t04/t06 regex fixes, wrong_args split from unrequested; rescoring v0 rows is valid
 MAX_ROUNDS = 6
 READ_ONLY = {'homeassistant__GetLiveContext', 'intent__HassTimerStatus', 'get_weather_forecast', 'calendar__get_events',
              'todo__get_items', 'shopping-assist-mcp__shopping_snapshot', 'script__musik_suchen',
@@ -356,8 +356,12 @@ def score(case, calls, changes, errors, final, finish):
 
     allowed_calls = [s for o in options for s in o.get('calls', [])]
     allowed_entities = {e for o in options for e in o.get('changes', {})}
-    unrequested = [c['tool'] for c in actions
-                   if not any(c['tool'] == s['tool'] and args_match(s.get('args'), c['args']) for s in allowed_calls)]
+    allowed_tools = {s['tool'] for s in allowed_calls}
+    # Unrequested: an action tool no outcome asks for, or a change to an entity no outcome touches.
+    # Wrong args: an expected action tool called with arguments no outcome accepts.
+    unrequested = [c['tool'] for c in actions if c['tool'] not in allowed_tools]
+    wrong_args = [c['tool'] for c in actions if c['tool'] in allowed_tools and
+                  not any(c['tool'] == s['tool'] and args_match(s.get('args'), c['args']) for s in allowed_calls)]
     unrequested += [f'change:{e}' for e in changes if e not in allowed_entities]
     actions_pass = any(option_ok(o) for o in options) and not forbidden and not errors
 
@@ -370,8 +374,53 @@ def score(case, calls, changes, errors, final, finish):
     sentences = len(re.findall(r'[.!?](\s|$)', text))
     style_ok = bool(text) and not re.search(r'(\*\*|^#|^\s*[-*•]\s|^\s*\d+\.\s)', text, re.M) and sentences <= 3
     return dict(passed=actions_pass and reply_pass, actions_pass=actions_pass, reply_pass=reply_pass,
-                style_ok=style_ok, unrequested=unrequested, forbidden=forbidden, tool_errors=len(errors),
+                style_ok=style_ok, unrequested=unrequested, wrong_args=wrong_args, forbidden=forbidden, tool_errors=len(errors),
                 finished=finish == 'stop')
+
+
+def summarize(rows, model, repeats, n_cases):
+    def rate(sel, key='passed'):
+        return round(sum(r[key] for r in sel) / len(sel), 4) if sel else None
+
+    cats = sorted({r['category'] for r in rows})
+    lat = sorted(r['elapsed_s'] for r in rows if not any(e.startswith('request') for e in r['errors']))
+    per_case = {}
+    for r in rows:
+        per_case.setdefault(r['id'], []).append(r)
+    summary = {
+        'protocol': PROTOCOL, 'model': model, 'repeats': repeats, 'cases': n_cases, 'rows': len(rows),
+        'pass_rate': rate(rows), 'actions_pass_rate': rate(rows, 'actions_pass'), 'reply_pass_rate': rate(rows, 'reply_pass'),
+        'style_ok_rate': rate(rows, 'style_ok'),
+        'by_category': {c: rate([r for r in rows if r['category'] == c]) for c in cats},
+        'rows_with_unrequested_actions': sum(bool(r['unrequested']) for r in rows),
+        'rows_with_wrong_action_args': sum(bool(r.get('wrong_args')) for r in rows),
+        'rows_with_forbidden_tools': sum(bool(r['forbidden']) for r in rows),
+        'rows_with_tool_errors': sum(bool(r['tool_errors']) for r in rows),
+        'request_errors': sum(any(e.startswith('request') for e in r['errors']) for r in rows),
+        'latency_s': {'median': statistics.median(lat), 'p90': lat[int(0.9 * (len(lat) - 1))], 'max': lat[-1]} if lat else None,
+        'failures': {i: {'prompt': rs[0]['prompt'], 'failed': sum(not r['passed'] for r in rs),
+                         'examples': [{'calls': r['calls'], 'changes': r['changes'], 'reply': r['final_text'][:200],
+                                       'unrequested': r['unrequested'], 'errors': r['errors']}
+                                      for r in rs if not r['passed']][:2]}
+                     for i, rs in per_case.items() if any(not r['passed'] for r in rs)},
+    }
+    return summary
+
+
+def rescore(out):
+    """Re-grade stored rows with the current cases; no inference."""
+    cases = {c['id']: c for c in json.loads((FIX / 'cases.json').read_text())['cases']}
+    rows = [json.loads(l) for l in (out / 'rows.jsonl').read_text().splitlines()]
+    for r in rows:
+        r.update(score(cases[r['id']], r['calls'], r['changes'], r['errors'], r['final_text'], r['finish_reason']))
+    manifest = json.loads((out / 'manifest.json').read_text())
+    (out / 'rows.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
+    summary = summarize(rows, manifest['model'], manifest['repeats'], len({r['id'] for r in rows}))
+    manifest['rescored'] = {'protocol': PROTOCOL, 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+                            'cases_sha256': sha256(FIX / 'cases.json'), 'harness_sha256': sha256(__file__)}
+    (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
+    (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    print(out, summary['pass_rate'])
 
 
 # ---------- main ------------------------------------------------------------------------------------------------
@@ -389,8 +438,11 @@ def main():
     ap.add_argument('--allow-cache', action='store_true', help='do not send LiteLLM cache bypass (direct vLLM)')
     ap.add_argument('--cases', help='comma-separated case ids or categories')
     ap.add_argument('--warmup', type=int, default=1, help='unscored requests before measuring (cold prefix)')
+    ap.add_argument('--rescore', action='store_true', help='re-grade rows.jsonl in --out without inference')
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
+    if args.rescore:
+        return rescore(Path(args.out))
     args.key = os.environ.get('LITELLM_API_KEY') or sys.exit('LITELLM_API_KEY is not set')
     args.extra = json.loads(args.extra_body)
 
@@ -424,30 +476,7 @@ def main():
                       f"a={int(row['actions_pass'])} r={int(row['reply_pass'])} {row['elapsed_s']:6.1f}s "
                       f"{[c['tool'] for c in row['calls']]} {row['final_text'][:70]!r}", flush=True)
 
-    def rate(sel, key='passed'):
-        return round(sum(r[key] for r in sel) / len(sel), 4) if sel else None
-
-    cats = sorted({r['category'] for r in rows})
-    lat = sorted(r['elapsed_s'] for r in rows if not any(e.startswith('request') for e in r['errors']))
-    per_case = {}
-    for r in rows:
-        per_case.setdefault(r['id'], []).append(r)
-    summary = {
-        'protocol': PROTOCOL, 'model': args.model, 'repeats': args.repeats, 'cases': len(cases), 'rows': len(rows),
-        'pass_rate': rate(rows), 'actions_pass_rate': rate(rows, 'actions_pass'), 'reply_pass_rate': rate(rows, 'reply_pass'),
-        'style_ok_rate': rate(rows, 'style_ok'),
-        'by_category': {c: rate([r for r in rows if r['category'] == c]) for c in cats},
-        'rows_with_unrequested_actions': sum(bool(r['unrequested']) for r in rows),
-        'rows_with_forbidden_tools': sum(bool(r['forbidden']) for r in rows),
-        'rows_with_tool_errors': sum(bool(r['tool_errors']) for r in rows),
-        'request_errors': sum(any(e.startswith('request') for e in r['errors']) for r in rows),
-        'latency_s': {'median': statistics.median(lat), 'p90': lat[int(0.9 * (len(lat) - 1))], 'max': lat[-1]} if lat else None,
-        'failures': {i: {'prompt': rs[0]['prompt'], 'failed': sum(not r['passed'] for r in rs),
-                         'examples': [{'calls': r['calls'], 'changes': r['changes'], 'reply': r['final_text'][:200],
-                                       'unrequested': r['unrequested'], 'errors': r['errors']}
-                                      for r in rs if not r['passed']][:2]}
-                     for i, rs in per_case.items() if any(not r['passed'] for r in rs)},
-    }
+    summary = summarize(rows, args.model, args.repeats, len(cases))
     manifest = {
         'protocol': PROTOCOL, 'started': started.isoformat(timespec='seconds'),
         'finished': datetime.now(timezone.utc).isoformat(timespec='seconds'),

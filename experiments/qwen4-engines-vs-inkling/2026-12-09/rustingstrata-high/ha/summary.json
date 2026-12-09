@@ -1,0 +1,83 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "model": "Qwen4-35B-A3B-RustingStrata",
+  "repeats": 2,
+  "cases": 52,
+  "rows": 104,
+  "pass_rate": 0.9808,
+  "actions_pass_rate": 0.9808,
+  "reply_pass_rate": 1.0,
+  "style_ok_rate": 1.0,
+  "by_category": {
+    "announcement": 0.8333,
+    "device": 0.9545,
+    "info": 1.0,
+    "knowledge": 1.0,
+    "music": 1.0,
+    "noise": 1.0,
+    "shopping": 1.0,
+    "timer": 1.0
+  },
+  "rows_with_unrequested_actions": 0,
+  "rows_with_wrong_action_args": 1,
+  "rows_with_forbidden_tools": 0,
+  "rows_with_tool_errors": 1,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 1.2,
+    "p90": 2.03,
+    "max": 3.63
+  },
+  "failures": {
+    "d01": {
+      "prompt": "Mach das Licht an.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOn",
+              "args": {
+                "area": "Küche",
+                "domain": [
+                  "light"
+                ]
+              }
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_kuche": {
+              "state": "on",
+              "brightness": 100
+            }
+          },
+          "reply": "Licht in der Küche ist an.",
+          "unrequested": [],
+          "errors": [
+            "intent__HassTurnOn: expected array, got str"
+          ]
+        }
+      ]
+    },
+    "a03": {
+      "prompt": "Ruf oben durch, dass jemand die Wäsche aufhängen soll.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "message": "Jemand soll bitte die Wäsche aufhängen."
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Durchsage ist raus: Wäsche aufhängen, bitte.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

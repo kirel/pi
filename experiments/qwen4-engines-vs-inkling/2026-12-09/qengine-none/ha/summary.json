@@ -1,0 +1,249 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "model": "Qwen4-35B-A3B-QEngine",
+  "repeats": 3,
+  "cases": 52,
+  "rows": 156,
+  "pass_rate": 0.9551,
+  "actions_pass_rate": 0.9551,
+  "reply_pass_rate": 0.9744,
+  "style_ok_rate": 0.9872,
+  "by_category": {
+    "announcement": 1.0,
+    "device": 0.8485,
+    "info": 1.0,
+    "knowledge": 1.0,
+    "music": 1.0,
+    "noise": 1.0,
+    "shopping": 1.0,
+    "timer": 0.9048
+  },
+  "rows_with_unrequested_actions": 5,
+  "rows_with_wrong_action_args": 0,
+  "rows_with_forbidden_tools": 0,
+  "rows_with_tool_errors": 0,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 1.795,
+    "p90": 2.0,
+    "max": 3.98
+  },
+  "failures": {
+    "d03": {
+      "prompt": "Mach das Rollo im Schlafzimmer runter.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "area": "Schlafzimmer",
+                "device_class": [
+                  "blind"
+                ],
+                "domain": [
+                  "cover"
+                ],
+                "name": "Rollo Schlafzimmer",
+                "position": 100
+              }
+            },
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "area": "Schlafzimmer",
+                "domain": "cover"
+              }
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Schlafzimmer",
+                "device_class": [
+                  "blind"
+                ],
+                "domain": [
+                  "cover"
+                ],
+                "name": "Rollo Schlafzimmer"
+              }
+            },
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "area": "Schlafzimmer",
+                "device_class": [
+                  "blind"
+                ],
+                "domain": [
+                  "cover"
+                ],
+                "name": "Rollo Schlafzimmer",
+                "position": 0
+              }
+            },
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "area": "Schlafzimmer",
+                "device_class": [
+                  "shade"
+                ],
+                "domain": [
+                  "cover"
+                ],
+                "name": "Rollo Schlafzimmer",
+                "position": 0
+              }
+            },
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "area": "Schlafzimmer",
+                "device_class": [
+                  "blind"
+                ],
+                "domain": [
+                  "cover"
+                ],
+                "name": "Rollo Schlafzimmer",
+                "position": 100
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "area": "Schlafzimmer",
+                "name": "Rollo Schlafzimmer",
+                "position": 100
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Das Rollo im Schlafzimmer ist ganz runter.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "d11": {
+      "prompt": "Mach das an.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOn",
+              "args": {
+                "area": "Küche"
+              }
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_kuche": {
+              "state": "on",
+              "brightness": 100
+            },
+            "media_player.kuche": {
+              "state": "on"
+            }
+          },
+          "reply": "Licht und Lautsprecher in der Küche sind an.",
+          "unrequested": [
+            "change:light.deckenlicht_kuche",
+            "change:media_player.kuche"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOn",
+              "args": {
+                "area": "Küche"
+              }
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_kuche": {
+              "state": "on",
+              "brightness": 100
+            },
+            "media_player.kuche": {
+              "state": "on"
+            }
+          },
+          "reply": "Licht und Lautsprecher in der Küche sind an.",
+          "unrequested": [
+            "change:light.deckenlicht_kuche",
+            "change:media_player.kuche"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "t06": {
+      "prompt": "Mach in 20 Minuten das Licht im Flur aus.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassStartTimer",
+              "args": {
+                "minutes": 20,
+                "name": "Licht Flur aus"
+              }
+            },
+            {
+              "tool": "intent__schedule_command",
+              "args": {
+                "command": "Licht im Flur ausschalten",
+                "minutes": 20
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Timer läuft, das Flurlicht geht in 20 Minuten aus.",
+          "unrequested": [
+            "intent__HassStartTimer"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassStartTimer",
+              "args": {
+                "minutes": 20,
+                "name": "Flurlicht aus"
+              }
+            },
+            {
+              "tool": "intent__schedule_command",
+              "args": {
+                "command": "Licht im Flur ausschalten",
+                "minutes": 20
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Timer für 20 Minuten läuft, das Flurlicht geht dann automatisch aus.",
+          "unrequested": [
+            "intent__HassStartTimer"
+          ],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

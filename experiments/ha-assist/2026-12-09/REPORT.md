@@ -2,6 +2,8 @@
 
 ## 1. Verdict & Scope
 
+Rescored on 2026-12-10 with `ha-assist/v0.1` (regex fixes for t04/t06, wrong arguments counted separately); the result is unchanged at 96.8 %.
+
 First run of the preliminary Assist suite (`ha-assist/v0`,
 `scripts/benchmark_ha_assist.py`). This is a baseline for the current production
 route, not a model comparison.

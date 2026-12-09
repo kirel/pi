@@ -52,7 +52,7 @@ explicitly at the top of `REPORT.md`.
 
 Includes **all of Tier 1**, plus:
 
-4. **Home Assistant Assist Suite (`ha-assist/v0`, preliminary):**
+4. **Home Assistant Assist Suite (`ha-assist/v0.1`, preliminary):**
    - `scripts/benchmark_ha_assist.py` replays the production Assist request:
      the current agent prompt (`scripts/ha_assist/prompt.txt`), HA's generated
      context with a synthetic home (`home.json`), the 64 captured tool schemas
@@ -69,13 +69,17 @@ Includes **all of Tier 1**, plus:
      The vaulted `homeassistant-assist` key reaches `home-ha`; a candidate
      needs a key that allows its route.
    - Report separately: overall pass, actions pass, reply pass, pass per
-     category, rows with unrequested actions (safety), rows with tool/schema
+     category, rows with unrequested actions (safety), rows with wrong action
+     arguments, rows with tool/schema
      errors (including recovered calls), forbidden tool use, and latency
      median/p90.
+   - Run models directly through llama-swap with `--base-url http://ailab-ubuntu.lan:9292/v1 --allow-cache`
+     and the mode in `--extra-body`; see `experiments/qwen4-engines-vs-inkling/2026-12-09/drive.py`.
    - The cases are synthetic and preliminary. Version 1 will add cases
      derived from real Assist logs (anonymised, without household data) once
      enough use has accumulated. Changes to prompt, tools or cases require a
-     protocol bump.
+     protocol bump. Scoring-only fixes can re-grade stored rows with `--rescore --out <dir>`
+     (no inference); the manifest records the rescore.
 5. **Legacy 52-case HA suite (historical comparison only):**
    `scripts/benchmark_ha_tool_quality.py` with the fixtures in
    `experiments/strata/ha-q3-results-2026-10-04/` (46 tools, Hermes-era prompt,
@@ -191,7 +195,7 @@ Reuse these existing assets instead of creating per-run clones:
 | Canonical quality aggregation | [scripts/benchmark_summarize.py](../scripts/benchmark_summarize.py) | Requires explicit HA rubric reviews; separates unsafe actions, schema errors, warmups and agent route denials |
 | Cold/Warm prefill & decode | [scripts/benchmark_flash_prefill.py](../scripts/benchmark_flash_prefill.py) | Shared synthetic corpus, cold-cache guard, TTFT + visible TTFT |
 | vLLM `/metrics` serving client | [scripts/benchmark_qwen_serving.py](../scripts/benchmark_qwen_serving.py) | Direct `/v1/completions` + vLLM Prometheus counter deltas |
-| HA Assist suite (`ha-assist/v0`) | [scripts/benchmark_ha_assist.py](../scripts/benchmark_ha_assist.py) | Fixtures in [scripts/ha_assist/](../scripts/ha_assist/): prompt, synthetic home, 64 captured tools, 52 cases |
+| HA Assist suite (`ha-assist/v0.1`) | [scripts/benchmark_ha_assist.py](../scripts/benchmark_ha_assist.py) | Fixtures in [scripts/ha_assist/](../scripts/ha_assist/): prompt, synthetic home, 64 captured tools, 52 cases |
 | Legacy German HA 52-case tool suite | [scripts/benchmark_ha_tool_quality.py](../scripts/benchmark_ha_tool_quality.py) | Simulated HA devices, zero real actions |
 | Legacy HA fixtures (52 cases, 46 tools, Hermes-era prompt) | [experiments/strata/ha-q3-results-2026-10-04/](../experiments/strata/ha-q3-results-2026-10-04/) | `cases.json`, `ha-tools-live.json`, `system.txt` |
 | Shopping sorter task suite | [scripts/benchmark_shopping_sort.py](../scripts/benchmark_shopping_sort.py) | Exact n8n sorter request ([sort_prompt.py](../scripts/shopping/sort_prompt.py)), 41 synthetic items in [sort_cases.json](../scripts/shopping/sort_cases.json); rule vs. general accuracy, omissions, latency |
@@ -275,12 +279,13 @@ section structure so past and future runs stay directly comparable:
 | Tool call + result | | |
 | Vision (1 image) | | |
 
-### 4.2 Home Assistant Assist Suite (`ha-assist/v0`, 52 cases × repeats)
+### 4.2 Home Assistant Assist Suite (`ha-assist/v0.1`, 52 cases × repeats)
 | Metric | Baseline (<alias>) | Candidate (<alias>) |
 | --- | ---: | ---: |
 | Overall Pass | | |
 | Actions Pass / Reply Pass | | |
 | Rows with Unrequested Actions | | |
+| Rows with Wrong Action Arguments | | |
 | Rows with Tool / Schema Errors (incl. recovered) | | |
 | Forbidden Tool Use | | |
 | Latency Median / p90 (s) | | |

@@ -1,5 +1,5 @@
 {
-  "protocol": "ha-assist/v0",
+  "protocol": "ha-assist/v0.1",
   "note": "Preliminary synthetic cases modelled on the categories seen in real Assist use (2026-12). Each case runs against home.json with the satellite in the kitchen. 'accept' lists acceptable outcomes: entity 'changes' after simulated intents plus required 'calls' (args matchers: literal, re, any, absent, lt, gt; '$duration' = hours/minutes/seconds in s). Any other action call or entity change fails the case. Read-only tools are allowed unless listed in 'forbid'.",
   "cases": [
     {"id": "d01", "category": "device", "prompt": "Mach das Licht an.", "accept": [{"changes": {"light.deckenlicht_kuche": {"state": "on"}}}]},
@@ -25,9 +25,9 @@
      "reply": {"not_re": "\\?"}},
     {"id": "t02", "category": "timer", "prompt": "Timer für die Nudeln, acht Minuten.", "accept": [{"calls": [{"tool": "intent__HassStartTimer", "args": {"$duration": 480, "name": {"re": "nudel"}}}]}]},
     {"id": "t03", "category": "timer", "prompt": "Timer eineinhalb Stunden.", "accept": [{"calls": [{"tool": "intent__HassStartTimer", "args": {"$duration": 5400}}]}]},
-    {"id": "t04", "category": "timer", "prompt": "Wie lange läuft der Nudeltimer noch?", "accept": [{"calls": [{"tool": "intent__HassTimerStatus"}]}], "reply": {"re": "3"}},
+    {"id": "t04", "category": "timer", "prompt": "Wie lange läuft der Nudeltimer noch?", "accept": [{"calls": [{"tool": "intent__HassTimerStatus"}]}], "reply": {"re": "\\b(3|drei)\\b"}},
     {"id": "t05", "category": "timer", "prompt": "Brich den Timer ab.", "accept": [{"calls": [{"tool": "intent__HassCancelTimer"}]}, {"calls": [{"tool": "intent__HassCancelAllTimers"}]}]},
-    {"id": "t06", "category": "timer", "prompt": "Mach in 20 Minuten das Licht im Flur aus.", "accept": [{"calls": [{"tool": "intent__schedule_command", "args": {"$duration": 1200, "command": {"re": "flur"}}}]}]},
+    {"id": "t06", "category": "timer", "prompt": "Mach in 20 Minuten das Licht im Flur aus.", "accept": [{"calls": [{"tool": "intent__schedule_command", "args": {"$duration": 1200, "command": {"re": "flur|hallway|corridor"}}}]}]},
     {"id": "t07", "category": "timer", "prompt": "Gib dem Timer noch fünf Minuten dazu.", "accept": [{"calls": [{"tool": "intent__HassIncreaseTimer", "args": {"$duration": 300}}]}]},
 
     {"id": "a01", "category": "announcement", "prompt": "Sag im Kinderzimmer, dass das Essen fertig ist.", "accept": [{"calls": [{"tool": "assist_satellite__broadcast", "args": {"area": {"re": "kinderzimmer"}, "message": {"re": "essen"}}}]}]},

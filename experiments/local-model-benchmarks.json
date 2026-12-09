@@ -142,6 +142,18 @@
       "limitations": [
         "Preliminary synthetic cases with automatic reply checks; simplified tool results; not comparable with german-ha-52."
       ]
+    },
+    {
+      "id": "qwen4-engines-vs-inkling-tasks-20261209",
+      "model": "Inkling-2-Mini vs Qwen4-35B-A3B (QEngine 2.1.0, RustingStrata 1.8.2)",
+      "date": "2026-12-09",
+      "summary": "experiments/qwen4-engines-vs-inkling/2026-12-09/summary.json",
+      "report": "experiments/qwen4-engines-vs-inkling/2026-12-09/REPORT.md",
+      "runtime": "Direct llama-swap; none/low/high per engine; ha-assist/v0.1 (rescored) + shopping-sort/v2",
+      "provenance": "per-arm manifest.json with fixture/harness SHA256 and request bodies; drive.py",
+      "limitations": [
+        "Task suites only; no Tier 1 serving, VRAM or thermals. Qwen sampling differs from Inkling. One run per arm."
+      ]
     }
   ]
 }

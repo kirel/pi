@@ -1,0 +1,22 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "Qwen4-35B-A3B-RustingStrata",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 1.0,
+  "accuracy_rule": 1.0,
+  "accuracy_general": 1.0,
+  "stable_cases": 39,
+  "missing_assignments": 0,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 0.85,
+    "p90": 1.35,
+    "max": 1.47
+  },
+  "completion_tokens_median": 58,
+  "failures": {}
+}
