@@ -167,8 +167,9 @@ for(const t of todo){
 }
 return [{json:{status,sorted:done,open:todo.length-done.length}}];"""
     nodes = [
-        node('Every 3 minutes', 'n8n-nodes-base.scheduleTrigger', 1.2,
-             {'rule': {'interval': [{'field': 'minutes', 'minutesInterval': 3}]}}),
+        # Fallback only; HA automation einkaufsliste_sortieren triggers the webhook on new items.
+        node('Hourly fallback', 'n8n-nodes-base.scheduleTrigger', 1.2,
+             {'rule': {'interval': [{'field': 'hours', 'hoursInterval': 1}]}}),
         {**node('Sort now', 'n8n-nodes-base.webhook', 2,
                 {'httpMethod': 'POST', 'path': SORT_WEBHOOK, 'responseMode': 'onReceived', 'options': {}}),
          'webhookId': str(uuid.uuid4())},
@@ -190,7 +191,7 @@ return [{json:{status,sorted:done,open:todo.length-done.length}}];"""
         {'id': 'query', 'displayName': 'query', 'required': False, 'defaultMatch': False, 'display': True,
          'canBeUsedToMatch': True, 'type': 'object'}]
     c = {}
-    link(c, [('Every 3 minutes', 'Snapshot'), ('Sort now', 'Snapshot'), ('Snapshot', 'Pick'), ('Pick', 'Classify'),
+    link(c, [('Hourly fallback', 'Snapshot'), ('Sort now', 'Snapshot'), ('Snapshot', 'Pick'), ('Pick', 'Classify'),
              ('Classify', 'Plan'), ('Plan', 'Moves?'), ('Moves?', 'Apply'), ('Apply', 'Record')])
     link(c, [('Moves?', 'Record')], 1)
     return {'name': 'Shopping: Sortieren', 'nodes': layout(nodes), 'connections': c,

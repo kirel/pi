@@ -11,8 +11,12 @@ Eingerichtet am 09.12.2026.
   `shopping_rules` (`list`, `add`, `remove`) oder direkt in der n8n-Oberfläche.
 - **Snapshot mit Regeln:** `shopping_snapshot` liefert zusätzlich `rules` und
   eine Übersicht `by_section`. Apply nutzt weiterhin den rohen Snapshot.
-- **Sortierer** („Shopping: Sortieren“): alle 3 Minuten und per Webhook
-  `shopping-sort` (`shopping_sort_now`). Er nimmt offene Artikel ohne Sektion, die
+- **Sortierer** („Shopping: Sortieren“) startet über den Webhook
+  `shopping-sort`: aus HA, sobald `todo.einkaufsliste` mehr Artikel zählt
+  (Automation `automation.einkaufsliste_neue_artikel_einsortieren`, 30 s
+  Bündelung, `rest_command.shopping_sort` in der manuell gepflegten
+  `configuration.yaml`), per `shopping_sort_now` und stündlich als Rückfallebene.
+  Er nimmt offene Artikel ohne Sektion, die
   er noch nicht bewertet hat, lässt `home-shopping` mit Regeln, Sektionen und
   Beispielen eine Sektion wählen und verschiebt über den bestehenden
   Apply-Workflow (Sperre, Konfliktprüfung, Readback). Bewertete Artikel merkt er
