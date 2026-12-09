@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Standardized local LLM benchmark runner for ailab-ubuntu.
 
-Implements Tier 1 (Screening), Tier 2 (Decision: simulated 52-case German HA +
-disposable Hermes AIAgent via local LiteLLM), and Tier 3 (Concurrent companion
-stress + filled-context needle) from docs/local-model-benchmarks.md.
+Implements Tier 1 (Screening), the legacy 52-case German HA stage, and Tier 3
+(Concurrent companion stress + filled-context needle) from
+docs/local-model-benchmarks.md. The current Assist suite runs separately via
+scripts/benchmark_ha_assist.py.
 
-Never prints or persists API keys, never mutates live Hermes gateway state or
-production aliases, and restores the explicitly selected baseline profile.
+Never prints or persists API keys, never mutates production aliases, and
+restores the explicitly selected baseline profile.
 """
 from __future__ import annotations
 
@@ -17,7 +18,6 @@ import csv
 import hashlib
 import json
 import math
-import os
 import statistics
 import struct
 import subprocess
@@ -66,21 +66,20 @@ PROTOCOLS = {
     "speed": "local-serving-token-budget/v2",
     "smoke": "litellm-real-path/v2",
     "ha": "german-ha-52/v2",
-    "agent": "hermes-two-turn-full-response/v3",
     "concurrency": "warm-16k-c3-128/v1",
 }
 
 
 def write_manifest(out_dir: Path, profiles: dict, stages: set[str], fixtures: Path,
-                   source_dir: Path, ha_seed: int, references: list[str], quality_max_tokens: int = 32768):
+                   ha_seed: int, references: list[str], quality_max_tokens: int = 32768):
     """Record reproducible inputs; never silently mix protocols on resume."""
     inputs = {}
-    for label, root in (("fixtures", fixtures), ("agent_source", source_dir)):
+    for label, root in (("fixtures", fixtures),):
         if root.exists():
             inputs[label] = {str(f.relative_to(root)): hashlib.sha256(f.read_bytes()).hexdigest()
                              for f in sorted(root.rglob("*")) if f.is_file()}
     scripts = ("benchmark_local_model.py", "benchmark_ha_tool_quality.py",
-               "benchmark_hermes_agent.py", "benchmark_qwen_serving.py",
+               "benchmark_qwen_serving.py",
                "benchmark_summarize.py")
     manifest = {
         "schema_version": 1,
@@ -906,73 +905,6 @@ def run_ha_stage(arm: str, prof: dict[str, Any], fixtures_dir: Path, out_dir: Pa
             )
 
 
-def run_agent_stage(arm: str, prof: dict[str, Any], work_dir: Path, source_dir: Path, out_dir: Path, max_tokens: int = 32768):
-    out_file = out_dir / f"{arm}-agent-raw.jsonl"
-    if out_file.exists() and len(out_file.read_text().splitlines()) >= 19:
-        print(f"[AGENT] {arm}: already completed", flush=True)
-        return
-    bench_dir = work_dir / f"agent-bench-{arm}"
-    state_dir = work_dir / f"agent-state-{arm}"
-    bench_dir.mkdir(parents=True, exist_ok=True)
-    state_dir.mkdir(parents=True, exist_ok=True)
-    # Ensure uid 1000 inside container can write
-    subprocess.run(["chmod", "-R", "777", str(bench_dir), str(state_dir)], check=False)
-
-    src_target = bench_dir / "source"
-    if not src_target.exists():
-        subprocess.run(["cp", "-r", str(source_dir), str(src_target)], check=True)
-    agent_script = SCRIPT_DIR / "benchmark_hermes_agent.py"
-    subprocess.run(["cp", str(agent_script), str(bench_dir / "benchmark_hermes_agent.py")], check=True)
-
-    # Get hermes-local image ID
-    hermes_img = subprocess.check_output(
-        ["docker", "inspect", "hermes-local", "--format", "{{.Image}}"],
-        text=True,
-    ).strip()
-    (out_dir / f"{arm}-agent-runtime.json").write_text(json.dumps({
-        "image_id": hermes_img,
-        "harness_sha256": hashlib.sha256(agent_script.read_bytes()).hexdigest(),
-        "low_model": prof["litellm_low_model"],
-        "none_model": prof["litellm_none_model"],
-    }, indent=2) + "\n")
-
-    key = os.environ["BENCHMARK_GATEWAY_KEY"] if prof.get("benchmark_gateway") else get_hermes_litellm_key()
-    stdin_payload = json.dumps({
-        "quality_max_tokens": max_tokens,
-        "key": key,
-        "arm": arm,
-        "base_url": prof.get("benchmark_gateway", LITELLM_URL),
-        "quality_effort": prof.get("quality_effort"),
-        "low_model": prof["litellm_low_model"],
-        "none_model": prof["litellm_none_model"],
-        "ctk_low": prof["ctk_low"],
-        "ctk_none": prof["ctk_none"],
-    })
-
-    cmd = [
-        "docker", "run", "--rm", "-i",
-        "--name", f"local-bench-agent-{arm}",
-        "--user", "1000:1000",
-        "--network", "container:llama-swap",
-        "--cap-drop", "ALL",
-        "--security-opt", "no-new-privileges",
-        "--memory", "3g", "--cpus", "2",
-        "-v", f"{bench_dir}:/bench",
-        "-v", f"{state_dir}:/state",
-        "-e", "HOME=/state",
-        "--entrypoint", "/opt/hermes/.venv/bin/python",
-        hermes_img,
-        "/bench/benchmark_hermes_agent.py",
-    ]
-    print(f"[AGENT] {arm}: launching disposable Hermes container...", flush=True)
-    proc = subprocess.run(cmd, input=stdin_payload, text=True, timeout=3600)
-    raw_src = bench_dir / f"{arm}-agent-raw.jsonl"
-    if raw_src.exists():
-        out_file.write_text(raw_src.read_text())
-    if proc.returncode != 0:
-        raise RuntimeError(f"Agent container failed for {arm} with exit code {proc.returncode}")
-
-
 def run_concurrency_stage(arm: str, prof: dict[str, Any], out_dir: Path):
     """Three simultaneous warm 16K/128-token requests, matching historical burst shape."""
     model = prof["llamaswap_model"]
@@ -1003,15 +935,14 @@ def run_concurrency_stage(arm: str, prof: dict[str, Any], out_dir: Path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--arms", required=True, help="Explicit candidates to measure; historical references are not rerun")
-    p.add_argument("--stages", default="speed,smoke,ha,agent")
+    p.add_argument("--stages", default="speed,smoke,ha")
     p.add_argument("--fixtures", type=Path, required=True)
-    p.add_argument("--source-dir", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--restore", required=True, help="Baseline profile resolved from current production configuration")
     p.add_argument("--profiles", type=Path, help="Additional named runtime profiles as JSON")
     p.add_argument("--ha-seed", type=int, default=20261123)
     p.add_argument("--reference-run", action="append", default=[], help="Historical registry run ID, metadata only")
-    p.add_argument("--quality-max-tokens", type=int, default=32768, help="Output budget per HA/Hermes model call")
+    p.add_argument("--quality-max-tokens", type=int, default=32768, help="Output budget per HA model call")
     a = p.parse_args()
     if not 1 <= a.quality_max_tokens <= 32768:
         p.error("--quality-max-tokens must be between 1 and 32768 for the local profiles")
@@ -1028,7 +959,7 @@ def main():
     if not stages or stages - PROTOCOLS.keys():
         p.error("Unknown or empty --stages")
     write_manifest(a.out, {arm: DEFAULT_PROFILES[arm] for arm in arms}, stages,
-                   a.fixtures, a.source_dir, a.ha_seed, a.reference_run, a.quality_max_tokens)
+                   a.fixtures, a.ha_seed, a.reference_run, a.quality_max_tokens)
 
     # Preflight snapshot
     initial_snap = snapshot_host(DEFAULT_PROFILES[arms[0]]["llamaswap_model"])
@@ -1057,8 +988,6 @@ def main():
                     run_litellm_smoke(arm, prof, a.out)
                 if "ha" in stages:
                     run_ha_stage(arm, prof, a.fixtures, a.out, seed=a.ha_seed, max_tokens=a.quality_max_tokens)
-                if "agent" in stages:
-                    run_agent_stage(arm, prof, a.out / "work", a.source_dir, a.out, a.quality_max_tokens)
                 if "concurrency" in stages:
                     run_concurrency_stage(arm, prof, a.out)
             finally:

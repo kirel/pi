@@ -130,6 +130,18 @@
       "limitations": [
         "Synthetic items and examples; live backend without idle guard, latency indicative only."
       ]
+    },
+    {
+      "id": "ha-assist-home-ha-20261209",
+      "model": "Inkling-2-Mini (home-ha, nothink)",
+      "date": "2026-12-09",
+      "summary": "experiments/ha-assist/2026-12-09/home-ha/summary.json",
+      "report": "experiments/ha-assist/2026-12-09/REPORT.md",
+      "runtime": "Live shared vLLM Inkling-2-Mini via local LiteLLM; ha-assist/v0 (64 captured tools, synthetic home), temperature 0.3, 3 repeats",
+      "provenance": "manifest.json with fixture, harness and system prompt SHA256",
+      "limitations": [
+        "Preliminary synthetic cases with automatic reply checks; simplified tool results; not comparable with german-ha-52."
+      ]
     }
   ]
 }

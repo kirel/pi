@@ -1,0 +1,1824 @@
+{
+ "captured": "2026-12-09 HA local_openai request (satellite, 64 tools); calendar name anonymised",
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "assist_satellite__broadcast",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "area": {
+       "type": "string",
+       "description": "Name of the area to broadcast in"
+      },
+      "floor": {
+       "type": "string",
+       "description": "Name of the floor to broadcast on"
+      },
+      "message": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Broadcasts a message through the home on voice assistants. Give an area or a floor to broadcast only there."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "calendar__get_events",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "calendar",
+      "range"
+     ],
+     "properties": {
+      "range": {
+       "enum": [
+        "today",
+        "week"
+       ],
+       "type": "string"
+      },
+      "calendar": {
+       "enum": [
+        "Familie",
+        "Mealie Abendessen",
+        "Mealie Mittagessen",
+        "Abfallkalender"
+       ],
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Get events from a calendar. When asked if something happens, search the whole week. Results are RFC 5545 which means 'end' is exclusive."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "fan__HassFanSetSpeed",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "percentage"
+     ],
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "fan"
+        ],
+        "type": "string"
+       }
+      },
+      "percentage": {
+       "allOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number",
+         "maximum": 100,
+         "minimum": 0
+        }
+       ],
+       "description": "The speed percentage of the fan"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Sets a fan's speed by percentage"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_weather_forecast",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "range"
+     ],
+     "properties": {
+      "range": {
+       "enum": [
+        "week",
+        "today",
+        "tomorrow",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string",
+       "description": "Specify whether to receive data for the week ahead, or for a particular upcoming day"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Use this tool to retrieve weather forecasts from now up until a week in advance.\nIf the user requests data for `tonight`, use the `today` argument.\nCannot be used to retrieve past or historic weather data: local sensor history can be queried via the device history tool."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "homeassistant__GetLiveContext",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string",
+       "description": "Filter entities by area name or alias (case-insensitive)."
+      },
+      "name": {
+       "type": "string",
+       "description": "Filter entities by name or alias (case-insensitive). Without an exact match, returns the entities whose name, alias or entity ID contains it."
+      },
+      "domain": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       ],
+       "description": "Filter entities by domain (e.g. 'light', 'sensor'). Accepts a single domain or a list."
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Provides real-time information about the CURRENT state, value, or mode of devices, sensors, entities, or areas. Use this tool for: 1. Answering questions about current conditions (e.g., 'Is the light on?'). 2. As the first step in conditional actions (e.g., 'If the weather is rainy, turn off sprinklers' requires checking the weather first). You may filter for devices by name, domain, and area, including combining those filters. Prefer filtering by domain when searching for multiple devices of the same type."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassCancelAllTimers",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Cancels all timers"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassCancelTimer",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "start_hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_seconds": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Cancels a timer"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassDecreaseTimer",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "seconds": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_seconds": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Removes time from a timer"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassIncreaseTimer",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "seconds": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_seconds": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Adds more time to a timer"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassPauseTimer",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "start_hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_seconds": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Pauses a running timer"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassSetPosition",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "position"
+     ],
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "position": {
+       "allOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number",
+         "maximum": 100,
+         "minimum": 0
+        }
+       ]
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "awning",
+         "blind",
+         "curtain",
+         "damper",
+         "door",
+         "garage",
+         "gate",
+         "shade",
+         "shutter",
+         "window",
+         "water",
+         "gas"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Sets the position of a device or entity"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassStartTimer",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "seconds": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Starts a new timer"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassStopMoving",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "awning",
+         "blind",
+         "curtain",
+         "damper",
+         "door",
+         "garage",
+         "gate",
+         "shade",
+         "shutter",
+         "window",
+         "water",
+         "gas"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Stops a moving device or entity"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassTimerStatus",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "start_hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_seconds": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Reports the current status of timers"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassTurnOff",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "identify",
+         "restart",
+         "update",
+         "awning",
+         "blind",
+         "curtain",
+         "damper",
+         "door",
+         "garage",
+         "gate",
+         "shade",
+         "shutter",
+         "window",
+         "tv",
+         "speaker",
+         "receiver",
+         "projector",
+         "outlet",
+         "switch",
+         "water",
+         "gas"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Turns off/closes a device or entity. For locks, this performs an 'unlock' action. Use for requests like 'turn off', 'deactivate', 'disable', or 'unlock'."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassTurnOn",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "identify",
+         "restart",
+         "update",
+         "awning",
+         "blind",
+         "curtain",
+         "damper",
+         "door",
+         "garage",
+         "gate",
+         "shade",
+         "shutter",
+         "window",
+         "tv",
+         "speaker",
+         "receiver",
+         "projector",
+         "outlet",
+         "switch",
+         "water",
+         "gas"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Turns on/opens/presses a device or entity. For locks, this performs a 'lock' action. Use for requests like 'turn on', 'activate', 'enable', or 'lock'."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__HassUnpauseTimer",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "start_hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "start_seconds": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Resumes a paused timer"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "intent__schedule_command",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "command"
+     ],
+     "properties": {
+      "hours": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "command": {
+       "type": "string",
+       "format": "strip",
+       "description": "A standalone command, for example 'Turn off the kitchen ceiling light'. It must make sense to someone who did not see this conversation."
+      },
+      "minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "seconds": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Run a command after a delay. When the delay ends, the command runs on its own, in a new conversation that has no access to this conversation. Before you call this tool, turn the user's request into a complete, standalone command. Replace references such as 'it', 'them', 'there' or 'as we discussed' with the exact devices, areas and values. Do not include the delay in the command."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "light__HassLightSet",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "color": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "light"
+        ],
+        "type": "string"
+       }
+      },
+      "brightness": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 0,
+       "description": "The brightness percentage of the light between 0 and 100, where 0 is off and 100 is fully lit"
+      },
+      "temperature": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Sets the brightness percentage or color of a light"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__HassMediaNext",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "media_player"
+        ],
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "tv",
+         "speaker",
+         "receiver",
+         "projector"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Skips a media player to the next item"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__HassMediaPause",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "media_player"
+        ],
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "tv",
+         "speaker",
+         "receiver",
+         "projector"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Pauses a media player"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__HassMediaPlayerMute",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "media_player"
+        ],
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "tv",
+         "speaker",
+         "receiver",
+         "projector"
+        ],
+        "type": "string"
+       }
+      },
+      "is_volume_muted": {
+       "description": "Whether the media player should be muted or unmuted"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Mutes a media player"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__HassMediaPlayerUnmute",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "media_player"
+        ],
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "tv",
+         "speaker",
+         "receiver",
+         "projector"
+        ],
+        "type": "string"
+       }
+      },
+      "is_volume_muted": {
+       "description": "Whether the media player should be muted or unmuted"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Unmutes a media player"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__HassMediaPrevious",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "media_player"
+        ],
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "tv",
+         "speaker",
+         "receiver",
+         "projector"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Replays the previous item for a media player"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__HassMediaUnpause",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "media_player"
+        ],
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "tv",
+         "speaker",
+         "receiver",
+         "projector"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Resumes a media player"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__HassSetVolume",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "volume_level"
+     ],
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "media_player"
+        ],
+        "type": "string"
+       }
+      },
+      "device_class": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "tv",
+         "speaker",
+         "receiver",
+         "projector"
+        ],
+        "type": "string"
+       }
+      },
+      "volume_level": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 0,
+       "description": "The volume percentage of the media player"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Sets the volume percentage of a media player"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__HassSetVolumeRelative",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "volume_step"
+     ],
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "volume_step": {
+       "anyOf": [
+        {
+         "enum": [
+          "up",
+          "down"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "integer",
+         "maximum": 100,
+         "minimum": -100
+        }
+       ]
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Increases or decreases the volume of a media player"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__play_media",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "media_content_id",
+      "media_content_type"
+     ],
+     "properties": {
+      "player_area": {
+       "type": "string"
+      },
+      "player_name": {
+       "type": "string"
+      },
+      "player_floor": {
+       "type": "string"
+      },
+      "media_content_id": {
+       "type": "string",
+       "description": "The media_content_id of the search result, or a URL"
+      },
+      "media_content_type": {
+       "type": "string",
+       "description": "The media_content_type of the search result. Use music to play an audio URL."
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Plays a media item that the search media tool returned, or a URL. For a search result, pass the same player_name, player_area and player_floor as the search."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "media_player__search_media",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "search_query"
+     ],
+     "properties": {
+      "player_area": {
+       "type": "string"
+      },
+      "player_name": {
+       "type": "string"
+      },
+      "player_floor": {
+       "type": "string"
+      },
+      "search_query": {
+       "type": "string",
+       "description": "What to search for, such as a song, artist or album"
+      },
+      "within_media_content_id": {
+       "type": "string",
+       "description": "The media_content_id of a result to search inside, such as an artist. Copy it from that result."
+      },
+      "within_media_content_type": {
+       "type": "string",
+       "description": "The media_content_type of the result to search inside. Copy it from that result."
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Searches a media player for media. Can also search inside a result of an earlier search, such as an artist or an album."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__alle_lichter_aus",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Schaltet Lichter in den Wohnbereichen aus; Mitglieder von light.lichtzahler_ausschluss (u. a. Kiosk-Bildschirme) bleiben unberührt.. Aliases: ['Alle Lichter aus']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__arbeiten",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Arbeiten']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__bobo",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Bobo']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__feierabend",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Feierabend']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__flugzeug",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Flugzeug']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__garage_auf",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Garagentür öffnen. Festes Ziel; keine Parameter. Nur confirmed=true bestätigt den Endzustand. blocked_state/not_confirmed oder Fehler sind kein Erfolg.. Aliases: ['Garage öffnen', 'Garagentür öffnen']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__garage_zu",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Garagentür schließen. Festes Ziel; keine Parameter. Nur confirmed=true bestätigt den Endzustand. blocked_state/not_confirmed oder Fehler sind kein Erfolg.. Aliases: ['Garage schließen', 'Garagentür schließen']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__mittagsschlaf",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Mittagschlaf im Büro', 'Mittagschlaf im Kinderzimmer', 'Mittagsschlaf']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__musik_suchen",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "query"
+     ],
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "Name oder kurzer Suchbegriff, z. B. Chill."
+      },
+      "media_type": {
+       "enum": [
+        "playlist",
+        "track",
+        "album",
+        "artist",
+        "radio"
+       ],
+       "type": "string",
+       "description": "Für Stimmungen playlist wählen."
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Durchsucht nur den Music-Assistant-Katalog. Gibt matches mit title, media_id und media_type zurück. Spielt nichts ab. Eine leere Liste ist kein Fehler.. Aliases: ['Musik suchen']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__play_music",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "media_type",
+      "artist",
+      "album",
+      "media_id",
+      "media_description"
+     ],
+     "properties": {
+      "area": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Use the requested Home Assistant area if the user names a room.\nIf no room/player is mentioned, use the area where the request came from when available.\nIf the area cannot be determined, omit this parameter so the default player is used.\nDo not guess rooms."
+      },
+      "album": {
+       "type": "string",
+       "description": "Album named by the user, or the album of a specific requested track if clearly stated.\nUse an empty string if unknown, irrelevant, generic, or multiple albums are requested."
+      },
+      "artist": {
+       "type": "string",
+       "description": "Artist named by the user, or the artist of a specific requested track if clearly stated.\nUse an empty string if unknown, irrelevant, generic, or multiple artists are requested."
+      },
+      "shuffle": {
+       "type": "boolean",
+       "description": "Return true only if the user asks for shuffle/random/mix/zufällig or makes a generic request like \"spiel Musik\".\nReturn false for specific songs, albums, artists, playlists, or radio unless shuffle/random is explicitly requested."
+      },
+      "media_id": {
+       "type": "string",
+       "description": "Always provide the best Music Assistant search query.\n\nPrefer the natural title/name the user actually asked for. Do not add extra words like \"playlist\" unless they are part of the real name.\n\nExamples:\n- \"Spiel Queen\" -> Queen\n- \"Spiel Bohemian Rhapsody von Queen\" -> Bohemian Rhapsody\n- \"Spiel das Album A Night at the Opera\" -> A Night at the Opera\n- \"Spiel Musik\" / \"Mach Musik an\" (no artist, genre, mood or title) -> library://playlist/38 (the playlist \"500 Random tracks (from library)\", media_type playlist, shuffle true)\n- \"Spiel Kinderlieder\" -> Kinderlieder\n- \"Spiel Schlafmusik\" -> Schlafmusik\n\nFor multiple specific tracks, separate titles with semicolons."
+      },
+      "media_type": {
+       "enum": [
+        "track",
+        "album",
+        "artist",
+        "playlist",
+        "radio"
+       ],
+       "type": "string",
+       "description": "Return exactly one of: track, album, artist, playlist, radio.\n\nChoose the type from the user's intent:\n- track: a specific song, several songs, or a genre/mood request.\n- album: only if the user clearly asks for an album.\n- artist: only if the user mainly asks for an artist/band.\n- playlist: if the user asks for a playlist or a known named mix/list, or makes a generic request such as \"play music\" / \"Spiel Musik\" / \"Mach Musik an\".\n- radio: only for radio stations or live radio.\n\nIf unsure, use track. Do not invent a more specific type."
+      },
+      "media_player": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "entity_id"
+       },
+       "description": "Only use this when the user explicitly names a Music Assistant media player/entity.\nUsually prefer area over media_player for room names such as Wohnzimmer, Küche, Bad, Schlafzimmer.\nDo not use both area and media_player unless the user clearly mentioned both."
+      },
+      "media_description": {
+       "type": "string",
+       "description": "Short natural-language description of only the music request, without room/player words.\nExamples:\n- \"Spiel Queen im Wohnzimmer\" -> Queen\n- \"Spiel ruhige Musik im Schlafzimmer\" -> ruhige Musik\n- \"Mach Musik an\" -> Musik"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Play music with Music Assistant from a voice request. Use this tool for German or English requests to play songs, artists, albums, playlists, radio, genres, moods, children's music, sleep music, or generic music. The required arguments are media_type, media_id, media_description, artist, album, and shuffle. Keep media_id as the best natural Music Assistant search query. Use empty strings for unknown artist or album. If the user only says \"Spiel Musik\" or \"Mach Musik an\", use media_type \"playlist\" and media_id \"library://playlist/38\", and shuffle true. Prefer area for room names; if no area/player is known, the default player Wohnzimmer is used.. Aliases: ['Spiel Musik']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__runterkommen",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Runterkommen']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__saugen_bad",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Saugen: Bad']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__saugen_buro_2",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Saugen: Kinderzimmer']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__saugen_flur_2",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Saugen: Flur']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__saugen_kuche",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Saugen: Küche']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__saugen_schlafzimmer",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Saugen: Schlafzimmer']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__saugen_wohnzimmer",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Saugen: Wohnzimmer']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__schlaflieder",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Schlaflieder']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__schlafzimmer_mittagsschlaf",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Mittagsschlaf im Schlafzimmer', 'Schlafzimmer Mittagsschlaf']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__schlafzimmer_schlaflieder",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Schlaflieder direkt auf dem Schlafzimmer-Player (Lenovo Smart Clock / Music Assistant) starten.. Aliases: ['Schlafzimmer Schlaflieder']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__strom_sparen",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "nachts_ohne_multimedia": {
+       "type": "boolean",
+       "description": "Multimedia wird separat und nur bei ausgeschalteter Xbox abgeschaltet."
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Strom sparen']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__wohnung_hochfahren",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Wohnung hochfahren']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "script__wohnzimmer_mittagsschlaf",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "description": "Aliases: ['Mittagsschlaf im Wohnzimmer', 'Wohnzimmer Mittagsschlaf']"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "search_web",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "query"
+     ],
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "The query to search for"
+      },
+      "topic": {
+       "enum": [
+        "general",
+        "news",
+        "finance"
+       ],
+       "type": "string",
+       "description": "Optional content type. Use 'news' for current news and 'finance' for financial sources. Omit for a general search."
+      },
+      "time_range": {
+       "enum": [
+        "day",
+        "week",
+        "month",
+        "year"
+       ],
+       "type": "string",
+       "description": "Optional recency filter: 'day', 'week', 'month' or 'year'. Omit to search without a date filter."
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Search the web to lookup information and answer user queries. You should use this tool to access additional information about the world"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "search_wikipedia",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "query"
+     ],
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "The subject matter to search Wikipedia for"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Use this tool to retrieve information from Wikipedia on a specified subject matter"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "shopping-assist-mcp__shopping_rules",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "action"
+     ],
+     "properties": {
+      "id": {
+       "description": "Rule id from list for action=remove"
+      },
+      "rule": {
+       "type": "string",
+       "description": "New rule text for action=add"
+      },
+      "action": {
+       "enum": [
+        "list",
+        "add",
+        "remove"
+       ],
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Household shopping rules (sections, brands, preferences), e.g. \"Pflanzenmilch kommt in Konserven\" or \"Eier bleiben ohne Sektion\". action=list returns all rules with id; action=add stores one concise German rule (only when the user explicitly asks to remember a rule); action=remove deletes the rule with that id. Rules are applied by the background sorter and should be honoured when editing the list."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "shopping-assist-mcp__shopping_snapshot",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "input": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": true
+    },
+    "description": "Read the shared Einkaufsliste: all open tasks, live sections, household rules and a compact by_section overview. No inputs, no changes. Check complete=true before treating this as the full list."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "shopping-assist-mcp__shopping_sort_now",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "input": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": true
+    },
+    "description": "Start the background sorter now. It assigns unsorted shopping items to sections using the household rules and finishes within about a minute. No inputs."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "todo__HassListAddItem",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "item",
+      "name"
+     ],
+     "properties": {
+      "item": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Add item to a todo list"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "todo__HassListCompleteItem",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "item",
+      "name"
+     ],
+     "properties": {
+      "item": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Complete item on a todo list"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "todo__HassListRemoveItem",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "item",
+      "name"
+     ],
+     "properties": {
+      "item": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Remove one or more items from a todo list"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "todo__get_items",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "todo_list"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "needs_action",
+        "completed",
+        "all"
+       ],
+       "type": "string",
+       "default": "needs_action",
+       "description": "Filter returned items by status, by default returns incomplete items"
+      },
+      "todo_list": {
+       "enum": [
+        "Einkaufsliste"
+       ],
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Query a to-do list to find out what items are on it. Use this to answer questions like 'What's on my task list?' or 'Read my grocery list'. Filters items by status (needs_action, completed, all)."
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "vacuum__HassVacuumCleanArea",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "area"
+     ],
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Tells a vacuum to clean a specific area"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "vacuum__HassVacuumReturnToBase",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "vacuum"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Returns a vacuum to base"
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "vacuum__HassVacuumStart",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "area": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "floor": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "vacuum"
+        ],
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "description": "Starts a vacuum"
+   }
+  }
+ ]
+}

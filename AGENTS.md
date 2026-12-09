@@ -195,11 +195,11 @@ cover the test; follow the standard protocol and report template in
      through local LiteLLM (Responses/Chat bridge, tool call, thinking/nothink
      separation, vision if supported).
   2. **Decision benchmark (before switching `home-hermes` / `home-ha`):**
-     Screening plus the canonical simulated German Home Assistant tool suite
-     (`scripts/benchmark_ha_tool_quality.py` + 52 captured-schema cases,
-     tracking pass rate and unrequested actions separately) and disposable
-     Hermes `AIAgent` end-to-end tasks through LiteLLM (never mutating live
-     sessions, memory, skills, or real devices).
+     Screening plus the simulated Home Assistant Assist suite
+     (`scripts/benchmark_ha_assist.py`, preliminary `ha-assist/v0`: production
+     prompt, captured tool schemas, synthetic home; tracking pass rate and
+     unrequested actions separately). The legacy 52-case suite is only for
+     historical comparison; the Hermes `AIAgent` suite has been removed.
   3. **Production qualification:** Decision benchmark plus active concurrent
      embedding/ASR/TTS stress, filled-context needle verification near the
      target context window, and rollback verification.

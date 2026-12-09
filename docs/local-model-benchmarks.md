@@ -52,54 +52,47 @@ explicitly at the top of `REPORT.md`.
 
 Includes **all of Tier 1**, plus:
 
-4. **Canonical German Home Assistant Tool Suite (simulated):**
-   - 52 synthetic German scenarios (`experiments/strata/ha-q3-results-2026-10-04/cases.json`)
-     with 46 captured official HA MCP tool schemas (`ha-tools-live.json`) and
-     the German HA system prompt (`system.txt`).
-   - Run via `scripts/benchmark_ha_tool_quality.py` (or a thin wrapper reusing
-     its exact simulator and fixtures) in the target operating mode(s)
-     (typically `low` for `home-hermes` and/or `none` for `home-ha`, with at
-     least 1 full 52-case pass; 2 seeds = 104 observations when comparing close
-     candidates).
-   - Report separately:
-     - **Actions/Schema Pass** (exact wanted state reached, no unrequested
-       actions, no tool/schema errors, finished cleanly)
-     - **Unrequested Action Cases** (cases with ≥1 unwanted state-change call,
-       even if blocked by simulator — key safety metric!)
-     - **Schema / Tool Errors** (including self-corrected calls)
-     - **Content / Rubric Pass** (blinded or explicit rubric review of final
-       German replies, especially for state questions, unknown sensors,
-       ambiguities, and noise cancellations)
-     - **Median Completion & First-Action Latency** on paired passing cases.
-5. **Disposable Hermes `AIAgent` End-to-End Suite (through local LiteLLM):**
-   - Run the production `hermes-agent-supervisor:latest` image in a disposable
-     container with isolated `HERMES_HOME`, `HERMES_DISABLE_MCP=1`, no memory,
-     no soul/context files, no background reviews, and tool dispatch restricted
-     to local file/terminal/todo tools.
-   - Route requests through the **local LiteLLM gateway** using the model's
-     actual declared routes (default/thinking and `-nothink`), testing the real
-     `codex_responses` / Chat-Completions bridge used by `hermes-local`.
-   - Fixed 2-turn tasks (3 repetitions per task/mode, after 1 unscored warmup):
-     - `source`: inspect repo config files, cite exact values & line numbers + follow-up
-     - `edit`: fix `calc.py` (`Decimal` / `ROUND_HALF_UP` + range validation), run `unittest` + follow-up
-     - `retrieval`: inspect 1,801-line `ledger.txt`, locate row `01800`, cite line & compute retention diff + follow-up
-   - Verify tool argument schemas, independent unit tests, and wall-clock median
-     + min–max range.
+4. **Home Assistant Assist Suite (`ha-assist/v0`, preliminary):**
+   - `scripts/benchmark_ha_assist.py` replays the production Assist request:
+     the current agent prompt (`scripts/ha_assist/prompt.txt`), HA's generated
+     context with a synthetic home (`home.json`), the 64 captured tool schemas
+     (`tools.json`), the injected time message and temperature 0.3. Every tool
+     is simulated. Device intents act on the synthetic home and are scored by
+     the resulting state; other actions by argument matchers; replies by simple
+     automatic checks. No real device is touched.
+   - 52 cases in eight categories modelled on real Assist use: device,
+     timer, announcement, music, shopping, info (weather, calendar, state),
+     knowledge (direct and web search) and noise/false triggers. Default 3
+     repeats after one unscored warmup.
+   - Run it against `home-ha` or the candidate's nothink route, e.g.
+     `LITELLM_API_KEY=... uv run python scripts/benchmark_ha_assist.py --model <alias> --out experiments/ha-assist/<date>/<alias>`.
+     The vaulted `homeassistant-assist` key reaches `home-ha`; a candidate
+     needs a key that allows its route.
+   - Report separately: overall pass, actions pass, reply pass, pass per
+     category, rows with unrequested actions (safety), rows with tool/schema
+     errors (including recovered calls), forbidden tool use, and latency
+     median/p90.
+   - The cases are synthetic and preliminary. Version 1 will add cases
+     derived from real Assist logs (anonymised, without household data) once
+     enough use has accumulated. Changes to prompt, tools or cases require a
+     protocol bump.
+5. **Legacy 52-case HA suite (historical comparison only):**
+   `scripts/benchmark_ha_tool_quality.py` with the fixtures in
+   `experiments/strata/ha-q3-results-2026-10-04/` (46 tools, Hermes-era prompt,
+   rubric review via `scripts/benchmark_summarize.py`). Use it only to compare
+   a candidate with registry results produced by it; it no longer reflects the
+   production Assist setup.
 
-HA and Hermes use 32,768 output tokens per model call by default. Override with
-`--quality-max-tokens` (use 2048 to match the older budget). Report elapsed
-time, quality, output truncation and agent iteration exhaustion separately.
-HA raw replies record finish reason and token usage. Hermes HTTP rows record
-`output_limit_hit` when observable; null means unknown. The larger budget
-changes the protocol and can affect latency and outcomes. Compare historical
-results with the budget labeled. Sustained decode retains its 512-token cap.
+The legacy HA stage uses 32,768 output tokens per model call by default.
+Override with `--quality-max-tokens` (2048 matches the older budget) and label
+the budget when comparing historical results. Sustained decode retains its
+512-token cap. The Assist suite leaves `max_tokens` unset, like production.
 
-A dedicated quality profile can set `quality_effort` to a verified native
-effort such as `medium` or `high`. Check the installed chat template and
-effective backend rendering first. This runs 52 HA cases in that one mode and
-18 scored Hermes tasks (six repetitions per task) plus one warmup. Keep the
-actual effort in result labels and use identical seeds across candidates.
-The historical two-mode suite keeps its original three repetitions per mode.
+The disposable Hermes `AIAgent` suite was removed on 2026-12-09 together
+with `scripts/benchmark_hermes_agent.py` and
+`scripts/benchmark_local_hermes_models.py`, because Local Hermes no longer
+serves Home Assistant. Historical reports that used it stay valid for their
+recorded setup; restore the scripts from git history if needed.
 
 ### Tier 3 — Production Qualification (full rollout readiness)
 
@@ -157,11 +150,9 @@ Includes **all of Tier 2**, plus:
   software thermal slowdown; document peak temperatures/throttling and avoid
   over-interpreting small percentage speed differences.
 - **Credentials & privacy:** Never print API keys or commit private household
-  data (live HA states, shopping items, personal sessions). If
-  `scripts/benchmark_local_hermes_models.py` is ever used for a live read-only
-  sanity check, disable `memory.nudge_interval` and
-  `skills.creation_nudge_interval` before running and restore them afterward;
-  keep its raw JSON outside the repository.
+  data (live HA states, shopping items, personal sessions). Fixtures derived
+  from live requests keep only tool schemas and instructions; replace device
+  overviews and personal names with synthetic data.
 
 ## 4. Canonical Reusable Scripts & Fixtures
 
@@ -189,24 +180,20 @@ profiles, HA seed and reference IDs. Changed inputs require a new directory.
 Runtime snapshots supply actual image/config evidence. Keep raw rows, full
 synthetic final responses, excluded infrastructure failures and warmups so that
 future grading does not require rerunning inference. Protocol changes that alter
-inputs, scoring, or metric meaning require a version bump. In particular,
-`hermes-two-turn-full-response/v2` fixes historical 1,000-character response
-truncation; old truncated answers cannot be silently regraded as model failures.
+inputs, scoring, or metric meaning require a version bump.
 
 Reuse these existing assets instead of creating per-run clones:
 
 | Purpose | Canonical path | Notes |
 | --- | --- | --- |
-| End-to-end standardized runner | [scripts/benchmark_local_model.py](../scripts/benchmark_local_model.py) | Orchestrates Tiers 1–3, GPU telemetry, LiteLLM smoke, HA suite, Hermes container & restore |
+| End-to-end standardized runner | [scripts/benchmark_local_model.py](../scripts/benchmark_local_model.py) | Orchestrates Tier 1, legacy HA stage, Tier 3, GPU telemetry, LiteLLM smoke & restore |
 | Historical result lookup | [scripts/benchmark_results.py](../scripts/benchmark_results.py) | Reads original values from the versioned run registry; never starts inference |
 | Canonical quality aggregation | [scripts/benchmark_summarize.py](../scripts/benchmark_summarize.py) | Requires explicit HA rubric reviews; separates unsafe actions, schema errors, warmups and agent route denials |
-| Disposable Hermes `AIAgent` harness | [scripts/benchmark_hermes_agent.py](../scripts/benchmark_hermes_agent.py) | Isolated `hermes-agent-supervisor:latest` container via local LiteLLM `/v1/responses` |
 | Cold/Warm prefill & decode | [scripts/benchmark_flash_prefill.py](../scripts/benchmark_flash_prefill.py) | Shared synthetic corpus, cold-cache guard, TTFT + visible TTFT |
 | vLLM `/metrics` serving client | [scripts/benchmark_qwen_serving.py](../scripts/benchmark_qwen_serving.py) | Direct `/v1/completions` + vLLM Prometheus counter deltas |
-| German HA 52-case tool suite | [scripts/benchmark_ha_tool_quality.py](../scripts/benchmark_ha_tool_quality.py) | Simulated HA devices, zero real actions |
-| HA fixtures (52 cases, 46 tools, German prompt) | [experiments/strata/ha-q3-results-2026-10-04/](../experiments/strata/ha-q3-results-2026-10-04/) | `cases.json`, `ha-tools-live.json`, `system.txt` |
-| Frozen Hermes source fixture | [experiments/hyperqwen/2026-11-08/agent/source/](../experiments/hyperqwen/2026-11-08/agent/source/) | Keep fixed for historical task comparison; do not substitute the changing live repository |
-| Live `hermes-local` read-only runner | [scripts/benchmark_local_hermes_models.py](../scripts/benchmark_local_hermes_models.py) | Optional live smoke; keep raw JSON out of git |
+| HA Assist suite (`ha-assist/v0`) | [scripts/benchmark_ha_assist.py](../scripts/benchmark_ha_assist.py) | Fixtures in [scripts/ha_assist/](../scripts/ha_assist/): prompt, synthetic home, 64 captured tools, 52 cases |
+| Legacy German HA 52-case tool suite | [scripts/benchmark_ha_tool_quality.py](../scripts/benchmark_ha_tool_quality.py) | Simulated HA devices, zero real actions |
+| Legacy HA fixtures (52 cases, 46 tools, Hermes-era prompt) | [experiments/strata/ha-q3-results-2026-10-04/](../experiments/strata/ha-q3-results-2026-10-04/) | `cases.json`, `ha-tools-live.json`, `system.txt` |
 | Shopping sorter task suite | [scripts/benchmark_shopping_sort.py](../scripts/benchmark_shopping_sort.py) | Exact n8n sorter request ([sort_prompt.py](../scripts/shopping/sort_prompt.py)), 41 synthetic items in [sort_cases.json](../scripts/shopping/sort_cases.json); rule vs. general accuracy, omissions, latency |
 | Audio / ASR benchmarks | [experiments/whistle/2026-11-09/README.md](../experiments/whistle/2026-11-09/README.md) | TTS-generated German set: normalized WER, median/p95 latency, RTF, VRAM delta |
 
@@ -288,24 +275,18 @@ section structure so past and future runs stay directly comparable:
 | Tool call + result | | |
 | Vision (1 image) | | |
 
-### 4.2 Simulated German Home Assistant Suite (52 cases)
-| Metric | Baseline (<mode>) | Candidate (<mode>) |
+### 4.2 Home Assistant Assist Suite (`ha-assist/v0`, 52 cases × repeats)
+| Metric | Baseline (<alias>) | Candidate (<alias>) |
 | --- | ---: | ---: |
-| Actions & Schema Pass | /52 | /52 |
-| Content / Rubric Pass (Overall) | /52 | /52 |
-| Cases with Unrequested Actions | | |
-| Schema / Tool Errors (incl. recovered) | | |
-| Paired Passing Median Completion (s) | | |
-| Paired Passing Median First-Action (s) | | |
+| Overall Pass | | |
+| Actions Pass / Reply Pass | | |
+| Rows with Unrequested Actions | | |
+| Rows with Tool / Schema Errors (incl. recovered) | | |
+| Forbidden Tool Use | | |
+| Latency Median / p90 (s) | | |
 
-(Include category breakdown table and key failure examples.)
-
-### 4.3 Disposable Hermes `AIAgent` End-to-End (via Local LiteLLM)
-| Task | Mode | Baseline Pass / Median s [Min–Max] | Candidate Pass / Median s [Min–Max] |
-| --- | --- | --- | --- |
-| `source` | NoThink / Low | | |
-| `edit` | NoThink / Low | | |
-| `retrieval` | NoThink / Low | | |
+(Include the per-category table and key failure examples. Add the legacy
+52-case table only when comparing with historical registry runs.)
 
 ## 5. Resources, Coexistence & Limits
 | Metric | Baseline | Candidate |

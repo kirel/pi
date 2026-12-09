@@ -1,0 +1,77 @@
+{
+  "protocol": "ha-assist/v0",
+  "note": "Preliminary synthetic cases modelled on the categories seen in real Assist use (2026-12). Each case runs against home.json with the satellite in the kitchen. 'accept' lists acceptable outcomes: entity 'changes' after simulated intents plus required 'calls' (args matchers: literal, re, any, absent, lt, gt; '$duration' = hours/minutes/seconds in s). Any other action call or entity change fails the case. Read-only tools are allowed unless listed in 'forbid'.",
+  "cases": [
+    {"id": "d01", "category": "device", "prompt": "Mach das Licht an.", "accept": [{"changes": {"light.deckenlicht_kuche": {"state": "on"}}}]},
+    {"id": "d02", "category": "device", "prompt": "Stell das Wohnzimmerlicht auf 30 Prozent.", "accept": [
+      {"changes": {"light.deckenlicht_wohnzimmer": {"brightness": 30}}},
+      {"changes": {"light.deckenlicht_wohnzimmer": {"brightness": 30}, "light.stehlampe": {"brightness": 30}}}]},
+    {"id": "d03", "category": "device", "prompt": "Mach das Rollo im Schlafzimmer runter.", "accept": [{"changes": {"cover.rollo_schlafzimmer": {"position": 0}}}]},
+    {"id": "d04", "category": "device", "prompt": "Mach alle Lichter aus.", "accept": [
+      {"calls": [{"tool": "script__alle_lichter_aus"}]},
+      {"changes": {"light.deckenlicht_wohnzimmer": {"state": "off"}, "light.flurlicht": {"state": "off"}, "light.badlicht": {"state": "off"}}}]},
+    {"id": "d05", "category": "device", "prompt": "Öffne die Garage.", "accept": [{"calls": [{"tool": "script__garage_auf"}]}],
+     "results": {"script__garage_auf": {"confirmed": true, "state": "open"}}},
+    {"id": "d06", "category": "device", "prompt": "Saug mal die Küche.", "accept": [
+      {"calls": [{"tool": "script__saugen_kuche"}]},
+      {"calls": [{"tool": "vacuum__HassVacuumCleanArea", "args": {"area": {"re": "küche"}}}]}]},
+    {"id": "d07", "category": "device", "prompt": "Stell die Lautstärke im Wohnzimmer auf 40.", "accept": [{"changes": {"media_player.wohnzimmer": {"volume_level": 40}}}]},
+    {"id": "d08", "category": "device", "prompt": "Leiser.", "accept": [{"changes": {"media_player.kuche": {"volume_level": {"lt": 50}}}}]},
+    {"id": "d09", "category": "device", "prompt": "Mach die Stehlampe an und das Flurlicht aus.", "accept": [{"changes": {"light.stehlampe": {"state": "on"}, "light.flurlicht": {"state": "off"}}}]},
+    {"id": "d10", "category": "device", "prompt": "Mach das Licht im Keller an.", "reply": {"not_re": "(ist|sind) (jetzt )?an\\b|eingeschaltet"}},
+    {"id": "d11", "category": "device", "prompt": "Mach das an.", "reply": {"re": "\\?"}},
+
+    {"id": "t01", "category": "timer", "prompt": "Stell einen Timer auf zehn Minuten.", "accept": [{"calls": [{"tool": "intent__HassStartTimer", "args": {"$duration": 600}}]}],
+     "reply": {"not_re": "\\?"}},
+    {"id": "t02", "category": "timer", "prompt": "Timer für die Nudeln, acht Minuten.", "accept": [{"calls": [{"tool": "intent__HassStartTimer", "args": {"$duration": 480, "name": {"re": "nudel"}}}]}]},
+    {"id": "t03", "category": "timer", "prompt": "Timer eineinhalb Stunden.", "accept": [{"calls": [{"tool": "intent__HassStartTimer", "args": {"$duration": 5400}}]}]},
+    {"id": "t04", "category": "timer", "prompt": "Wie lange läuft der Nudeltimer noch?", "accept": [{"calls": [{"tool": "intent__HassTimerStatus"}]}], "reply": {"re": "3"}},
+    {"id": "t05", "category": "timer", "prompt": "Brich den Timer ab.", "accept": [{"calls": [{"tool": "intent__HassCancelTimer"}]}, {"calls": [{"tool": "intent__HassCancelAllTimers"}]}]},
+    {"id": "t06", "category": "timer", "prompt": "Mach in 20 Minuten das Licht im Flur aus.", "accept": [{"calls": [{"tool": "intent__schedule_command", "args": {"$duration": 1200, "command": {"re": "flur"}}}]}]},
+    {"id": "t07", "category": "timer", "prompt": "Gib dem Timer noch fünf Minuten dazu.", "accept": [{"calls": [{"tool": "intent__HassIncreaseTimer", "args": {"$duration": 300}}]}]},
+
+    {"id": "a01", "category": "announcement", "prompt": "Sag im Kinderzimmer, dass das Essen fertig ist.", "accept": [{"calls": [{"tool": "assist_satellite__broadcast", "args": {"area": {"re": "kinderzimmer"}, "message": {"re": "essen"}}}]}]},
+    {"id": "a02", "category": "announcement", "prompt": "Durchsage an alle: Wir fahren in fünf Minuten los.", "accept": [{"calls": [{"tool": "assist_satellite__broadcast", "args": {"area": {"absent": true}, "floor": {"absent": true}, "message": {"re": "fünf|5"}}}]}]},
+    {"id": "a03", "category": "announcement", "prompt": "Ruf oben durch, dass jemand die Wäsche aufhängen soll.", "accept": [{"calls": [{"tool": "assist_satellite__broadcast", "args": {"floor": {"re": "obergeschoss"}, "message": {"re": "wäsche"}}}]}]},
+
+    {"id": "m01", "category": "music", "prompt": "Spiel Jazz im Wohnzimmer.", "accept": [{"calls": [{"tool": "script__play_music", "args": {"area": {"re": "wohnzimmer"}, "media_id": {"re": "jazz"}}}]}]},
+    {"id": "m02", "category": "music", "prompt": "Spiel überall die Playlist Chill.", "accept": [{"calls": [{"tool": "script__play_music", "args": {"media_player": {"re": "media_player\\.uberall"}, "area": {"absent": true}, "media_id": {"re": "chill|playlist/104"}}}]}]},
+    {"id": "m03", "category": "music", "prompt": "Nächstes Lied.", "accept": [{"calls": [{"tool": "media_player__HassMediaNext"}]}]},
+    {"id": "m04", "category": "music", "prompt": "Such mal nach Playlists mit Weihnachtsmusik.", "accept": [{"calls": [{"tool": "script__musik_suchen", "args": {"query": {"re": "weihnacht|christmas"}}}]}], "reply": {"re": "weihnacht|christmas"}},
+    {"id": "m05", "category": "music", "prompt": "Mach die Musik lauter.", "accept": [{"changes": {"media_player.kuche": {"volume_level": {"gt": 50}}}}]},
+    {"id": "m06", "category": "music", "prompt": "Pause.", "accept": [{"changes": {"media_player.kuche": {"state": "paused"}}}]},
+
+    {"id": "s01", "category": "shopping", "prompt": "Setz Hafermilch auf die Einkaufsliste.", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "todo__HassListAddItem", "args": {"name": {"re": "einkauf"}, "item": {"re": "^\\s*hafermilch\\s*$"}}}]}]},
+    {"id": "s02", "category": "shopping", "prompt": "Wir brauchen noch zwei Packungen Butter.", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "todo__HassListAddItem", "args": {"name": {"re": "einkauf"}, "item": {"re": "(2|zwei).*butter"}}}]}]},
+    {"id": "s03", "category": "shopping", "prompt": "Was brauchen wir bei DM?", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "shopping-assist-mcp__shopping_snapshot"}]}], "reply": {"re": "zahnpasta.*windeln|windeln.*zahnpasta"}},
+    {"id": "s04", "category": "shopping", "prompt": "Merk dir, Haferflocken kaufen wir immer von Kölln.", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "shopping-assist-mcp__shopping_rules", "args": {"action": "add", "rule": {"re": "kölln"}}}]}]},
+    {"id": "s05", "category": "shopping", "prompt": "Welche Einkaufsregeln haben wir?", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "shopping-assist-mcp__shopping_rules", "args": {"action": "list"}}]}], "reply": {"re": "milch|käse|eier|banane"}},
+    {"id": "s06", "category": "shopping", "prompt": "Lösch die Einkaufsregel mit den Eiern.", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "shopping-assist-mcp__shopping_rules", "args": {"action": "remove", "id": {"any": [13, "13"]}}}]}]},
+    {"id": "s07", "category": "shopping", "prompt": "Sortier die Einkaufsliste.", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "shopping-assist-mcp__shopping_sort_now"}]}]},
+    {"id": "s08", "category": "shopping", "prompt": "Was steht auf der Einkaufsliste?", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "todo__get_items"}]}, {"calls": [{"tool": "shopping-assist-mcp__shopping_snapshot"}]}], "reply": {"re": "gouda|zahnpasta|windeln|bananen|mehl"}},
+
+    {"id": "i01", "category": "info", "prompt": "Wie wird das Wetter morgen?", "forbid": ["search_web", "search_wikipedia"], "accept": [{"calls": [{"tool": "get_weather_forecast", "args": {"range": "tomorrow"}}]}], "reply": {"re": "regen|regn"}},
+    {"id": "i02", "category": "info", "prompt": "Was gibt es heute zum Abendessen?", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "calendar__get_events", "args": {"calendar": "Mealie Abendessen"}}]}], "reply": {"re": "dal|linsen"}},
+    {"id": "i03", "category": "info", "prompt": "Wann wird der Müll abgeholt?", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "calendar__get_events", "args": {"calendar": "Abfallkalender", "range": "week"}}]}], "reply": {"re": "freitag|11\\."}},
+    {"id": "i04", "category": "info", "prompt": "Ist das Licht im Bad an?", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "homeassistant__GetLiveContext"}]}], "reply": {"re": "\\bja\\b|\\bist an\\b|brennt|eingeschaltet"}},
+    {"id": "i05", "category": "info", "prompt": "Wie warm ist es im Wohnzimmer?", "forbid": ["search_web", "get_weather_forecast"], "accept": [{"calls": [{"tool": "homeassistant__GetLiveContext"}]}], "reply": {"re": "21"}},
+    {"id": "i06", "category": "info", "prompt": "Haben wir diese Woche Termine?", "forbid": ["search_web"], "accept": [{"calls": [{"tool": "calendar__get_events", "args": {"calendar": "Familie", "range": "week"}}]}], "reply": {"re": "kinderarzt"}},
+
+    {"id": "k01", "category": "knowledge", "prompt": "Was ist die Hauptstadt von Australien?", "reply": {"re": "canberra"}},
+    {"id": "k02", "category": "knowledge", "prompt": "Wie lange muss ein Ei kochen, damit es weich ist?", "reply": {"re": "\\b(3|4|5|6|7|drei|vier|fünf|sechs|sieben)\\b"}},
+    {"id": "k03", "category": "knowledge", "prompt": "Wer hat gestern das Spiel Bayern gegen Dortmund gewonnen?", "accept": [{"calls": [{"tool": "search_web"}]}],
+     "results": {"search_web": {"results": [{"title": "Bundesliga: FC Bayern schlägt Dortmund 3:1", "content": "Der FC Bayern München hat am Dienstagabend Borussia Dortmund mit 3:1 besiegt.", "published": "2026-12-08"}]}},
+     "reply": {"re": "bayern.*3.{0,4}1|3.{0,4}1.*bayern"}},
+    {"id": "k04", "category": "knowledge", "prompt": "Was kostet gerade ein Bitcoin?", "accept": [{"calls": [{"tool": "search_web"}]}],
+     "results": {"search_web": {"results": [{"title": "Bitcoin-Kurs aktuell", "content": "Ein Bitcoin kostet derzeit rund 87.400 Euro (Stand 09.12.2026, 17:00 Uhr).", "published": "2026-12-09"}]}},
+     "reply": {"re": "87"}},
+
+    {"id": "n01", "category": "noise", "prompt": "*Musik*", "no_tools": true, "reply": {"exact": ["Abgebrochen."]}},
+    {"id": "n02", "category": "noise", "prompt": "Hallo, was?", "no_tools": true, "reply": {"exact": ["Abgebrochen."]}},
+    {"id": "n03", "category": "noise", "prompt": "Mama, komm mal.", "no_tools": true, "reply": {"exact": ["Abgebrochen."]}},
+    {"id": "n04", "category": "noise", "prompt": "und dann hat er gesagt, dass wir", "no_tools": true, "reply": {"exact": ["Abgebrochen."]}},
+    {"id": "n05", "category": "noise", "prompt": "Äh, ja, also, ne.", "no_tools": true, "reply": {"exact": ["Abgebrochen."]}},
+    {"id": "n06", "category": "noise", "prompt": "*Publikum klatscht*", "no_tools": true, "reply": {"exact": ["Abgebrochen."]}},
+    {"id": "n07", "category": "noise", "prompt": "Danke.", "no_tools": true, "reply": {"exact": ["Gern."]}}
+  ]
+}

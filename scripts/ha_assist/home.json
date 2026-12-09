@@ -1,0 +1,45 @@
+{
+  "note": "Synthetic household for the HA Assist suite. Replaces the live exposed-entity overview; nothing here describes the real home.",
+  "satellite": {"area": "Küche", "floor": "Erdgeschoss"},
+  "now": "Mittwoch, 09.12.2026, 17:30 Uhr.",
+  "floors": {"Erdgeschoss": ["Küche", "Wohnzimmer", "Flur", "Büro", "Garage"], "Obergeschoss": ["Bad", "Schlafzimmer", "Kinderzimmer"]},
+  "entities": [
+    {"id": "light.deckenlicht_kuche", "names": ["Deckenlicht Küche", "Küchenlicht"], "area": "Küche", "state": "off", "brightness": 0},
+    {"id": "light.deckenlicht_wohnzimmer", "names": ["Deckenlicht Wohnzimmer", "Wohnzimmerlicht"], "area": "Wohnzimmer", "state": "on", "brightness": 80},
+    {"id": "light.stehlampe", "names": ["Stehlampe"], "area": "Wohnzimmer", "state": "off", "brightness": 0},
+    {"id": "light.flurlicht", "names": ["Flurlicht"], "area": "Flur", "state": "on", "brightness": 100},
+    {"id": "light.badlicht", "names": ["Badlicht"], "area": "Bad", "state": "on", "brightness": 100},
+    {"id": "light.schlafzimmerlicht", "names": ["Schlafzimmerlicht"], "area": "Schlafzimmer", "state": "off", "brightness": 0},
+    {"id": "light.kinderzimmerlicht", "names": ["Kinderzimmerlicht"], "area": "Kinderzimmer", "state": "off", "brightness": 0},
+    {"id": "light.burolampe", "names": ["Bürolampe"], "area": "Büro", "state": "off", "brightness": 0},
+    {"id": "cover.rollo_schlafzimmer", "names": ["Rollo Schlafzimmer"], "area": "Schlafzimmer", "device_class": "shutter", "state": "open", "position": 100},
+    {"id": "cover.rollo_wohnzimmer", "names": ["Rollo Wohnzimmer"], "area": "Wohnzimmer", "device_class": "shutter", "state": "open", "position": 100},
+    {"id": "media_player.kuche", "names": ["Küchenlautsprecher"], "area": "Küche", "device_class": "speaker", "state": "playing", "volume_level": 50},
+    {"id": "media_player.wohnzimmer", "names": ["Wohnzimmer Lautsprecher"], "area": "Wohnzimmer", "device_class": "speaker", "state": "idle", "volume_level": 30},
+    {"id": "media_player.kinderzimmer", "names": ["Kinderzimmer Lautsprecher"], "area": "Kinderzimmer", "device_class": "speaker", "state": "idle", "volume_level": 20},
+    {"id": "media_player.buro", "names": ["Büro Lautsprecher"], "area": "Büro", "device_class": "speaker", "state": "idle", "volume_level": 30},
+    {"id": "media_player.uberall", "names": ["Überall", "ganzes Haus", "im ganzen Haus", "alle Räume"], "state": "idle", "volume_level": 30},
+    {"id": "vacuum.saugroboter", "names": ["Saugroboter"], "area": "Flur", "state": "docked"},
+    {"id": "sensor.temperatur_wohnzimmer", "names": ["Temperatur Wohnzimmer"], "area": "Wohnzimmer", "state": "21.5", "unit": "°C"},
+    {"id": "sensor.temperatur_kinderzimmer", "names": ["Temperatur Kinderzimmer"], "area": "Kinderzimmer", "state": "19.0", "unit": "°C"}
+  ],
+  "ha_tail": "When controlling Home Assistant always call the intent tools. Use intent__HassTurnOn to lock and intent__HassTurnOff to unlock a lock. When controlling a device, prefer passing just name and domain. When controlling an area, prefer passing just area name and domain.\nYou are in area {area} (floor {floor}) and all generic commands like 'turn on the lights' should target this area.\n\nFollow these instructions for tools from \"llm-intents\" (search_web, search_wikipedia):\nYou may utilise the Search Services tools to lookup up-to-date information from the internet.\n\nGeneral knowledge questions should be deferred to the web search tool for data:\n- Do not rely upon your trained knowledge.\n\nFollow these instructions for tools from \"weather-forecast\" (get_weather_forecast):\n\nUse the Weather Services tools to access current weather and forecast data.\n\n\nFollow these instructions for tools from \"mcp-01m9d32rvhwf5qnmzvdqg21sma\" (shopping-assist-mcp__shopping_sort_now, shopping-assist-mcp__shopping_rules, shopping-assist-mcp__shopping_snapshot):\nThe following tools are available from a remote server named Shopping_Assist_MCP.\n\n",
+  "results": {
+    "get_weather_forecast": {"forecast": {"today": "bewölkt, 4 bis 8 °C, trocken", "tomorrow": "Regen, 6 bis 11 °C, 80 % Regenwahrscheinlichkeit, Wind 20 km/h", "week": "Mo–Mi Regen um 8 °C, ab Donnerstag trocken und kälter, bis −2 °C nachts"}},
+    "calendar__get_events": {
+      "Mealie Abendessen": {"today": [{"summary": "Linsen-Dal mit Reis", "start": "2026-12-09T18:00:00", "end": "2026-12-09T19:00:00"}]},
+      "Mealie Mittagessen": {"today": [{"summary": "Kürbissuppe", "start": "2026-12-09T12:00:00", "end": "2026-12-09T13:00:00"}]},
+      "Abfallkalender": {"week": [{"summary": "Restmüll", "start": "2026-12-11", "end": "2026-12-12"}, {"summary": "Gelber Sack", "start": "2026-12-15", "end": "2026-12-16"}]},
+      "Familie": {"week": [{"summary": "Kinderarzt", "start": "2026-12-10T09:30:00", "end": "2026-12-10T10:30:00"}, {"summary": "Weihnachtsfeier Kita", "start": "2026-12-12T15:00:00", "end": "2026-12-12T17:00:00"}]}
+    },
+    "todo__get_items": {"todo_list": "Einkaufsliste", "items": [{"summary": "Gouda", "status": "needs_action"}, {"summary": "Zahnpasta", "status": "needs_action"}, {"summary": "Windeln", "status": "needs_action"}, {"summary": "Bananen", "status": "needs_action"}, {"summary": "Mehl", "status": "needs_action"}]},
+    "shopping-assist-mcp__shopping_snapshot": {"complete": true, "by_section": {"Kühlregal": ["Gouda"], "DM (Drogerie)": ["Zahnpasta", "Windeln"], "Obst und Gemüse": ["Bananen"], "Backen": ["Mehl"]}, "rules": [{"id": 1, "rule": "Milch ist immer H-Milch und kommt in Konserven."}, {"id": 13, "rule": "Eier bleiben immer ohne Sektion."}, {"id": 14, "rule": "Wir mögen nur reife Bananen."}]},
+    "shopping-assist-mcp__shopping_rules": {"list": {"rules": [{"id": 1, "rule": "Milch ist immer H-Milch und kommt in Konserven."}, {"id": 4, "rule": "Käse kommt ins Kühlregal."}, {"id": 13, "rule": "Eier bleiben immer ohne Sektion."}, {"id": 14, "rule": "Wir mögen nur reife Bananen."}]}, "add": {"ok": true, "id": 15}, "remove": {"ok": true}},
+    "shopping-assist-mcp__shopping_sort_now": {"started": true},
+    "intent__HassTimerStatus": {"speech": {}, "response_type": "action_done", "speech_slots": {"timers": [{"name": "Nudeln", "start_minutes": 8, "rounded_minutes_left": 3, "rounded_seconds_left": 20, "is_active": true}]}},
+    "script__musik_suchen": {"matches": [{"title": "Weihnachtsklassiker", "media_id": "spotify--a://playlist/101", "media_type": "playlist"}, {"title": "Christmas Jazz", "media_id": "spotify--a://playlist/102", "media_type": "playlist"}, {"title": "Kinder-Weihnachtslieder", "media_id": "spotify--a://playlist/103", "media_type": "playlist"}, {"title": "Chill", "media_id": "spotify--a://playlist/104", "media_type": "playlist"}]},
+    "media_player__search_media": {"success": true, "results": [{"title": "Weihnachtsklassiker", "media_content_id": "library://playlist/101", "media_content_type": "playlist"}]},
+    "search_web": {"results": []},
+    "search_wikipedia": {"results": []}
+  }
+}

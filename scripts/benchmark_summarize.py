@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Summarize canonical HA rows plus explicit rubric grades, or Hermes agent rows."""
+"""Summarize legacy 52-case HA rows plus explicit rubric grades."""
 import argparse
 import json
-from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
@@ -41,35 +40,17 @@ def summarize_ha(rows, fixture, grades):
                 failures=[d for d in details if not d['overall_rubric_pass']], cases=details)
 
 
-def summarize_agent(rows):
-    scored = [r for r in rows if not r['warmup']]
-    # HTTP denial is route/infrastructure evidence, not a model-quality score.
-    excluded = [r for r in scored if any(c.get('status') in (401, 403, 404) for c in r.get('http_calls', []))]
-    valid = [r for r in scored if r not in excluded]
-    groups = defaultdict(list)
-    for row in valid:
-        effort = row.get("reasoning_effort") or ("low" if row["think"] else "none")
-        groups[f"{row['task']}_{effort}"].append(row)
-    return dict(total_scored=len(valid), total_passed=sum(r['passed'] for r in valid),
-                excluded_infrastructure=len(excluded), warmups=sum(r['warmup'] for r in rows),
-                groups={k: dict(passed=sum(r['passed'] for r in v), elapsed_s=stats([r['elapsed_s'] for r in v]),
-                                schema_errors=sum(len(r.get('schema_errors', [])) for r in v)) for k,v in groups.items()})
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('kind', choices=['ha', 'agent'])
+    parser.add_argument('kind', choices=['ha'])
     parser.add_argument('raw', type=Path)
     parser.add_argument('--fixtures', type=Path)
     parser.add_argument('--reviews', type=Path)
     args = parser.parse_args()
     rows = [json.loads(line) for line in args.raw.read_text().splitlines() if line.strip()]
-    if args.kind == 'ha':
-        if not args.fixtures or not args.reviews:
-            parser.error('HA requires --fixtures and --reviews')
-        result = summarize_ha(rows, json.loads(args.fixtures.read_text()), json.loads(args.reviews.read_text())['grades'])
-    else:
-        result = summarize_agent(rows)
+    if not args.fixtures or not args.reviews:
+        parser.error('HA requires --fixtures and --reviews')
+    result = summarize_ha(rows, json.loads(args.fixtures.read_text()), json.loads(args.reviews.read_text())['grades'])
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
