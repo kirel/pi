@@ -1,0 +1,127 @@
+{
+  "model": {
+    "repo": "Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE",
+    "revision": "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+    "files": 57,
+    "bytes": 45756187148
+  },
+  "config": {
+    "env": {
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_CUMEM_ENABLE": "0",
+      "VLLM_USE_RUST_FRONTEND": "1"
+    },
+    "launch": [
+      "/model",
+      "--trust-remote-code",
+      "--served-model-name",
+      "qwen4-w4a16",
+      "--tensor-parallel-size",
+      "2",
+      "--disable-custom-all-reduce",
+      "--engram-config.disk_offload",
+      "true",
+      "--max-model-len",
+      "131072",
+      "--max-num-seqs",
+      "1",
+      "--gpu-memory-utilization",
+      "0.74",
+      "--enforce-eager",
+      "--enable-prefix-caching",
+      "--limit-mm-per-prompt",
+      "{\"image\":1,\"video\":0}",
+      "--enable-auto-tool-choice",
+      "--tool-call-parser",
+      "qwen4",
+      "--reasoning-parser",
+      "qwen4",
+      "--speculative-config",
+      "{\"method\":\"mtp\",\"num_speculative_tokens\":1,\"index_share_for_mtp_iteration\":true}"
+    ],
+    "model": "qwen4-w4a16",
+    "image": "sha256:35f69816aef3217582356dad224c86c4bacd4fe301ef9c53b97e2b656d0321f8",
+    "models": [
+      {
+        "id": "qwen4-w4a16",
+        "object": "model",
+        "created": 1796602195,
+        "owned_by": "vllm-frontend-rs",
+        "root": "/model",
+        "parent": null,
+        "max_model_len": 131072
+      }
+    ]
+  },
+  "rows": 12,
+  "speed": {
+    "cold-4096-low": {
+      "valid_n": 3,
+      "ttft_s": 0.8136,
+      "first_visible_s": 1.8,
+      "client_decode_tps": 29.84,
+      "engine_decode_tps": 31.08,
+      "engine_prefill_tps": 5560.31,
+      "elapsed_s": 1.8633,
+      "cached_tokens": null
+    },
+    "cold-4096-none": {
+      "valid_n": 3,
+      "ttft_s": 0.8104,
+      "first_visible_s": 0.8104,
+      "client_decode_tps": 26.19,
+      "engine_decode_tps": 39.25,
+      "engine_prefill_tps": 5568.33,
+      "elapsed_s": 0.8868,
+      "cached_tokens": null
+    },
+    "cold-16384-low": {
+      "valid_n": 3,
+      "ttft_s": 3.4601,
+      "first_visible_s": 4.23,
+      "client_decode_tps": 31.12,
+      "engine_decode_tps": 31.96,
+      "engine_prefill_tps": 4848.08,
+      "elapsed_s": 4.2893,
+      "cached_tokens": null
+    },
+    "cold-16384-none": {
+      "valid_n": 3,
+      "ttft_s": 3.3451,
+      "first_visible_s": 3.3451,
+      "client_decode_tps": 28.55,
+      "engine_decode_tps": 42.81,
+      "engine_prefill_tps": 5014.52,
+      "elapsed_s": 3.4152,
+      "cached_tokens": null
+    }
+  },
+  "needles": [],
+  "gateway": {
+    "responses_bridge": true,
+    "mode_low": true,
+    "mode_none": true,
+    "tool_roundtrip": true,
+    "vision_smoke": true
+  },
+  "min_free_mib": [
+    4098,
+    3142
+  ],
+  "max_temp_c": [
+    90,
+    93
+  ],
+  "restore": {
+    "home_hermes": true,
+    "asr": true,
+    "tts": true,
+    "embedding": 1024,
+    "running": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ]
+  }
+}

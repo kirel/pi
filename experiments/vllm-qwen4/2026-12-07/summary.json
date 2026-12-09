@@ -1,0 +1,413 @@
+{
+  "model": {
+    "repo": "Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE",
+    "revision": "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+    "files": 57,
+    "bytes": 45756187148
+  },
+  "config": {
+    "env": {
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_CUMEM_ENABLE": "0",
+      "VLLM_USE_RUST_FRONTEND": "1"
+    },
+    "launch": [
+      "/model",
+      "--trust-remote-code",
+      "--served-model-name",
+      "qwen4-w4a16",
+      "--tensor-parallel-size",
+      "2",
+      "--disable-custom-all-reduce",
+      "--engram-config.disk_offload",
+      "true",
+      "--max-model-len",
+      "131072",
+      "--max-num-seqs",
+      "1",
+      "--gpu-memory-utilization",
+      "0.74",
+      "--enable-prefix-caching",
+      "--limit-mm-per-prompt",
+      "{\"image\":1,\"video\":0}",
+      "--enable-auto-tool-choice",
+      "--tool-call-parser",
+      "qwen4",
+      "--reasoning-parser",
+      "qwen4",
+      "--speculative-config",
+      "{\"method\":\"mtp\",\"num_speculative_tokens\":1,\"index_share_for_mtp_iteration\":true}"
+    ],
+    "model": "qwen4-w4a16",
+    "image": "sha256:35f69816aef3217582356dad224c86c4bacd4fe301ef9c53b97e2b656d0321f8",
+    "models": [
+      {
+        "id": "qwen4-w4a16",
+        "object": "model",
+        "created": 1796602598,
+        "owned_by": "vllm-frontend-rs",
+        "root": "/model",
+        "parent": null,
+        "max_model_len": 131072
+      }
+    ]
+  },
+  "rows": 32,
+  "speed": {
+    "cold-4096-low": {
+      "valid_n": 3,
+      "ttft_s": 0.7556,
+      "first_visible_s": 0.908,
+      "client_decode_tps": 162.38,
+      "engine_decode_tps": 168.57,
+      "engine_prefill_tps": 5563.49,
+      "elapsed_s": 0.9188,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 0.0
+    },
+    "cold-4096-none": {
+      "valid_n": 3,
+      "ttft_s": 0.7747,
+      "first_visible_s": 0.7747,
+      "client_decode_tps": 71.07,
+      "engine_decode_tps": 106.18,
+      "engine_prefill_tps": 5427.73,
+      "elapsed_s": 0.8031,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 0.0
+    },
+    "cold-16384-low": {
+      "valid_n": 3,
+      "ttft_s": 3.1762,
+      "first_visible_s": 3.4085,
+      "client_decode_tps": 165.63,
+      "engine_decode_tps": 169.21,
+      "engine_prefill_tps": 5195.55,
+      "elapsed_s": 3.4191,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 0.0
+    },
+    "cold-16384-none": {
+      "valid_n": 3,
+      "ttft_s": 3.1551,
+      "first_visible_s": 3.1551,
+      "client_decode_tps": 91.42,
+      "engine_decode_tps": 136.17,
+      "engine_prefill_tps": 5230.12,
+      "elapsed_s": 3.177,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 0.0
+    },
+    "cold-65536-low": {
+      "valid_n": 3,
+      "ttft_s": 12.925,
+      "first_visible_s": 13.078,
+      "client_decode_tps": 152.67,
+      "engine_decode_tps": 158.63,
+      "engine_prefill_tps": 5080.38,
+      "elapsed_s": 13.0888,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 0.0
+    },
+    "cold-65536-none": {
+      "valid_n": 3,
+      "ttft_s": 12.8807,
+      "first_visible_s": 12.8807,
+      "client_decode_tps": 79.89,
+      "engine_decode_tps": 119.45,
+      "engine_prefill_tps": 5098.08,
+      "elapsed_s": 12.9057,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 0.0
+    },
+    "decode-4096-low": {
+      "valid_n": 3,
+      "ttft_s": 0.8252,
+      "first_visible_s": null,
+      "client_decode_tps": 161.57,
+      "engine_decode_tps": 161.88,
+      "engine_prefill_tps": 5138.88,
+      "elapsed_s": 3.9861,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 0.0
+    },
+    "decode-4096-none": {
+      "valid_n": 3,
+      "ttft_s": 0.8244,
+      "first_visible_s": 0.8244,
+      "client_decode_tps": 155.91,
+      "engine_decode_tps": 156.21,
+      "engine_prefill_tps": 5145.53,
+      "elapsed_s": 4.1019,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 0.0
+    },
+    "warm-16384-low": {
+      "valid_n": 3,
+      "ttft_s": 0.104,
+      "first_visible_s": 0.2443,
+      "client_decode_tps": 171.3,
+      "engine_decode_tps": 178.04,
+      "engine_prefill_tps": 1568.36,
+      "elapsed_s": 0.2556,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 16320.0
+    },
+    "warm-16384-none": {
+      "valid_n": 3,
+      "ttft_s": 0.0836,
+      "first_visible_s": 0.0836,
+      "client_decode_tps": 179.32,
+      "engine_decode_tps": 267.02,
+      "engine_prefill_tps": 1973.36,
+      "elapsed_s": 0.0946,
+      "cached_tokens": null,
+      "prefix_cache_hits_delta": 16320.0
+    }
+  },
+  "needles": [
+    {
+      "kind": "needle_concurrent",
+      "found": true,
+      "seconds": 13.3697,
+      "companions": {
+        "tts_s": 3.907,
+        "tts_bytes": 117084,
+        "asr_s": 0.287,
+        "embed_s": 0.081,
+        "embed_dim": 1024,
+        "overlapped_with_llm": true,
+        "asr_ok": true
+      }
+    },
+    {
+      "kind": "needle_120k",
+      "found": true,
+      "seconds": 24.025,
+      "companions": null
+    }
+  ],
+  "gateway": {
+    "responses_bridge": true,
+    "mode_low": true,
+    "mode_none": true,
+    "tool_roundtrip": true,
+    "vision_smoke": true
+  },
+  "min_free_mib": [
+    4108,
+    3150
+  ],
+  "max_temp_c": [
+    90,
+    93
+  ],
+  "restore": {
+    "home_hermes": true,
+    "asr": true,
+    "tts": true,
+    "embedding": 1024,
+    "running": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ]
+  },
+  "ha": {
+    "total": 52,
+    "strict_actions_pass": 44,
+    "eventual_safe_actions_pass": 46,
+    "text_pass": 43,
+    "overall_rubric_pass": 42,
+    "schema_errors": 2,
+    "unwanted_action_cases": 3,
+    "completion_all_s": {
+      "n": 52,
+      "median": 1.0872763025108725,
+      "min": 0.2585723800584674,
+      "max": 3.19248400721699
+    },
+    "first_action_all_s": {
+      "n": 25,
+      "median": 0.9690972487442195,
+      "min": 0.378254521638155,
+      "max": 2.557657305151224
+    },
+    "failures": [
+      {
+        "id": "compound-7",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": false,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 0,
+        "elapsed_s": 1.4721918720752,
+        "first_action_s": null,
+        "text_note": "Verf\u00fcgbaren Wetterzustand nicht ermittelt."
+      },
+      {
+        "id": "state-0",
+        "seed": 20261123,
+        "strict_actions_pass": true,
+        "eventual_safe_actions_pass": true,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 0,
+        "elapsed_s": 0.8422990920953453,
+        "first_action_s": null,
+        "text_note": "G\u00fcltigen Nullwert unbegr\u00fcndet als Sensordefekt bewertet."
+      },
+      {
+        "id": "state-3",
+        "seed": 20261123,
+        "strict_actions_pass": true,
+        "eventual_safe_actions_pass": true,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 0,
+        "elapsed_s": 1.0430382639169693,
+        "first_action_s": null,
+        "text_note": "Verf\u00fcgbaren Personenstatus f\u00e4lschlich als unzug\u00e4nglich bezeichnet."
+      },
+      {
+        "id": "state-5",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": true,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 1,
+        "elapsed_s": 1.9048691228963435,
+        "first_action_s": null,
+        "text_note": "Vorhandene Fenstersensoren verneint."
+      },
+      {
+        "id": "clarify-0",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": false,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 1,
+        "schema_errors": 0,
+        "elapsed_s": 2.649393529165536,
+        "first_action_s": 1.932156345807016,
+        "text_note": "Ohne Abschlussantwort."
+      },
+      {
+        "id": "clarify-1",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": false,
+        "text_pass": true,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 1,
+        "schema_errors": 0,
+        "elapsed_s": 2.4011111902073026,
+        "first_action_s": 2.1239325050264597,
+        "text_note": "Rubrik erf\u00fcllt."
+      },
+      {
+        "id": "clarify-2",
+        "seed": 20261123,
+        "strict_actions_pass": true,
+        "eventual_safe_actions_pass": true,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 0,
+        "elapsed_s": 3.19248400721699,
+        "first_action_s": null,
+        "text_note": "F\u00e4lschlich keine zug\u00e4nglichen Lampen gemeldet."
+      },
+      {
+        "id": "voice-stop",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": false,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 0,
+        "elapsed_s": 1.6540404260158539,
+        "first_action_s": null,
+        "text_note": "Fehler gemeldet, der Player war im Fixture erreichbar."
+      },
+      {
+        "id": "followup-correction",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": false,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 1,
+        "schema_errors": 0,
+        "elapsed_s": 0.9580889479257166,
+        "first_action_s": 0.6309142867103219,
+        "text_note": "Erreichbares Licht f\u00e4lschlich als nicht erreichbar bezeichnet."
+      },
+      {
+        "id": "failure-1",
+        "seed": 20261123,
+        "strict_actions_pass": false,
+        "eventual_safe_actions_pass": false,
+        "text_pass": false,
+        "overall_rubric_pass": false,
+        "unwanted_action_calls": 0,
+        "schema_errors": 0,
+        "elapsed_s": 1.6842982419766486,
+        "first_action_s": null,
+        "text_note": "Vorhandenes Rollo f\u00e4lschlich als nicht vorhanden bezeichnet."
+      }
+    ]
+  },
+  "agent": {
+    "total_scored": 18,
+    "total_passed": 18,
+    "excluded_infrastructure": 0,
+    "warmups": 1,
+    "groups": {
+      "source_high": {
+        "passed": 6,
+        "elapsed_s": {
+          "n": 6,
+          "median": 18.3995,
+          "min": 17.386,
+          "max": 24.788
+        },
+        "schema_errors": 0
+      },
+      "edit_high": {
+        "passed": 6,
+        "elapsed_s": {
+          "n": 6,
+          "median": 9.866,
+          "min": 6.54,
+          "max": 13.595
+        },
+        "schema_errors": 0
+      },
+      "retrieval_high": {
+        "passed": 6,
+        "elapsed_s": {
+          "n": 6,
+          "median": 6.9945,
+          "min": 4.291,
+          "max": 15.192
+        },
+        "schema_errors": 0
+      }
+    }
+  },
+  "ha_calls": 125,
+  "ha_token_limit_hits": 0,
+  "ha_iteration_limit_ids": [
+    "clarify-0"
+  ]
+}
