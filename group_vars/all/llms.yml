@@ -488,7 +488,7 @@ llamaswap_models:
             enable_thinking: false
 
   - alias: Inkling-2-Mini-vLLM
-    # Peaster SM86 build with the original checkpoint and bundled DSpark drafter.
+    # Peaster v0.2.0 SM86 build with the original checkpoint and bundled DSpark drafter.
     cmd: >-
       docker run --rm --init --pull never --name ${MODEL_ID}
       --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
@@ -500,13 +500,14 @@ llamaswap_models:
       -e HF_HUB_OFFLINE=1 -e VLLM_NO_USAGE_STATS=1 -e DO_NOT_TRACK=1
       -e NCCL_CUMEM_ENABLE=0 -e NCCL_P2P_DISABLE=1 -e OMP_NUM_THREADS=1
       -e PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:512
-      local/peaster-inkling:5246ccd --model /model --served-model-name ${MODEL_ID}
+      -e INKLING_SM86_DVOCAB=off
+      local/peaster-inkling:5c28b63 --model /model --served-model-name ${MODEL_ID}
       --host 127.0.0.1 --port ${PORT} --tensor-parallel-size 2 --disable-custom-all-reduce
-      --max-model-len 131072 --max-num-batched-tokens 1024 --max-num-seqs 1
+      --max-model-len 131072 --max-num-batched-tokens 2048 --max-num-seqs 3
       --gpu-memory-utilization 0.80 --limit-mm-per-prompt '{"image":1}'
       --reasoning-parser inkling --tool-call-parser inkling --enable-auto-tool-choice
-      --no-enable-prefix-caching
-      --speculative-config '{"method":"dspark","num_speculative_tokens":7,"draft_sample_method":"probabilistic"}'
+      --enable-prefix-caching --prefix-cache-retention-interval 512
+      --speculative-config '{"method":"dspark","num_speculative_tokens":7,"draft_sample_method":"probabilistic","num_speculative_tokens_per_batch_size":[[1,1,7],[2,16,3]]}'
     cmd_stop: docker stop --timeout 15 ${MODEL_ID}
     group: "3090"
     use_chat_completions_api: true
