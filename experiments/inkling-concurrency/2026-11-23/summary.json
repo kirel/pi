@@ -1,0 +1,188 @@
+{
+  "date": "2026-11-23",
+  "tier": "Tier 2 (Isolated Concurrency & Batch Flag A/B) + Tier 3 Coexistence & 120K Needle",
+  "comparison_type": "Isolated Runtime Flag A/B (--max-num-seqs / --max-num-batched-tokens / DSpark batch schedule)",
+  "baseline_ref": "experiments/inkling-prefix-caching/2026-11-23/summary.json",
+  "profiles": {
+    "seq1-b1024": {
+      "booted": true,
+      "max_num_seqs": 1,
+      "max_num_batched_tokens": 1024,
+      "dspark_batch_schedule": null,
+      "kv_pool_tokens": 183251,
+      "max_concurrency_131k": 1.4,
+      "c1": {
+        "cold_4k_ttft_s": 0.958,
+        "cold_4k_engine_prefill_tps": 4466,
+        "cold_16k_ttft_s": 3.805,
+        "cold_16k_engine_prefill_tps": 4366,
+        "cold_64k_ttft_s": 17.791,
+        "cold_64k_engine_prefill_tps": 3709,
+        "warm_16k_ttft_s": 0.109,
+        "warm_16k_hits": 16384,
+        "decode_4k_client_tps": 104.5,
+        "decode_4k_engine_tps": 104.4
+      },
+      "c3_cold_4k": [
+        {
+          "burst": 0,
+          "wall_s": 8.628,
+          "agg_output_tps": 89.0,
+          "median_ttft_s": 3.845,
+          "max_ttft_s": 6.788
+        },
+        {
+          "burst": 1,
+          "wall_s": 8.597,
+          "agg_output_tps": 89.3,
+          "median_ttft_s": 3.836,
+          "max_ttft_s": 6.715
+        }
+      ],
+      "c3_warm_16k": [
+        {
+          "burst": 0,
+          "wall_s": 3.487,
+          "agg_output_tps": 110.1,
+          "median_ttft_s": 1.303,
+          "max_ttft_s": 2.366,
+          "prefix_cache_hits_delta": 49152
+        },
+        {
+          "burst": 1,
+          "wall_s": 3.515,
+          "agg_output_tps": 109.2,
+          "median_ttft_s": 1.278,
+          "max_ttft_s": 2.526,
+          "prefix_cache_hits_delta": 49152
+        }
+      ],
+      "gpu_telemetry": {
+        "samples": 156,
+        "gpu0_min_free_mib": 4280,
+        "gpu1_min_free_mib": 3386,
+        "gpu2_max_used_mib": 479,
+        "gpu0_max_temp_c": 90,
+        "gpu1_max_temp_c": 92,
+        "gpu0_sw_thermal": 41,
+        "gpu1_sw_thermal": 32,
+        "hw_thermal": 0
+      }
+    },
+    "seq3-b1024": {
+      "booted": true,
+      "boot_s": 119.1,
+      "max_num_seqs": 3,
+      "max_num_batched_tokens": 1024,
+      "dspark_batch_schedule": [[1, 1, 7], [2, 16, 3]],
+      "kv_pool_tokens": 174627,
+      "max_concurrency_131k": 1.33,
+      "c1": {
+        "cold_4k_ttft_s": 0.969,
+        "cold_4k_engine_prefill_tps": 4415,
+        "cold_16k_ttft_s": 3.848,
+        "cold_16k_engine_prefill_tps": 4318,
+        "cold_64k_ttft_s": 18.331,
+        "cold_64k_engine_prefill_tps": 3596,
+        "warm_16k_ttft_s": 0.108,
+        "warm_16k_hits": 16384,
+        "decode_4k_client_tps": 106.4,
+        "decode_4k_engine_tps": 106.3
+      },
+      "c3_cold_4k": [
+        {
+          "burst": 0,
+          "wall_s": 11.295,
+          "agg_output_tps": 68.0,
+          "median_ttft_s": 2.907,
+          "max_ttft_s": 8.813,
+          "note": "first batch=3 execution (JIT/graph warmup)"
+        },
+        {
+          "burst": 1,
+          "wall_s": 5.573,
+          "agg_output_tps": 137.8,
+          "median_ttft_s": 2.318,
+          "max_ttft_s": 2.914
+        }
+      ],
+      "c3_warm_16k": [
+        {
+          "burst": 0,
+          "wall_s": 1.768,
+          "agg_output_tps": 217.2,
+          "median_ttft_s": 0.215,
+          "max_ttft_s": 0.215,
+          "prefix_cache_hits_delta": 49152
+        },
+        {
+          "burst": 1,
+          "wall_s": 1.775,
+          "agg_output_tps": 210.7,
+          "median_ttft_s": 0.188,
+          "max_ttft_s": 0.188,
+          "prefix_cache_hits_delta": 49152
+        }
+      ],
+      "needle_64k_concurrent": {
+        "found": true,
+        "elapsed_s": 20.592,
+        "ttft_s": 18.374,
+        "companions": {
+          "tts_s": 6.035,
+          "asr_s": 0.289,
+          "embed_s": 0.072,
+          "embed_dim": 1024
+        }
+      },
+      "needle_120k": {
+        "found": true,
+        "elapsed_s": 37.978,
+        "ttft_s": 36.064
+      },
+      "vision_smoke": {
+        "passed": true,
+        "text": "Links rot, rechts blau."
+      },
+      "gpu_telemetry": {
+        "samples": 101,
+        "gpu0_min_free_mib": 4356,
+        "gpu1_min_free_mib": 3398,
+        "gpu2_max_used_mib": 479,
+        "gpu0_max_temp_c": 91,
+        "gpu1_max_temp_c": 90,
+        "gpu0_sw_thermal": 42,
+        "gpu1_sw_thermal": 25,
+        "hw_thermal": 0
+      }
+    },
+    "seq3-b2048": {
+      "booted": false,
+      "max_num_seqs": 3,
+      "max_num_batched_tokens": 2048,
+      "error": "Container exited during startup (Engine core initialization failed)"
+    },
+    "seq2-b2048": {
+      "booted": false,
+      "max_num_seqs": 2,
+      "max_num_batched_tokens": 2048,
+      "error": "Container exited during startup (Engine core initialization failed)"
+    }
+  },
+  "restoration": {
+    "restored_running": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ],
+    "home_hermes_reply": "RESTORE_OK",
+    "neighbor_container_diffs": 0,
+    "companions": {
+      "tts_s": 0.388,
+      "asr_s": 0.093,
+      "embed_s": 0.016,
+      "embed_dim": 1024
+    }
+  }
+}
