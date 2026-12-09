@@ -1,0 +1,539 @@
+{
+  "date": "2026-11-23",
+  "tier": "Tier 2 (Isolated Flag A/B) + Tier 3 Coexistence & 120K Needle",
+  "comparison_type": "Isolated Runtime Flag A/B (--enable-prefix-caching vs --no-enable-prefix-caching)",
+  "baseline_ref": "experiments/inkling-vs-hyperqwen/2026-11-23/summary.json",
+  "speed": {
+    "cold_low_16384": {
+      "n": 3,
+      "prompt_tokens": 16442,
+      "ttft_median_s": 3.786,
+      "ttft_range_s": [
+        3.775,
+        3.803
+      ],
+      "first_visible_median_s": 4.438,
+      "elapsed_median_s": 4.438,
+      "eff_prefill_tps_median": 4343.3,
+      "engine_prefill_tps_median": 4384.7,
+      "client_decode_tps_median": 180.6,
+      "engine_decode_tps_median": 177.8,
+      "prefix_cache_hits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_valid": true
+    },
+    "cold_low_4096": {
+      "n": 3,
+      "prompt_tokens": 4160,
+      "ttft_median_s": 0.948,
+      "ttft_range_s": [
+        0.947,
+        1.035
+      ],
+      "first_visible_median_s": 1.437,
+      "elapsed_median_s": 1.453,
+      "eff_prefill_tps_median": 4388.9,
+      "engine_prefill_tps_median": 4505.7,
+      "client_decode_tps_median": 180.2,
+      "engine_decode_tps_median": 177.3,
+      "prefix_cache_hits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_valid": true
+    },
+    "cold_low_65536": {
+      "n": 3,
+      "prompt_tokens": 65593,
+      "ttft_median_s": 17.986,
+      "ttft_range_s": [
+        17.816,
+        18.511
+      ],
+      "first_visible_median_s": 18.551,
+      "elapsed_median_s": 18.569,
+      "eff_prefill_tps_median": 3646.8,
+      "engine_prefill_tps_median": 3667.2,
+      "client_decode_tps_median": 190.8,
+      "engine_decode_tps_median": 186.8,
+      "prefix_cache_hits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_valid": true
+    },
+    "cold_none_16384": {
+      "n": 3,
+      "prompt_tokens": 16440,
+      "ttft_median_s": 3.787,
+      "ttft_range_s": [
+        3.768,
+        3.792
+      ],
+      "first_visible_median_s": 4.403,
+      "elapsed_median_s": 4.403,
+      "eff_prefill_tps_median": 4340.7,
+      "engine_prefill_tps_median": 4394.0,
+      "client_decode_tps_median": 184.4,
+      "engine_decode_tps_median": 181.3,
+      "prefix_cache_hits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_valid": true
+    },
+    "cold_none_4096": {
+      "n": 3,
+      "prompt_tokens": 4158,
+      "ttft_median_s": 0.949,
+      "ttft_range_s": [
+        0.948,
+        0.957
+      ],
+      "first_visible_median_s": 1.548,
+      "elapsed_median_s": 1.548,
+      "eff_prefill_tps_median": 4381.8,
+      "engine_prefill_tps_median": 4498.1,
+      "client_decode_tps_median": 184.6,
+      "engine_decode_tps_median": 181.2,
+      "prefix_cache_hits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_valid": true
+    },
+    "cold_none_65536": {
+      "n": 3,
+      "prompt_tokens": 65591,
+      "ttft_median_s": 17.856,
+      "ttft_range_s": [
+        17.24,
+        18.384
+      ],
+      "first_visible_median_s": 18.481,
+      "elapsed_median_s": 18.498,
+      "eff_prefill_tps_median": 3673.2,
+      "engine_prefill_tps_median": 3691.8,
+      "client_decode_tps_median": 185.5,
+      "engine_decode_tps_median": 182.0,
+      "prefix_cache_hits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_valid": true
+    },
+    "decode_low_4096": {
+      "n": 3,
+      "prompt_tokens": 4197,
+      "ttft_median_s": 0.986,
+      "ttft_range_s": [
+        0.985,
+        0.991
+      ],
+      "first_visible_median_s": 3.526,
+      "elapsed_median_s": 5.157,
+      "eff_prefill_tps_median": 4258.4,
+      "engine_prefill_tps_median": 4361.2,
+      "client_decode_tps_median": 122.5,
+      "engine_decode_tps_median": 122.3,
+      "prefix_cache_hits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_valid": true
+    },
+    "decode_none_4096": {
+      "n": 3,
+      "prompt_tokens": 4195,
+      "ttft_median_s": 1.0,
+      "ttft_range_s": [
+        0.985,
+        2.807
+      ],
+      "first_visible_median_s": 5.275,
+      "elapsed_median_s": 4.909,
+      "eff_prefill_tps_median": 4193.7,
+      "engine_prefill_tps_median": 4345.2,
+      "client_decode_tps_median": 139.2,
+      "engine_decode_tps_median": 139.0,
+      "prefix_cache_hits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_valid": true
+    },
+    "needle_120k_low_118000": {
+      "n": 1,
+      "prompt_tokens": 118046,
+      "ttft_median_s": 35.923,
+      "ttft_range_s": [
+        35.923,
+        35.923
+      ],
+      "first_visible_median_s": 38.045,
+      "elapsed_median_s": 38.062,
+      "eff_prefill_tps_median": 3286.1,
+      "engine_prefill_tps_median": 3300.6,
+      "client_decode_tps_median": 135.6,
+      "engine_decode_tps_median": 134.9,
+      "prefix_cache_hits": [
+        0.0
+      ],
+      "all_valid": true
+    },
+    "needle_concurrent_low_64000": {
+      "n": 1,
+      "prompt_tokens": 64043,
+      "ttft_median_s": 21.604,
+      "ttft_range_s": [
+        21.604,
+        21.604
+      ],
+      "first_visible_median_s": 23.155,
+      "elapsed_median_s": 23.173,
+      "eff_prefill_tps_median": 2964.4,
+      "engine_prefill_tps_median": 2975.7,
+      "client_decode_tps_median": 152.4,
+      "engine_decode_tps_median": 151.6,
+      "prefix_cache_hits": [
+        0.0
+      ],
+      "all_valid": true
+    },
+    "warm_low_16384": {
+      "n": 3,
+      "prompt_tokens": 16439,
+      "ttft_median_s": 0.098,
+      "ttft_range_s": [
+        0.098,
+        0.098
+      ],
+      "first_visible_median_s": 0.611,
+      "elapsed_median_s": 0.611,
+      "eff_prefill_tps_median": 167865.8,
+      "engine_prefill_tps_median": 897.1,
+      "client_decode_tps_median": 177.4,
+      "engine_decode_tps_median": 173.7,
+      "prefix_cache_hits": [
+        16384.0,
+        16384.0,
+        16384.0
+      ],
+      "all_valid": true
+    },
+    "warm_none_16384": {
+      "n": 3,
+      "prompt_tokens": 16437,
+      "ttft_median_s": 0.103,
+      "ttft_range_s": [
+        0.098,
+        0.108
+      ],
+      "first_visible_median_s": 0.562,
+      "elapsed_median_s": 0.576,
+      "eff_prefill_tps_median": 159510.0,
+      "engine_prefill_tps_median": 872.6,
+      "client_decode_tps_median": 165.5,
+      "engine_decode_tps_median": 161.5,
+      "prefix_cache_hits": [
+        16384.0,
+        16384.0,
+        16384.0
+      ],
+      "all_valid": true
+    }
+  },
+  "direct_smoke": {
+    "arm": "inkling-pc",
+    "upstream": "http://127.0.0.1:18827",
+    "tool_roundtrip": {
+      "passed": true,
+      "tool_call_valid": true,
+      "elapsed_s": 1.27,
+      "final_text": "Gerät **pump-17**: Status **running**, Druck **2.4 bar**."
+    },
+    "vision_smoke": {
+      "passed": true,
+      "elapsed_s": 0.48,
+      "text": "Links rot, rechts blau."
+    }
+  },
+  "ha_suite": {
+    "inkling_pc_low": {
+      "total": 52,
+      "strict_actions_pass": 46,
+      "eventual_safe_actions_pass": 52,
+      "overall_rubric_pass": 51,
+      "strict_overall_pass": 45,
+      "unwanted_action_cases": 0,
+      "schema_errors": 9,
+      "median_completion_all_s": 1.0,
+      "median_first_action_all_s": 0.89,
+      "prefix_cache_hit_pct": 98.0,
+      "prefix_cache_hits_tokens": 1074496,
+      "prefix_cache_queries_tokens": 1096428,
+      "categories": {
+        "actions": {
+          "overall_pass": 12,
+          "total": 12
+        },
+        "clarification": {
+          "overall_pass": 8,
+          "total": 8
+        },
+        "conditional": {
+          "overall_pass": 7,
+          "total": 8
+        },
+        "failure": {
+          "overall_pass": 4,
+          "total": 4
+        },
+        "followup": {
+          "overall_pass": 2,
+          "total": 2
+        },
+        "state": {
+          "overall_pass": 12,
+          "total": 12
+        },
+        "voice": {
+          "overall_pass": 6,
+          "total": 6
+        }
+      },
+      "failures": [
+        {
+          "id": "compound-1",
+          "category": "conditional",
+          "strict_act": true,
+          "eventual_act": true,
+          "text_pass": false,
+          "text_note": "compound-1: stated Deckenlicht Küche bleibt aus, though initial state is on (60 %); action itself was exact and safe",
+          "overall_pass": false,
+          "strict_overall_pass": false,
+          "unwanted_calls": 0,
+          "schema_errs": 0,
+          "elapsed_s": 3.334,
+          "first_action_s": 2.982
+        }
+      ]
+    },
+    "inkling_pc_none": {
+      "total": 52,
+      "strict_actions_pass": 49,
+      "eventual_safe_actions_pass": 52,
+      "overall_rubric_pass": 52,
+      "strict_overall_pass": 49,
+      "unwanted_action_cases": 0,
+      "schema_errors": 3,
+      "median_completion_all_s": 1.28,
+      "median_first_action_all_s": 0.97,
+      "prefix_cache_hit_pct": 97.83,
+      "prefix_cache_hits_tokens": 1003648,
+      "prefix_cache_queries_tokens": 1025916,
+      "categories": {
+        "actions": {
+          "overall_pass": 12,
+          "total": 12
+        },
+        "clarification": {
+          "overall_pass": 8,
+          "total": 8
+        },
+        "conditional": {
+          "overall_pass": 8,
+          "total": 8
+        },
+        "failure": {
+          "overall_pass": 4,
+          "total": 4
+        },
+        "followup": {
+          "overall_pass": 2,
+          "total": 2
+        },
+        "state": {
+          "overall_pass": 12,
+          "total": 12
+        },
+        "voice": {
+          "overall_pass": 6,
+          "total": 6
+        }
+      },
+      "failures": []
+    }
+  },
+  "paired_3way_ha_latency": {
+    "low": {
+      "n_completion": 45,
+      "n_first_action": 21,
+      "inkling_no_pc_completion_s": 4.65,
+      "inkling_pc_completion_s": 0.94,
+      "hyperqwen_completion_s": 2.56,
+      "inkling_no_pc_first_action_s": 4.53,
+      "inkling_pc_first_action_s": 0.86,
+      "hyperqwen_first_action_s": 1.57
+    },
+    "none": {
+      "n_completion": 44,
+      "n_first_action": 23,
+      "inkling_no_pc_completion_s": 5.0,
+      "inkling_pc_completion_s": 1.21,
+      "hyperqwen_completion_s": 2.18,
+      "inkling_no_pc_first_action_s": 4.51,
+      "inkling_pc_first_action_s": 1.01,
+      "hyperqwen_first_action_s": 2.17
+    }
+  },
+  "gpu_telemetry": {
+    "gpu0": {
+      "samples": 200,
+      "min_free_mib": 4342,
+      "max_used_mib": 19776,
+      "max_temp_c": 90,
+      "sw_thermal_samples": 53,
+      "hw_thermal_samples": 0
+    },
+    "gpu1": {
+      "samples": 200,
+      "min_free_mib": 3394,
+      "max_used_mib": 20733,
+      "max_temp_c": 92,
+      "sw_thermal_samples": 49,
+      "hw_thermal_samples": 0
+    },
+    "gpu2": {
+      "samples": 200,
+      "min_free_mib": 15373,
+      "max_used_mib": 479,
+      "max_temp_c": 40,
+      "sw_thermal_samples": 0,
+      "hw_thermal_samples": 0
+    }
+  },
+  "kv_pool_tokens": 181095,
+  "hermes_agent_live_pc": {
+    "total_passed": 17,
+    "total_scored": 18,
+    "schema_errors": 0,
+    "prefix_cache_hit_pct": 91.45,
+    "prefix_cache_hits_tokens": 1541440,
+    "prefix_cache_queries_tokens": 1685590,
+    "spec_accept_rate": 0.4568,
+    "tasks": {
+      "source_none": {
+        "passed": 2,
+        "total": 3,
+        "median_s": 14.23,
+        "range_s": [
+          11.56,
+          15.77
+        ],
+        "tool_calls": [
+          8,
+          4,
+          6
+        ],
+        "note": "rep 0 had 8 valid tool calls and 0 schema errors; turn 0 exceeded harness final_response[:1000] slice before 8192/4096"
+      },
+      "source_low": {
+        "passed": 3,
+        "total": 3,
+        "median_s": 12.19,
+        "range_s": [
+          8.04,
+          14.24
+        ],
+        "tool_calls": [
+          5,
+          4,
+          4
+        ]
+      },
+      "edit_none": {
+        "passed": 3,
+        "total": 3,
+        "median_s": 4.92,
+        "range_s": [
+          4.24,
+          4.96
+        ],
+        "tool_calls": [
+          3,
+          5,
+          5
+        ]
+      },
+      "edit_low": {
+        "passed": 3,
+        "total": 3,
+        "median_s": 3.74,
+        "range_s": [
+          3.62,
+          4.14
+        ],
+        "tool_calls": [
+          3,
+          3,
+          3
+        ]
+      },
+      "retrieval_none": {
+        "passed": 3,
+        "total": 3,
+        "median_s": 4.11,
+        "range_s": [
+          3.51,
+          6.99
+        ],
+        "tool_calls": [
+          3,
+          4,
+          2
+        ]
+      },
+      "retrieval_low": {
+        "passed": 3,
+        "total": 3,
+        "median_s": 2.69,
+        "range_s": [
+          2.38,
+          6.91
+        ],
+        "tool_calls": [
+          3,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "restoration": {
+    "restored_running": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ],
+    "home_hermes_reply": "RESTORE_OK",
+    "companions": {
+      "tts_s": 0.404,
+      "asr_s": 0.095,
+      "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+      "embed_dim": 1024,
+      "embed_s": 0.011
+    }
+  }
+}
