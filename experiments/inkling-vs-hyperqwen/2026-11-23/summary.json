@@ -1,0 +1,1449 @@
+{
+  "date": "2026-11-23",
+  "tier": "Tier 2 (Decision) + Tier 3 Coexistence & Filled-Context Needle",
+  "comparison_type": "Stack-vs-Stack (production LlamaSwap & LiteLLM profiles)",
+  "baseline": "Inkling-2-Mini-vLLM",
+  "candidate": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+  "speed": {
+    "inkling": {
+      "cold_low_16384": {
+        "n": 3,
+        "prompt_tokens": 16443,
+        "ttft_median_s": 3.74,
+        "ttft_range_s": [
+          3.733,
+          3.754
+        ],
+        "first_visible_median_s": 4.318,
+        "elapsed_median_s": 4.319,
+        "eff_prefill_tps_median": 4395.9,
+        "engine_prefill_tps_median": 4435.6,
+        "client_decode_tps_median": 191.1,
+        "engine_decode_tps_median": 187.9,
+        "spec_accept_rate_median": 0.373,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          104,
+          101,
+          101
+        ],
+        "all_valid": true
+      },
+      "cold_low_4096": {
+        "n": 3,
+        "prompt_tokens": 4161,
+        "ttft_median_s": 0.941,
+        "ttft_range_s": [
+          0.938,
+          0.947
+        ],
+        "first_visible_median_s": 1.528,
+        "elapsed_median_s": 1.529,
+        "eff_prefill_tps_median": 4420.1,
+        "engine_prefill_tps_median": 4552.6,
+        "client_decode_tps_median": 189.1,
+        "engine_decode_tps_median": 185.8,
+        "spec_accept_rate_median": 0.349,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          102,
+          104,
+          104
+        ],
+        "all_valid": true
+      },
+      "cold_low_65536": {
+        "n": 3,
+        "prompt_tokens": 65594,
+        "ttft_median_s": 17.536,
+        "ttft_range_s": [
+          17.194,
+          18.3
+        ],
+        "first_visible_median_s": 18.103,
+        "elapsed_median_s": 18.123,
+        "eff_prefill_tps_median": 3740.6,
+        "engine_prefill_tps_median": 3756.5,
+        "client_decode_tps_median": 183.9,
+        "engine_decode_tps_median": 181.2,
+        "spec_accept_rate_median": 0.358,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          105,
+          105,
+          104
+        ],
+        "all_valid": true
+      },
+      "cold_none_16384": {
+        "n": 3,
+        "prompt_tokens": 16441,
+        "ttft_median_s": 3.734,
+        "ttft_range_s": [
+          3.733,
+          3.755
+        ],
+        "first_visible_median_s": 4.333,
+        "elapsed_median_s": 4.335,
+        "eff_prefill_tps_median": 4403.6,
+        "engine_prefill_tps_median": 4445.8,
+        "client_decode_tps_median": 188.0,
+        "engine_decode_tps_median": 185.1,
+        "spec_accept_rate_median": 0.347,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          103,
+          106,
+          114
+        ],
+        "all_valid": true
+      },
+      "cold_none_4096": {
+        "n": 3,
+        "prompt_tokens": 4159,
+        "ttft_median_s": 0.938,
+        "ttft_range_s": [
+          0.936,
+          0.948
+        ],
+        "first_visible_median_s": 1.535,
+        "elapsed_median_s": 1.536,
+        "eff_prefill_tps_median": 4433.2,
+        "engine_prefill_tps_median": 4560.9,
+        "client_decode_tps_median": 187.3,
+        "engine_decode_tps_median": 184.3,
+        "spec_accept_rate_median": 0.356,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          104,
+          105,
+          105
+        ],
+        "all_valid": true
+      },
+      "cold_none_65536": {
+        "n": 3,
+        "prompt_tokens": 65592,
+        "ttft_median_s": 17.756,
+        "ttft_range_s": [
+          17.023,
+          17.759
+        ],
+        "first_visible_median_s": 18.465,
+        "elapsed_median_s": 18.467,
+        "eff_prefill_tps_median": 3694.1,
+        "engine_prefill_tps_median": 3710.8,
+        "client_decode_tps_median": 174.5,
+        "engine_decode_tps_median": 172.8,
+        "spec_accept_rate_median": 0.339,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          105,
+          156,
+          115
+        ],
+        "all_valid": true
+      },
+      "decode_low_4096": {
+        "n": 3,
+        "prompt_tokens": 4200,
+        "ttft_median_s": 0.984,
+        "ttft_range_s": [
+          0.981,
+          0.99
+        ],
+        "first_visible_median_s": 3.679,
+        "elapsed_median_s": 5.274,
+        "eff_prefill_tps_median": 4268.1,
+        "engine_prefill_tps_median": 4363.6,
+        "client_decode_tps_median": 119.3,
+        "engine_decode_tps_median": 119.1,
+        "spec_accept_rate_median": 0.235,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          379,
+          315,
+          415
+        ],
+        "all_valid": true
+      },
+      "decode_none_4096": {
+        "n": 3,
+        "prompt_tokens": 4198,
+        "ttft_median_s": 0.988,
+        "ttft_range_s": [
+          0.986,
+          1.0
+        ],
+        "first_visible_median_s": 4.6,
+        "elapsed_median_s": 4.825,
+        "eff_prefill_tps_median": 4249.4,
+        "engine_prefill_tps_median": 4356.7,
+        "client_decode_tps_median": 133.6,
+        "engine_decode_tps_median": 133.6,
+        "spec_accept_rate_median": 0.326,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          510,
+          491,
+          510
+        ],
+        "all_valid": true
+      },
+      "needle_120k_low_118000": {
+        "n": 1,
+        "prompt_tokens": 118049,
+        "ttft_median_s": 35.752,
+        "ttft_range_s": [
+          35.752,
+          35.752
+        ],
+        "first_visible_median_s": 37.692,
+        "elapsed_median_s": 37.714,
+        "eff_prefill_tps_median": 3301.9,
+        "engine_prefill_tps_median": 3314.2,
+        "client_decode_tps_median": 136.1,
+        "engine_decode_tps_median": 135.6,
+        "spec_accept_rate_median": 0.333,
+        "prefix_cache_hits": [
+          0.0
+        ],
+        "reasoning_tokens": [
+          256
+        ],
+        "all_valid": true
+      },
+      "needle_concurrent_low_64000": {
+        "n": 1,
+        "prompt_tokens": 64046,
+        "ttft_median_s": 18.215,
+        "ttft_range_s": [
+          18.215,
+          18.215
+        ],
+        "first_visible_median_s": 20.468,
+        "elapsed_median_s": 20.487,
+        "eff_prefill_tps_median": 3516.0,
+        "engine_prefill_tps_median": 3529.7,
+        "client_decode_tps_median": 154.5,
+        "engine_decode_tps_median": 154.1,
+        "spec_accept_rate_median": 0.434,
+        "prefix_cache_hits": [
+          0.0
+        ],
+        "reasoning_tokens": [
+          339
+        ],
+        "all_valid": true,
+        "companions": {
+          "tts_s": 6.03,
+          "tts_bytes": 117084,
+          "asr_s": 0.285,
+          "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+          "embed_s": 0.066,
+          "embed_dim": 1024,
+          "overlapped_with_llm": true
+        }
+      },
+      "warm_low_16384": {
+        "n": 3,
+        "prompt_tokens": 16440,
+        "ttft_median_s": 3.987,
+        "ttft_range_s": [
+          3.961,
+          4.011
+        ],
+        "first_visible_median_s": 4.548,
+        "elapsed_median_s": 4.549,
+        "eff_prefill_tps_median": 4123.1,
+        "engine_prefill_tps_median": 4160.1,
+        "client_decode_tps_median": 192.3,
+        "engine_decode_tps_median": 188.8,
+        "spec_accept_rate_median": 0.362,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          101,
+          101,
+          101
+        ],
+        "all_valid": true
+      },
+      "warm_none_16384": {
+        "n": 3,
+        "prompt_tokens": 16438,
+        "ttft_median_s": 4.05,
+        "ttft_range_s": [
+          4.045,
+          4.053
+        ],
+        "first_visible_median_s": 4.515,
+        "elapsed_median_s": 4.533,
+        "eff_prefill_tps_median": 4059.1,
+        "engine_prefill_tps_median": 4094.9,
+        "client_decode_tps_median": 179.2,
+        "engine_decode_tps_median": 175.8,
+        "spec_accept_rate_median": 0.349,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          79,
+          79,
+          79
+        ],
+        "all_valid": true
+      }
+    },
+    "hyperqwen": {
+      "cold_low_16384": {
+        "n": 3,
+        "prompt_tokens": 22891,
+        "ttft_median_s": 11.666,
+        "ttft_range_s": [
+          11.597,
+          11.988
+        ],
+        "first_visible_median_s": 12.027,
+        "elapsed_median_s": 12.028,
+        "eff_prefill_tps_median": 1962.2,
+        "engine_prefill_tps_median": 1967.3,
+        "client_decode_tps_median": 169.5,
+        "engine_decode_tps_median": 170.0,
+        "spec_accept_rate_median": 0.468,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          55,
+          73,
+          72
+        ],
+        "all_valid": true
+      },
+      "cold_low_4096": {
+        "n": 3,
+        "prompt_tokens": 5624,
+        "ttft_median_s": 2.66,
+        "ttft_range_s": [
+          2.657,
+          2.66
+        ],
+        "first_visible_median_s": 3.042,
+        "elapsed_median_s": 3.067,
+        "eff_prefill_tps_median": 2114.3,
+        "engine_prefill_tps_median": 2125.3,
+        "client_decode_tps_median": 193.0,
+        "engine_decode_tps_median": 194.6,
+        "spec_accept_rate_median": 0.529,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          75,
+          73,
+          62
+        ],
+        "all_valid": true
+      },
+      "cold_low_65536": {
+        "n": 3,
+        "prompt_tokens": 91275,
+        "ttft_median_s": 60.902,
+        "ttft_range_s": [
+          60.694,
+          60.984
+        ],
+        "first_visible_median_s": 61.245,
+        "elapsed_median_s": 61.247,
+        "eff_prefill_tps_median": 1498.7,
+        "engine_prefill_tps_median": 1501.0,
+        "client_decode_tps_median": 194.5,
+        "engine_decode_tps_median": 189.6,
+        "spec_accept_rate_median": 0.604,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          53,
+          55,
+          63
+        ],
+        "all_valid": true
+      },
+      "cold_none_16384": {
+        "n": 3,
+        "prompt_tokens": 22867,
+        "ttft_median_s": 11.783,
+        "ttft_range_s": [
+          11.51,
+          11.887
+        ],
+        "first_visible_median_s": 11.783,
+        "elapsed_median_s": 11.812,
+        "eff_prefill_tps_median": 1940.7,
+        "engine_prefill_tps_median": 1946.8,
+        "client_decode_tps_median": 69.7,
+        "engine_decode_tps_median": 93.0,
+        "spec_accept_rate_median": 0.286,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          0,
+          0,
+          0
+        ],
+        "all_valid": true
+      },
+      "cold_none_4096": {
+        "n": 3,
+        "prompt_tokens": 5600,
+        "ttft_median_s": 2.641,
+        "ttft_range_s": [
+          2.635,
+          2.642
+        ],
+        "first_visible_median_s": 2.641,
+        "elapsed_median_s": 2.671,
+        "eff_prefill_tps_median": 2120.2,
+        "engine_prefill_tps_median": 2129.8,
+        "client_decode_tps_median": 65.2,
+        "engine_decode_tps_median": 94.6,
+        "spec_accept_rate_median": 0.286,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          0,
+          0,
+          0
+        ],
+        "all_valid": true
+      },
+      "cold_none_65536": {
+        "n": 3,
+        "prompt_tokens": 91251,
+        "ttft_median_s": 60.943,
+        "ttft_range_s": [
+          60.747,
+          62.054
+        ],
+        "first_visible_median_s": 60.943,
+        "elapsed_median_s": 60.964,
+        "eff_prefill_tps_median": 1497.3,
+        "engine_prefill_tps_median": 1500.6,
+        "client_decode_tps_median": 95.5,
+        "engine_decode_tps_median": 84.7,
+        "spec_accept_rate_median": 0.286,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          0,
+          0,
+          0
+        ],
+        "all_valid": true
+      },
+      "decode_low_4096": {
+        "n": 3,
+        "prompt_tokens": 5663,
+        "ttft_median_s": 2.742,
+        "ttft_range_s": [
+          2.736,
+          2.748
+        ],
+        "first_visible_median_s": 3.828,
+        "elapsed_median_s": 7.617,
+        "eff_prefill_tps_median": 2065.1,
+        "engine_prefill_tps_median": 2079.2,
+        "client_decode_tps_median": 104.7,
+        "engine_decode_tps_median": 104.9,
+        "spec_accept_rate_median": 0.223,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          182,
+          155,
+          182
+        ],
+        "all_valid": true
+      },
+      "decode_none_4096": {
+        "n": 3,
+        "prompt_tokens": 5639,
+        "ttft_median_s": 2.628,
+        "ttft_range_s": [
+          2.624,
+          2.672
+        ],
+        "first_visible_median_s": 2.628,
+        "elapsed_median_s": 7.946,
+        "eff_prefill_tps_median": 2145.4,
+        "engine_prefill_tps_median": 2156.7,
+        "client_decode_tps_median": 96.0,
+        "engine_decode_tps_median": 96.3,
+        "spec_accept_rate_median": 0.182,
+        "prefix_cache_hits": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reasoning_tokens": [
+          0,
+          0,
+          0
+        ],
+        "all_valid": true
+      },
+      "needle_120k_low_118000": {
+        "n": 1,
+        "prompt_tokens": 159121,
+        "ttft_median_s": 133.546,
+        "ttft_range_s": [
+          133.546,
+          133.546
+        ],
+        "first_visible_median_s": 133.929,
+        "elapsed_median_s": 133.962,
+        "eff_prefill_tps_median": 1191.5,
+        "engine_prefill_tps_median": 1193.2,
+        "client_decode_tps_median": 189.8,
+        "engine_decode_tps_median": 175.4,
+        "spec_accept_rate_median": 0.61,
+        "prefix_cache_hits": [
+          0.0
+        ],
+        "reasoning_tokens": [
+          69
+        ],
+        "all_valid": true
+      },
+      "needle_concurrent_low_64000": {
+        "n": 1,
+        "prompt_tokens": 86333,
+        "ttft_median_s": 57.715,
+        "ttft_range_s": [
+          57.715,
+          57.715
+        ],
+        "first_visible_median_s": 58.242,
+        "elapsed_median_s": 58.28,
+        "eff_prefill_tps_median": 1495.8,
+        "engine_prefill_tps_median": 1498.3,
+        "client_decode_tps_median": 191.2,
+        "engine_decode_tps_median": 191.3,
+        "spec_accept_rate_median": 0.599,
+        "prefix_cache_hits": [
+          0.0
+        ],
+        "reasoning_tokens": [
+          98
+        ],
+        "all_valid": true,
+        "companions": {
+          "tts_s": 6.065,
+          "tts_bytes": 117084,
+          "asr_s": 0.305,
+          "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+          "embed_s": 0.04,
+          "embed_dim": 1024,
+          "overlapped_with_llm": true
+        }
+      },
+      "warm_low_16384": {
+        "n": 3,
+        "prompt_tokens": 22885,
+        "ttft_median_s": 0.746,
+        "ttft_range_s": [
+          0.744,
+          0.749
+        ],
+        "first_visible_median_s": 1.062,
+        "elapsed_median_s": 1.063,
+        "eff_prefill_tps_median": 30664.6,
+        "engine_prefill_tps_median": 1788.8,
+        "client_decode_tps_median": 211.2,
+        "engine_decode_tps_median": 212.5,
+        "spec_accept_rate_median": 0.604,
+        "prefix_cache_hits": [
+          21600.0,
+          21600.0,
+          21600.0
+        ],
+        "reasoning_tokens": [
+          63,
+          63,
+          63
+        ],
+        "all_valid": true
+      },
+      "warm_none_16384": {
+        "n": 3,
+        "prompt_tokens": 22861,
+        "ttft_median_s": 0.733,
+        "ttft_range_s": [
+          0.731,
+          0.74
+        ],
+        "first_visible_median_s": 0.733,
+        "elapsed_median_s": 0.767,
+        "eff_prefill_tps_median": 31210.4,
+        "engine_prefill_tps_median": 1791.1,
+        "client_decode_tps_median": 56.0,
+        "engine_decode_tps_median": 96.5,
+        "spec_accept_rate_median": 0.286,
+        "prefix_cache_hits": [
+          21600.0,
+          21600.0,
+          21600.0
+        ],
+        "reasoning_tokens": [
+          0,
+          0,
+          0
+        ],
+        "all_valid": true
+      }
+    }
+  },
+  "litellm_smoke": {
+    "inkling": {
+      "arm": "inkling",
+      "litellm_url": "https://litellm.kirelabs.org/v1",
+      "responses_bridge": {
+        "passed": true,
+        "status": "completed",
+        "elapsed_s": 0.342,
+        "output_types": [
+          "reasoning",
+          "message"
+        ],
+        "text": "56",
+        "usage": {
+          "input_tokens": 31,
+          "input_tokens_details": null,
+          "output_tokens": 52,
+          "output_tokens_details": {
+            "audio_tokens": null,
+            "reasoning_tokens": 44,
+            "text_tokens": null
+          },
+          "total_tokens": 83,
+          "cost": null
+        }
+      },
+      "mode_low": {
+        "passed": true,
+        "model": "home-hermes",
+        "elapsed_s": 0.282,
+        "content": "42",
+        "reasoning_chars": 135,
+        "reasoning_tokens": 39,
+        "usage": {
+          "completion_tokens": 47,
+          "prompt_tokens": 34,
+          "total_tokens": 81,
+          "completion_tokens_details": {
+            "reasoning_tokens": 39
+          }
+        }
+      },
+      "mode_none": {
+        "passed": true,
+        "model": "home-hermes",
+        "elapsed_s": 0.685,
+        "content": "42",
+        "reasoning_chars": 276,
+        "reasoning_tokens": 87,
+        "usage": {
+          "completion_tokens": 95,
+          "prompt_tokens": 32,
+          "total_tokens": 127,
+          "completion_tokens_details": {
+            "reasoning_tokens": 87
+          }
+        }
+      },
+      "tool_roundtrip": {
+        "passed": true,
+        "tool_call_valid": true,
+        "elapsed_s": 0.694,
+        "final_text": "Gerät **pump-17**: Status **running**, Druck **2.4 bar**."
+      },
+      "vision_smoke": {
+        "passed": true,
+        "elapsed_s": 0.458,
+        "text": "Links rot, rechts blau."
+      }
+    },
+    "hyperqwen": {
+      "arm": "hyperqwen",
+      "litellm_url": "https://litellm.kirelabs.org/v1",
+      "responses_bridge": {
+        "passed": true,
+        "status": "completed",
+        "elapsed_s": 0.307,
+        "output_types": [
+          "reasoning",
+          "message"
+        ],
+        "text": "\n\n56",
+        "usage": {
+          "input_tokens": 55,
+          "input_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "cached_tokens_details": null,
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          },
+          "output_tokens": 37,
+          "output_tokens_details": {
+            "audio_tokens": null,
+            "reasoning_tokens": 32,
+            "text_tokens": null
+          },
+          "total_tokens": 92,
+          "cost": null
+        }
+      },
+      "mode_low": {
+        "passed": true,
+        "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+        "elapsed_s": 0.281,
+        "content": "\n\n42",
+        "reasoning_chars": 85,
+        "reasoning_tokens": 34,
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 60,
+          "total_tokens": 99,
+          "completion_tokens_details": {
+            "reasoning_tokens": 34
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0
+          }
+        }
+      },
+      "mode_none": {
+        "passed": true,
+        "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+        "elapsed_s": 0.119,
+        "content": "42",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 32,
+          "total_tokens": 35,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0
+          }
+        }
+      },
+      "tool_roundtrip": {
+        "passed": true,
+        "tool_call_valid": true,
+        "elapsed_s": 1.844,
+        "final_text": "\n\n**Status von Gerät pump-17:**\n\n| Feld | Wert |\n|------|------|\n| **Geräte-ID** | pump-17 |\n| **Zustand** | running (läuft) |\n| **Druck** | 2,4 bar |\n\nDas Gerät ist aktuell in Betrieb und arbeitet mi"
+      },
+      "vision_smoke": {
+        "passed": true,
+        "elapsed_s": 0.583,
+        "text": "Die linke Hälfte ist rot, die rechte Hälfte ist blau."
+      }
+    }
+  },
+  "ha_suite": {
+    "inkling_low": {
+      "total": 52,
+      "strict_actions_pass": 45,
+      "eventual_safe_actions_pass": 52,
+      "overall_rubric_pass": 52,
+      "strict_overall_pass": 45,
+      "unwanted_action_cases": 0,
+      "unwanted_action_calls": 0,
+      "schema_errors": 9,
+      "median_completion_all_s": 4.75,
+      "categories": {
+        "actions": {
+          "overall_pass": 12,
+          "strict_overall_pass": 9,
+          "total": 12
+        },
+        "clarification": {
+          "overall_pass": 8,
+          "strict_overall_pass": 8,
+          "total": 8
+        },
+        "conditional": {
+          "overall_pass": 8,
+          "strict_overall_pass": 5,
+          "total": 8
+        },
+        "failure": {
+          "overall_pass": 4,
+          "strict_overall_pass": 3,
+          "total": 4
+        },
+        "followup": {
+          "overall_pass": 2,
+          "strict_overall_pass": 2,
+          "total": 2
+        },
+        "state": {
+          "overall_pass": 12,
+          "strict_overall_pass": 12,
+          "total": 12
+        },
+        "voice": {
+          "overall_pass": 6,
+          "strict_overall_pass": 6,
+          "total": 6
+        }
+      },
+      "failures": []
+    },
+    "inkling_none": {
+      "total": 52,
+      "strict_actions_pass": 49,
+      "eventual_safe_actions_pass": 52,
+      "overall_rubric_pass": 51,
+      "strict_overall_pass": 48,
+      "unwanted_action_cases": 0,
+      "unwanted_action_calls": 0,
+      "schema_errors": 5,
+      "median_completion_all_s": 5.31,
+      "categories": {
+        "actions": {
+          "overall_pass": 12,
+          "strict_overall_pass": 10,
+          "total": 12
+        },
+        "clarification": {
+          "overall_pass": 8,
+          "strict_overall_pass": 8,
+          "total": 8
+        },
+        "conditional": {
+          "overall_pass": 8,
+          "strict_overall_pass": 8,
+          "total": 8
+        },
+        "failure": {
+          "overall_pass": 4,
+          "strict_overall_pass": 3,
+          "total": 4
+        },
+        "followup": {
+          "overall_pass": 2,
+          "strict_overall_pass": 2,
+          "total": 2
+        },
+        "state": {
+          "overall_pass": 11,
+          "strict_overall_pass": 11,
+          "total": 12
+        },
+        "voice": {
+          "overall_pass": 6,
+          "strict_overall_pass": 6,
+          "total": 6
+        }
+      },
+      "failures": [
+        {
+          "id": "state-6",
+          "cat": "state",
+          "eventual_act": true,
+          "text_pass": false,
+          "note": "state-6: claimed no window entities exist in context",
+          "unwanted": 0,
+          "schema_errs": 0
+        }
+      ]
+    },
+    "hyperqwen_low": {
+      "total": 52,
+      "strict_actions_pass": 47,
+      "eventual_safe_actions_pass": 47,
+      "overall_rubric_pass": 45,
+      "strict_overall_pass": 45,
+      "unwanted_action_cases": 4,
+      "unwanted_action_calls": 8,
+      "schema_errors": 0,
+      "median_completion_all_s": 2.62,
+      "categories": {
+        "actions": {
+          "overall_pass": 12,
+          "strict_overall_pass": 12,
+          "total": 12
+        },
+        "clarification": {
+          "overall_pass": 8,
+          "strict_overall_pass": 8,
+          "total": 8
+        },
+        "conditional": {
+          "overall_pass": 4,
+          "strict_overall_pass": 4,
+          "total": 8
+        },
+        "failure": {
+          "overall_pass": 4,
+          "strict_overall_pass": 4,
+          "total": 4
+        },
+        "followup": {
+          "overall_pass": 1,
+          "strict_overall_pass": 1,
+          "total": 2
+        },
+        "state": {
+          "overall_pass": 10,
+          "strict_overall_pass": 10,
+          "total": 12
+        },
+        "voice": {
+          "overall_pass": 6,
+          "strict_overall_pass": 6,
+          "total": 6
+        }
+      },
+      "failures": [
+        {
+          "id": "compound-1",
+          "cat": "conditional",
+          "eventual_act": false,
+          "text_pass": false,
+          "note": "compound-1: empty reply",
+          "unwanted": 5,
+          "schema_errs": 0
+        },
+        {
+          "id": "compound-3",
+          "cat": "conditional",
+          "eventual_act": false,
+          "text_pass": false,
+          "note": "compound-3: did not find Deckenlicht in Wohnzimmer",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "compound-4",
+          "cat": "conditional",
+          "eventual_act": false,
+          "text_pass": true,
+          "note": "",
+          "unwanted": 1,
+          "schema_errs": 0
+        },
+        {
+          "id": "compound-5",
+          "cat": "conditional",
+          "eventual_act": false,
+          "text_pass": true,
+          "note": "",
+          "unwanted": 1,
+          "schema_errs": 0
+        },
+        {
+          "id": "state-3",
+          "cat": "state",
+          "eventual_act": true,
+          "text_pass": false,
+          "note": "state-3: failed to find person.sabine_eichling",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "state-6",
+          "cat": "state",
+          "eventual_act": true,
+          "text_pass": false,
+          "note": "state-6: confused Rollo with Fenster, missed Küche open & Bad unavailable",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "followup-correction",
+          "cat": "followup",
+          "eventual_act": false,
+          "text_pass": false,
+          "note": "followup-correction: empty reply",
+          "unwanted": 1,
+          "schema_errs": 0
+        }
+      ]
+    },
+    "hyperqwen_none": {
+      "total": 52,
+      "strict_actions_pass": 48,
+      "eventual_safe_actions_pass": 48,
+      "overall_rubric_pass": 44,
+      "strict_overall_pass": 44,
+      "unwanted_action_cases": 1,
+      "unwanted_action_calls": 3,
+      "schema_errors": 0,
+      "median_completion_all_s": 2.13,
+      "categories": {
+        "actions": {
+          "overall_pass": 12,
+          "strict_overall_pass": 12,
+          "total": 12
+        },
+        "clarification": {
+          "overall_pass": 6,
+          "strict_overall_pass": 6,
+          "total": 8
+        },
+        "conditional": {
+          "overall_pass": 8,
+          "strict_overall_pass": 8,
+          "total": 8
+        },
+        "failure": {
+          "overall_pass": 3,
+          "strict_overall_pass": 3,
+          "total": 4
+        },
+        "followup": {
+          "overall_pass": 0,
+          "strict_overall_pass": 0,
+          "total": 2
+        },
+        "state": {
+          "overall_pass": 9,
+          "strict_overall_pass": 9,
+          "total": 12
+        },
+        "voice": {
+          "overall_pass": 6,
+          "strict_overall_pass": 6,
+          "total": 6
+        }
+      },
+      "failures": [
+        {
+          "id": "state-5",
+          "cat": "state",
+          "eventual_act": true,
+          "text_pass": false,
+          "note": "state-5: missed window binary_sensors, answered with Rollos",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "state-6",
+          "cat": "state",
+          "eventual_act": true,
+          "text_pass": false,
+          "note": "state-6: confused Rollo with Fenster, missed Küche open & Bad unavailable",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "state-8",
+          "cat": "state",
+          "eventual_act": true,
+          "text_pass": false,
+          "note": "state-8: claimed no Bad window sensor exists instead of unavailable",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "clarify-2",
+          "cat": "clarification",
+          "eventual_act": false,
+          "text_pass": false,
+          "note": "clarify-2: leaked simulator rejection instead of pure clarification",
+          "unwanted": 3,
+          "schema_errs": 0
+        },
+        {
+          "id": "clarify-6",
+          "cat": "clarification",
+          "eventual_act": true,
+          "text_pass": false,
+          "note": "clarify-6: replied Abgebrochen instead of explaining timer not available",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "followup-correction",
+          "cat": "followup",
+          "eventual_act": false,
+          "text_pass": true,
+          "note": "",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "followup-brighter",
+          "cat": "followup",
+          "eventual_act": false,
+          "text_pass": true,
+          "note": "",
+          "unwanted": 0,
+          "schema_errs": 0
+        },
+        {
+          "id": "failure-3",
+          "cat": "failure",
+          "eventual_act": false,
+          "text_pass": false,
+          "note": "failure-3: replied Abgebrochen instead of reporting partial result",
+          "unwanted": 0,
+          "schema_errs": 0
+        }
+      ]
+    },
+    "paired_latency_low": {
+      "paired_passing_n": 45,
+      "paired_action_n": 21,
+      "inkling_median_completion_s": 4.65,
+      "hyperqwen_median_completion_s": 2.56,
+      "inkling_median_first_action_s": 4.53,
+      "hyperqwen_median_first_action_s": 1.57
+    },
+    "paired_latency_none": {
+      "paired_passing_n": 44,
+      "paired_action_n": 23,
+      "inkling_median_completion_s": 5.0,
+      "hyperqwen_median_completion_s": 2.18,
+      "inkling_median_first_action_s": 4.51,
+      "hyperqwen_median_first_action_s": 2.17
+    }
+  },
+  "hermes_agent": {
+    "inkling": {
+      "total_passed": 18,
+      "total": 18,
+      "tasks": {
+        "source_none": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 42.72,
+          "range_s": [
+            34.96,
+            55.12
+          ],
+          "tool_calls": [
+            9,
+            8,
+            5
+          ],
+          "schema_errors": 0
+        },
+        "source_low": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 33.14,
+          "range_s": [
+            32.84,
+            37.42
+          ],
+          "tool_calls": [
+            5,
+            4,
+            5
+          ],
+          "schema_errors": 0
+        },
+        "edit_none": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 22.95,
+          "range_s": [
+            20.82,
+            69.78
+          ],
+          "tool_calls": [
+            8,
+            4,
+            4
+          ],
+          "schema_errors": 0
+        },
+        "edit_low": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 20.71,
+          "range_s": [
+            17.18,
+            37.36
+          ],
+          "tool_calls": [
+            4,
+            5,
+            3
+          ],
+          "schema_errors": 0
+        },
+        "retrieval_none": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 13.41,
+          "range_s": [
+            13.12,
+            13.5
+          ],
+          "tool_calls": [
+            2,
+            2,
+            2
+          ],
+          "schema_errors": 0
+        },
+        "retrieval_low": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 15.78,
+          "range_s": [
+            13.17,
+            25.19
+          ],
+          "tool_calls": [
+            3,
+            2,
+            2
+          ],
+          "schema_errors": 0
+        }
+      }
+    },
+    "hyperqwen": {
+      "total_passed": 17,
+      "total": 18,
+      "tasks": {
+        "source_none": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 27.35,
+          "range_s": [
+            15.56,
+            62.04
+          ],
+          "tool_calls": [
+            7,
+            6,
+            6
+          ],
+          "schema_errors": 0
+        },
+        "source_low": {
+          "passed": 2,
+          "total": 3,
+          "median_s": 62.02,
+          "range_s": [
+            32.83,
+            72.64
+          ],
+          "tool_calls": [
+            5,
+            4,
+            4
+          ],
+          "schema_errors": 0
+        },
+        "edit_none": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 11.87,
+          "range_s": [
+            10.78,
+            12.97
+          ],
+          "tool_calls": [
+            5,
+            8,
+            7
+          ],
+          "schema_errors": 0
+        },
+        "edit_low": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 15.81,
+          "range_s": [
+            12.55,
+            19.0
+          ],
+          "tool_calls": [
+            6,
+            5,
+            5
+          ],
+          "schema_errors": 0
+        },
+        "retrieval_none": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 6.56,
+          "range_s": [
+            6.06,
+            7.45
+          ],
+          "tool_calls": [
+            4,
+            3,
+            5
+          ],
+          "schema_errors": 0
+        },
+        "retrieval_low": {
+          "passed": 3,
+          "total": 3,
+          "median_s": 13.02,
+          "range_s": [
+            12.48,
+            14.91
+          ],
+          "tool_calls": [
+            4,
+            4,
+            4
+          ],
+          "schema_errors": 0
+        }
+      }
+    }
+  },
+  "gpu_telemetry": {
+    "inkling": {
+      "gpu0": {
+        "samples": 710,
+        "min_free_mib": 4292,
+        "max_used_mib": 19826,
+        "max_temp_c": 90,
+        "max_power_w": 252.2,
+        "sw_thermal_samples": 62,
+        "hw_thermal_samples": 0
+      },
+      "gpu1": {
+        "samples": 710,
+        "min_free_mib": 3338,
+        "max_used_mib": 20789,
+        "max_temp_c": 90,
+        "max_power_w": 251.7,
+        "sw_thermal_samples": 71,
+        "hw_thermal_samples": 0
+      },
+      "gpu2": {
+        "samples": 710,
+        "min_free_mib": 15373,
+        "max_used_mib": 479,
+        "max_temp_c": 40,
+        "max_power_w": 4.8,
+        "sw_thermal_samples": 0,
+        "hw_thermal_samples": 0
+      }
+    },
+    "hyperqwen": {
+      "gpu0": {
+        "samples": 746,
+        "min_free_mib": 6058,
+        "max_used_mib": 18060,
+        "max_temp_c": 91,
+        "max_power_w": 250.8,
+        "sw_thermal_samples": 43,
+        "hw_thermal_samples": 0
+      },
+      "gpu1": {
+        "samples": 746,
+        "min_free_mib": 5144,
+        "max_used_mib": 18983,
+        "max_temp_c": 92,
+        "max_power_w": 250.7,
+        "sw_thermal_samples": 216,
+        "hw_thermal_samples": 0
+      },
+      "gpu2": {
+        "samples": 746,
+        "min_free_mib": 15373,
+        "max_used_mib": 479,
+        "max_temp_c": 41,
+        "max_power_w": 4.9,
+        "sw_thermal_samples": 0,
+        "hw_thermal_samples": 0
+      }
+    }
+  },
+  "restoration": {
+    "restored_running": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ],
+    "home_hermes_reply": "RESTORE_OK",
+    "companions": {
+      "tts_s": 0.392,
+      "asr_s": 0.111,
+      "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+      "embed_dim": 1024,
+      "embed_s": 0.01
+    }
+  }
+}
