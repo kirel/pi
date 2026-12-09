@@ -1,0 +1,13 @@
+---
+- name: Reconcile only the n8n shopping sorter gateway team and key
+  hosts: homelab
+  gather_facts: false
+  tasks:
+    - name: Reconcile the restricted local LiteLLM key used by the n8n sorter
+      ansible.builtin.include_role:
+        name: llm_tools
+        tasks_from: managed_virtual_keys.yml
+      vars:
+        litellm_managed_virtual_keys: "{{ {'n8n_shopping': n8n_shopping_key} }}"
+        litellm_managed_virtual_key_teams: "{{ {'n8n_shopping': n8n_shopping_team} }}"
+      when: not ansible_check_mode

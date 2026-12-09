@@ -55,6 +55,12 @@ access_policy:
       team_id: homeassistant-assist
       sites: [local]
       manage_mcp: false
+    n8n-shopping:
+      owner: daniel
+      kind: service
+      team_id: n8n-shopping
+      sites: [local]
+      manage_mcp: false
     daniel-coding-agents:
       owner: daniel
       kind: service
@@ -89,8 +95,19 @@ access_policy:
       - recipes
       - web
       - maps
-      - shopping
       - craft_family
+    # Optimized n8n shopping tools; strong cloud-model agents also keep official Todoist.
+    shopping_agents:
+      members:
+      - hermes
+      - hermes-multipurpose
+      capabilities:
+      - shopping
+    shopping_list_tools:
+      members:
+      - hermes-ailab-local
+      capabilities:
+      - shopping_lists
     admin_agents:
       members:
       - hermes
@@ -148,7 +165,6 @@ access_policy:
       - web
       - maps
       - home_control
-      - shopping
       - models_local_hermes
       - recipes
       - recipes_mealplan
@@ -160,6 +176,9 @@ access_policy:
     home_voice_assistant:
       members: [homeassistant-assist]
       capabilities: [models_home_assist]
+    shopping_sorter:
+      members: [n8n-shopping]
+      capabilities: [models_home_shopping]
     personal_local_coding:
       members:
       - pi-local
@@ -217,6 +236,9 @@ access_policy:
       - todoist
       tool_permissions:
         todoist: '{{ access_tool_profiles.shopping.todoist }}'
+    shopping_lists:
+      mcp_servers:
+      - shopping
     code:
       mcp_servers:
       - github
@@ -256,6 +278,8 @@ access_policy:
       - gpt-6.1-sol-cpa
     models_home_assist:
       models: [home-ha]
+    models_home_shopping:
+      models: [home-shopping]
     models_pi_remote:
       models: '{{ (access_model_profiles.docker_chat | reject(''search'', ''home-|image'') | list + access_model_profiles.all_models | reject(''search'',
         ''all-team-models|home-'') | list) | unique | list }}'
@@ -303,7 +327,6 @@ access_policy:
     - maps
     - home_control
     - home_admin
-    - shopping
     - photos
     - notes
     - media_generation
@@ -321,12 +344,10 @@ access_policy:
     - todoist
     - craft_family
     hermes-sabine-personal:
-    - todoist
     - craft_family
-    hermes-docker:
-    - todoist
-    hermes-ailab:
-    - todoist
+    # Read directly by the Docker Hermes team definitions; keep even when empty.
+    hermes-docker: []
+    hermes-ailab: []
   discovery_exclusions:
     hermes-sabine:
     - craft_family
@@ -354,6 +375,7 @@ access_policy:
     hermes-ailab: hermes-ailab-local
     mealie: mealie
     homeassistant-assist: homeassistant-assist
+    n8n-shopping: n8n-shopping
 access_model_profiles:
   local_hermes: "{{ ((access_model_profiles.docker_chat | reject('match', '^gpt-5') | list) + ['home-hermes', 'Qwen3.8-27B-Instruct-AutoRound-vLLM', 'Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink', 'Inkling-2-Mini']) | unique | list }}"
   voice_only:
@@ -400,6 +422,8 @@ access_tool_profiles:
     shopping:
     - shopping_snapshot
     - shopping_apply
+    - shopping_rules
+    - shopping_sort_now
     todoist:
     - find-sections
     - find-tasks

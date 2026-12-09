@@ -80,7 +80,9 @@ def for_catalog(manifest, catalog, model_catalog=None):
                     continue
                 present = ([s for s in permission[field] if s in catalog] if field == 'mcp_servers' else
                            {s: tools for s, tools in permission[field].items() if s in catalog})
-                if present:
+                # An explicitly empty declaration is a revocation. Restrictions that only
+                # name servers absent from this gateway have nothing to enforce here.
+                if present or field == 'mcp_servers' or not permission[field]:
                     permission[field] = present
                 else:
                     permission.pop(field)

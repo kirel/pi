@@ -8,6 +8,8 @@ model_group_alias:
   home-vision: "Inkling-2-Mini-vLLM-nothink"
   home-ha: "Inkling-2-Mini-vLLM-nothink"
   home-hermes: "Inkling-2-Mini-vLLM"
+  # Asynchronous background classification (n8n shopping sorter); latency-tolerant.
+  home-shopping: "Inkling-2-Mini-vLLM-high"
   home-embed: "qwen3-embedding"
   home-asr: "whisper-large-v3-turbo-q8-crispasr"
   home-tts: "qwen3-tts"
@@ -524,6 +526,10 @@ llamaswap_models:
         extra_body:
           chat_template_kwargs:
             reasoning_effort: none
+      high:
+        extra_body:
+          chat_template_kwargs:
+            reasoning_effort: high
 
   - alias: Qwen3.8-Flash-Next-IQ3_XXS-Strata
     # Multimodal Q3 HA experiment: native GSQ-RCO IQ3_XXS, mmap experts.

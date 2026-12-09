@@ -223,6 +223,16 @@ class CatalogProjectionTest(unittest.TestCase):
         remote = for_catalog(manifest, {'todoist': {'access_groups': ['shopping']}})
         self.assertEqual(remote['keys']['family']['object_permission']['mcp_access_groups'], ['shopping'])
 
+    def test_empty_explicit_server_list_revokes_instead_of_being_ignored(self):
+        from scripts.reconcile_access_policy import for_catalog
+        manifest = {'keys': {}, 'teams': {'t': {'object_permission': {'mcp_servers': ['craft']}},
+                                          'u': {'object_permission': {'mcp_servers': []}}}}
+        remote = for_catalog(manifest, {'todoist': {'access_groups': ['shopping']}})
+        self.assertEqual(remote['teams']['t']['object_permission']['mcp_servers'], [])
+        self.assertEqual(remote['teams']['u']['object_permission']['mcp_servers'], [])
+        revoked = for_catalog({'keys': {'k': {'object_permission': {'mcp_tool_permissions': {}}}}, 'teams': {}}, {})
+        self.assertEqual(revoked['keys']['k']['object_permission']['mcp_tool_permissions'], {})
+
     def test_model_catalog_projection_drops_absent_models_and_fails_closed(self):
         from filter_plugins.access_policy import access_models_for_catalog
         from scripts.reconcile_access_policy import for_catalog

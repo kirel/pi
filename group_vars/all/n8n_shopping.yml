@@ -1,0 +1,17 @@
+---
+# n8n background shopping sorter. Only the local gateway and only the
+# home-shopping alias; Todoist access stays inside n8n's own credential.
+n8n_shopping_key:
+  key: "{{ vault_n8n_shopping_litellm_api_key }}"
+  key_alias: n8n-shopping
+  team_id: "{{ access_policy.clients['n8n-shopping'].team_id }}"
+  models: "{{ (access_policy | access_grants('n8n-shopping')).models }}"
+  allowed_routes: [llm_api_routes]
+  mcp_access_groups: []
+n8n_shopping_team:
+  team_id: "{{ access_policy.clients['n8n-shopping'].team_id }}"
+  team_alias: n8n Shopping Sorter
+  models: "{{ (access_policy | access_grants('n8n-shopping')).models }}"
+  object_permission:
+    mcp_access_groups: []
+    mcp_servers: []
