@@ -78,3 +78,19 @@ stabil.
 - MCP-Sichtbarkeit mit echten Keys: Local Hermes 4 Shopping-Tools, kein
   Todoist; Hausfee 4 + 7 Todoist-Tools; Sabine und Anna keine. Bare Metal nicht
   direkt getestet (Key über 1Password), Rechte über denselben Abgleich.
+
+## Aufgeräumte Vorgänger (09.12.2026)
+
+- HA: `rest_command.trigger_grocery_list_cleanup`, `script.einkaufsliste`
+  (alter `todoist.new_task`-Wrapper, war für Assist freigegeben) und die
+  deaktivierte Weiterleitung an Local Hermes entfernt. Backups auf dem NUC:
+  `configuration.yaml.bak-*` im HA-Konfigurationsordner, `/root/scripts.yaml.bak-einkaufsliste-*`,
+  `/root/automations.yaml.bak-forwarder-*`.
+- n8n: Workflows „Einkaufsliste“, „Einkaufsliste aufräumen“, „Einkaufsliste
+  Cleanup Manager“, „Einkaufsliste Sektionen“ und „Einkaufsliste Übersicht“
+  gelöscht (die API kennt kein Archivieren); JSON-Export unter
+  `/opt/n8n/backups/shopping-legacy-workflows-20261209.tgz` auf dashserv.
+  Datentabellen „Einkaufsliste“ und „Einkaufsliste_Status“ gelöscht.
+- Local Hermes: Skill `einkaufsliste-patches` und die Gedächtnisregel zum
+  Laden beider Skills entfernt; Backup unter
+  `/root/hermes-local-shopping-cleanup-20261209` auf ailab-ubuntu.
