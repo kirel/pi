@@ -162,8 +162,8 @@ litellm_mcp_servers:
   # better-mealie-mcp (djwmarcx, pinned in mealie-mcp.yml); runtime from litellm_mcp_runtime_image.
   mealie:
     transport: stdio
-    command: /opt/better-mealie/src/.venv/bin/better-mealie-mcp
-    args: []
+    command: /opt/better-mealie/src/.venv/bin/python
+    args: [/opt/better-mealie/image-upload.py]
     env:
       MEALIE_BASE_URL: https://mealie.kirelabs.org
       MEALIE_API_TOKEN: "{{ vault_mealie_mcp_api_key }}"
@@ -173,7 +173,7 @@ litellm_mcp_servers:
     timeout: 330
     connect_timeout: 60
     # Explicit operations: no admin/auth/users, sharing, exports or file paths.
-    # Binary image PUT is excluded: upstream sends a text field, not a file.
+    # Native startup override validates and transmits image bytes as multipart.
     allowed_tools:
       - list_recipes
       - get_recipes_by_slug
@@ -185,6 +185,7 @@ litellm_mcp_servers:
       - create_recipes_by_slug_duplicate
       - patch_recipes_by_slug_last_made
       - create_recipes_by_slug_image
+      - update_recipes_by_slug_image
       - delete_recipes_by_slug
       - list_organizers_categories
       - create_organizers_categories

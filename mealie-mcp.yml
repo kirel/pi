@@ -37,6 +37,11 @@
             dest: "{{ mealie_mcp_build }}/source"
             remote_src: true
             extra_opts: [--strip-components=1]
+        - name: Install the native image upload override
+          ansible.builtin.copy:
+            src: roles/mealie/files/image-upload.py
+            dest: "{{ mealie_mcp_build }}/image-upload.py"
+            mode: '0644'
         - name: Render the additive runtime image
           ansible.builtin.template:
             src: roles/mealie/templates/Dockerfile.mcp.j2

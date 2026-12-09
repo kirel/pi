@@ -7,3 +7,6 @@ RUN UV_PYTHON_INSTALL_DIR=/opt/better-mealie/python UV_LINK_MODE=copy \
     /opt/better-mealie/uv sync --project /opt/better-mealie/src \
     --frozen --python 3.14 --no-dev --no-editable \
     && rm -rf /root/.cache/uv
+
+COPY image-upload.py /opt/better-mealie/image-upload.py
+RUN /opt/better-mealie/uv pip install --python /opt/better-mealie/src/.venv/bin/python Pillow==13.0.0

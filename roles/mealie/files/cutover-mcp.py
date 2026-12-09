@@ -38,7 +38,8 @@ def main():
             assert token(current[name]) == server['env']['MEALIE_API_TOKEN'], 'credential differs: ' + name
             assert current[name]['env']['MEALIE_BASE_URL'] == server['env']['MEALIE_BASE_URL']
     assert server['access_groups'] == ['recipes']
-    assert 'update_recipes_by_slug_image' not in server['allowed_tools']
+    assert server['command'] == '/opt/better-mealie/src/.venv/bin/python'
+    assert server['args'] == ['/opt/better-mealie/image-upload.py']
 
     before = json.loads(subprocess.check_output(['docker', 'inspect', 'litellm-proxy-container']))[0]
     assert before['Config']['Labels']['com.docker.compose.project.config_files'] == str(compose_path)

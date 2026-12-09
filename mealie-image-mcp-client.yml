@@ -1,0 +1,29 @@
+---
+- name: Install native MCP byte-transfer helper only for existing household writers
+  hosts: hetzner
+  gather_facts: false
+  tasks:
+    - name: Install helper without copying credentials or restarting Hermes
+      ansible.builtin.command:
+        argv: "{{ ['sudo', '-n', 'docker', 'exec', '-i', '--user', '10000', 'hermes-' ~ item, '/opt/hermes/.venv/bin/python', '-B', '-c', installer] if item != 'baremetal' else ['python3', '-B', '-c', installer] }}"
+        stdin: "{{ lookup('file', 'roles/mealie/files/native-image-client.py') }}"
+      vars:
+        installer: |
+          import os, sys
+          from pathlib import Path
+          home = Path('/home/daniel/.hermes' if '{{ item }}' == 'baremetal' else '/opt/data')
+          root = home / 'hermes-agent' if '{{ item }}' == 'baremetal' else Path('/opt/hermes')
+          body = sys.stdin.read()
+          target = home / 'bin/mealie-image-mcp.py'
+          wrapper = home / 'bin/mealie-image-mcp'
+          script = '#!/bin/sh\nexec ' + str(root / '.venv/bin/python') + ' -B ' + str(target) + ' "$@"\n'
+          changed = not target.exists() or target.read_text() != body or not wrapper.exists() or wrapper.read_text() != script
+          if changed and '{{ ansible_check_mode }}' == 'False':
+              target.parent.mkdir(exist_ok=True)
+              target.write_text(body); target.chmod(0o600)
+              wrapper.write_text(script); wrapper.chmod(0o700)
+          print('changed' if changed else 'ok')
+      loop: [multipurpose, baremetal]
+      register: installed
+      changed_when: "'changed' in installed.stdout"
+      check_mode: false

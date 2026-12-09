@@ -11,7 +11,7 @@
 
 | What | Where |
 | --- | --- |
-| Server, credential reference, API tag groups, 26-operation allowlist | `litellm_mcp_servers.mealie` in `roles/llm_tools/defaults/main.yml` (site `local`) |
+| Server, credential reference, API tag groups, 27-operation allowlist | `litellm_mcp_servers.mealie` in `roles/llm_tools/defaults/main.yml` (site `local`) |
 | Recipients (`recipes`) and Local Hermes' meal-plan tool subset (`recipes_mealplan`) | `group_vars/all/access.yml` |
 | Pinned build, gateway cutover, recipient grants, Hetzner Hermes selection | `mealie-mcp.yml` |
 | Runtime image name | `litellm_mcp_runtime_image` / `litellm_proxy_runtime_image` in `group_vars/litellm_local.yml` |
@@ -54,10 +54,18 @@ therefore exists only on the local gateway's keys.
 
 ## Limits
 
-- `update_recipes_by_slug_image` stays excluded: the upstream schema sends Base64
-  as a multipart text field, not image bytes. URL image import
-  (`create_recipes_by_slug_image`) applies Mealie's normal SSRF restrictions.
-  Binary uploads use the separate SSH helper (`docs/mealie-image-upload.md`).
+- `update_recipes_by_slug_image` now uses an operator-owned FastMCP startup override
+  (`roles/mealie/files/image-upload.py`), preserving the pinned upstream source.
+  It accepts plain base64 PNG/JPEG, validates actual decoding, slug, size (3 MB),
+  pixels (25 MP) and frame count, and sends a real filename/byte multipart part.
+  It pins the existing HTTPS origin and rejects redirects. No path/URL input.
+  The existing 4 MiB MCP request-body protection remains unchanged; base64 overhead
+  means larger raw images cannot be sent directly.
+- Household writers can use the installed `$HERMES_HOME/bin/mealie-image-mcp`
+  caller (deploy with `mealie-image-mcp-client.yml`), which reads the explicitly
+  selected local image and supplies base64 inside the process, never via model text.
+  It calls MCP with the runtime's existing identity, not the Mealie API.
+  Local Hermes retains its 11-operation read/meal-plan allowlist and no image writes.
 - No admin, auth, user, sharing, export or file-path operations are allowed.
 
 ## Verification on 2026-12-09
@@ -74,3 +82,19 @@ Existing chats may keep their old tool snapshot until the next session.
 Restore the private `mealie-cutover-before-*` config and Compose pair and recreate
 only `litellm-proxy`. Then revert the policy/catalog commit and rerun the `grant`
 and `hermes` stages. The legacy rldiao runtime files remain in the base image.
+
+## Multipart verification, 2026-12-09
+
+Native Hausfee and bare-metal MCP client uploads on private disposable recipes succeeded. Tests covered an
+8464-byte PNG and a 2360312-byte PNG. Independent authenticated recipe and media
+readback returned 200; decoded WebP retained the test color within one channel
+value. Mealie resized 1600x1200 to 1024x768. All fixtures were deleted and 404
+confirmed. A larger 5761708-byte raw image exceeded the unchanged gateway body
+limit (413); the caller and tool now reject above 3 MB before upload.
+
+Fresh identities: Hausfee, Sabine and bare metal each saw 27 operations including
+PUT; Local saw 11 without recipe/image writes. Sabine retirement is a separate
+owner task; this run neither retires her instance nor copies her data. The helper
+was initially installed there before that steering, and no further rollout targets
+her. Old rldiao runtime files remain only as rollback material; the live catalog
+has zero legacy commands and no `mealie_trial` registration.
