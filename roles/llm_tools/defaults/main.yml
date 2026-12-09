@@ -51,7 +51,7 @@ litellm_database_url: >-
 
 # Additional provider-backed models rendered into LiteLLM model_list.
 litellm_model_site: all
-litellm_local_extra_model_names: [home-asr-stream, Inkling-2-Mini]
+litellm_local_extra_model_names: [home-asr-stream]
 litellm_local_model_names: "{{ llamaswap_models | litellm_local_model_names(litellm_local_extra_model_names) }}"
 litellm_extra_models: []
 # Non-standard OpenAI-compatible endpoints forwarded through LiteLLM. The

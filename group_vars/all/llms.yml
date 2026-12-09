@@ -329,6 +329,54 @@ llamaswap_models:
   # For new entries, prefer the upstream model family name plus a backend suffix
   # only when we expose multiple runtimes of the same base model.
 
+  - alias: Qwen4-35B-A3B
+    # Independent pinned runtime; Unsloth weights revision 85a51187d937.
+    cmd: >-
+      docker run --rm --init --pull never --name ${MODEL_ID}
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      --cap-drop ALL --security-opt no-new-privileges
+      --log-driver local --log-opt max-size=10m --log-opt max-file=3
+      -v /data/qwen4-20261204/model:/model:ro
+      local/llama-qwen4:72a780e6a6b5
+      --model /model/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+      --mmproj /model/mmproj-BF16.gguf
+      --host 127.0.0.1 --port ${PORT} --alias ${MODEL_ID}
+      --ctx-size 131072 --parallel 1 --n-gpu-layers 99
+      --n-predict {{ llama_n_predict_3090 }}
+      --split-mode layer --fit off --flash-attn on
+      --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU
+      --cache-type-k q8_0 --cache-type-v q8_0
+      --spec-type draft-mtp --spec-draft-n-max 2
+      --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+      --presence-penalty 0.0 --reasoning-effort low --jinja --metrics
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    group: "3090"
+    use_chat_completions_api: true
+    supports_function_calling: true
+    supports_reasoning: true
+    supports_vision: true
+    context_window: 131072
+    max_input_tokens: 131072
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params: [extra_body, reasoning_effort]
+    litellm_params:
+      temperature: 1.0
+      top_p: 0.95
+      extra_body:
+        chat_template_kwargs:
+          reasoning_effort: low
+          enable_thinking: true
+    variants:
+      nothink:
+        temperature: 0.7
+        top_p: 0.8
+        presence_penalty: 1.5
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: false
+            reasoning_effort: "off"
+
   - alias: Qwen3.6-35B-A3B-Instruct
     # Keep the proven total KV budget, but share it dynamically across three
     # concurrent sequences. Idle histories are moved to the host prompt cache
@@ -792,10 +840,6 @@ llamaswap_models:
       -m auto
       --voice-dir {{ llamaswap_crispasr_tts_voices_container_path }}
       --language de
-      --vad
-      --vad-model /cache/ggml-silero-v6.2.0.bin
-      --require-vad
-      --vad-speech-pad-ms 1500
       --i-have-rights
     cmd_stop: >-
       docker stop --time 15 {{ llamaswap_crispasr_tts_container_name }}
@@ -846,10 +890,6 @@ llamaswap_models:
       --backend {{ llamaswap_crispasr_tts_design_backend }}
       -m auto
       --language de
-      --vad
-      --vad-model /cache/ggml-silero-v6.2.0.bin
-      --require-vad
-      --vad-speech-pad-ms 1500
     cmd_stop: >-
       docker stop --time 15 {{ llamaswap_crispasr_tts_design_container_name }}
     proxy: "http://{{ llamaswap_crispasr_tts_design_container_name }}:{{ llamaswap_crispasr_tts_internal_port }}"
@@ -860,23 +900,6 @@ llamaswap_models:
     mode: audio_speech
     group: "tts"
     ttl: 60
-
-# Native LlamaSwap options outside the shared LiteLLM catalog.
-llamaswap_native_models:
-  - alias: Inkling-2-Mini
-    group: "3090"
-    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
-    cmd: >-
-      docker run --rm --init --pull never --name ${MODEL_ID}
-      --gpus device={{ gpu_3090_0_uuid }}
-      --network container:llama-swap --user 1000:1000
-      --cap-drop ALL --security-opt no-new-privileges
-      -v /data/ninfer-bench-20261121/ninfer-linux-x64-cuda12.9-sm70-75-80-86-89-395ce8b85627:/opt/ninfer:ro
-      -v /data/ninfer-bench-20261121/model.ninfer:/model.ninfer:ro
-      --entrypoint /opt/ninfer/ninfer-serve kirelabs/llama-swap:cuda-b12211-swap274
-      /model.ninfer --model-id ${MODEL_ID} --max-context 65536
-      --max-concurrency 1 --kv-dtype fp16 --devices 0
-      --host 127.0.0.1 --port ${PORT}
 
 llamaswap_model_groups:
   forever:

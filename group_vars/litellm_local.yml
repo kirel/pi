@@ -24,18 +24,3 @@ litellm_local_mcp_approved_removals:
 litellm_proxy_runtime_image: local/litellm-mcp-runtime:better-mealie-image-put-r2
 litellm_ca_dir: "{{ config_root }}/litellm/ca"
 litellm_trusted_proxy_ranges: ["{{ homelab_nuc_ip }}/32"]
-
-# Published through the local proxy model API and retained in its database.
-litellm_managed_db_model:
-  model_name: Inkling-2-Mini
-  litellm_params:
-    model: openai/Inkling-2-Mini
-    api_key: llama-swap
-    api_base: "http://{{ llm_inference_host }}:{{ llamaswap_port }}/v1"
-    use_chat_completions_api: true
-  model_info:
-    id: 9d81cf88-fc02-41b2-b7ea-b44889052ace
-    mode: chat
-    max_tokens: 65536
-    max_input_tokens: 65536
-    supports_function_calling: true

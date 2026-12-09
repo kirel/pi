@@ -377,7 +377,7 @@ access_policy:
     homeassistant-assist: homeassistant-assist
     n8n-shopping: n8n-shopping
 access_model_profiles:
-  local_hermes: "{{ ((access_model_profiles.docker_chat | reject('match', '^gpt-5') | list) + ['home-hermes', 'Qwen3.8-27B-Instruct-AutoRound-vLLM', 'Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink', 'Inkling-2-Mini']) | unique | list }}"
+  local_hermes: "{{ ((access_model_profiles.docker_chat | reject('match', '^gpt-5') | list) + ['home-hermes', 'Qwen3.8-27B-Instruct-AutoRound-vLLM', 'Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink', 'Qwen4-35B-A3B', 'Qwen4-35B-A3B-nothink']) | unique | list }}"
   voice_only:
   - home-asr
   - home-asr-stream
