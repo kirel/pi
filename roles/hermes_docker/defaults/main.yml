@@ -224,7 +224,7 @@ hermes_docker_config_overrides:
     language: de
     openai:
       model: home-asr
-      base_url: "{{ hermes_litellm_base_url }}/v1"
+      base_url: "{{ hermes_litellm_speech_base_url }}/v1"
   image_gen:
     provider: openai
     openai:
@@ -236,7 +236,7 @@ hermes_docker_config_overrides:
     openai:
       model: home-tts
       voice: de-host
-      base_url: "{{ hermes_litellm_base_url }}/v1"
+      base_url: "{{ hermes_litellm_speech_base_url }}/v1"
       api_key: "${LITELLM_API_KEY}"
       speed: 1.0
   group_sessions_per_user: true
@@ -308,7 +308,7 @@ hermes_docker_runtime_env:
   HERMES_EXEC_ASK: "false"
   OPENAI_BASE_URL: "{{ hermes_litellm_base_url }}/v1"
   STT_OPENAI_MODEL: home-asr
-  STT_OPENAI_BASE_URL: "{{ hermes_litellm_base_url }}/v1"
+  STT_OPENAI_BASE_URL: "{{ hermes_litellm_speech_base_url }}/v1"
 
 # Validate that Docker and the Compose v2 plugin are available on the target.
 hermes_docker_validate_prerequisites: true

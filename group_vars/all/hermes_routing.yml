@@ -1,6 +1,8 @@
 ---
 # Shared Hermes LLM routing defaults; session /reasoning takes precedence in Hermes.
 hermes_litellm_base_url: https://litellm.kirelabs.org
+# Speech models are hosted locally, independently of the chat gateway.
+hermes_litellm_speech_base_url: https://litellm.kirelabs.org
 hermes_litellm_providers:
   kirelabs-litellm:
     name: KireLabs LiteLLM
