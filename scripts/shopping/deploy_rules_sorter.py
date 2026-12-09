@@ -7,6 +7,7 @@ recorded in rules_sorter_workflows.json; reruns update those workflows in place.
 import json, pathlib, sys, uuid
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from deploy import call, node, code, condition  # noqa: E402
+from sort_prompt import MAX_ITEMS, SORT_PROMPT  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SAVED = ROOT / 'scripts/shopping/rules_sorter_workflows.json'
@@ -114,12 +115,7 @@ return [{json:{...s,rules,by_section:groups}}];"""),
             'settings': {**SETTINGS, 'executionTimeout': 60}}
 
 
-SORT_PROMPT = (
-    'Du sortierst neue Artikel der gemeinsamen Einkaufsliste in die vorhandenen Sektionen (Bereiche im Supermarkt '
-    'oder Geschäfte). Die Haushaltsregeln haben immer Vorrang vor deinem Allgemeinwissen. Die bereits einsortierten '
-    'Artikel zeigen, wie der Haushalt sortiert. Gib für jeden Artikel genau eine Sektion aus der Liste zurück. '
-    'Gib nur dann einen leeren String zurück, wenn eine Regel verlangt, dass der Artikel ohne Sektion bleibt. '
-    'Was in keinen Bereich passt, kommt nach "Woanders".')
+# Prompt shared with scripts/benchmark_shopping_sort.py.
 
 
 def sorter_workflow(snapshot_rules_id):
@@ -128,19 +124,19 @@ if(s.complete!==true) throw new Error('incomplete snapshot');
 const st=$getWorkflowStaticData('global'); st.seen=st.seen||{};
 const live=new Set(s.tasks.map(t=>t.id));
 for(const id of Object.keys(st.seen)) if(!live.has(id)) delete st.seen[id];
-const todo=s.tasks.filter(t=>!t.sectionId&&!t.parentId&&!t.recurring&&!t.uncompletable&&st.seen[t.id]!==t.content);
+const todo=s.tasks.filter(t=>!t.sectionId&&!t.parentId&&!t.recurring&&!t.uncompletable&&st.seen[t.id]!==t.content).slice(0,%d);
 if(!todo.length) return [];
 const names=s.sections.map(x=>x.name);
 const byId=Object.fromEntries(s.sections.map(x=>[x.id,x.name]));
 const examples=s.tasks.filter(t=>t.sectionId).slice(0,60).map(t=>({artikel:t.content,sektion:byId[t.sectionId]}));
-const schema={type:'object',additionalProperties:false,required:['assignments'],properties:{assignments:{type:'array',items:{
+const schema={type:'object',additionalProperties:false,required:['assignments'],properties:{assignments:{type:'array',minItems:todo.length,maxItems:todo.length,items:{
  type:'object',additionalProperties:false,required:['id','section'],properties:{id:{type:'string',enum:todo.map(t=>t.id)},
  section:{type:'string',enum:[...names,'']}}}}}};
 const request={model:'home-shopping',max_tokens:6000,messages:[{role:'system',content:%s},
  {role:'user',content:JSON.stringify({sektionen:names,regeln:s.rules,bereits_einsortiert:examples,
   neue_artikel:todo.map(t=>({id:t.id,artikel:t.content,details:t.description||''}))})}],
  response_format:{type:'json_schema',json_schema:{name:'sortierung',strict:true,schema}}};
-return [{json:{request,todo}}];""" % json.dumps(SORT_PROMPT, ensure_ascii=False)
+return [{json:{request,todo}}];""" % (MAX_ITEMS, json.dumps(SORT_PROMPT, ensure_ascii=False))
     plan = """const s=$('Snapshot').first().json, todo=$('Pick').first().json.todo;
 const raw=$input.first().json.choices?.[0]?.message?.content||'';
 let out; try{out=JSON.parse(raw);}catch(e){throw new Error('sorter returned no JSON');}

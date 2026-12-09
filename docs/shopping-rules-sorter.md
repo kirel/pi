@@ -56,6 +56,13 @@ Workflow-IDs stehen in `scripts/shopping/rules_sorter_workflows.json`; der
 Publisher aktualisiert diese Workflows in place und hält Node- und Webhook-IDs
 stabil.
 
+Prompt, Antwortschema und Batchgröße (`MAX_ITEMS = 4` Artikel pro Lauf; der Rest
+folgt beim nächsten Lauf) stehen in `scripts/shopping/sort_prompt.py`. Das Schema
+erzwingt genau eine Zuordnung pro Artikel. Nach einer Änderung dort muss der
+Publisher neu laufen, und `scripts/benchmark_shopping_sort.py` misst die
+Sortierqualität neu (Baseline:
+`experiments/shopping-sort/2026-12-09/REPORT.md`).
+
 ## Hinweise zum Rechteabgleich
 
 - `team_explicit_servers` muss für `hermes-docker` und `hermes-ailab` existieren

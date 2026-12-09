@@ -1,0 +1,18 @@
+{"repeat": 0, "batch": ["g05", "r17", "r12", "r10", "g16", "g13", "r01", "g15"], "latency_s": 7.66, "error": null, "finish_reason": "stop", "prompt_tokens": 939, "completion_tokens": 1321}
+{"repeat": 0, "batch": ["g09", "r03", "r11", "r15", "r04", "r05", "r07", "r20"], "latency_s": 3.71, "error": null, "finish_reason": "stop", "prompt_tokens": 943, "completion_tokens": 761}
+{"repeat": 0, "batch": ["g04", "g11", "g20", "g18", "g17", "r21", "g02", "r14"], "latency_s": 12.65, "error": null, "finish_reason": "stop", "prompt_tokens": 944, "completion_tokens": 2390}
+{"repeat": 0, "batch": ["g19", "g07", "r09", "r06", "g10", "g08", "r08", "g12"], "latency_s": 10.16, "error": null, "finish_reason": "stop", "prompt_tokens": 944, "completion_tokens": 1937}
+{"repeat": 0, "batch": ["r13", "r16", "r02", "g01", "r18", "g14", "g06", "g03"], "latency_s": 7.99, "error": null, "finish_reason": "stop", "prompt_tokens": 946, "completion_tokens": 1641}
+{"repeat": 0, "batch": ["r19"], "latency_s": 0.01, "error": null, "finish_reason": "stop", "prompt_tokens": 748, "completion_tokens": 254}
+{"repeat": 1, "batch": ["r15", "g10", "r08", "g07", "r02", "g05", "g03", "r20"], "latency_s": 4.6, "error": null, "finish_reason": "stop", "prompt_tokens": 942, "completion_tokens": 930}
+{"repeat": 1, "batch": ["g13", "r14", "g18", "r11", "g06", "g08", "r17", "r21"], "latency_s": 32.44, "error": null, "finish_reason": "stop", "prompt_tokens": 951, "completion_tokens": 5497}
+{"repeat": 1, "batch": ["g20", "r04", "r09", "r16", "g09", "r06", "r05", "g02"], "latency_s": 6.23, "error": null, "finish_reason": "stop", "prompt_tokens": 943, "completion_tokens": 1125}
+{"repeat": 1, "batch": ["g11", "r18", "g04", "r10", "r03", "r19", "g19", "g15"], "latency_s": 9.76, "error": null, "finish_reason": "stop", "prompt_tokens": 945, "completion_tokens": 1515}
+{"repeat": 1, "batch": ["g17", "g01", "g14", "r13", "r07", "g12", "r01", "r12"], "latency_s": 4.79, "error": null, "finish_reason": "stop", "prompt_tokens": 937, "completion_tokens": 893}
+{"repeat": 1, "batch": ["g16"], "latency_s": 0.02, "error": null, "finish_reason": "stop", "prompt_tokens": 746, "completion_tokens": 277}
+{"repeat": 2, "batch": ["r02", "r10", "r12", "g03", "g05", "g18", "r16", "g19"], "latency_s": 18.17, "error": null, "finish_reason": "stop", "prompt_tokens": 942, "completion_tokens": 3040}
+{"repeat": 2, "batch": ["r09", "r01", "g11", "r11", "g08", "g02", "g12", "r20"], "latency_s": 12.68, "error": null, "finish_reason": "stop", "prompt_tokens": 937, "completion_tokens": 2200}
+{"repeat": 2, "batch": ["g17", "r19", "r13", "r03", "r14", "g04", "g10", "r15"], "latency_s": 14.04, "error": null, "finish_reason": "stop", "prompt_tokens": 946, "completion_tokens": 2393}
+{"repeat": 2, "batch": ["r07", "g06", "r08", "r06", "g07", "g16", "g14", "r17"], "latency_s": 7.97, "error": null, "finish_reason": "stop", "prompt_tokens": 943, "completion_tokens": 1494}
+{"repeat": 2, "batch": ["r05", "g20", "r04", "g01", "r21", "g15", "g09", "g13"], "latency_s": 27.54, "error": null, "finish_reason": "stop", "prompt_tokens": 949, "completion_tokens": 4586}
+{"repeat": 2, "batch": ["r18"], "latency_s": 0.02, "error": null, "finish_reason": "stop", "prompt_tokens": 747, "completion_tokens": 223}

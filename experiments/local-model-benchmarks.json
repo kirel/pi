@@ -118,6 +118,18 @@
       "limitations": [
         "Thermal cutoff in eager run; paced graph synthetic requests. Historical stacks differ in quantization and decoder."
       ]
+    },
+    {
+      "id": "shopping-sort-home-shopping-20261209",
+      "model": "Inkling-2-Mini (home-shopping, reasoning high)",
+      "date": "2026-12-09",
+      "summary": "experiments/shopping-sort/2026-12-09/home-shopping/summary.json",
+      "report": "experiments/shopping-sort/2026-12-09/REPORT.md",
+      "runtime": "Live shared vLLM Inkling-2-Mini via local LiteLLM; shopping-sort/v2 strict json_schema, batch 4, 3 repeats",
+      "provenance": "manifest.json with fixture, harness and sort_prompt SHA256",
+      "limitations": [
+        "Synthetic items and examples; live backend without idle guard, latency indicative only."
+      ]
     }
   ]
 }

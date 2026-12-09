@@ -1,0 +1,106 @@
+{
+  "protocol": "shopping-sort/v1",
+  "model": "home-shopping",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9187,
+  "accuracy_rule": 0.9206,
+  "accuracy_general": 0.9167,
+  "stable_cases": 33,
+  "missing_assignments": 8,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 5.69,
+    "p90": 10.78,
+    "max": 25.32
+  },
+  "completion_tokens_median": 942,
+  "failures": {
+    "r17": {
+      "artikel": "Babybrei",
+      "accept": [
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "r04": {
+      "artikel": "Passierte Tomaten",
+      "accept": [
+        "Konserven"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g20": {
+      "artikel": "Teelichter",
+      "accept": [
+        "Ikea",
+        "Haushalt",
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "r21": {
+      "artikel": "Eier",
+      "accept": [
+        ""
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "r09": {
+      "artikel": "Erbsen",
+      "accept": [
+        "Kühlregal"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g08": {
+      "artikel": "Gummibärchen",
+      "accept": [
+        "Schneksel"
+      ],
+      "got": [
+        "None",
+        "Woanders"
+      ],
+      "wrong": 3
+    },
+    "r16": {
+      "artikel": "Windeln",
+      "accept": [
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g06": {
+      "artikel": "Mehl",
+      "accept": [
+        "Backen"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    }
+  }
+}

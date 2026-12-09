@@ -1,0 +1,21 @@
+{
+  "protocol": "shopping-sort/v2",
+  "started": "2026-12-09T22:12:37+00:00",
+  "finished": "2026-12-09T22:17:05+00:00",
+  "model": "home-shopping",
+  "base_url": "https://litellm.kirelabs.org/v1",
+  "seed": 20261209,
+  "repeats": 3,
+  "batch": 4,
+  "max_tokens": 6000,
+  "extra_body": {},
+  "fixture": {
+    "path": "scripts/shopping/sort_cases.json",
+    "sha256": "aed7aab570af5b287d1408f7208658e7e69b8db3bcb3462ec89fe71b61abb817"
+  },
+  "harness": {
+    "path": "scripts/benchmark_shopping_sort.py",
+    "sha256": "185a9252da009dc24882575a129e638723859734166e4cca108f0577ec50fa16",
+    "sort_prompt_sha256": "8442b5ab9bf7b2897a21f7dfc484487dc151581c0c504572f4acf571a51f1d1d"
+  }
+}

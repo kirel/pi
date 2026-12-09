@@ -1,0 +1,127 @@
+{
+  "protocol": "shopping-sort/v1",
+  "model": "home-shopping",
+  "repeats": 3,
+  "batch": 8,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9106,
+  "accuracy_rule": 0.9365,
+  "accuracy_general": 0.8833,
+  "stable_cases": 31,
+  "missing_assignments": 8,
+  "request_errors": 0,
+  "requests": 18,
+  "latency_s": {
+    "median": 7.98,
+    "p90": 18.17,
+    "max": 32.44
+  },
+  "completion_tokens_median": 1504.5,
+  "failures": {
+    "r10": {
+      "artikel": "Spinat",
+      "accept": [
+        "Obst und Gemüse"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g15": {
+      "artikel": "Schrauben",
+      "accept": [
+        "Baumarkt"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "r03": {
+      "artikel": "Sojadrink",
+      "accept": [
+        "Konserven"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g04": {
+      "artikel": "Cashewkerne",
+      "accept": [
+        "Nüsse"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g11": {
+      "artikel": "Brötchen",
+      "accept": [
+        "Bäckerei"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g20": {
+      "artikel": "Teelichter",
+      "accept": [
+        "Ikea",
+        "Haushalt",
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 1
+    },
+    "g19": {
+      "artikel": "Tofu",
+      "accept": [
+        "Kühlregal",
+        "Biomarkt",
+        "Asia"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g08": {
+      "artikel": "Gummibärchen",
+      "accept": [
+        "Schneksel"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 2
+    },
+    "r18": {
+      "artikel": "Müllbeutel",
+      "accept": [
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "r19": {
+      "artikel": "Vegetarische Chorizo",
+      "accept": [
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    }
+  }
+}

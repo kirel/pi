@@ -207,7 +207,23 @@ Reuse these existing assets instead of creating per-run clones:
 | HA fixtures (52 cases, 46 tools, German prompt) | [experiments/strata/ha-q3-results-2026-10-04/](../experiments/strata/ha-q3-results-2026-10-04/) | `cases.json`, `ha-tools-live.json`, `system.txt` |
 | Frozen Hermes source fixture | [experiments/hyperqwen/2026-11-08/agent/source/](../experiments/hyperqwen/2026-11-08/agent/source/) | Keep fixed for historical task comparison; do not substitute the changing live repository |
 | Live `hermes-local` read-only runner | [scripts/benchmark_local_hermes_models.py](../scripts/benchmark_local_hermes_models.py) | Optional live smoke; keep raw JSON out of git |
+| Shopping sorter task suite | [scripts/benchmark_shopping_sort.py](../scripts/benchmark_shopping_sort.py) | Exact n8n sorter request ([sort_prompt.py](../scripts/shopping/sort_prompt.py)), 41 synthetic items in [sort_cases.json](../scripts/shopping/sort_cases.json); rule vs. general accuracy, omissions, latency |
 | Audio / ASR benchmarks | [experiments/whistle/2026-11-09/README.md](../experiments/whistle/2026-11-09/README.md) | TTS-generated German set: normalized WER, median/p95 latency, RTF, VRAM delta |
+
+### Task suites for production aliases
+
+Aliases with a fixed job get a small task suite next to the tiers. These suites are
+cheap enough to run alone. A candidate that should take over an alias runs that
+alias's suite in addition to Tier 1.
+
+- **`home-shopping` (n8n background sorter):** `scripts/benchmark_shopping_sort.py --model <alias>`
+  needs `LITELLM_API_KEY` (a key allowed to use the alias, e.g. the vaulted
+  n8n-shopping key). It sends production-sized batches with the LiteLLM response
+  cache bypassed. Report `accuracy_rule` (household rules must stay at 100 %)
+  separately from `accuracy_general`, and treat any `missing_assignments` as a defect.
+  The prompt, schema and batch cap live in `scripts/shopping/sort_prompt.py`; changing
+  them requires the n8n redeploy and a protocol bump. Baseline:
+  `shopping-sort-home-shopping-20261209`.
 
 ## 5. Directory Layout & Artifact Hygiene
 

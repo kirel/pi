@@ -1,0 +1,45 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "home-shopping",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9675,
+  "accuracy_rule": 1.0,
+  "accuracy_general": 0.9333,
+  "stable_cases": 39,
+  "missing_assignments": 0,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 5.57,
+    "p90": 15.84,
+    "max": 21.59
+  },
+  "completion_tokens_median": 966,
+  "failures": {
+    "g20": {
+      "artikel": "Teelichter",
+      "accept": [
+        "Ikea",
+        "Haushalt",
+        "DM (Drogerie)"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 1
+    },
+    "g08": {
+      "artikel": "Gummibärchen",
+      "accept": [
+        "Schneksel"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 3
+    }
+  }
+}
