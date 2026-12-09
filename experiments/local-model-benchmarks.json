@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "inkling-20261123-no-prefix",
+      "model": "Inkling-2-Mini-vLLM",
+      "date": "2026-11-23",
+      "summary": "experiments/inkling-vs-hyperqwen/2026-11-23/summary.json",
+      "report": "experiments/inkling-vs-hyperqwen/2026-11-23/REPORT.md",
+      "runtime": "5246ccd; TP2; 1 sequence; batch 1024; prefix off",
+      "provenance": "retrospective index; original artifacts unchanged",
+      "limitations": [
+        "Legacy harness hashes unavailable.",
+        "Agent responses truncated to 1000 characters."
+      ]
+    },
+    {
+      "id": "inkling-20261123-prefix",
+      "model": "Inkling-2-Mini-vLLM",
+      "date": "2026-11-23",
+      "summary": "experiments/inkling-prefix-caching/2026-11-23/summary.json",
+      "report": "experiments/inkling-prefix-caching/2026-11-23/REPORT.md",
+      "runtime": "5246ccd; TP2; 1 sequence; batch 1024; prefix on",
+      "provenance": "retrospective index; original artifacts unchanged",
+      "limitations": [
+        "Legacy harness hashes unavailable.",
+        "Agent 17/18 includes one source failure affected by 1000-character truncation.",
+        "52/52 LOW HA prompt hashes matched the current canonical fixture reconstruction."
+      ]
+    },
+    {
+      "id": "inkling-20261127-2048",
+      "model": "Inkling-2-Mini-vLLM",
+      "date": "2026-11-27",
+      "summary": "experiments/inkling-vllm-upgrade/2026-11-27/summary.json",
+      "report": "experiments/inkling-vllm-upgrade/2026-11-27/REPORT.md",
+      "runtime": "5c28b63; TP2; 3 sequences; batch 2048; prefix retention 512; DSpark 7/3",
+      "provenance": "retrospective index; original artifacts unchanged",
+      "limitations": [
+        "Use measurements.2048, not measurements.baseline.",
+        "Speed/concurrency reference only; no full HA/agent suite.",
+        "Legacy harness hashes unavailable."
+      ]
+    },
+    {
+      "id": "qwen4-20261204",
+      "model": "Qwen4-35B-A3B",
+      "date": "2026-12-04",
+      "summary": "experiments/qwen4/2026-12-04/summary.json",
+      "report": "experiments/qwen4/2026-12-04/REPORT.md",
+      "runtime": "llama.cpp 72a780e6a6b5; UD-IQ4_XS; TP layer split; 1 slot; MTP 2",
+      "provenance": "See per-stage manifests and provenance.json",
+      "limitations": [
+        "Stack comparison: Qwen4 has one serving slot; Inkling has three.",
+        "Historical Inkling quality uses older 5246ccd runtime; current-build historical speed uses 5c28b63.",
+        "See REPORT.md for completed stages and exclusions."
+      ]
+    },
+    {
+      "id": "inkling-medium-20261204",
+      "model": "Inkling-2-Mini-vLLM",
+      "date": "2026-12-04",
+      "summary": "experiments/qwen4/2026-12-04/effort/summary.json",
+      "report": "experiments/qwen4/2026-12-04/effort/REPORT.md",
+      "runtime": "5c28b63; native medium = 0.7",
+      "provenance": "experiments/qwen4/2026-12-04/effort/inkling-medium/manifest.json",
+      "limitations": [
+        "Use candidates.inkling-medium.",
+        "32768 per call; 52 HA cases and 18 Hermes tasks in one verified effort.",
+        "Historical 2048-token two-mode task aggregates are not pooled."
+      ]
+    },
+    {
+      "id": "qwen4-ud-q6-k-high-20261204",
+      "model": "Qwen4-35B-A3B",
+      "date": "2026-12-04",
+      "summary": "experiments/qwen4/2026-12-04/effort/summary.json",
+      "report": "experiments/qwen4/2026-12-04/effort/REPORT.md",
+      "runtime": "72a780e6a6b5; UD-Q6_K; native high",
+      "provenance": "experiments/qwen4/2026-12-04/effort/qwen4-ud-q6-k-high/manifest.json",
+      "limitations": [
+        "Use candidates.qwen4-ud-q6-k-high.",
+        "32768 per call; 52 HA cases and 18 Hermes tasks in one verified effort.",
+        "Historical 2048-token two-mode task aggregates are not pooled."
+      ]
+    },
+    {
+      "id": "qwen4-rustingstrata-q6-high-20261206",
+      "model": "Qwen4-35B-A3B",
+      "date": "2026-12-06",
+      "summary": "experiments/rustingstrata-qwen4/2026-12-06/summary.json",
+      "report": "experiments/rustingstrata-qwen4/2026-12-06/REPORT.md",
+      "runtime": "RustingStrata 1.6.1; UD-Q6_K; CUDA layer split 20/20; MTP off; Q8 KV; context 131072",
+      "provenance": "experiments/rustingstrata-qwen4/2026-12-06/manifest.json",
+      "limitations": [
+        "Quality uses High and 32768 per call; speed uses Low and NoThink with 512 per call.",
+        "Previous llama.cpp Q6 ran MTP 2. Temperature throttling observed."
+      ]
+    },
+    {
+      "id": "qwen4-qengine-kf4-tp2-20261206",
+      "model": "Qwen4-35B-A3B",
+      "date": "2026-12-06",
+      "summary": "experiments/qengine-qwen4/2026-12-06/summary.json",
+      "report": "experiments/qengine-qwen4/2026-12-06/REPORT.md",
+      "runtime": "QEngine v1.7.3 KF4 TP2 PCIe; 131072 FP8 KV; MTP; prefix archive off",
+      "limitations": [
+        "Historical reference stacks differ in quantization, prefix caching and decode."
+      ]
+    },
+    {
+      "id": "qwen4-vllm-w4a16-tp2-20261207",
+      "model": "Qwen4-35B-A3B",
+      "date": "2026-12-07",
+      "summary": "experiments/vllm-qwen4/2026-12-07/summary.json",
+      "report": "experiments/vllm-qwen4/2026-12-07/REPORT.md",
+      "runtime": "vLLM f247de72 TP2 PCIe W4A16-FP8PLE MTP1; 131072 context; CUDA graphs and prefix cache",
+      "limitations": [
+        "Thermal cutoff in eager run; paced graph synthetic requests. Historical stacks differ in quantization and decoder."
+      ]
+    }
+  ]
+}

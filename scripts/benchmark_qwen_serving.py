@@ -34,7 +34,7 @@ def metric(url):
     return values
 
 
-def generate(url, model, tokens, output):
+def generate(url, model, tokens, output, native=False):
     start = time.monotonic()
     first = None
     usage = None
@@ -42,13 +42,31 @@ def generate(url, model, tokens, output):
                    top_p=1, top_k=-1, presence_penalty=0, frequency_penalty=0,
                    repetition_penalty=1,
                    ignore_eos=True, stream=True, stream_options={"include_usage": True})
-    with call(url, "/v1/completions", payload) as response:
+    endpoint = "/v1/completions"
+    if native:
+        # Native llama.cpp accepts token arrays; its OpenAI completion adapter
+        # requires a string, which would retokenize the exact-budget input.
+        endpoint = "/completion"
+        payload = dict(prompt=tokens, n_predict=output, temperature=0, top_p=1,
+                       top_k=0, repeat_penalty=1, presence_penalty=0,
+                       frequency_penalty=0, ignore_eos=True, stream=True,
+                       cache_prompt=True)
+    timings = None
+    with call(url, endpoint, payload) as response:
         for line in response:
             if not line.startswith(b"data: ") or line.strip() == b"data: [DONE]":
                 continue
             event = json.loads(line[6:])
             if "error" in event:
                 raise RuntimeError(event["error"])
+            if native:
+                if first is None and event.get("content"):
+                    first = time.monotonic()
+                if event.get("stop"):
+                    usage = dict(prompt_tokens=event.get("tokens_evaluated"),
+                                 completion_tokens=event.get("tokens_predicted"))
+                    timings = event.get("timings")
+                continue
             if first is None and any(c.get("text") for c in event.get("choices", [])):
                 first = time.monotonic()
             if event.get("usage"):
@@ -59,7 +77,7 @@ def generate(url, model, tokens, output):
     return dict(prompt_tokens=usage["prompt_tokens"], output_tokens=output,
                 ttft_s=first-start, elapsed_s=end-start,
                 input_tokens_per_ttft_s=usage["prompt_tokens"]/(first-start),
-                decode_tokens_s=(output-1)/(end-first))
+                decode_tokens_s=(output-1)/(end-first), native_timings=timings)
 
 
 def prompt(url, model, length, seed, tokenizer_field="prompt"):

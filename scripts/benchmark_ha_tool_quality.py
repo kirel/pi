@@ -122,12 +122,13 @@ def apply(entities,ops):
                     if o['kind']=='position':e['state']='closed' if o['value']==0 else 'open'
 
 
-def evaluate(url,model,case,fixture,tools,system,seed,reasoning_effort='none',max_tokens=384):
+def evaluate(url,model,case,fixture,tools,system,seed,reasoning_effort='none',max_tokens=384,sampling=None,chat_template_kwargs=None):
     messages=[{'role':'system','content':system}]+copy.deepcopy(case.get('history',[]))+[{'role':'user','content':case['prompt']}]
+    ctk={'enable_thinking':reasoning_effort!='none'} if chat_template_kwargs is None else chat_template_kwargs
+    samp=dict(temperature=0.7,top_p=0.8,top_k=20,min_p=0,presence_penalty=1.5,frequency_penalty=0,repetition_penalty=1) if sampling is None else sampling
     payload=dict(model=model,messages=messages,tools=tools,tool_choice='auto',max_tokens=max_tokens,
-                 temperature=0.7,top_p=0.8,top_k=20,min_p=0,presence_penalty=1.5,
-                 frequency_penalty=0,repetition_penalty=1,seed=seed,reasoning_effort=reasoning_effort,
-                 chat_template_kwargs={'enable_thinking':reasoning_effort!='none'},cache_prompt=False)
+                 seed=seed,reasoning_effort=reasoning_effort,
+                 chat_template_kwargs=ctk,cache_prompt=False,**samp)
     schemas={t['function']['name']:t['function']['parameters'] for t in tools}
     wanted={json.dumps(o,sort_keys=True,ensure_ascii=False) for o in case['wanted']}
     failed={json.dumps(case['fail_target'],sort_keys=True,ensure_ascii=False)} if 'fail_target' in case else set()
@@ -170,7 +171,7 @@ def evaluate(url,model,case,fixture,tools,system,seed,reasoning_effort='none',ma
     except Exception as exc:
         bad.append(type(exc).__name__+': '+str(exc))
     return dict(reasoning_effort=reasoning_effort,max_tokens=max_tokens,
-                reasoning_chars=sum(len(r['choices'][0]['message'].get('reasoning_content') or '') for r in replies),
+                reasoning_chars=sum(len(r['choices'][0]['message'].get('reasoning_content') or r['choices'][0]['message'].get('reasoning') or '') for r in replies),
                 actions_pass=done|already==wanted-failed and failed<=attempted and not bad,
                 finished=finished,final_text=content,elapsed_s=time.monotonic()-start,
                 first_reply_s=first_reply,first_action_s=first_action,reads=reads,rounds=len(replies),

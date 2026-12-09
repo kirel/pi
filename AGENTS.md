@@ -18,6 +18,7 @@ variables and host variables. Check those overrides before changing a default.
 | Router IPv6 / tunnel MTU | `roles/router_ipv6/`, `roles/tailscale_router/`, group overrides | `router-ipv6.yml`; [MTU findings](docs/hermes-tailnet-mtu-2026-10-27.md), [throttled uplink](docs/uplink-throttled-2026-10-31.md) |
 | Models, aliases, context, serving commands | [LLM configuration](group_vars/all/llms.yml) | `llm-inference` for serving changes; `llm-tools` for gateway mappings |
 | Inference images / GPU runtime | [inference defaults](roles/llm_inference/defaults/main.yml), `roles/llm_inference/`, `roles/gpu/` | `llm-inference`; preserve GPU boundaries below |
+| Local model benchmarks | [benchmark standard](docs/local-model-benchmarks.md), `scripts/benchmark_*.py`, `experiments/` | Compare against live `home-hermes` / `home-ha` baseline in `group_vars/all/llms.yml` |
 | MCP catalog / packages | [LLM tools defaults](roles/llm_tools/defaults/main.yml), `litellm_mcp_servers` | `llm-tools`; MCP rules below |
 | Client models, MCP grants, Hermes routing | [shared LiteLLM keys](group_vars/all/hermes_litellm_keys.yml), [Hermes routing](group_vars/all/hermes_routing.yml), [cloud fleet](group_vars/hetzner.yml), [local fleet](group_vars/ailab_ubuntus.yml) | `llm-tools` for keys/teams; owning Hermes role for runtime settings |
 | Remote LiteLLM | `roles/litellm_remote/`, `scripts/litellm_remote_snapshot.py` | [snapshot guide](docs/litellm-remote-2026-10-21.md); separate from local deployments |
@@ -171,6 +172,53 @@ my_server:
 - **Serving configuration:** Read `group_vars/all/llms.yml` for model selection, aliases, backend commands and resource limits; `roles/llm_inference/defaults/main.yml` owns runtime image pins. Do not copy these values into this guide.
 - **Resource changes:** Preserve room for resident embedding/STT/TTS alongside inference. Do not rely on llama.cpp `--fit` with tensor parallelism. Validate changes against the actual backend and simultaneous workload; historical benchmark recommendations apply only to the measured setup.
 - **Prompt cache:** Inspect the backend's existing request variants before introducing another serving process. A separate process can discard reusable GPU/host caches; keep message/tool serialization stable.
+
+### Local Model Benchmarks
+
+Always resolve the active baseline dynamically from `group_vars/all/llms.yml`
+(`model_group_alias.home-hermes` and `home-ha` / `home`), never from older
+reports. Do not invent an ad-hoc suite or report format when existing fixtures
+cover the test; follow the standard protocol and report template in
+[docs/local-model-benchmarks.md](docs/local-model-benchmarks.md).
+
+- **Reuse historical baselines by default:** Look up existing results in
+  `experiments/local-model-benchmarks.json` with `scripts/benchmark_results.py`.
+  Resolving the current baseline does not mean rerunning it. Rerun only on an
+  explicit request or a documented material change affecting comparability.
+  Store protocol versions, fixture/harness hashes, runtime parameters, seeds,
+  raw rows and exclusions so later candidates can reuse the same references.
+
+- **Scope tiers (pick the smallest tier that answers the request):**
+  1. **Screening (default for a new candidate):** fit & VRAM reserve alongside
+     resident embedding/ASR/TTS on GPU0+GPU1 (never GPU2), cold/warm serving
+     probes (4K/16K/64K + sustained decode), and a short real-path smoke
+     through local LiteLLM (Responses/Chat bridge, tool call, thinking/nothink
+     separation, vision if supported).
+  2. **Decision benchmark (before switching `home-hermes` / `home-ha`):**
+     Screening plus the canonical simulated German Home Assistant tool suite
+     (`scripts/benchmark_ha_tool_quality.py` + 52 captured-schema cases,
+     tracking pass rate and unrequested actions separately) and disposable
+     Hermes `AIAgent` end-to-end tasks through LiteLLM (never mutating live
+     sessions, memory, skills, or real devices).
+  3. **Production qualification:** Decision benchmark plus active concurrent
+     embedding/ASR/TTS stress, filled-context needle verification near the
+     target context window, and rollback verification.
+- **Measurement controls:** Run an unscored warmup, verify LlamaSwap/GPU idle
+  state first (abort/exclude rows on concurrent traffic in the `3090` swap
+  group), isolate cold prefill with unique prefixes (reject >32 cached tokens),
+  separate thinking TTFT from first visible token, report engine timings
+  alongside client SSE rates (required for speculative decoding), sample GPU
+  VRAM minimum and temperature/throttling, and match or explicitly document
+  sampling/reasoning differences.
+- **Documentation & artifacts:** Store every benchmark under
+  `experiments/<slug>/<YYYY-MM-DD>/` with a single canonical `REPORT.md` (using
+  the standard 6-section template), compact `summary.json`, and raw JSONL/CSV
+  measurements. Never commit private household/HA outputs, credentials, or
+  duplicate per-run copies of shared scripts; keep large model weights on
+  `ailab-ubuntu` outside the repo and report disk usage + cleanup status.
+- **Restoration:** Keep production aliases unchanged during benchmarks, restore
+  the exact baseline backend, and verify normal `home-hermes` plus
+  embedding/ASR/TTS health afterward unless Daniel explicitly approves a switch.
 
 ## DNS Flow
 

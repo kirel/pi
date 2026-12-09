@@ -20,18 +20,19 @@ def request(url, path, payload=None):
         url + path, data=data, headers={"Content-Type": "application/json"}), timeout=1200)
 
 
-def generate(url, model, case, decode_tokens=0, reasoning_effort="none", allow_cache=False):
+def generate(url, model, case, decode_tokens=0, reasoning_effort="none", allow_cache=False, chat_template_kwargs=None):
     instruction = ("\nIgnore the records. Write a detailed German article of at least 2000 words "
                    "explaining how to plan, perform and verify database backups. Use continuous "
                    "prose with concrete examples. Start directly with the article and continue "
                    "until the topic is fully explained.") if decode_tokens else \
         "\nIgnore the records. What is 19 + 23? Answer only 42."
+    ctk = {"enable_thinking": reasoning_effort != "none"} if chat_template_kwargs is None else chat_template_kwargs
     payload = dict(model=model, messages=[
         {"role": "system", "content": f"Independent benchmark {case['seed']:032x}. Follow the final instruction."},
         {"role": "user", "content": case["text"] + instruction},
     ], max_tokens=decode_tokens or (2048 if reasoning_effort != "none" else 32), temperature=0, top_p=1, top_k=0, min_p=0,
         presence_penalty=0, frequency_penalty=0, repetition_penalty=1,
-        reasoning_effort=reasoning_effort, chat_template_kwargs={"enable_thinking": reasoning_effort != "none"},
+        reasoning_effort=reasoning_effort, chat_template_kwargs=ctk,
         cache_prompt=False, stream=True, stream_options={"include_usage": True})
     start, first, usage, timings = time.monotonic(), None, None, None
     content, reasoning, finish_reason, first_visible = "", "", None, None
@@ -46,7 +47,7 @@ def generate(url, model, case, decode_tokens=0, reasoning_effort="none", allow_c
                 finish_reason = choice.get("finish_reason") or finish_reason
                 delta = choice.get("delta", {})
                 text = delta.get("content") or ""
-                thought = delta.get("reasoning_content") or ""
+                thought = delta.get("reasoning_content") or delta.get("reasoning") or ""
                 if (first is None and (text or thought)) or (first_visible is None and text):
                     now = time.monotonic()
                     if first is None:
