@@ -10,6 +10,14 @@ and a synthetic prompt (32 output tokens). `incomplete` below means the small
 output budget was reached, not a routing failure. MCP probes initialize the
 configured connections; they do not prove every downstream tool works.
 
+## Intended routing (owner clarification)
+
+OpenAI image generation (`gpt-image-*`, including `-cpa` aliases) belongs on
+Remote LiteLLM through CPA. Its Remote URL is intentional and must not be changed
+to Local as part of this audit. WanGP and ComfyUI, as well as local inference and
+`home-*` speech/model aliases, belong on the local gateway. This distinction is
+about backend ownership, not a new permission grant.
+
 ## Fixed
 
 Docker STT/TTS defaults inherited `hermes_litellm_base_url`, which Hetzner sets
