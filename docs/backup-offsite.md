@@ -59,8 +59,13 @@ directory is copied after briefly stopping `music-assistant-server`; it is
 restarted immediately and also recovered by the cleanup handler after interruption.
 This provides consistent individual SQLite databases, not a simultaneous snapshot of every application.
 
-Logical PostgreSQL dumps cover `immich_postgres`, `litellm-postgres` and
-`teslamate-db`. Immich's server is briefly stopped while its dump and the ZFS
+Logical PostgreSQL dumps on the NUC cover `immich_postgres` and
+`teslamate-db`. LiteLLM runs on AI Lab: its role-managed daily export includes
+a custom-format PostgreSQL dump and application configuration in
+`/home/nuc/config/litellm-ailab-backup/latest.tar` on the NUC. Both offsite
+profiles include this directory through the configuration tree. Monitor
+`litellm-local-backup.service` on AI Lab and the archive timestamp on the NUC
+as well as the offsite jobs; their success alone does not establish export freshness. Immich's server is briefly stopped while its dump and the ZFS
 library/media snapshots are captured, then restarted immediately. The long
 transfer uses read-only bind mounts of staged configs, dumps and snapshots.
 Cleanup unmounts these views, deletes only the runner's named snapshots and
