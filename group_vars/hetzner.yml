@@ -221,9 +221,17 @@ hermes_docker_agents_managed_mcp_servers:
       timeout: 300
       url: https://litellm.kirelabs.org/mcp/
   multipurpose:
+    # Isolate Craft OAuth failures from the shopping and other remote tools.
     litellm:
       headers:
-        x-mcp-servers: '{{ access_policy | access_selection(''hermes-multipurpose'', access_mcp_site_owners, ''remote'') }}'
+        x-mcp-servers: '{{ (access_policy | access_selection(''hermes-multipurpose'', access_mcp_site_owners, ''remote'')).split('','') | reject(''equalto'', ''craft_family'') | join('','') }}'
+    litellm_craft:
+      connect_timeout: 60
+      headers:
+        x-litellm-api-key: Bearer ${LITELLM_API_KEY}
+        x-mcp-servers: craft_family
+      timeout: 180
+      url: https://litellm-remote.kirelabs.org/mcp/
     litellm_local:
       connect_timeout: 60
       headers:
