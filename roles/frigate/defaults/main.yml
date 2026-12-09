@@ -1,7 +1,7 @@
 ---
 # Explicit opt-in: ordinary playbooks must not activate the NVR.
 frigate_enabled: false
-frigate_image: ghcr.io/blakeblackshear/frigate:0.18.2
+frigate_image: ghcr.io/blakeblackshear/frigate:0.18.3@sha256:d1a3e0008557bb3f3314d442ecd4ba68e9b16ab7872d64612649f7a6e5156635
 frigate_project_dir: /opt/frigate
 frigate_state_dir: /home/nuc/config/frigate-v2
 frigate_dataset: tank/frigate

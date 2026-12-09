@@ -41,11 +41,11 @@ live SQLite is not a verified restore: before upgrades stop this container and
 back up config and DB together, excluding cache. Test restoration before treating
 that backup as protection.
 
-This is a staged trial: restart policy is deliberately `no`. Reboot requires a
-fresh playbook invocation (including mount verification). Before unattended
-production, add a systemd mount dependency and equivalent filesystem identity
-check on every start, then validate boot and storage-failure behavior. Do not
-simply change Docker restart policy: it could bypass the mount check.
+Docker uses `unless-stopped` so Frigate can return after a daemon or host restart.
+An explicit manual stop keeps it stopped. The playbook verifies the media dataset
+before deployment; Docker automatic restarts do not repeat that identity check.
+Boot ordering and missing-dataset behavior have not been validated. A dedicated
+mount dependency and per-start filesystem identity guard remain outstanding.
 
 ## Acceptance and rollback
 

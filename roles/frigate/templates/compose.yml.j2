@@ -2,7 +2,7 @@ services:
   frigate:
     container_name: frigate
     image: {{ frigate_image }}
-    restart: "no"
+    restart: unless-stopped
     shm_size: 128mb
     devices:
       - /dev/dri/renderD128:/dev/dri/renderD128
