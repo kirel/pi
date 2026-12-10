@@ -2,14 +2,15 @@ llamaswap_enabled: true
 llamaswap_crispasr_realtime_port: 10303
 
 model_group_alias:
-  home: "Inkling-2-Mini-vLLM-nothink"
-  home-fast: "Inkling-2-Mini-vLLM-nothink"
-  home-smart: "Inkling-2-Mini-vLLM"
-  home-vision: "Inkling-2-Mini-vLLM-nothink"
-  home-ha: "Inkling-2-Mini-vLLM-nothink"
-  home-hermes: "Inkling-2-Mini-vLLM"
-  # Asynchronous background classification (n8n shopping sorter); latency-tolerant.
-  home-shopping: "Inkling-2-Mini-vLLM-high"
+  # QEngine base route = reasoning low (fast, ~20 reasoning tokens); -high for agents.
+  home: "Qwen4-35B-A3B-QEngine"
+  home-fast: "Qwen4-35B-A3B-QEngine"
+  home-smart: "Qwen4-35B-A3B-QEngine-high"
+  home-vision: "Qwen4-35B-A3B-QEngine"
+  home-ha: "Qwen4-35B-A3B-QEngine"
+  home-hermes: "Qwen4-35B-A3B-QEngine-high"
+  # n8n shopping sorter; QEngine does not reason under json_schema, so low suffices.
+  home-shopping: "Qwen4-35B-A3B-QEngine"
   home-embed: "qwen3-embedding"
   home-asr: "whisper-large-v3-turbo-q8-crispasr"
   home-tts: "qwen3-tts"
@@ -389,9 +390,11 @@ llamaswap_models:
       -v /data/qengine-qwen4-c4320d8/model:/model:ro
       -v /data/qengine-qwen4-c4320d8/cache:/root/.cache/qengine
       -e QE_MODEL=/model -e QE_PORT=${PORT} -e QE_DEVICES=0,1
-      -e FLASH_PAR=tp -e FLASH_PP_CP=0 -e FLASH_KV_AUTO=0 -e FLASH_MAX_SEQS=1
+      -e FLASH_PAR=tp -e FLASH_PP_CP=0 -e FLASH_KV_AUTO=0 -e FLASH_MAX_SEQS=3
       -e FLASH_EC_MARGIN_MB=3072,3072 -e FLASH_NGRAM_PIN=0
       -e FLASH_KV_ARCHIVE_GB=4 -e FLASH_DFLASH=0
+      -e QE_SAMPLING_THINKING=temperature=1.0,top_p=0.95,top_k=20,min_p=0,presence_penalty=0
+      -e QE_SAMPLING_NON_THINKING=temperature=0.7,top_p=0.8,top_k=20,min_p=0,presence_penalty=1.5
       ghcr.io/bpx03/qengine:2.1.0-vision
       --host 127.0.0.1 --metrics-port 0 --served-name ${MODEL_ID}
       --max-ctx 131072 --vision 1 --reasoning-effort high
@@ -406,6 +409,23 @@ llamaswap_models:
     max_input_tokens: 131072
     max_output_tokens: "{{ llama_n_predict_3090 }}"
     allowed_openai_params: [extra_body, reasoning_effort]
+    # Sampling defaults per mode come from QE_SAMPLING_* (Unsloth Qwen4 values).
+    litellm_params:
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: true
+          reasoning_effort: low
+    variants:
+      nothink:
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: false
+            reasoning_effort: "off"
+      high:
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: true
+            reasoning_effort: high
 
   - alias: Qwen4-35B-A3B-RustingStrata
     cmd: >-
@@ -1000,4 +1020,4 @@ llamaswap_preload:
   - "{{ model_group_alias['home-embed'] }}"
   - "{{ model_group_alias['home-asr'] }}"
   - "qwen3-tts"
-  - "{{ model_group_alias['home-hermes'] }}"
+  - "{{ model_group_alias['home-hermes'] | regex_replace('-(nothink|low|high)$', '') }}"

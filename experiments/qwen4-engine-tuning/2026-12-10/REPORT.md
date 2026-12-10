@@ -156,3 +156,21 @@ Sorter misses:
   `/running` lists Inkling, embedding, TTS and ASR as ready. No production alias
   changed.
 - **Raw data:** synthetic prompts and replies only.
+
+## Addendum: production switch (2026-12-10)
+
+QEngine was switched to production on Daniel's request with `FLASH_MAX_SEQS=3`
+(3 slots share the 131K KV pool) and per-mode sampling defaults
+(`QE_SAMPLING_THINKING` / `QE_SAMPLING_NON_THINKING`, Unsloth values).
+
+Concurrency check (`qengine-concurrency/`): the HA suite with low reasoning ran
+once, while a 3000-token high-effort request was kept in flight continuously.
+Result: 96.2 %, no unrequested action, median/p90 0.66 / 1.06 s (0.38 / 0.78 s
+without load). The `chat_template_kwargs` of the LiteLLM route take precedence
+over a top-level `reasoning_effort` in the request. The alias therefore sets the
+effort, as with Inkling before.
+
+| Alias | Route | Reasoning |
+|---|---|---|
+| home, home-fast, home-ha, home-vision, home-shopping | Qwen4-35B-A3B-QEngine | low |
+| home-smart, home-hermes | Qwen4-35B-A3B-QEngine-high | high |
