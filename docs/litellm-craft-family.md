@@ -124,16 +124,12 @@ Installed LiteLLM 1.99.1 already contains the config-server persistence support
 from https://github.com/BerriAI/litellm/pull/33768; upgrading alone would not
 initialize the missing registrations.
 
-`roles/llm_tools/tasks/craft-oauth-bootstrap.yml` registers both config-defined
-servers through the admin OAuth management endpoint. Stable server IDs live in
-`group_vars/all/litellm_family.yml`. Client credentials remain encrypted in
-LiteLLM's database; Ansible suppresses registration results and reuses existing
-registrations on later runs. Database inspection after deployment confirmed a
-stored client ID for both servers without inspecting credential values.
-
-```bash
-uv run ansible-playbook setup.yml --tags litellm-oauth-bootstrap --limit homelab
-```
+A local `llm-tools` bootstrap task registered both config-defined servers through
+the admin OAuth management endpoint; database inspection afterwards confirmed a
+stored client ID for both servers. Since the gateway split (2026-11-23) both Craft
+servers belong to the remote LiteLLM, so the local task only returned 404. It was
+removed on 2026-12-10. The remote gateway has no equivalent bootstrap; whether its
+Craft clients persist and refresh is unverified.
 
 Existing user grants may belong to the earlier ephemeral clients. Reconnect
 affected Craft entries in LiteLLM under each user's Pocket ID session and select

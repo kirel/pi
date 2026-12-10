@@ -303,10 +303,6 @@
   ansible.builtin.include_tasks: family-bindings.yml
   when: litellm_family_key_bindings is defined and not ansible_check_mode
 
-- name: Bootstrap persisted Craft OAuth clients
-  ansible.builtin.import_tasks: craft-oauth-bootstrap.yml
-  tags: [litellm-oauth-bootstrap]
-
 - name: Preserve regular backups after the gateway host move
   ansible.builtin.import_tasks: backup.yml
   tags: [litellm-local-backup]

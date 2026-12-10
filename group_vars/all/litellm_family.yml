@@ -2,7 +2,3 @@
 # Stable Pocket ID subjects also own each user's LiteLLM OAuth credentials.
 litellm_family_users: "{{ access_policy | access_users('family') }}"
 litellm_family_key_bindings: "{{ access_policy | access_bindings('family') }}"
-# Stable IDs; user OAuth registrations remain encrypted in the gateway database.
-litellm_craft_oauth_server_ids:
-  craft: 6b0c22d994ef87244fdb8ae082868bf9
-  craft_family: 398b4a4c7e5ec4ece902824c5a48000c
