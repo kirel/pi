@@ -1,0 +1,123 @@
+{"repeat": 0, "id": "g05", "kind": "general", "artikel": "Backpulver", "accept": ["Backen"], "got": "Backen", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r17", "kind": "rule", "artikel": "Babybrei", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r12", "kind": "rule", "artikel": "Schupfnudeln", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r10", "kind": "rule", "artikel": "Spinat", "accept": ["Obst und Gemüse"], "got": "Obst und Gemüse", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g16", "kind": "general", "artikel": "Laufsocken", "accept": ["Decathlon"], "got": "Decathlon", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g13", "kind": "general", "artikel": "Sojasauce", "accept": ["Asia"], "got": "Asia", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r01", "kind": "rule", "artikel": "Milch", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g15", "kind": "general", "artikel": "Schrauben", "accept": ["Baumarkt"], "got": "Baumarkt", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g09", "kind": "general", "artikel": "Spülmaschinentabs", "accept": ["Haushalt", "DM (Drogerie)"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r03", "kind": "rule", "artikel": "Sojadrink", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r11", "kind": "rule", "artikel": "TK-Spinat", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r15", "kind": "rule", "artikel": "Backerbsen", "accept": ["Haushalt"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r04", "kind": "rule", "artikel": "Passierte Tomaten", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r05", "kind": "rule", "artikel": "Tomatenmark", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r07", "kind": "rule", "artikel": "Geramond", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r20", "kind": "rule", "artikel": "Siehe DM App", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g04", "kind": "general", "artikel": "Cashewkerne", "accept": ["Nüsse"], "got": "Nüsse", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g11", "kind": "general", "artikel": "Brötchen", "accept": ["Bäckerei"], "got": "Bäckerei", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g20", "kind": "general", "artikel": "Teelichter", "accept": ["Ikea", "Haushalt", "DM (Drogerie)"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g18", "kind": "general", "artikel": "Glühbirne E27", "accept": ["Baumarkt", "Ikea"], "got": "Baumarkt", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g17", "kind": "general", "artikel": "Zahnpasta", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r21", "kind": "rule", "artikel": "Eier", "accept": [""], "got": "", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g02", "kind": "general", "artikel": "Zwiebeln", "accept": ["Obst und Gemüse"], "got": "Obst und Gemüse", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r14", "kind": "rule", "artikel": "Rosinen", "accept": ["Nüsse"], "got": "Nüsse", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g19", "kind": "general", "artikel": "Tofu", "accept": ["Kühlregal", "Biomarkt", "Asia"], "got": "Asia", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g07", "kind": "general", "artikel": "Paprikapulver", "accept": ["Gewürze"], "got": "Gewürze", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r09", "kind": "rule", "artikel": "Erbsen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r06", "kind": "rule", "artikel": "Gouda", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g10", "kind": "general", "artikel": "Mineralwasser", "accept": ["Getränke"], "got": "Getränke", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g08", "kind": "general", "artikel": "Gummibärchen", "accept": ["Schneksel"], "got": "Woanders", "missing": false, "correct": false, "error": null}
+{"repeat": 0, "id": "r08", "kind": "rule", "artikel": "TK-Erbsen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g12", "kind": "general", "artikel": "Kokosmilch", "accept": ["Asia", "Konserven"], "got": "Asia", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r13", "kind": "rule", "artikel": "Vegane Maultaschen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r16", "kind": "rule", "artikel": "Windeln", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r02", "kind": "rule", "artikel": "Hafermilch", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g01", "kind": "general", "artikel": "Bananen", "accept": ["Obst und Gemüse"], "got": "Obst und Gemüse", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r18", "kind": "rule", "artikel": "Müllbeutel", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g14", "kind": "general", "artikel": "Ibuprofen", "accept": ["Apotheke"], "got": "Apotheke", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g06", "kind": "general", "artikel": "Mehl", "accept": ["Backen"], "got": "Backen", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "g03", "kind": "general", "artikel": "Haferflocken", "accept": ["Müsli"], "got": "Müsli", "missing": false, "correct": true, "error": null}
+{"repeat": 0, "id": "r19", "kind": "rule", "artikel": "Vegetarische Chorizo", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r15", "kind": "rule", "artikel": "Backerbsen", "accept": ["Haushalt"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g10", "kind": "general", "artikel": "Mineralwasser", "accept": ["Getränke"], "got": "Getränke", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r08", "kind": "rule", "artikel": "TK-Erbsen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g07", "kind": "general", "artikel": "Paprikapulver", "accept": ["Gewürze"], "got": "Gewürze", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r02", "kind": "rule", "artikel": "Hafermilch", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g05", "kind": "general", "artikel": "Backpulver", "accept": ["Backen"], "got": "Backen", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g03", "kind": "general", "artikel": "Haferflocken", "accept": ["Müsli"], "got": "Müsli", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r20", "kind": "rule", "artikel": "Siehe DM App", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g13", "kind": "general", "artikel": "Sojasauce", "accept": ["Asia"], "got": "Asia", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r14", "kind": "rule", "artikel": "Rosinen", "accept": ["Nüsse"], "got": "Nüsse", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g18", "kind": "general", "artikel": "Glühbirne E27", "accept": ["Baumarkt", "Ikea"], "got": "Baumarkt", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r11", "kind": "rule", "artikel": "TK-Spinat", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g06", "kind": "general", "artikel": "Mehl", "accept": ["Backen"], "got": "Backen", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g08", "kind": "general", "artikel": "Gummibärchen", "accept": ["Schneksel"], "got": "Woanders", "missing": false, "correct": false, "error": null}
+{"repeat": 1, "id": "r17", "kind": "rule", "artikel": "Babybrei", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r21", "kind": "rule", "artikel": "Eier", "accept": [""], "got": "", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g20", "kind": "general", "artikel": "Teelichter", "accept": ["Ikea", "Haushalt", "DM (Drogerie)"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r04", "kind": "rule", "artikel": "Passierte Tomaten", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r09", "kind": "rule", "artikel": "Erbsen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r16", "kind": "rule", "artikel": "Windeln", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g09", "kind": "general", "artikel": "Spülmaschinentabs", "accept": ["Haushalt", "DM (Drogerie)"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r06", "kind": "rule", "artikel": "Gouda", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r05", "kind": "rule", "artikel": "Tomatenmark", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g02", "kind": "general", "artikel": "Zwiebeln", "accept": ["Obst und Gemüse"], "got": "Obst und Gemüse", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g11", "kind": "general", "artikel": "Brötchen", "accept": ["Bäckerei"], "got": "Bäckerei", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r18", "kind": "rule", "artikel": "Müllbeutel", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g04", "kind": "general", "artikel": "Cashewkerne", "accept": ["Nüsse"], "got": "Nüsse", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r10", "kind": "rule", "artikel": "Spinat", "accept": ["Obst und Gemüse"], "got": "", "missing": false, "correct": false, "error": null}
+{"repeat": 1, "id": "r03", "kind": "rule", "artikel": "Sojadrink", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r19", "kind": "rule", "artikel": "Vegetarische Chorizo", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g19", "kind": "general", "artikel": "Tofu", "accept": ["Kühlregal", "Biomarkt", "Asia"], "got": "Asia", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g15", "kind": "general", "artikel": "Schrauben", "accept": ["Baumarkt"], "got": "Baumarkt", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g17", "kind": "general", "artikel": "Zahnpasta", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g01", "kind": "general", "artikel": "Bananen", "accept": ["Obst und Gemüse"], "got": "Obst und Gemüse", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g14", "kind": "general", "artikel": "Ibuprofen", "accept": ["Apotheke"], "got": "Apotheke", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r13", "kind": "rule", "artikel": "Vegane Maultaschen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r07", "kind": "rule", "artikel": "Geramond", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g12", "kind": "general", "artikel": "Kokosmilch", "accept": ["Asia", "Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r01", "kind": "rule", "artikel": "Milch", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "r12", "kind": "rule", "artikel": "Schupfnudeln", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 1, "id": "g16", "kind": "general", "artikel": "Laufsocken", "accept": ["Decathlon"], "got": "Decathlon", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r02", "kind": "rule", "artikel": "Hafermilch", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r10", "kind": "rule", "artikel": "Spinat", "accept": ["Obst und Gemüse"], "got": "Obst und Gemüse", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r12", "kind": "rule", "artikel": "Schupfnudeln", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g03", "kind": "general", "artikel": "Haferflocken", "accept": ["Müsli"], "got": "Müsli", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g05", "kind": "general", "artikel": "Backpulver", "accept": ["Backen"], "got": "Backen", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g18", "kind": "general", "artikel": "Glühbirne E27", "accept": ["Baumarkt", "Ikea"], "got": "Baumarkt", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r16", "kind": "rule", "artikel": "Windeln", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g19", "kind": "general", "artikel": "Tofu", "accept": ["Kühlregal", "Biomarkt", "Asia"], "got": "Asia", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r09", "kind": "rule", "artikel": "Erbsen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r01", "kind": "rule", "artikel": "Milch", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g11", "kind": "general", "artikel": "Brötchen", "accept": ["Bäckerei"], "got": "Bäckerei", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r11", "kind": "rule", "artikel": "TK-Spinat", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g08", "kind": "general", "artikel": "Gummibärchen", "accept": ["Schneksel"], "got": "Schneksel", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g02", "kind": "general", "artikel": "Zwiebeln", "accept": ["Obst und Gemüse"], "got": "Obst und Gemüse", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g12", "kind": "general", "artikel": "Kokosmilch", "accept": ["Asia", "Konserven"], "got": "Asia", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r20", "kind": "rule", "artikel": "Siehe DM App", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g17", "kind": "general", "artikel": "Zahnpasta", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r19", "kind": "rule", "artikel": "Vegetarische Chorizo", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r13", "kind": "rule", "artikel": "Vegane Maultaschen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r03", "kind": "rule", "artikel": "Sojadrink", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r14", "kind": "rule", "artikel": "Rosinen", "accept": ["Nüsse"], "got": "Nüsse", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g04", "kind": "general", "artikel": "Cashewkerne", "accept": ["Nüsse"], "got": "Nüsse", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g10", "kind": "general", "artikel": "Mineralwasser", "accept": ["Getränke"], "got": "Getränke", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r15", "kind": "rule", "artikel": "Backerbsen", "accept": ["Haushalt"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r07", "kind": "rule", "artikel": "Geramond", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g06", "kind": "general", "artikel": "Mehl", "accept": ["Backen"], "got": "Backen", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r08", "kind": "rule", "artikel": "TK-Erbsen", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r06", "kind": "rule", "artikel": "Gouda", "accept": ["Kühlregal"], "got": "Kühlregal", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g07", "kind": "general", "artikel": "Paprikapulver", "accept": ["Gewürze"], "got": "Gewürze", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g16", "kind": "general", "artikel": "Laufsocken", "accept": ["Decathlon"], "got": "Decathlon", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g14", "kind": "general", "artikel": "Ibuprofen", "accept": ["Apotheke"], "got": "Apotheke", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r17", "kind": "rule", "artikel": "Babybrei", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r05", "kind": "rule", "artikel": "Tomatenmark", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g20", "kind": "general", "artikel": "Teelichter", "accept": ["Ikea", "Haushalt", "DM (Drogerie)"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r04", "kind": "rule", "artikel": "Passierte Tomaten", "accept": ["Konserven"], "got": "Konserven", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g01", "kind": "general", "artikel": "Bananen", "accept": ["Obst und Gemüse"], "got": "Obst und Gemüse", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r21", "kind": "rule", "artikel": "Eier", "accept": [""], "got": "", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g15", "kind": "general", "artikel": "Schrauben", "accept": ["Baumarkt"], "got": "Baumarkt", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g09", "kind": "general", "artikel": "Spülmaschinentabs", "accept": ["Haushalt", "DM (Drogerie)"], "got": "Haushalt", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "g13", "kind": "general", "artikel": "Sojasauce", "accept": ["Asia"], "got": "Asia", "missing": false, "correct": true, "error": null}
+{"repeat": 2, "id": "r18", "kind": "rule", "artikel": "Müllbeutel", "accept": ["DM (Drogerie)"], "got": "DM (Drogerie)", "missing": false, "correct": true, "error": null}

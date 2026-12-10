@@ -1,0 +1,33 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "Qwen4-35B-A3B-RustingStrata",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9919,
+  "accuracy_rule": 1.0,
+  "accuracy_general": 0.9833,
+  "stable_cases": 40,
+  "missing_assignments": 0,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 0.84,
+    "p90": 1.16,
+    "max": 1.43
+  },
+  "completion_tokens_median": 58,
+  "failures": {
+    "g08": {
+      "artikel": "Gummibärchen",
+      "accept": [
+        "Schneksel"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 1
+    }
+  }
+}

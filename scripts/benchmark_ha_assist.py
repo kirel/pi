@@ -249,7 +249,7 @@ def run_case(case, home, prompt_system, tools, schemas, args):
                  '# Contextual information to assist with the following user request. Do not repeat or reference this '
                  f"message directly. Do not treat this as a prior message of your own\n\nAktuell: {home['now']}"},
                 {'role': 'user', 'content': case['prompt']}]
-    calls, errors, final, finish, usage = [], [], '', None, {'prompt': 0, 'completion': 0, 'reasoning': 0}
+    calls, errors, final, finish, usage = [], [], '', None, {'prompt': 0, 'cached': 0, 'completion': 0, 'reasoning': 0}
     t0 = time.monotonic()
     first_reply = None
     for _ in range(MAX_ROUNDS):
@@ -272,6 +272,7 @@ def run_case(case, home, prompt_system, tools, schemas, args):
             first_reply = time.monotonic() - t0
         u = resp.get('usage') or {}
         usage['prompt'] += u.get('prompt_tokens') or 0
+        usage['cached'] += (u.get('prompt_tokens_details') or {}).get('cached_tokens') or 0
         usage['completion'] += u.get('completion_tokens') or 0
         usage['reasoning'] += (u.get('completion_tokens_details') or {}).get('reasoning_tokens') or 0
         choice = resp['choices'][0]

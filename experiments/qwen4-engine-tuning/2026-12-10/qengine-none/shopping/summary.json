@@ -1,0 +1,33 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "Qwen4-35B-A3B-QEngine",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9837,
+  "accuracy_rule": 1.0,
+  "accuracy_general": 0.9667,
+  "stable_cases": 40,
+  "missing_assignments": 0,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 0.24,
+    "p90": 0.27,
+    "max": 0.49
+  },
+  "completion_tokens_median": 69,
+  "failures": {
+    "g08": {
+      "artikel": "Gummibärchen",
+      "accept": [
+        "Schneksel"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 2
+    }
+  }
+}

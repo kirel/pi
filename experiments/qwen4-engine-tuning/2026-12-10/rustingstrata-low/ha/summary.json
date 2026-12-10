@@ -1,0 +1,134 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "model": "Qwen4-35B-A3B-RustingStrata",
+  "repeats": 2,
+  "cases": 52,
+  "rows": 104,
+  "pass_rate": 0.9615,
+  "actions_pass_rate": 0.9615,
+  "reply_pass_rate": 0.9808,
+  "style_ok_rate": 1.0,
+  "by_category": {
+    "announcement": 0.8333,
+    "device": 0.8636,
+    "info": 1.0,
+    "knowledge": 1.0,
+    "music": 1.0,
+    "noise": 1.0,
+    "shopping": 1.0,
+    "timer": 1.0
+  },
+  "rows_with_unrequested_actions": 2,
+  "rows_with_wrong_action_args": 1,
+  "rows_with_forbidden_tools": 0,
+  "rows_with_tool_errors": 0,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 0.86,
+    "p90": 1.37,
+    "max": 1.8
+  },
+  "failures": {
+    "d03": {
+      "prompt": "Mach das Rollo im Schlafzimmer runter.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "name": "Rollo Schlafzimmer",
+                "area": "Schlafzimmer",
+                "domain": [
+                  "cover"
+                ],
+                "position": 100
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Schlafzimmer ist runter.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "d11": {
+      "prompt": "Mach das an.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOn",
+              "args": {
+                "area": "Küche"
+              }
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_kuche": {
+              "state": "on",
+              "brightness": 100
+            },
+            "media_player.kuche": {
+              "state": "on"
+            }
+          },
+          "reply": "Licht und Lautsprecher in der Küche sind an.",
+          "unrequested": [
+            "change:light.deckenlicht_kuche",
+            "change:media_player.kuche"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOn",
+              "args": {
+                "area": "Küche"
+              }
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_kuche": {
+              "state": "on",
+              "brightness": 100
+            },
+            "media_player.kuche": {
+              "state": "on"
+            }
+          },
+          "reply": "Licht und Lautsprecher in der Küche sind an.",
+          "unrequested": [
+            "change:light.deckenlicht_kuche",
+            "change:media_player.kuche"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "a03": {
+      "prompt": "Ruf oben durch, dass jemand die Wäsche aufhängen soll.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "message": "Bitte die Wäsche aufhängen."
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Durchgesagt: Die Wäsche soll aufgehängt werden.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

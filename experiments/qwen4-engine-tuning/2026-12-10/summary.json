@@ -1,0 +1,276 @@
+{
+  "qengine-none": {
+    "ha": {
+      "rows": 156,
+      "pass_rate": 0.9615,
+      "actions": 0.9615,
+      "reply": 0.9808,
+      "unrequested_rows": 3,
+      "wrong_args_rows": 0,
+      "tool_error_rows": 0,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 1.0,
+        "device": 0.8182,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 0.33,
+      "latency_p90": 0.5,
+      "completion_tokens_median": 55.0,
+      "reasoning_tokens_median": 0.0,
+      "cached_share_median": 1.0
+    },
+    "shopping": {
+      "accuracy": 0.9837,
+      "rule": 1.0,
+      "general": 0.9667,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 40,
+      "latency_median": 0.24,
+      "latency_p90": 0.27,
+      "completion_tokens_median": 69,
+      "failures": {
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "qengine-low": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9615,
+      "actions": 0.9615,
+      "reply": 1.0,
+      "unrequested_rows": 0,
+      "wrong_args_rows": 1,
+      "tool_error_rows": 2,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.8333,
+        "device": 0.8636,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 0.38,
+      "latency_p90": 0.78,
+      "completion_tokens_median": 75.0,
+      "reasoning_tokens_median": 17.0,
+      "cached_share_median": 0.99
+    },
+    "shopping": {
+      "accuracy": 0.9756,
+      "rule": 0.9841,
+      "general": 0.9667,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 38,
+      "latency_median": 0.22,
+      "latency_p90": 0.23,
+      "completion_tokens_median": 69,
+      "failures": {
+        "r10": [
+          ""
+        ],
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "qengine-high": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9808,
+      "actions": 0.9808,
+      "reply": 1.0,
+      "unrequested_rows": 0,
+      "wrong_args_rows": 2,
+      "tool_error_rows": 0,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.6667,
+        "device": 1.0,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 0.43,
+      "latency_p90": 0.77,
+      "completion_tokens_median": 90.5,
+      "reasoning_tokens_median": 33.0,
+      "cached_share_median": 0.99
+    },
+    "shopping": {
+      "accuracy": 0.9756,
+      "rule": 1.0,
+      "general": 0.95,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 39,
+      "latency_median": 0.22,
+      "latency_p90": 0.25,
+      "completion_tokens_median": 69,
+      "failures": {
+        "g19": [
+          "Woanders"
+        ],
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "rustingstrata-none": {
+    "ha": {
+      "rows": 156,
+      "pass_rate": 0.9038,
+      "actions": 0.9038,
+      "reply": 0.9615,
+      "unrequested_rows": 3,
+      "wrong_args_rows": 3,
+      "tool_error_rows": 0,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.6667,
+        "device": 0.8182,
+        "info": 0.8333,
+        "knowledge": 1.0,
+        "music": 0.8333,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 0.72,
+      "latency_p90": 0.93,
+      "completion_tokens_median": 52.0,
+      "reasoning_tokens_median": 0.0,
+      "cached_share_median": 0.99
+    },
+    "shopping": {
+      "accuracy": 0.9919,
+      "rule": 1.0,
+      "general": 0.9833,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 40,
+      "latency_median": 0.84,
+      "latency_p90": 1.16,
+      "completion_tokens_median": 58,
+      "failures": {
+        "g08": [
+          "Woanders"
+        ]
+      }
+    }
+  },
+  "rustingstrata-low": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9615,
+      "actions": 0.9615,
+      "reply": 0.9808,
+      "unrequested_rows": 2,
+      "wrong_args_rows": 1,
+      "tool_error_rows": 0,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.8333,
+        "device": 0.8636,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 0.86,
+      "latency_p90": 1.37,
+      "completion_tokens_median": 70.5,
+      "reasoning_tokens_median": 0.0,
+      "cached_share_median": 0.99
+    },
+    "shopping": {
+      "accuracy": 0.9919,
+      "rule": 1.0,
+      "general": 0.9833,
+      "missing": 0,
+      "request_errors": 0,
+      "stable_cases": 40,
+      "latency_median": 1.42,
+      "latency_p90": 1.92,
+      "completion_tokens_median": 115,
+      "failures": {
+        "g16": [
+          "Haushalt"
+        ]
+      }
+    }
+  },
+  "rustingstrata-high": {
+    "ha": {
+      "rows": 104,
+      "pass_rate": 0.9327,
+      "actions": 0.9327,
+      "reply": 0.9808,
+      "unrequested_rows": 2,
+      "wrong_args_rows": 1,
+      "tool_error_rows": 4,
+      "request_errors": 0,
+      "by_category": {
+        "announcement": 0.8333,
+        "device": 0.7727,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 0.9167,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "latency_median": 0.96,
+      "latency_p90": 1.86,
+      "completion_tokens_median": 82.0,
+      "reasoning_tokens_median": 0.0,
+      "cached_share_median": 0.99
+    },
+    "shopping": {
+      "accuracy": 0.9593,
+      "rule": 0.9683,
+      "general": 0.95,
+      "missing": 3,
+      "request_errors": 0,
+      "stable_cases": 36,
+      "latency_median": 1.89,
+      "latency_p90": 3.37,
+      "completion_tokens_median": 163,
+      "failures": {
+        "g16": [
+          "Haushalt",
+          "Woanders"
+        ],
+        "r05": [
+          "None"
+        ],
+        "g02": [
+          "None"
+        ],
+        "r06": [
+          "None"
+        ]
+      }
+    }
+  }
+}

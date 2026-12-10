@@ -377,6 +377,84 @@ llamaswap_models:
             enable_thinking: false
             reasoning_effort: "off"
 
+  # Same KF4 checkpoint and PCIe TP settings as the 1.7.3 reference run.
+  - alias: Qwen4-35B-A3B-QEngine
+    cmd: >-
+      docker run --rm --init --pull never --name ${MODEL_ID}
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      --cap-drop ALL --security-opt no-new-privileges
+      --memory 36g --memory-swap 36g --ulimit memlock=-1 --shm-size 1g
+      --log-driver local --log-opt max-size=10m --log-opt max-file=3
+      -v /data/qengine-qwen4-c4320d8/model:/model:ro
+      -v /data/qengine-qwen4-c4320d8/cache:/root/.cache/qengine
+      -e QE_MODEL=/model -e QE_PORT=${PORT} -e QE_DEVICES=0,1
+      -e FLASH_PAR=tp -e FLASH_PP_CP=0 -e FLASH_KV_AUTO=0 -e FLASH_MAX_SEQS=1
+      -e FLASH_EC_MARGIN_MB=3072,3072 -e FLASH_NGRAM_PIN=0
+      -e FLASH_KV_ARCHIVE_GB=4 -e FLASH_DFLASH=0
+      ghcr.io/bpx03/qengine:2.1.0-vision
+      --host 127.0.0.1 --metrics-port 0 --served-name ${MODEL_ID}
+      --max-ctx 131072 --vision 1 --reasoning-effort high
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    check_endpoint: /v1/models
+    group: "3090"
+    use_chat_completions_api: true
+    supports_function_calling: true
+    supports_reasoning: true
+    supports_vision: true
+    context_window: 131072
+    max_input_tokens: 131072
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params: [extra_body, reasoning_effort]
+
+  - alias: Qwen4-35B-A3B-RustingStrata
+    cmd: >-
+      docker run --rm --init --pull never --name ${MODEL_ID}
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      --cap-drop ALL --security-opt no-new-privileges
+      --log-driver local --log-opt max-size=10m --log-opt max-file=3
+      -v /data/rustingstrata/v1.8.2:/engine:ro
+      -v /data/qwen4-20261204/model/UD-Q6_K:/model:ro
+      -v /data/qwen4-20261204/model/mmproj-BF16.gguf:/mmproj.gguf:ro
+      -v rustingstrata-qwen4-cache:/root/.cache/rusting_strata
+      --entrypoint /engine/rustingstrata
+      nvidia/cuda:13.0.0-devel-ubuntu24.04
+      serve --model /model/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf
+      --mmproj /mmproj.gguf --gpu --backend cuda --device 0,1 --kv f16 --ctx 131072
+      --vram-margin 2048 --max-tokens {{ llama_n_predict_3090 }}
+      --mtp 1 --chunk 2048
+      --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0
+      --addr 127.0.0.1:${PORT} --alias ${MODEL_ID} --no-webui
+      --allowed-hosts {{ llm_inference_host }}
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    check_endpoint: /health
+    group: "3090"
+    use_chat_completions_api: true
+    supports_function_calling: true
+    supports_reasoning: true
+    supports_vision: true
+    context_window: 131072
+    max_input_tokens: 131072
+    max_output_tokens: "{{ llama_n_predict_3090 }}"
+    allowed_openai_params: [extra_body, reasoning_effort]
+    litellm_params:
+      temperature: 1.0
+      top_p: 0.95
+      extra_body:
+        chat_template_kwargs:
+          reasoning_effort: low
+          enable_thinking: true
+    variants:
+      nothink:
+        temperature: 0.7
+        top_p: 0.8
+        presence_penalty: 1.5
+        extra_body:
+          chat_template_kwargs:
+            enable_thinking: false
+            reasoning_effort: "off"
+
   - alias: Qwen3.6-35B-A3B-Instruct
     # Keep the proven total KV budget, but share it dynamically across three
     # concurrent sequences. Idle histories are moved to the host prompt cache

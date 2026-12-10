@@ -4,7 +4,7 @@ import json, os, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 ROOT = Path('/home/daniel/code/pi')
-OUT = ROOT / 'experiments/qwen4-engines-vs-inkling/2026-12-09'
+OUT = Path(os.environ.get('DRIVE_OUT', ROOT / 'experiments/qwen4-engines-vs-inkling/2026-12-09'))
 SWAP = 'http://ailab-ubuntu.lan:9292'
 MODELS = {
     'inkling': 'Inkling-2-Mini-vLLM',

@@ -4,7 +4,8 @@ import json
 import statistics
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+import os
+HERE = Path(os.environ.get('AGG_DIR', Path(__file__).resolve().parent))
 ARMS = ['inkling', 'qengine', 'rustingstrata']
 MODES = ['none', 'low', 'high']
 
@@ -28,7 +29,8 @@ def ha(d):
                 request_errors=s['request_errors'], by_category=s['by_category'],
                 latency_median=med([r['elapsed_s'] for r in ok]), latency_p90=p90([r['elapsed_s'] for r in ok]),
                 completion_tokens_median=med([r['usage']['completion'] for r in ok]),
-                reasoning_tokens_median=med([r['usage']['reasoning'] for r in ok]))
+                reasoning_tokens_median=med([r['usage']['reasoning'] for r in ok]),
+                cached_share_median=med([r['usage']['cached'] / r['usage']['prompt'] for r in ok if r['usage'].get('prompt') and 'cached' in r['usage']]))
 
 
 def shop(d):

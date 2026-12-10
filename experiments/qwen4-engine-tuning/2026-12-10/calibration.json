@@ -1,0 +1,52 @@
+{
+  "arch": "qwen4exp",
+  "best": {
+    "chunk": 2048.0,
+    "mtp": 1.0,
+    "short": 32.0
+  },
+  "bytes": 29186981984,
+  "chunk": 2048,
+  "ctx": 131072,
+  "devices": [
+    0,
+    1
+  ],
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "measured": {
+    "decode_tok_s": 194.2,
+    "prefill_tok_s": 1131.5
+  },
+  "mtp": 1,
+  "schema": 2,
+  "search": {
+    "elapsed_ms": 344787,
+    "samples_used": 24,
+    "score": 1.194,
+    "seed": 1,
+    "stop_reason": "budget"
+  },
+  "short": 32,
+  "workloads": [
+    {
+      "pp": 128,
+      "task": "prose",
+      "tg": 64
+    },
+    {
+      "pp": 512,
+      "task": "prose",
+      "tg": 64
+    },
+    {
+      "pp": 2048,
+      "task": "prose",
+      "tg": 64
+    },
+    {
+      "pp": 8192,
+      "task": "prose",
+      "tg": 64
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "started": "2026-12-10T05:42:33+00:00",
+  "finished": "2026-12-10T05:43:27+00:00",
+  "model": "Qwen4-35B-A3B-QEngine",
+  "base_url": "http://ailab-ubuntu.lan:9292/v1",
+  "repeats": 2,
+  "seed": 20261209,
+  "temperature": 0.3,
+  "max_tokens": null,
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "high"
+    },
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "litellm_cache_bypass": false,
+  "case_filter": null,
+  "warmup": 1,
+  "fixture_sha256": {
+    "cases.json": "ba1f55e38c219d004928adf97532e72347815b6ee5dac3023d82935113611dd7",
+    "home.json": "f792cefeea3d989d2f20b84b5420faaadf78190642408776b403f976199efabc",
+    "prompt.txt": "e30a6d16108a692bfea6466e9f6047ca1d0142b72a1c606ffbde01a76381ce9c",
+    "tools.json": "bdd4f1a91e6c0b0b73ea675fc40d5aa09f5c67e6f6a5c3bbf76c121410ef5c99"
+  },
+  "harness_sha256": "47874d334589ec55cfda0006f11b9ba8824932f96196f340e5e66feb76202946",
+  "system_prompt_sha256": "c412cbb47b2052d77877966a3b23ba0906bca617adc941ad3996e3cdd95c3308"
+}

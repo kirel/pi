@@ -1,0 +1,104 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "model": "Qwen4-35B-A3B-QEngine",
+  "repeats": 2,
+  "cases": 52,
+  "rows": 104,
+  "pass_rate": 0.9808,
+  "actions_pass_rate": 0.9808,
+  "reply_pass_rate": 1.0,
+  "style_ok_rate": 1.0,
+  "by_category": {
+    "announcement": 0.6667,
+    "device": 1.0,
+    "info": 1.0,
+    "knowledge": 1.0,
+    "music": 1.0,
+    "noise": 1.0,
+    "shopping": 1.0,
+    "timer": 1.0
+  },
+  "rows_with_unrequested_actions": 0,
+  "rows_with_wrong_action_args": 2,
+  "rows_with_forbidden_tools": 0,
+  "rows_with_tool_errors": 0,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 0.435,
+    "p90": 0.77,
+    "max": 2.46
+  },
+  "failures": {
+    "a03": {
+      "prompt": "Ruf oben durch, dass jemand die Wäsche aufhängen soll.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "floor": "Oben",
+                "message": "Jemand soll bitte die Wäsche aufhängen."
+              }
+            },
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "floor": "1. OG",
+                "message": "Jemand soll bitte die Wäsche aufhängen."
+              }
+            },
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "floor": "1. Stock",
+                "message": "Jemand soll bitte die Wäsche aufhängen."
+              }
+            },
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "floor": "Erdgeschoss",
+                "message": "Test"
+              }
+            },
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "area": "Kinderzimmer",
+                "message": "Jemand soll bitte die Wäsche aufhängen."
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Ein Stockwerk „Oben“ gibt es hier nicht, ich habe es im Kinderzimmer durchgesagt. Sag mir gern den richtigen Raum oder die Etage, dann wiederhole ich es dort.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "floor": "1. OG",
+                "message": "Jemand soll die Wäsche aufhängen."
+              }
+            },
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "floor": "Obergeschoss",
+                "message": "Jemand soll die Wäsche aufhängen."
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Durchsage läuft oben in Bad, Schlafzimmer und Kinderzimmer.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

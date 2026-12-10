@@ -1,0 +1,64 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "Qwen4-35B-A3B-RustingStrata",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9593,
+  "accuracy_rule": 0.9683,
+  "accuracy_general": 0.95,
+  "stable_cases": 36,
+  "missing_assignments": 3,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 1.89,
+    "p90": 3.37,
+    "max": 7.98
+  },
+  "completion_tokens_median": 163,
+  "failures": {
+    "g16": {
+      "artikel": "Laufsocken",
+      "accept": [
+        "Decathlon"
+      ],
+      "got": [
+        "Haushalt",
+        "Woanders"
+      ],
+      "wrong": 2
+    },
+    "r05": {
+      "artikel": "Tomatenmark",
+      "accept": [
+        "Konserven"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "g02": {
+      "artikel": "Zwiebeln",
+      "accept": [
+        "Obst und Gemüse"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    },
+    "r06": {
+      "artikel": "Gouda",
+      "accept": [
+        "Kühlregal"
+      ],
+      "got": [
+        "None"
+      ],
+      "wrong": 1
+    }
+  }
+}

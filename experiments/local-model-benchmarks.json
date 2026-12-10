@@ -154,6 +154,18 @@
       "limitations": [
         "Task suites only; no Tier 1 serving, VRAM or thermals. Qwen sampling differs from Inkling. One run per arm."
       ]
+    },
+    {
+      "id": "qwen4-engine-tuning-tasks-20261210",
+      "model": "Qwen4-35B-A3B (QEngine 2.1.0 with KV archive, RustingStrata 1.8.2 f16/MTP1)",
+      "date": "2026-12-10",
+      "summary": "experiments/qwen4-engine-tuning/2026-12-10/summary.json",
+      "report": "experiments/qwen4-engine-tuning/2026-12-10/REPORT.md",
+      "runtime": "Direct llama-swap; none/low/high per engine; ha-assist/v0.1 + shopping-sort/v2; same drive.py and request bodies as qwen4-engines-vs-inkling-tasks-20261209",
+      "provenance": "per-arm manifest.json with fixture/harness SHA256 and request bodies; calibrate-report.json; calibration.json",
+      "limitations": [
+        "Task suites only; no Tier 1 serving, VRAM or thermals. One run per arm. Inkling reference reused from 2026-12-09."
+      ]
     }
   ]
 }

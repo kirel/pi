@@ -1,0 +1,30 @@
+{
+  "protocol": "shopping-sort/v2",
+  "started": "2026-12-10T05:36:10+00:00",
+  "finished": "2026-12-10T05:37:01+00:00",
+  "model": "Qwen4-35B-A3B-RustingStrata",
+  "base_url": "http://ailab-ubuntu.lan:9292/v1",
+  "seed": 20261209,
+  "repeats": 3,
+  "batch": 4,
+  "max_tokens": 6000,
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "low"
+    },
+    "top_p": 0.95,
+    "top_k": 20,
+    "temperature": 1.0
+  },
+  "litellm_cache_bypass": false,
+  "fixture": {
+    "path": "scripts/shopping/sort_cases.json",
+    "sha256": "aed7aab570af5b287d1408f7208658e7e69b8db3bcb3462ec89fe71b61abb817"
+  },
+  "harness": {
+    "path": "scripts/benchmark_shopping_sort.py",
+    "sha256": "260c9c401d94b9a407ebe11270b5d474885125f4986637a61b97a05abe29f0da",
+    "sort_prompt_sha256": "8442b5ab9bf7b2897a21f7dfc484487dc151581c0c504572f4acf571a51f1d1d"
+  }
+}
