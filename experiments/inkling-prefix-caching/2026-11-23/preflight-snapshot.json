@@ -1,0 +1,243 @@
+{
+  "at": 1795411802.2943246,
+  "running_llamaswap": [
+    "qwen3-embedding",
+    "qwen3-tts",
+    "whisper-large-v3-turbo-q8-crispasr"
+  ],
+  "gpu": [
+    "0, NVIDIA GeForce RTX 3090, 2403 MiB, 21715 MiB, 24576 MiB, 37, 8.90 W, 0x0000000000000001",
+    "1, NVIDIA GeForce RTX 3090, 3360 MiB, 20768 MiB, 24576 MiB, 36, 22.47 W, 0x0000000000000001",
+    "2, NVIDIA GeForce RTX 5060 Ti, 479 MiB, 15373 MiB, 16311 MiB, 39, 4.66 W, 0x0000000000000000"
+  ],
+  "model_inspect": {
+    "error": "Command '['docker', 'inspect', 'Inkling-2-Mini-vLLM']' returned non-zero exit status 1."
+  },
+  "kv_logs": [],
+  "neighbors": [
+    {
+      "id": "1cfc756973ed",
+      "name": "llamaswap-crispasr-tts",
+      "image": "ghcr.io/crispstrobe/crispasr",
+      "status": "Up 11 hours",
+      "started_at": "2026-11-22T18:44:42.343006977Z",
+      "restarts": 0
+    },
+    {
+      "id": "f0c4ee0f7207",
+      "name": "llamaswap-crispasr-asr",
+      "image": "ghcr.io/crispstrobe/crispasr",
+      "status": "Up 11 hours",
+      "started_at": "2026-11-22T18:44:41.081163936Z",
+      "restarts": 0
+    },
+    {
+      "id": "77e1ddd8a5f6",
+      "name": "t3-code",
+      "image": "local/t3-code:0.1.12-nightly.20261120.5009",
+      "status": "Up 7 hours",
+      "started_at": "2026-11-22T22:29:35.499314335Z",
+      "restarts": 0
+    },
+    {
+      "id": "d299818f8b3c",
+      "name": "llama-swap",
+      "image": "kirelabs/llama-swap:cuda-b12211-swap274",
+      "status": "Up 3 days (healthy)",
+      "started_at": "2026-11-19T06:46:19.239140446Z",
+      "restarts": 0
+    },
+    {
+      "id": "6cc505d229a1",
+      "name": "hermes-local",
+      "image": "hermes-agent-supervisor:latest",
+      "status": "Up 6 days",
+      "started_at": "2026-11-16T13:53:01.333440779Z",
+      "restarts": 0
+    },
+    {
+      "id": "ee2f0a6ca86a",
+      "name": "jitsi-private-jvb-1",
+      "image": "ghcr.io/jitsi/jvb:stable-11248-3",
+      "status": "Up 9 days (healthy)",
+      "started_at": "2026-11-13T15:46:41.423770276Z",
+      "restarts": 0
+    },
+    {
+      "id": "378e95196341",
+      "name": "jitsi-private-prosody-1",
+      "image": "ghcr.io/jitsi/prosody:stable-11248-3",
+      "status": "Up 9 days (healthy)",
+      "started_at": "2026-11-13T15:46:41.220675354Z",
+      "restarts": 0
+    },
+    {
+      "id": "92c400b02bd2",
+      "name": "jitsi-private-web-1",
+      "image": "ghcr.io/jitsi/web:stable-11248-3",
+      "status": "Up 9 days (healthy)",
+      "started_at": "2026-11-13T15:33:53.371942362Z",
+      "restarts": 0
+    },
+    {
+      "id": "f866deaca82f",
+      "name": "jitsi-private-jicofo-1",
+      "image": "ghcr.io/jitsi/jicofo:stable-11248-3",
+      "status": "Up 9 days (healthy)",
+      "started_at": "2026-11-13T15:33:53.122863299Z",
+      "restarts": 0
+    },
+    {
+      "id": "86ffc8738c14",
+      "name": "attendee-phil-pilot-app-1",
+      "image": "19e232dcc0c3",
+      "status": "Up 9 days",
+      "started_at": "2026-11-13T13:26:52.530794335Z",
+      "restarts": 0
+    },
+    {
+      "id": "152ab40e96df",
+      "name": "attendee-phil-pilot-postgres-1",
+      "image": "049a8e6cb3b4",
+      "status": "Up 9 days (healthy)",
+      "started_at": "2026-11-13T13:25:35.380856192Z",
+      "restarts": 0
+    },
+    {
+      "id": "5e263efc6594",
+      "name": "attendee-phil-pilot-redis-1",
+      "image": "bb8953020f65",
+      "status": "Up 9 days (healthy)",
+      "started_at": "2026-11-13T13:25:35.257334175Z",
+      "restarts": 0
+    },
+    {
+      "id": "23fd1d5ffaaa",
+      "name": "comfyui",
+      "image": "local/comfyui:update-20261110",
+      "status": "Up 36 hours",
+      "started_at": "2026-11-21T17:48:39.201178839Z",
+      "restarts": 0
+    },
+    {
+      "id": "568ed5cd775a",
+      "name": "wan2gp",
+      "image": "local/wan2gp:latest",
+      "status": "Up 36 hours",
+      "started_at": "2026-11-21T17:48:56.587646628Z",
+      "restarts": 0
+    },
+    {
+      "id": "ef8d5337c35b",
+      "name": "litellm-proxy-container",
+      "image": "8db2589e2be6",
+      "status": "Up 11 hours (healthy)",
+      "started_at": "2026-11-22T18:47:24.569174455Z",
+      "restarts": 0
+    },
+    {
+      "id": "d06343a11f15",
+      "name": "ha-mcp",
+      "image": "660f2b2710f3",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-08T11:57:04.132553441Z",
+      "restarts": 0
+    },
+    {
+      "id": "6e2675e61457",
+      "name": "google-workspace-mcp",
+      "image": "0878c1afd5e3",
+      "status": "Up 2 weeks",
+      "started_at": "2026-11-08T11:57:04.245360406Z",
+      "restarts": 0
+    },
+    {
+      "id": "c7948a83e6d2",
+      "name": "litellm-postgres",
+      "image": "81bd698b4594",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-08T11:57:04.006177467Z",
+      "restarts": 0
+    },
+    {
+      "id": "f5348f8f441a",
+      "name": "litellm-redis",
+      "image": "f84b0c467801",
+      "status": "Up 2 weeks",
+      "started_at": "2026-11-08T11:57:03.886883656Z",
+      "restarts": 0
+    },
+    {
+      "id": "147aedb958da",
+      "name": "tessera-build",
+      "image": "ghcr.io/esphome/esphome:2026.10.2",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-06T10:59:39.475749124Z",
+      "restarts": 0
+    },
+    {
+      "id": "7575f84b7ef2",
+      "name": "ts-tessera-build",
+      "image": "tailscale/tailscale:v1.98.8",
+      "status": "Up 2 weeks",
+      "started_at": "2026-11-06T10:59:21.094201466Z",
+      "restarts": 0
+    },
+    {
+      "id": "7294adfd4a76",
+      "name": "immich_machine_learning",
+      "image": "49298b63af7d",
+      "status": "Up 3 weeks (healthy)",
+      "started_at": "2026-11-01T22:39:51.372514814Z",
+      "restarts": 0
+    },
+    {
+      "id": "a6cfb795562a",
+      "name": "hermes-dashboard-ingress",
+      "image": "hermes-agent-caddy:2.11.4",
+      "status": "Up 3 weeks",
+      "started_at": "2026-11-01T22:14:32.267221105Z",
+      "restarts": 0
+    },
+    {
+      "id": "e394a228259a",
+      "name": "wolf-wolf-1",
+      "image": "ghcr.io/games-on-whales/wolf:stable",
+      "status": "Up 3 weeks",
+      "started_at": "2026-10-28T11:26:44.36941849Z",
+      "restarts": 0
+    },
+    {
+      "id": "32296380a48f",
+      "name": "wyoming-openai",
+      "image": "ghcr.io/roryeckel/wyoming_openai:latest",
+      "status": "Up 3 weeks",
+      "started_at": "2026-10-28T11:26:44.341467642Z",
+      "restarts": 0
+    },
+    {
+      "id": "1ffef5f0487d",
+      "name": "beszel-agent",
+      "image": "henrygd/beszel-agent-nvidia:0.18.7",
+      "status": "Up 3 weeks (healthy)",
+      "started_at": "2026-10-28T11:26:44.344297312Z",
+      "restarts": 0
+    },
+    {
+      "id": "32737e8e6fa3",
+      "name": "dozzle-agent",
+      "image": "amir20/dozzle:latest",
+      "status": "Up 3 weeks (healthy)",
+      "started_at": "2026-10-28T11:26:44.323962257Z",
+      "restarts": 0
+    },
+    {
+      "id": "747f3f02034d",
+      "name": "dockerproxy",
+      "image": "ghcr.io/tecnativa/docker-socket-proxy:latest",
+      "status": "Up 3 weeks",
+      "started_at": "2026-10-28T11:26:44.338064654Z",
+      "restarts": 0
+    }
+  ]
+}

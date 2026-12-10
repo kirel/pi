@@ -1,0 +1,85 @@
+## What's Changed
+* Add Partner Node PR title check by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/16918
+* Preserve frontend contract evidence in CodeRabbit reviews by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/17173
+* [Partner Nodes] feat(Tripo): add Smart UV node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17827
+* [Partner Nodes] feat(Ideogram): add Ideogram 4.6 to the Ideogram Text to Image, Edit and Precise Edit nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17854
+* Update workflow templates to v0.11.112 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/17856
+* [Partner Nodes] feat(Creatify): add Boreal-H3 and Aurora 2.0 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17851
+* [Partner Nodes] fix(validation): make aspect-ratio errors show the image size and the allowed range by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17865
+* Add a ModelMergeMiniMaxH3 node. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/17843
+* Support SPZ v4 in File3DToSplat by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/17852
+* docs: restructure README, add docs/installation.md by @deepme987 in https://github.com/Comfy-Org/ComfyUI/pull/16660
+* Add regression test for CVE-2024-12882 model download SSRF by @luke-mino-altherr in https://github.com/Comfy-Org/ComfyUI/pull/17773
+* Bump comfyui-frontend-package to 1.59.10 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/17839
+* [Partner Nodes] feat(Sync): move sync.so nodes to Comfy Router by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17867
+* [Partner Nodes] feat(Mirelo): auto-downscale videos above 2160p in Video to SFX by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17829
+* [Partner Nodes] feat(Kling): add 4K resolution and HDR output to Kling 4.0 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17862
+* [Partner Nodes] feat(HeyGen): add HeyGen Decision Yes/No, Choice and Score nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17878
+* docs(api): document model file size in bytes by @huang47 in https://github.com/Comfy-Org/ComfyUI/pull/17860
+* [Partner Nodes] fix(audio): resample and downmix audio inputs that mp3/aac encoders reject by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17866
+* [Partner Nodes] fix(Rodin): fail the run when Rodin marks a task Failed by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17882
+* [Partner Nodes] feat(Google): add Gemini Decision nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17876
+* Update workflow templates to v0.11.114 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/17880
+* [Partner Nodes] fix(Rodin): fix RGBA image upload, Gen-2.5 bounding box and prompt limit by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17885
+* [Partner Nodes] feat(HeyGen): add HeyGen Voice 1.0 Instant Clone Text to Speech node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17887
+* Add troubleshooting section to README by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/17894
+* docs(openapi): describe the agent feature flag by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/17841
+* Report a per-start server_boot_id in server feature flags by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/17835
+* [Partner Nodes] feat(Pruna): add P-Video-2 Pro Avatar and Reference to Video nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17864
+* Bump comfyui-frontend-package to 1.59.11 by @huang47 in https://github.com/Comfy-Org/ComfyUI/pull/17891
+* Update comfy-kitchen to 0.2.42 by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/17913
+* Reduce Flux activation memory for UltraTex sequences by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/17688
+* Keep context window accumulators on the intermediate device by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/17884
+* Name the problem when an LTXV node gets a VAE that does not encode video by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/17838
+* [Partner Nodes] feat(ElevenLabs): add SFX v3 to the Text to Sound Effects node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17875
+* [Partner Nodes] feat(TypeSafe): add TypeSafe Jev Yes/No, Choice, Pick Image and Score nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17912
+* Fix Wan 2.2 VAE strips crashing on MPS by @vqt123 in https://github.com/Comfy-Org/ComfyUI/pull/17757
+* cleanup last commit. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/17932
+* [Partner Nodes] fix(video): keep rotation when resizing videos for upload by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17930
+* [Partner Nodes] feat(Gemini-LLM): add Gemini 4 Neon to the Gemini text node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17859
+* [Partner Nodes] feat(Meshy): add N1 texture and Image to Relief nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17918
+* [Partner Nodes] feat(Anthropic): move Claude node to Comfy Router by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17883
+* Support w3 and w5 quantization formats by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/17938
+* Update workflow templates to v0.11.117 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/17944
+* Update workflow templates to v0.11.118 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/17949
+* Fix Video Deflicker warp on Apple MPS by @harmehak0173 in https://github.com/Comfy-Org/ComfyUI/pull/17940
+* Serve an empty stylesheet when user.css is missing by @DrJKL in https://github.com/Comfy-Org/ComfyUI/pull/17928
+* Missing custom nodes folders should not cause a startup crash. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/17954
+* [Partner Nodes] feat(OpenAI): add ChatGPT V2 node and GPT-6.2 Astra and Sol models by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17855
+* Register local_mcp_connect feature flag by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/17966
+* Revert frontend version. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/17970
+* Don't do int8 linears in int8 on GB300. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/17973
+* [Partner Nodes] feat(Recraft): add Vectorizer Pro and shape stacking, send Flash V2 model id by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17962
+* [Partner Nodes] feat(Meshy): accept and emit task ids as STRING by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17987
+* Bump comfyui-frontend-package to 1.59.15 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/17899
+* Support streaming text previews in the TextGenerateV2 node. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/17996
+* [Partner Nodes] feat: move Seed and OpenRouter nodes to Comfy Router by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17960
+* Release VBAR pins when a module cast fails part way by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/17837
+* [Partner Nodes] fix(Pruna): price P-Video Upscale turbo at its own rate by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18015
+* Update manual install instructions in README.md by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18013
+* [Partner Nodes] chore(Tripo): remove retired v2.5-20250123 model by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18009
+* [Partner Nodes] feat(MAGI): add MAGI-2 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18030
+* Update workflow templates to v0.11.121 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18033
+* Apply EXIF orientation in LoadImage regardless of the installed pyav by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/18007
+* Revert "Apply EXIF orientation in LoadImage regardless of the installed pyav" by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18036
+* Fix some exif rotations not working when loading images. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18045
+* [Partner Nodes] fix(image): decode result images with less memory by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18049
+* Update recommended python versions. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18052
+* [Partner Nodes] feat(ByteDance): add Auto sizes to Seedream 5.5, 5.0 Pro and 5.0 Flash by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17986
+* [Partner Nodes] feat(Tencent): add Hunyuan3D 3.6 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18039
+* [Partner Nodes] feat(ByteDance): add Seed Audio 1.5 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18069
+* [Partner Nodes] chore(OpenAI): remove retired gpt-image-1.5 model by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18029
+* [Partner Nodes] feat(Tripo): add H3.5 model v3.5-20261108 and upscale by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18071
+* Update workflow templates to v0.11.123 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18077
+* fix: Update Marigold V2 blueprints sampling by @alexisrolland in https://github.com/Comfy-Org/ComfyUI/pull/18056
+* fix(blueprints): set Marigold V2 sampling to img_to_img_velocity by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18075
+* Add wavelet method to Transfer Color by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18073
+* bump manager version to 4.5 by @ltdrdata in https://github.com/Comfy-Org/ComfyUI/pull/18072
+* Update embedded docs to v0.5.18 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18076
+
+## New Contributors
+* @huang47 made their first contribution in https://github.com/Comfy-Org/ComfyUI/pull/17860
+* @vqt123 made their first contribution in https://github.com/Comfy-Org/ComfyUI/pull/17757
+* @harmehak0173 made their first contribution in https://github.com/Comfy-Org/ComfyUI/pull/17940
+
+**Full Changelog**: https://github.com/Comfy-Org/ComfyUI/compare/v0.46.0...v0.47.0

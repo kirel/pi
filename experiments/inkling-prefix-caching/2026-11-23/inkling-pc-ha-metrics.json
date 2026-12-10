@@ -1,0 +1,28 @@
+{
+  "low": {
+    "prefix_cache_queries_total": 1096428.0,
+    "request_decode_time_seconds_sum": 43.736825,
+    "request_prefill_time_seconds_sum": 14.297253,
+    "spec_decode_num_accepted_tokens_total": 5965.0,
+    "prefix_cache_hits_total": 1074496.0,
+    "spec_decode_num_drafts_total": 2607.0,
+    "prompt_tokens_total": 1096428.0,
+    "num_requests_waiting_after": 0.0,
+    "generation_tokens_total": 8517.0,
+    "num_requests_running_after": 0.0,
+    "spec_decode_num_draft_tokens_total": 15437.0
+  },
+  "none": {
+    "prefix_cache_queries_total": 1025916.0,
+    "request_decode_time_seconds_sum": 57.116348,
+    "request_prefill_time_seconds_sum": 9.989842,
+    "spec_decode_num_accepted_tokens_total": 6796.0,
+    "prefix_cache_hits_total": 1003648.0,
+    "spec_decode_num_drafts_total": 3450.0,
+    "prompt_tokens_total": 1025916.0,
+    "num_requests_waiting_after": 0.0,
+    "generation_tokens_total": 10197.0,
+    "num_requests_running_after": 0.0,
+    "spec_decode_num_draft_tokens_total": 19030.0
+  }
+}

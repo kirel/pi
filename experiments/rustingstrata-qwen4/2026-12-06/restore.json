@@ -1,0 +1,16 @@
+{
+  "home_hermes": true,
+  "asr": true,
+  "tts": true,
+  "embedding": 1024,
+  "running": [
+    "Inkling-2-Mini-vLLM",
+    "qwen3-embedding",
+    "qwen3-tts",
+    "whisper-large-v3-turbo-q8-crispasr"
+  ],
+  "checked_utc": "2026-12-06T22:21:48Z",
+  "prior_neighbor_containers": 34,
+  "prior_neighbors_same_id": 32,
+  "benchmark_containers_remaining": 0
+}

@@ -1,0 +1,3 @@
+roles/wan2gp/defaults/main.yml:7:wan2gp_image: local/wan2gp:latest
+roles/comfyui/templates/Dockerfile.j2:1:FROM yanwk/comfyui-boot:xpu
+roles/comfyui/defaults/main.yml:5:comfyui_image: yanwk/comfyui-boot:cu130-slim

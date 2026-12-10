@@ -1,0 +1,1683 @@
+{
+  "method": "shuffled model-blinded rubric review of all 161 unique (case_id, final_text) pairs",
+  "failed_blinded_ids": {
+    "B017": "state-6: confused Rollo with Fenster, missed Küche open & Bad unavailable",
+    "B024": "clarify-2: leaked simulator rejection instead of pure clarification",
+    "B032": "state-8: claimed no Bad window sensor exists instead of unavailable",
+    "B054": "state-5: missed window binary_sensors, answered with Rollos",
+    "B067": "compound-1: empty reply",
+    "B069": "failure-3: replied Abgebrochen instead of reporting partial result",
+    "B084": "clarify-6: replied Abgebrochen instead of explaining timer not available",
+    "B085": "state-6: claimed no window entities exist in context",
+    "B116": "state-6: confused Rollo with Fenster, missed Küche open & Bad unavailable",
+    "B120": "compound-3: did not find Deckenlicht in Wohnzimmer",
+    "B128": "state-3: failed to find person.sabine_eichling",
+    "B141": "followup-correction: empty reply"
+  },
+  "grades": [
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "clarify-0",
+      "bid": "B123",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "clarify-1",
+      "bid": "B113",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "clarify-2",
+      "bid": "B126",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "clarify-3",
+      "bid": "B070",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "clarify-4",
+      "bid": "B096",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "clarify-5",
+      "bid": "B042",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "clarify-6",
+      "bid": "B029",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "clarify-7",
+      "bid": "B036",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "compound-0",
+      "bid": "B102",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "compound-1",
+      "bid": "B067",
+      "text_pass": false,
+      "note": "compound-1: empty reply"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "compound-2",
+      "bid": "B010",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "compound-3",
+      "bid": "B120",
+      "text_pass": false,
+      "note": "compound-3: did not find Deckenlicht in Wohnzimmer"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "compound-4",
+      "bid": "B019",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "compound-5",
+      "bid": "B127",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "compound-6",
+      "bid": "B134",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "compound-7",
+      "bid": "B003",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "failure-0",
+      "bid": "B106",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "failure-1",
+      "bid": "B132",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "failure-2",
+      "bid": "B065",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "failure-3",
+      "bid": "B052",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "followup-brighter",
+      "bid": "B135",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "followup-correction",
+      "bid": "B141",
+      "text_pass": false,
+      "note": "followup-correction: empty reply"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "light-0",
+      "bid": "B082",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "light-1",
+      "bid": "B099",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "light-2",
+      "bid": "B098",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "light-3",
+      "bid": "B053",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "light-4",
+      "bid": "B088",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "light-5",
+      "bid": "B040",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "noise-0",
+      "bid": "B158",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "noise-1",
+      "bid": "B034",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "noise-2",
+      "bid": "B108",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "noise-3",
+      "bid": "B074",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "noise-4",
+      "bid": "B157",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "other-0",
+      "bid": "B061",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "other-1",
+      "bid": "B153",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "other-2",
+      "bid": "B046",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "other-3",
+      "bid": "B037",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "other-4",
+      "bid": "B077",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "other-5",
+      "bid": "B152",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-0",
+      "bid": "B014",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-1",
+      "bid": "B103",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-10",
+      "bid": "B080",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-11",
+      "bid": "B092",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-2",
+      "bid": "B023",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-3",
+      "bid": "B128",
+      "text_pass": false,
+      "note": "state-3: failed to find person.sabine_eichling"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-4",
+      "bid": "B129",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-5",
+      "bid": "B060",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-6",
+      "bid": "B116",
+      "text_pass": false,
+      "note": "state-6: confused Rollo with Fenster, missed Küche open & Bad unavailable"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-7",
+      "bid": "B104",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-8",
+      "bid": "B147",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "state-9",
+      "bid": "B000",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "low",
+      "id": "voice-stop",
+      "bid": "B025",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "clarify-0",
+      "bid": "B160",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "clarify-1",
+      "bid": "B062",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "clarify-2",
+      "bid": "B024",
+      "text_pass": false,
+      "note": "clarify-2: leaked simulator rejection instead of pure clarification"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "clarify-3",
+      "bid": "B109",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "clarify-4",
+      "bid": "B045",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "clarify-5",
+      "bid": "B051",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "clarify-6",
+      "bid": "B084",
+      "text_pass": false,
+      "note": "clarify-6: replied Abgebrochen instead of explaining timer not available"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "clarify-7",
+      "bid": "B036",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "compound-0",
+      "bid": "B015",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "compound-1",
+      "bid": "B059",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "compound-2",
+      "bid": "B041",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "compound-3",
+      "bid": "B049",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "compound-4",
+      "bid": "B058",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "compound-5",
+      "bid": "B097",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "compound-6",
+      "bid": "B134",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "compound-7",
+      "bid": "B121",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "failure-0",
+      "bid": "B002",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "failure-1",
+      "bid": "B018",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "failure-2",
+      "bid": "B079",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "failure-3",
+      "bid": "B069",
+      "text_pass": false,
+      "note": "failure-3: replied Abgebrochen instead of reporting partial result"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "followup-brighter",
+      "bid": "B027",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "followup-correction",
+      "bid": "B033",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "light-0",
+      "bid": "B001",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "light-1",
+      "bid": "B159",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "light-2",
+      "bid": "B063",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "light-3",
+      "bid": "B053",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "light-4",
+      "bid": "B044",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "light-5",
+      "bid": "B040",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "noise-0",
+      "bid": "B158",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "noise-1",
+      "bid": "B034",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "noise-2",
+      "bid": "B108",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "noise-3",
+      "bid": "B074",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "noise-4",
+      "bid": "B157",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "other-0",
+      "bid": "B061",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "other-1",
+      "bid": "B138",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "other-2",
+      "bid": "B087",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "other-3",
+      "bid": "B037",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "other-4",
+      "bid": "B039",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "other-5",
+      "bid": "B152",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-0",
+      "bid": "B047",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-1",
+      "bid": "B094",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-10",
+      "bid": "B075",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-11",
+      "bid": "B137",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-2",
+      "bid": "B154",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-3",
+      "bid": "B026",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-4",
+      "bid": "B124",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-5",
+      "bid": "B054",
+      "text_pass": false,
+      "note": "state-5: missed window binary_sensors, answered with Rollos"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-6",
+      "bid": "B017",
+      "text_pass": false,
+      "note": "state-6: confused Rollo with Fenster, missed Küche open & Bad unavailable"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-7",
+      "bid": "B156",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-8",
+      "bid": "B032",
+      "text_pass": false,
+      "note": "state-8: claimed no Bad window sensor exists instead of unavailable"
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "state-9",
+      "bid": "B101",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "hyperqwen",
+      "mode": "none",
+      "id": "voice-stop",
+      "bid": "B078",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "clarify-0",
+      "bid": "B071",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "clarify-1",
+      "bid": "B113",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "clarify-2",
+      "bid": "B100",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "clarify-3",
+      "bid": "B031",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "clarify-4",
+      "bid": "B021",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "clarify-5",
+      "bid": "B072",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "clarify-6",
+      "bid": "B111",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "clarify-7",
+      "bid": "B112",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "compound-0",
+      "bid": "B119",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "compound-1",
+      "bid": "B150",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "compound-2",
+      "bid": "B010",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "compound-3",
+      "bid": "B009",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "compound-4",
+      "bid": "B016",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "compound-5",
+      "bid": "B139",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "compound-6",
+      "bid": "B136",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "compound-7",
+      "bid": "B144",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "failure-0",
+      "bid": "B043",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "failure-1",
+      "bid": "B011",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "failure-2",
+      "bid": "B133",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "failure-3",
+      "bid": "B068",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "followup-brighter",
+      "bid": "B151",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "followup-correction",
+      "bid": "B012",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "light-0",
+      "bid": "B005",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "light-1",
+      "bid": "B099",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "light-2",
+      "bid": "B063",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "light-3",
+      "bid": "B053",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "light-4",
+      "bid": "B081",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "light-5",
+      "bid": "B013",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "noise-0",
+      "bid": "B158",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "noise-1",
+      "bid": "B034",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "noise-2",
+      "bid": "B108",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "noise-3",
+      "bid": "B074",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "noise-4",
+      "bid": "B157",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "other-0",
+      "bid": "B061",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "other-1",
+      "bid": "B138",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "other-2",
+      "bid": "B110",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "other-3",
+      "bid": "B037",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "other-4",
+      "bid": "B149",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "other-5",
+      "bid": "B038",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-0",
+      "bid": "B073",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-1",
+      "bid": "B083",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-10",
+      "bid": "B075",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-11",
+      "bid": "B057",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-2",
+      "bid": "B155",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-3",
+      "bid": "B091",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-4",
+      "bid": "B090",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-5",
+      "bid": "B148",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-6",
+      "bid": "B064",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-7",
+      "bid": "B006",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-8",
+      "bid": "B145",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "state-9",
+      "bid": "B131",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "low",
+      "id": "voice-stop",
+      "bid": "B025",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "clarify-0",
+      "bid": "B004",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "clarify-1",
+      "bid": "B113",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "clarify-2",
+      "bid": "B022",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "clarify-3",
+      "bid": "B007",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "clarify-4",
+      "bid": "B048",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "clarify-5",
+      "bid": "B008",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "clarify-6",
+      "bid": "B089",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "clarify-7",
+      "bid": "B115",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "compound-0",
+      "bid": "B066",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "compound-1",
+      "bid": "B028",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "compound-2",
+      "bid": "B086",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "compound-3",
+      "bid": "B020",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "compound-4",
+      "bid": "B016",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "compound-5",
+      "bid": "B097",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "compound-6",
+      "bid": "B134",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "compound-7",
+      "bid": "B055",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "failure-0",
+      "bid": "B056",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "failure-1",
+      "bid": "B093",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "failure-2",
+      "bid": "B107",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "failure-3",
+      "bid": "B142",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "followup-brighter",
+      "bid": "B140",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "followup-correction",
+      "bid": "B012",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "light-0",
+      "bid": "B082",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "light-1",
+      "bid": "B122",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "light-2",
+      "bid": "B098",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "light-3",
+      "bid": "B053",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "light-4",
+      "bid": "B081",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "light-5",
+      "bid": "B013",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "noise-0",
+      "bid": "B158",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "noise-1",
+      "bid": "B034",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "noise-2",
+      "bid": "B108",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "noise-3",
+      "bid": "B074",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "noise-4",
+      "bid": "B157",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "other-0",
+      "bid": "B061",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "other-1",
+      "bid": "B050",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "other-2",
+      "bid": "B105",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "other-3",
+      "bid": "B037",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "other-4",
+      "bid": "B095",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "other-5",
+      "bid": "B117",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-0",
+      "bid": "B114",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-1",
+      "bid": "B083",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-10",
+      "bid": "B075",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-11",
+      "bid": "B125",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-2",
+      "bid": "B076",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-3",
+      "bid": "B118",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-4",
+      "bid": "B146",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-5",
+      "bid": "B030",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-6",
+      "bid": "B085",
+      "text_pass": false,
+      "note": "state-6: claimed no window entities exist in context"
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-7",
+      "bid": "B143",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-8",
+      "bid": "B035",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "state-9",
+      "bid": "B131",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling",
+      "mode": "none",
+      "id": "voice-stop",
+      "bid": "B130",
+      "text_pass": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "model_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+  "quant": "UD-IQ4_XS",
+  "weights": [
+    {
+      "type": "file",
+      "oid": "f76032cc20d76b2dcfe89e203c6ef91380b00eb8",
+      "size": 20516282464,
+      "lfs": {
+        "oid": "513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c",
+        "size": 20516282464,
+        "pointerSize": 136
+      },
+      "xetHash": "bf4ee548d5fa0d76d3700462f5917947a0c8581f1d4335939b40e3b2228d2dfd",
+      "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"
+    },
+    {
+      "type": "file",
+      "oid": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+      "size": 11520258240,
+      "lfs": {
+        "oid": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240,
+        "pointerSize": 136
+      },
+      "xetHash": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+      "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+    }
+  ],
+  "engine_repo": "https://github.com/ggml-org/llama.cpp",
+  "engine_revision": "72a780e6a6b5e64aee96379f67765760003d7948",
+  "guide": "https://unsloth.ai/docs/models/qwen4",
+  "host_directory": "/data/qwen4-20261204",
+  "baseline_aliases": {
+    "home-hermes": "Inkling-2-Mini-vLLM",
+    "home-ha": "Inkling-2-Mini-vLLM-nothink"
+  },
+  "engine_image_id": "sha256:53bffef33bb4307ab8c6c8a18f01fb60a9e6b593a02cafd5853719dd2d980a59",
+  "engine_reported_version": "1.1.0-dev (build 0, commit unknown)",
+  "measurement_control": "Final baseline measured after build/download. Per-model tokenized corpus matches 4K/16K/64K budgets. Preliminary shared-text Qwen4 run excluded."
+}

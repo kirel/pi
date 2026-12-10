@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "provenance": "Retrospective metadata for an already-started run; no claim that the new automatic manifest was present at launch.",
+  "protocols": {
+    "ha": "german-ha-52/v1",
+    "agent": "hermes-two-turn-full-response/v2"
+  },
+  "profiles": {
+    "qwen4": {
+      "llamaswap_model": "Qwen4-35B-A3B",
+      "litellm_low_model": "Qwen4-35B-A3B",
+      "litellm_none_model": "Qwen4-35B-A3B-nothink",
+      "ctk_low": {
+        "enable_thinking": true,
+        "reasoning_effort": "low"
+      },
+      "ctk_none": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      },
+      "ha_sampling_low": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
+      "ha_sampling_none": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "presence_penalty": 1.5
+      },
+      "max_context": 131072
+    },
+    "inkling": {
+      "llamaswap_model": "Inkling-2-Mini-vLLM",
+      "litellm_low_model": "home-hermes",
+      "litellm_none_model": "home-ha",
+      "ctk_low": {
+        "reasoning_effort": "low"
+      },
+      "ctk_none": {
+        "reasoning_effort": "none"
+      },
+      "ha_sampling_low": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "ha_sampling_none": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "max_context": 131072
+    }
+  },
+  "ha_seed": 20261123,
+  "fixture_sha256": {
+    "fixtures": {
+      "cases.json": "45fda714232f67c2b0a8fa5169cc29ea184db34905c39bdb1f42bd4ed65ef466",
+      "ha-tools-live.json": "62f57e049c33dd83292294a0960a51136786e8685e2b7a20aa2c17eaf3902bd3",
+      "system.txt": "c862baeca352329c66200371c34fcf0dc4b3cc8b45de2f3b72b8593631d9818a"
+    },
+    "agent_source": {
+      "README.md": "accdbb2b424ca64949f3eed35f7e816f1b4f2394acf41ac2d2b98e86036d1517",
+      "llms.yml": "40700813cdd006acf427d8d8f82328536314b9e253dd33a136888648fc674d40",
+      "run-vllm.sh": "0a6507edfb2bf1e0f7eb3e4a8fb15345179543c05f92eb785f16696fe6a2681b"
+    }
+  },
+  "harness_sha256": {
+    "benchmark_local_model.py": null,
+    "benchmark_ha_tool_quality.py": "829d6149a62e70acbd2443520e8b708bea4f8b62cb14b0702a0524d76b8a20ff",
+    "benchmark_hermes_agent.py": "ff0200d7babd0fda7440cb018981056c3b897075d44e05bb183ab553ba7a2ea4"
+  },
+  "reference_runs": [
+    "inkling-20261123-prefix",
+    "inkling-20261127-2048"
+  ],
+  "runtime_evidence": {
+    "inkling": "inkling-snapshot.json",
+    "qwen4": "qwen4-snapshot.json"
+  },
+  "exclusions": [
+    "Inkling requested-none agent route home-ha rejected with HTTP 403; not model-quality failures. No rerun per user instruction."
+  ],
+  "agent_image_id": "sha256:8642eca3adb87dce91c3138da62e59d410c63409bc11dae14a07741392d98190"
+}

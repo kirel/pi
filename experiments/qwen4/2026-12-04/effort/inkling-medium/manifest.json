@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "protocols": {
+    "agent": "hermes-two-turn-full-response/v3",
+    "ha": "german-ha-52/v2"
+  },
+  "profiles": {
+    "inkling-medium": {
+      "llamaswap_model": "Inkling-2-Mini-vLLM",
+      "litellm_low_model": "inkling-medium",
+      "litellm_none_model": "home-hermes",
+      "ctk_low": {
+        "reasoning_effort": "low"
+      },
+      "ctk_none": {
+        "reasoning_effort": "none"
+      },
+      "ha_sampling_low": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "ha_sampling_none": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "max_context": 131072,
+      "quality_effort": "medium",
+      "benchmark_gateway": "http://127.0.0.1:5898/v1",
+      "benchmark_upstream": "http://127.0.0.1:9292/upstream/Inkling-2-Mini-vLLM"
+    }
+  },
+  "ha_seed": 20261123,
+  "quality_max_tokens": 32768,
+  "fixture_sha256": {
+    "fixtures": {
+      "cases.json": "45fda714232f67c2b0a8fa5169cc29ea184db34905c39bdb1f42bd4ed65ef466",
+      "ha-tools-live.json": "62f57e049c33dd83292294a0960a51136786e8685e2b7a20aa2c17eaf3902bd3",
+      "system.txt": "c862baeca352329c66200371c34fcf0dc4b3cc8b45de2f3b72b8593631d9818a"
+    },
+    "agent_source": {
+      "README.md": "accdbb2b424ca64949f3eed35f7e816f1b4f2394acf41ac2d2b98e86036d1517",
+      "llms.yml": "40700813cdd006acf427d8d8f82328536314b9e253dd33a136888648fc674d40",
+      "run-vllm.sh": "0a6507edfb2bf1e0f7eb3e4a8fb15345179543c05f92eb785f16696fe6a2681b"
+    }
+  },
+  "harness_sha256": {
+    "benchmark_local_model.py": "ce939d61d1e9cb09f07405b610b954bc8a5eaf113620db82476b64db60965a2f",
+    "benchmark_ha_tool_quality.py": "829d6149a62e70acbd2443520e8b708bea4f8b62cb14b0702a0524d76b8a20ff",
+    "benchmark_hermes_agent.py": "a840ccadb299a462b39293eda2ea407202f639b7dfe2fabcefa009f9b3fe299f",
+    "benchmark_qwen_serving.py": "0486d7238fe0cab0a6d42cb13d99c5c6200daf51580a94322530ff1c0d40f808",
+    "benchmark_summarize.py": "f04ff0b9befaa752b13d6de51c1f13831ad4a356601f471fc370099c5830692c"
+  },
+  "reference_runs": [],
+  "runtime_evidence": {
+    "inkling-medium": "inkling-medium-snapshot.json"
+  },
+  "outcomes": "Read raw stage results and restoration.json; a manifest is not a pass claim."
+}

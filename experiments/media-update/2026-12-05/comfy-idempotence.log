@@ -1,0 +1,12 @@
+
+PLAY [Update only comfyui] *****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ailab-ubuntu]
+
+TASK [Ensure ComfyUI container is running] *************************************
+ok: [ailab-ubuntu]
+
+PLAY RECAP *********************************************************************
+ailab-ubuntu               : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

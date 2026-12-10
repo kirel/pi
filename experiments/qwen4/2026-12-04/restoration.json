@@ -1,0 +1,353 @@
+{
+  "load": {
+    "model": "Inkling-2-Mini-vLLM",
+    "load_call_s": 132.97,
+    "content": "OK",
+    "running": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ]
+  },
+  "snapshot": {
+    "at": 1796366316.8826804,
+    "running_llamaswap": [
+      "Inkling-2-Mini-vLLM",
+      "qwen3-embedding",
+      "qwen3-tts",
+      "whisper-large-v3-turbo-q8-crispasr"
+    ],
+    "gpu": [
+      "0, NVIDIA GeForce RTX 3090, 19212 MiB, 4906 MiB, 24576 MiB, 76, 166.48 W, 0x0000000000000004",
+      "1, NVIDIA GeForce RTX 3090, 20177 MiB, 3950 MiB, 24576 MiB, 67, 158.72 W, 0x0000000000000004",
+      "2, NVIDIA GeForce RTX 5060 Ti, 3545 MiB, 12306 MiB, 16311 MiB, 48, 23.39 W, 0x0000000000000000"
+    ],
+    "model_inspect": {
+      "image": "local/peaster-inkling:5c28b63",
+      "image_id": "sha256:43788e7277c2fa1b2af123d4ff612bde362951884d87307d10d01f0d5ebebe2a",
+      "cmd": [
+        "--model",
+        "/model",
+        "--served-model-name",
+        "Inkling-2-Mini-vLLM",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5800",
+        "--tensor-parallel-size",
+        "2",
+        "--disable-custom-all-reduce",
+        "--max-model-len",
+        "131072",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "3",
+        "--gpu-memory-utilization",
+        "0.80",
+        "--limit-mm-per-prompt",
+        "{\"image\":1}",
+        "--reasoning-parser",
+        "inkling",
+        "--tool-call-parser",
+        "inkling",
+        "--enable-auto-tool-choice",
+        "--enable-prefix-caching",
+        "--prefix-cache-retention-interval",
+        "512",
+        "--speculative-config",
+        "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\",\"num_speculative_tokens_per_batch_size\":[[1,1,7],[2,16,3]]}"
+      ],
+      "entrypoint": [
+        "vllm",
+        "serve"
+      ],
+      "started_at": "2026-12-04T06:36:21.318206191Z"
+    },
+    "kv_logs": [
+      "(APIServer pid=63) INFO 12-04 06:36:29 [startup.py:96] non-default args: {'model_tag': '/model', 'enable_auto_tool_choice': True, 'tool_call_parser': 'inkling', 'host': '127.0.0.1', 'port': 5800, 'model': '/model', 'max_model_len': 131072, 'served_model_name': ['Inkling-2-Mini-vLLM'], 'reasoning_parser': 'inkling', 'tensor_parallel_size': 2, 'disable_custom_all_reduce': True, 'gpu_memory_utilization': 0.8, 'enable_prefix_caching': True, 'prefix_cache_retention_interval': 512, 'limit_mm_per_prompt': {'image': 1}, 'max_num_batched_tokens': 2048, 'max_num_seqs': 3, 'speculative_config': {'method': 'dspark', 'num_speculative_tokens': 7, 'draft_sample_method': 'probabilistic', 'num_speculative_tokens_per_batch_size': [[1, 1, 7], [2, 16, 3]]}}",
+      "(APIServer pid=63) INFO 12-04 06:36:31 [speculative.py:1622] Overriding draft model max model len from 1048576 to 131072",
+      "(APIServer pid=63) WARNING 12-04 06:36:31 [vllm.py:2484] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.",
+      "(EngineCore pid=87) INFO 12-04 06:36:37 [core.py:153] Initializing a V1 LLM engine (v0.1.dev25855+g7cb5dae22) with config: model='/model', speculative_config=SpeculativeConfig(method='dspark', model='/model', num_spec_tokens=7), tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=inkling, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=inkling2, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='inkling', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Inkling-2-Mini-vLLM, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': True, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 12, 16, 24, 32, 40, 48], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 12, 16, 24, 32, 40, 48], 'max_prefill_cudagraph_capture_tokens': 48, 'decode_cudagraph_capture_request_sizes': [1, 2, 3], 'max_decode_cudagraph_capture_requests': 3, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 48, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+      "(Worker_TP0 pid=100) WARNING 12-04 06:36:51 [vllm.py:2484] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.",
+      "(Worker_TP0 pid=100) INFO 12-04 06:37:12 [gpu_worker.py:847] Available KV cache memory: 8.26 GiB",
+      "(EngineCore pid=87) INFO 12-04 06:38:29 [kv_cache_utils.py:1134] GPU KV cache size: 230,604 tokens, Maximum concurrency for 131,072 tokens per request: 1.76x",
+      "(EngineCore pid=87) WARNING 12-04 06:38:30 [vllm.py:2484] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens."
+    ],
+    "neighbors": [
+      {
+        "id": "8e903c8b34d7",
+        "name": "Inkling-2-Mini-vLLM",
+        "image": "local/peaster-inkling:5c28b63",
+        "status": "Up 2 minutes",
+        "started_at": "2026-12-04T06:36:21.318206191Z",
+        "restarts": 0
+      },
+      {
+        "id": "7c1cdb2a007f",
+        "name": "llamaswap-crispasr-tts",
+        "image": "ghcr.io/crispstrobe/crispasr",
+        "status": "Up 15 minutes",
+        "started_at": "2026-12-04T06:23:25.479273266Z",
+        "restarts": 0
+      },
+      {
+        "id": "ce13003de792",
+        "name": "llamaswap-crispasr-asr",
+        "image": "ghcr.io/crispstrobe/crispasr",
+        "status": "Up 15 minutes",
+        "started_at": "2026-12-04T06:23:20.604530864Z",
+        "restarts": 0
+      },
+      {
+        "id": "44ae47765435",
+        "name": "ha-mcp",
+        "image": "ghcr.io/homeassistant-ai/ha-mcp:9.4.0",
+        "status": "Up 6 hours (healthy)",
+        "started_at": "2026-12-04T00:15:24.666252413Z",
+        "restarts": 0
+      },
+      {
+        "id": "e64579501ae6",
+        "name": "cad-desktops-solidcraft-mcp-1",
+        "image": "cad-desktops-solidcraft-mcp",
+        "status": "Up 3 days",
+        "started_at": "2026-11-30T09:46:41.293193973Z",
+        "restarts": 0
+      },
+      {
+        "id": "25526bf2dff5",
+        "name": "cad-desktops-solidcraft-1",
+        "image": "lscr.io/linuxserver/freecad:1.1.4-ls161",
+        "status": "Up 3 days",
+        "started_at": "2026-11-30T09:46:41.063905091Z",
+        "restarts": 0
+      },
+      {
+        "id": "b2ca620b7fec",
+        "name": "t3-code",
+        "image": "local/t3-code:0.1.12-nightly.20261120.5009",
+        "status": "Up 2 days",
+        "started_at": "2026-12-01T10:48:11.290811996Z",
+        "restarts": 0
+      },
+      {
+        "id": "cff44422358d",
+        "name": "WolfSteam_abafd4eb-d93e-4be7-8813-87799ce4240c",
+        "image": "ghcr.io/games-on-whales/steam",
+        "status": "Up 9 days",
+        "started_at": "2026-11-24T14:05:00.947664953Z",
+        "restarts": 0
+      },
+      {
+        "id": "ed4cb2fba8a7",
+        "name": "Wolf-UI_3952673198871591391",
+        "image": "ghcr.io/games-on-whales/wolf-ui:main",
+        "status": "Up 9 days",
+        "started_at": "2026-11-24T13:23:25.093072937Z",
+        "restarts": 0
+      },
+      {
+        "id": "d04cbbe58cf6",
+        "name": "wolf-wolf-1",
+        "image": "ghcr.io/games-on-whales/wolf",
+        "status": "Up 9 days",
+        "started_at": "2026-11-24T09:14:13.854844414Z",
+        "restarts": 0
+      },
+      {
+        "id": "157aeb76290f",
+        "name": "llama-swap",
+        "image": "kirelabs/llama-swap:cuda-b12211-swap274",
+        "status": "Up 15 minutes (healthy)",
+        "started_at": "2026-12-04T06:23:17.864080791Z",
+        "restarts": 0
+      },
+      {
+        "id": "6cc505d229a1",
+        "name": "hermes-local",
+        "image": "hermes-agent-supervisor:latest",
+        "status": "Up 2 weeks",
+        "started_at": "2026-11-16T13:53:01.333440779Z",
+        "restarts": 0
+      },
+      {
+        "id": "ee2f0a6ca86a",
+        "name": "jitsi-private-jvb-1",
+        "image": "ghcr.io/jitsi/jvb:stable-11248-3",
+        "status": "Up 2 weeks (healthy)",
+        "started_at": "2026-11-13T15:46:41.423770276Z",
+        "restarts": 0
+      },
+      {
+        "id": "378e95196341",
+        "name": "jitsi-private-prosody-1",
+        "image": "ghcr.io/jitsi/prosody:stable-11248-3",
+        "status": "Up 2 weeks (healthy)",
+        "started_at": "2026-11-13T15:46:41.220675354Z",
+        "restarts": 0
+      },
+      {
+        "id": "92c400b02bd2",
+        "name": "jitsi-private-web-1",
+        "image": "ghcr.io/jitsi/web:stable-11248-3",
+        "status": "Up 2 weeks (healthy)",
+        "started_at": "2026-11-13T15:33:53.371942362Z",
+        "restarts": 0
+      },
+      {
+        "id": "f866deaca82f",
+        "name": "jitsi-private-jicofo-1",
+        "image": "ghcr.io/jitsi/jicofo:stable-11248-3",
+        "status": "Up 2 weeks (healthy)",
+        "started_at": "2026-11-13T15:33:53.122863299Z",
+        "restarts": 0
+      },
+      {
+        "id": "86ffc8738c14",
+        "name": "attendee-phil-pilot-app-1",
+        "image": "19e232dcc0c3",
+        "status": "Up 2 weeks",
+        "started_at": "2026-11-13T13:26:52.530794335Z",
+        "restarts": 0
+      },
+      {
+        "id": "152ab40e96df",
+        "name": "attendee-phil-pilot-postgres-1",
+        "image": "049a8e6cb3b4",
+        "status": "Up 2 weeks (healthy)",
+        "started_at": "2026-11-13T13:25:35.380856192Z",
+        "restarts": 0
+      },
+      {
+        "id": "5e263efc6594",
+        "name": "attendee-phil-pilot-redis-1",
+        "image": "bb8953020f65",
+        "status": "Up 2 weeks (healthy)",
+        "started_at": "2026-11-13T13:25:35.257334175Z",
+        "restarts": 0
+      },
+      {
+        "id": "23fd1d5ffaaa",
+        "name": "comfyui",
+        "image": "local/comfyui:update-20261110",
+        "status": "Up 12 days",
+        "started_at": "2026-11-21T17:48:39.201178839Z",
+        "restarts": 0
+      },
+      {
+        "id": "568ed5cd775a",
+        "name": "wan2gp",
+        "image": "local/wan2gp:latest",
+        "status": "Up 12 days",
+        "started_at": "2026-11-21T17:48:56.587646628Z",
+        "restarts": 0
+      },
+      {
+        "id": "ef8d5337c35b",
+        "name": "litellm-proxy-container",
+        "image": "8db2589e2be6",
+        "status": "Up 3 minutes (healthy)",
+        "started_at": "2026-12-04T06:35:01.841972698Z",
+        "restarts": 0
+      },
+      {
+        "id": "6e2675e61457",
+        "name": "google-workspace-mcp",
+        "image": "0878c1afd5e3",
+        "status": "Up 3 weeks",
+        "started_at": "2026-11-08T11:57:04.245360406Z",
+        "restarts": 0
+      },
+      {
+        "id": "c7948a83e6d2",
+        "name": "litellm-postgres",
+        "image": "81bd698b4594",
+        "status": "Up 3 weeks (healthy)",
+        "started_at": "2026-11-08T11:57:04.006177467Z",
+        "restarts": 0
+      },
+      {
+        "id": "f5348f8f441a",
+        "name": "litellm-redis",
+        "image": "f84b0c467801",
+        "status": "Up 3 weeks",
+        "started_at": "2026-11-08T11:57:03.886883656Z",
+        "restarts": 0
+      },
+      {
+        "id": "147aedb958da",
+        "name": "tessera-build",
+        "image": "ghcr.io/esphome/esphome:2026.10.2",
+        "status": "Up 3 weeks (healthy)",
+        "started_at": "2026-11-06T10:59:39.475749124Z",
+        "restarts": 0
+      },
+      {
+        "id": "7575f84b7ef2",
+        "name": "ts-tessera-build",
+        "image": "tailscale/tailscale:v1.98.8",
+        "status": "Up 3 weeks",
+        "started_at": "2026-11-06T10:59:21.094201466Z",
+        "restarts": 0
+      },
+      {
+        "id": "7294adfd4a76",
+        "name": "immich_machine_learning",
+        "image": "49298b63af7d",
+        "status": "Up 4 weeks (healthy)",
+        "started_at": "2026-11-01T22:39:51.372514814Z",
+        "restarts": 0
+      },
+      {
+        "id": "a6cfb795562a",
+        "name": "hermes-dashboard-ingress",
+        "image": "hermes-agent-caddy:2.11.4",
+        "status": "Up 4 weeks",
+        "started_at": "2026-11-01T22:14:32.267221105Z",
+        "restarts": 0
+      },
+      {
+        "id": "32296380a48f",
+        "name": "wyoming-openai",
+        "image": "ghcr.io/roryeckel/wyoming_openai:latest",
+        "status": "Up 5 weeks",
+        "started_at": "2026-10-28T11:26:44.341467642Z",
+        "restarts": 0
+      },
+      {
+        "id": "1ffef5f0487d",
+        "name": "beszel-agent",
+        "image": "henrygd/beszel-agent-nvidia:0.18.7",
+        "status": "Up 5 weeks (healthy)",
+        "started_at": "2026-10-28T11:26:44.344297312Z",
+        "restarts": 0
+      },
+      {
+        "id": "32737e8e6fa3",
+        "name": "dozzle-agent",
+        "image": "amir20/dozzle:latest",
+        "status": "Up 5 weeks (healthy)",
+        "started_at": "2026-10-28T11:26:44.323962257Z",
+        "restarts": 0
+      },
+      {
+        "id": "747f3f02034d",
+        "name": "dockerproxy",
+        "image": "ghcr.io/tecnativa/docker-socket-proxy:latest",
+        "status": "Up 5 weeks",
+        "started_at": "2026-10-28T11:26:44.338064654Z",
+        "restarts": 0
+      }
+    ]
+  },
+  "companions": {
+    "tts_s": 0.403,
+    "asr_s": 0.107,
+    "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+    "embed_dim": 1024,
+    "embed_s": 0.015
+  },
+  "home_hermes_reply": "RESTORE_OK"
+}

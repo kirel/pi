@@ -1,0 +1,72 @@
+{
+  "arm": "qwen4",
+  "litellm_url": "https://litellm.kirelabs.org/v1",
+  "responses_bridge": {
+    "passed": true,
+    "status": "completed",
+    "elapsed_s": 0.606,
+    "output_types": [
+      "reasoning",
+      "message"
+    ],
+    "text": "56",
+    "usage": {
+      "input_tokens": 37,
+      "input_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 13,
+        "cached_tokens_details": null,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": null
+      },
+      "output_tokens": 23,
+      "output_tokens_details": null,
+      "total_tokens": 60,
+      "cost": null
+    }
+  },
+  "mode_low": {
+    "passed": true,
+    "model": "Qwen4-35B-A3B",
+    "elapsed_s": 0.427,
+    "content": "42",
+    "reasoning_chars": 84,
+    "reasoning_tokens": null,
+    "usage": {
+      "completion_tokens": 38,
+      "prompt_tokens": 42,
+      "total_tokens": 80,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    }
+  },
+  "mode_none": {
+    "passed": true,
+    "model": "Qwen4-35B-A3B-nothink",
+    "elapsed_s": 0.193,
+    "content": "42",
+    "reasoning_chars": 0,
+    "reasoning_tokens": null,
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 43,
+      "total_tokens": 46,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "tool_roundtrip": {
+    "passed": true,
+    "tool_call_valid": true,
+    "elapsed_s": 1.044,
+    "final_text": "Der Status von Gerät **pump-17** ist wie folgt:\n\n- **Zustand:** running (läuft)\n- **Druck:** 2.4 bar\n\nDie Pumpe läuft also normal und der Druck liegt im Bereich von 2.4 bar."
+  },
+  "vision_smoke": {
+    "passed": true,
+    "elapsed_s": 0.552,
+    "text": "Die linke Hälfte ist rot, die rechte Hälfte ist blau."
+  }
+}

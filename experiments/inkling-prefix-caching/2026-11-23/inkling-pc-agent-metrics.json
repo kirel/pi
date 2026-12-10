@@ -1,0 +1,13 @@
+{
+  "prefix_cache_hits_total": 1541440.0,
+  "request_decode_time_seconds_sum": 80.144426,
+  "request_prefill_time_seconds_sum": 41.233408,
+  "prompt_tokens_total": 1685590.0,
+  "spec_decode_num_drafts_total": 4731.0,
+  "spec_decode_num_accepted_tokens_total": 13745.0,
+  "prefix_cache_queries_total": 1685590.0,
+  "generation_tokens_total": 18452.0,
+  "num_requests_running_after": 0.0,
+  "num_requests_waiting_after": 0.0,
+  "spec_decode_num_draft_tokens_total": 30093.0
+}

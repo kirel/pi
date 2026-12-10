@@ -1,0 +1,5 @@
+{
+  "effort": "high",
+  "medium_rejected": true,
+  "rendered_probe": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nprobe<|im_end|>\n<|im_start|>assistant\n<think>"
+}

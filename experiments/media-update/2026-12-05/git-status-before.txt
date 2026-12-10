@@ -1,0 +1,45 @@
+ M AGENTS.md
+ M docs/backup-offsite.md
+ M group_vars/all/access.yml
+ M group_vars/all/backup_offsite.yml
+ M group_vars/all/llms.yml
+ M group_vars/all/services.yml
+ M group_vars/hetzner.yml
+ M group_vars/litellm_local.yml
+ M roles/cpa/defaults/main.yml
+ M roles/frigate/README.md
+ M roles/frigate/defaults/main.yml
+ M roles/frigate/templates/compose.yml.j2
+ M roles/homeassistant/tasks/main.yml
+ M roles/llm_inference/tasks/main.yml
+ M roles/llm_tools/defaults/main.yml
+ M roles/t3_code/defaults/main.yml
+ M roles/t3_code/tasks/main.yml
+ M roles/t3_code_native/defaults/main.yml
+ M roles/t3_code_native/templates/t3-code.service.j2
+ M roles/wolf/tasks/main.yml
+ M scripts/benchmark_flash_prefill.py
+ M scripts/benchmark_ha_tool_quality.py
+ M scripts/benchmark_qwen_serving.py
+?? docs/local-model-benchmarks.md
+?? experiments/inkling-concurrency/
+?? experiments/inkling-prefix-caching/
+?? experiments/inkling-vllm-upgrade/
+?? experiments/inkling-vs-hyperqwen/
+?? experiments/local-model-benchmarks.json
+?? experiments/media-update/2026-12-05/
+?? experiments/qwen4/
+?? kiosk-ground-control.yml
+?? roles/kiosk_ground_control/
+?? roles/wolf/README.md
+?? roles/wolf/defaults/
+?? roles/wolf/files/apparmor-steam
+?? roles/wolf/files/configure-steam-fedora.py
+?? roles/wolf/files/steam-seccomp.json
+?? scripts/benchmark_hermes_agent.py
+?? scripts/benchmark_local_model.py
+?? scripts/benchmark_results.py
+?? scripts/benchmark_summarize.py
+?? tests/test_benchmark_local_model.py
+?? tests/test_benchmark_summarize.py
+?? tests/test_wolf_steam_fedora.py

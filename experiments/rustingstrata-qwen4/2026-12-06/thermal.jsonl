@@ -1,0 +1,304 @@
+{"ts": 1796594950.2430408, "rows": ["0, 89, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796594952.280291, "rows": ["0, 91, Active, Not Active", "1, 92, Active, Not Active"]}
+{"ts": 1796594954.3150637, "rows": ["0, 91, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796594956.3484044, "rows": ["0, 89, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796594958.3830283, "rows": ["0, 90, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796594960.418032, "rows": ["0, 89, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796594962.4526327, "rows": ["0, 90, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796594964.4865654, "rows": ["0, 89, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796594966.5210872, "rows": ["0, 90, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796594968.555501, "rows": ["0, 90, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796594970.5914006, "rows": ["0, 89, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796594972.6278937, "rows": ["0, 90, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796594974.6632655, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796594976.6989212, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796594978.7329435, "rows": ["0, 89, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796594980.766314, "rows": ["0, 89, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796594982.803616, "rows": ["0, 90, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796594984.8425758, "rows": ["0, 89, Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796594986.875838, "rows": ["0, 89, Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796594988.912569, "rows": ["0, 90, Not Active, Not Active", "1, 79, Not Active, Not Active"]}
+{"ts": 1796594990.946191, "rows": ["0, 90, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796594992.9811833, "rows": ["0, 89, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796594995.016441, "rows": ["0, 89, Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796594997.050167, "rows": ["0, 89, Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796594999.0839834, "rows": ["0, 89, Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595001.1193588, "rows": ["0, 89, Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595003.1553047, "rows": ["0, 89, Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595005.190112, "rows": ["0, 88, Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595007.225936, "rows": ["0, 89, Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595009.2628999, "rows": ["0, 89, Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595011.299153, "rows": ["0, 89, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595013.3345942, "rows": ["0, 89, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595015.3755124, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595017.411528, "rows": ["0, 89, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595019.4464161, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595021.4808633, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595023.5160975, "rows": ["0, 89, Not Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595025.5498936, "rows": ["0, 89, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595027.5847158, "rows": ["0, 89, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595029.6175385, "rows": ["0, 89, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595031.652074, "rows": ["0, 89, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595033.6864872, "rows": ["0, 89, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595035.721681, "rows": ["0, 89, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595037.7556736, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595039.7903726, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595041.8261204, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595043.8623703, "rows": ["0, 88, Not Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595045.8967965, "rows": ["0, 88, Not Active, Not Active", "1, 87, Active, Not Active"]}
+{"ts": 1796595047.9309254, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595049.9660022, "rows": ["0, 88, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595052.0010703, "rows": ["0, 88, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595054.0343142, "rows": ["0, 88, Not Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595056.0680103, "rows": ["0, 88, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595058.1028726, "rows": ["0, 88, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595060.140119, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595062.1743321, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595064.20957, "rows": ["0, 88, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595066.2438006, "rows": ["0, 88, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595068.2792747, "rows": ["0, 89, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595070.3141508, "rows": ["0, 88, Active, Not Active", "1, 92, Active, Not Active"]}
+{"ts": 1796595072.3494785, "rows": ["0, 88, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595074.3857322, "rows": ["0, 89, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595076.420741, "rows": ["0, 87, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595078.4553854, "rows": ["0, 88, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595080.4931936, "rows": ["0, 88, Not Active, Not Active", "1, 93, Active, Not Active"]}
+{"ts": 1796595082.527305, "rows": ["0, 88, Not Active, Not Active", "1, 92, Active, Not Active"]}
+{"ts": 1796595084.5626445, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595086.5981486, "rows": ["0, 88, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595088.6333995, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595090.6674068, "rows": ["0, 89, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595092.7033162, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595094.7367418, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595096.771679, "rows": ["0, 88, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595098.8061008, "rows": ["0, 88, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595100.8400514, "rows": ["0, 89, Active, Not Active", "1, 85, Active, Not Active"]}
+{"ts": 1796595102.8755753, "rows": ["0, 88, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595104.9105396, "rows": ["0, 88, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595106.9444993, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595108.9788375, "rows": ["0, 88, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595111.012788, "rows": ["0, 89, Not Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595113.0477374, "rows": ["0, 88, Not Active, Not Active", "1, 79, Not Active, Not Active"]}
+{"ts": 1796595115.08426, "rows": ["0, 89, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595117.1196713, "rows": ["0, 89, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595119.1566546, "rows": ["0, 89, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595121.1909394, "rows": ["0, 89, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595123.227021, "rows": ["0, 88, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595125.2604496, "rows": ["0, 88, Active, Not Active", "1, 78, Not Active, Not Active"]}
+{"ts": 1796595127.2941937, "rows": ["0, 89, Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595129.3295577, "rows": ["0, 88, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595131.36433, "rows": ["0, 88, Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595133.4000192, "rows": ["0, 88, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595135.438452, "rows": ["0, 88, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595137.4732714, "rows": ["0, 88, Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595139.5122373, "rows": ["0, 89, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595141.5489988, "rows": ["0, 88, Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595143.5834324, "rows": ["0, 88, Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595145.6174183, "rows": ["0, 88, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595147.6517015, "rows": ["0, 88, Not Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595149.685374, "rows": ["0, 88, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595151.7213316, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595153.7569733, "rows": ["0, 87, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595155.7928047, "rows": ["0, 88, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595157.831731, "rows": ["0, 88, Not Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595159.8785014, "rows": ["0, 87, Not Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595161.9183407, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595163.959464, "rows": ["0, 89, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595165.9928453, "rows": ["0, 88, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595168.0265388, "rows": ["0, 89, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595170.06163, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595172.0962937, "rows": ["0, 89, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595174.1316934, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595176.1668024, "rows": ["0, 88, Active, Not Active", "1, 90, Not Active, Not Active"]}
+{"ts": 1796595178.2020636, "rows": ["0, 88, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595180.2355802, "rows": ["0, 88, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595182.271123, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595184.307347, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595186.3428948, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595188.3774607, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595190.413034, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595192.4479933, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595194.4835856, "rows": ["0, 88, Not Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595196.51852, "rows": ["0, 89, Active, Not Active", "1, 92, Active, Not Active"]}
+{"ts": 1796595198.5531988, "rows": ["0, 88, Active, Not Active", "1, 92, Active, Not Active"]}
+{"ts": 1796595200.589406, "rows": ["0, 88, Active, Not Active", "1, 93, Active, Not Active"]}
+{"ts": 1796595202.624265, "rows": ["0, 88, Not Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595204.6583424, "rows": ["0, 88, Not Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595206.6943152, "rows": ["0, 89, Active, Not Active", "1, 92, Active, Not Active"]}
+{"ts": 1796595208.7288568, "rows": ["0, 89, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595210.7639987, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595212.7997248, "rows": ["0, 88, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595214.8350136, "rows": ["0, 88, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595216.869594, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595218.9036949, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595220.9405875, "rows": ["0, 89, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595222.9757235, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595225.0111744, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595227.0459971, "rows": ["0, 89, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595229.081885, "rows": ["0, 88, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595231.1173189, "rows": ["0, 88, Not Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595233.151918, "rows": ["0, 88, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595235.1863053, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595237.2217534, "rows": ["0, 89, Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595239.257099, "rows": ["0, 89, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595241.2913039, "rows": ["0, 88, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595243.3262117, "rows": ["0, 88, Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595245.3636408, "rows": ["0, 89, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595247.400676, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595249.4362173, "rows": ["0, 89, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595251.4718463, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595253.5082731, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595255.5428476, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595257.5772457, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595259.645038, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595261.679721, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595263.7224162, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595265.7613094, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595267.7969558, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595269.8309405, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595271.8657715, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595273.900934, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595275.9365733, "rows": ["0, 88, Not Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595277.9707658, "rows": ["0, 89, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595280.0083623, "rows": ["0, 88, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595282.0450845, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595284.0805097, "rows": ["0, 88, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595286.116316, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595288.1502836, "rows": ["0, 89, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595290.1845315, "rows": ["0, 88, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595292.220873, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595294.254669, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595296.2884252, "rows": ["0, 89, Not Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595298.3233254, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595300.358667, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595302.394067, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595304.4288857, "rows": ["0, 89, Not Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595306.464601, "rows": ["0, 89, Not Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595308.4995883, "rows": ["0, 88, Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595310.5385275, "rows": ["0, 88, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595312.572815, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595314.6084018, "rows": ["0, 89, Not Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595316.642312, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595318.677597, "rows": ["0, 88, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595320.71307, "rows": ["0, 88, Not Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595322.749195, "rows": ["0, 89, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595324.7846873, "rows": ["0, 89, Not Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595326.8186176, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595328.8632667, "rows": ["0, 89, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595330.9021897, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595332.9360213, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595334.9711382, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595337.004777, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595339.0384986, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595341.0729322, "rows": ["0, 88, Not Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595343.1082325, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595345.1427853, "rows": ["0, 88, Not Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595347.179993, "rows": ["0, 89, Not Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595349.2160337, "rows": ["0, 89, Not Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595351.251119, "rows": ["0, 89, Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595353.2869308, "rows": ["0, 89, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595355.322859, "rows": ["0, 89, Not Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595357.361792, "rows": ["0, 89, Not Active, Not Active", "1, 90, Not Active, Not Active"]}
+{"ts": 1796595359.3984544, "rows": ["0, 89, Not Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595361.4361544, "rows": ["0, 89, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595363.4717524, "rows": ["0, 88, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595365.508517, "rows": ["0, 89, Active, Not Active", "1, 81, Active, Not Active"]}
+{"ts": 1796595367.5453086, "rows": ["0, 90, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595369.579692, "rows": ["0, 90, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595371.6148372, "rows": ["0, 90, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595373.6511507, "rows": ["0, 90, Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595375.6861515, "rows": ["0, 90, Not Active, Not Active", "1, 79, Not Active, Not Active"]}
+{"ts": 1796595377.7200801, "rows": ["0, 90, Not Active, Not Active", "1, 78, Not Active, Not Active"]}
+{"ts": 1796595379.7553847, "rows": ["0, 89, Not Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595381.7899168, "rows": ["0, 90, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595383.823738, "rows": ["0, 89, Active, Not Active", "1, 77, Not Active, Not Active"]}
+{"ts": 1796595385.8593225, "rows": ["0, 90, Not Active, Not Active", "1, 79, Not Active, Not Active"]}
+{"ts": 1796595387.8936186, "rows": ["0, 89, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595389.9276488, "rows": ["0, 89, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595391.9624453, "rows": ["0, 90, Not Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595393.9973707, "rows": ["0, 89, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595396.0316896, "rows": ["0, 90, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595398.0671537, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595400.1021588, "rows": ["0, 89, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595402.135586, "rows": ["0, 88, Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595404.1711626, "rows": ["0, 89, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595406.206952, "rows": ["0, 90, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595408.2433298, "rows": ["0, 89, Not Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595410.2788565, "rows": ["0, 90, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595412.313129, "rows": ["0, 90, Not Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595414.3484485, "rows": ["0, 89, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595416.384333, "rows": ["0, 89, Not Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595418.422369, "rows": ["0, 89, Not Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595420.45642, "rows": ["0, 89, Active, Not Active", "1, 90, Active, Not Active"]}
+{"ts": 1796595422.4909475, "rows": ["0, 88, Not Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595424.5266666, "rows": ["0, 89, Not Active, Not Active", "1, 90, Not Active, Not Active"]}
+{"ts": 1796595426.5617812, "rows": ["0, 89, Not Active, Not Active", "1, 91, Not Active, Not Active"]}
+{"ts": 1796595428.5984912, "rows": ["0, 88, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595430.6345549, "rows": ["0, 89, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595432.6708, "rows": ["0, 89, Not Active, Not Active", "1, 92, Not Active, Not Active"]}
+{"ts": 1796595434.7061136, "rows": ["0, 89, Not Active, Not Active", "1, 91, Not Active, Not Active"]}
+{"ts": 1796595436.7447803, "rows": ["0, 89, Not Active, Not Active", "1, 89, Not Active, Not Active"]}
+{"ts": 1796595438.7796566, "rows": ["0, 89, Not Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595440.8147228, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595442.8498585, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595444.8856137, "rows": ["0, 89, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595446.921698, "rows": ["0, 89, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595448.9578717, "rows": ["0, 90, Not Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595450.9935875, "rows": ["0, 89, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595453.0286243, "rows": ["0, 90, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595455.063676, "rows": ["0, 90, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595457.0971808, "rows": ["0, 89, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595459.1319904, "rows": ["0, 89, Active, Not Active", "1, 78, Not Active, Not Active"]}
+{"ts": 1796595461.1691542, "rows": ["0, 89, Not Active, Not Active", "1, 77, Not Active, Not Active"]}
+{"ts": 1796595463.2054653, "rows": ["0, 88, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595465.23949, "rows": ["0, 89, Active, Not Active", "1, 77, Not Active, Not Active"]}
+{"ts": 1796595467.2754126, "rows": ["0, 89, Not Active, Not Active", "1, 78, Not Active, Not Active"]}
+{"ts": 1796595469.3099735, "rows": ["0, 88, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595471.3442628, "rows": ["0, 89, Not Active, Not Active", "1, 77, Not Active, Not Active"]}
+{"ts": 1796595473.379616, "rows": ["0, 89, Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595475.4151294, "rows": ["0, 89, Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595477.4493556, "rows": ["0, 88, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595479.4837773, "rows": ["0, 89, Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595481.5184987, "rows": ["0, 89, Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595483.5528758, "rows": ["0, 88, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595485.5877872, "rows": ["0, 89, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595487.6254065, "rows": ["0, 88, Active, Not Active", "1, 87, Not Active, Not Active"]}
+{"ts": 1796595489.6591263, "rows": ["0, 89, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595491.6981437, "rows": ["0, 88, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595493.7313137, "rows": ["0, 88, Active, Not Active", "1, 88, Not Active, Not Active"]}
+{"ts": 1796595495.7651713, "rows": ["0, 88, Active, Not Active", "1, 88, Active, Not Active"]}
+{"ts": 1796595497.7990563, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595499.8325977, "rows": ["0, 88, Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595501.8671799, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595503.9013908, "rows": ["0, 88, Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595505.9359086, "rows": ["0, 87, Not Active, Not Active", "1, 87, Active, Not Active"]}
+{"ts": 1796595507.9707415, "rows": ["0, 88, Not Active, Not Active", "1, 91, Not Active, Not Active"]}
+{"ts": 1796595510.0095615, "rows": ["0, 88, Not Active, Not Active", "1, 92, Not Active, Not Active"]}
+{"ts": 1796595512.045077, "rows": ["0, 88, Not Active, Not Active", "1, 92, Active, Not Active"]}
+{"ts": 1796595514.0799966, "rows": ["0, 88, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595516.1180155, "rows": ["0, 88, Not Active, Not Active", "1, 93, Active, Not Active"]}
+{"ts": 1796595518.1527863, "rows": ["0, 88, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595520.1881433, "rows": ["0, 89, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595522.2233193, "rows": ["0, 89, Not Active, Not Active", "1, 91, Active, Not Active"]}
+{"ts": 1796595524.2569451, "rows": ["0, 88, Not Active, Not Active", "1, 89, Active, Not Active"]}
+{"ts": 1796595526.2950337, "rows": ["0, 89, Not Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595528.330342, "rows": ["0, 89, Not Active, Not Active", "1, 86, Not Active, Not Active"]}
+{"ts": 1796595530.3659859, "rows": ["0, 88, Not Active, Not Active", "1, 85, Not Active, Not Active"]}
+{"ts": 1796595532.4033606, "rows": ["0, 89, Not Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595534.4395566, "rows": ["0, 89, Not Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595536.4735863, "rows": ["0, 90, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595538.5087404, "rows": ["0, 89, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595540.5437372, "rows": ["0, 89, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595542.5823889, "rows": ["0, 90, Not Active, Not Active", "1, 79, Not Active, Not Active"]}
+{"ts": 1796595544.6172976, "rows": ["0, 90, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595546.6516433, "rows": ["0, 90, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595548.694297, "rows": ["0, 90, Active, Not Active", "1, 79, Not Active, Not Active"]}
+{"ts": 1796595550.7301805, "rows": ["0, 90, Not Active, Not Active", "1, 80, Not Active, Not Active"]}
+{"ts": 1796595552.7650309, "rows": ["0, 90, Not Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595554.8014963, "rows": ["0, 90, Not Active, Not Active", "1, 77, Not Active, Not Active"]}
+{"ts": 1796595556.8385115, "rows": ["0, 90, Not Active, Not Active", "1, 81, Not Active, Not Active"]}
+{"ts": 1796595558.8749292, "rows": ["0, 90, Not Active, Not Active", "1, 82, Not Active, Not Active"]}
+{"ts": 1796595560.9102647, "rows": ["0, 90, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595562.9466972, "rows": ["0, 90, Not Active, Not Active", "1, 83, Not Active, Not Active"]}
+{"ts": 1796595564.9815028, "rows": ["0, 88, Active, Not Active", "1, 84, Not Active, Not Active"]}
+{"ts": 1796595567.014283, "rows": ["0, 88, Active, Not Active", "1, 79, Not Active, Not Active"]}

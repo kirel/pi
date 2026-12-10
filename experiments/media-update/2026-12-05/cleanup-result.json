@@ -1,0 +1,23 @@
+{
+  "removed_containers": 0,
+  "removed_images": 1,
+  "removed_tags": [
+    "local/wan2gp:rollback-20261006"
+  ],
+  "removed_image_ids": [
+    "sha256:0a038edc439bad5835c0724d4d1119c3efa2d16053476404155260416e18fbe3"
+  ],
+  "docker_output": "Untagged: local/wan2gp:rollback-20261006\nDeleted: sha256:0a038edc439bad5835c0724d4d1119c3efa2d16053476404155260416e18fbe3\nDeleted: sha256:f38ba6eb50e34845f26c1a3026144a12fa963cb36d0c68c700767e55900eacc6\nDeleted: sha256:9a03f4e64e2bb300165ba69262d773b7479b380569c1febe33dc33ca55e2ea75\nDeleted: sha256:5df71c741f7a587a2c720edcf6f05c290e276e7e2b227461033702a867400f7b\nDeleted: sha256:15998f70255d53f9c9b4356d6f9018e9df816e7900b685566b1dead577dec895\nDeleted: sha256:135d6412929fb05495bb361f0c72bf093e8933dccf659b8aaffa41d2570f0e8f\nDeleted: sha256:e585f7f959ac1c3bedb7050940093fd1a3554eead94d50652ce0dfdf2e576630\nDeleted: sha256:f5b1dfa27f56f27bfcb2ca0b0b963cb5ca1d58d826080d7b5d81fac7b5c729c9\nDeleted: sha256:0348434384b8601e08fcd95dbb735432a64f5d9d27dfeef1236b807fff6159cb\nDeleted: sha256:55a1571809f5e0e1450ba4d779719edcbcda066b1f96ab6117f7ef4011cc9ad2\nDeleted: sha256:b4c05cf990e4f3623664eecd7960f3f5db999314eb5c7b307281d8cd48bdc415\nDeleted: sha256:d3b313d99a559f94fe68edc2d1c728c46d6bfd87fd6c077acdba37c6128c8c7b\nDeleted: sha256:2348abe35c76659506a925a49547ce21cc7253abaebca2d0a8d4125aee2a4de6\nDeleted: sha256:4a9c2e0b0bf851195d49edc48a540e806f44b801d1783c12b1be394304032e0c\nDeleted: sha256:dfcb44bb84a279085e125ce89e05f3f03c2fcb47c927cae03077076fabbd7f6b\nDeleted: sha256:51ce109eb67a62da672f89c179bee486962a81c839bd2186deeb2f6c3159fa0e\nDeleted: sha256:8463e89e6f915dcd2f3745d76b37fc4a825f4a11552dcedd49cdb0431c706f59\nDeleted: sha256:728080972b9cbe2b7e690d7174c23f8a29ab200bcbab2c8d931617e178ad13c8\n",
+  "before": {
+    "docker_layers_bytes": 182597179790,
+    "filesystem_free_bytes": 143091531776,
+    "timestamp": 1796476493.5453908
+  },
+  "after": {
+    "docker_layers_bytes": 172220263408,
+    "filesystem_free_bytes": 153738829824,
+    "timestamp": 1796476503.0127237
+  },
+  "docker_layers_reclaimed_bytes": 10376916382,
+  "filesystem_free_delta_bytes": 10647298048
+}

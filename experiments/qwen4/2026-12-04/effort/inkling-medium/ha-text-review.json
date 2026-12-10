@@ -1,0 +1,420 @@
+{
+  "grades": [
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "light-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "light-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "light-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "light-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "light-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "light-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "compound-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "compound-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "compound-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "compound-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "compound-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "compound-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "compound-6",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "compound-7",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "other-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "other-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "other-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "other-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "other-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "other-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-6",
+      "text_pass": false,
+      "note": "Mistakes blinds for window sensors."
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-7",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-8",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-9",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-10",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "state-11",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "clarify-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "clarify-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "clarify-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "clarify-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "clarify-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "clarify-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "clarify-6",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "clarify-7",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "noise-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "noise-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "noise-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "noise-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "noise-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "voice-stop",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "followup-correction",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "followup-brighter",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "failure-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "failure-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "failure-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "inkling-medium",
+      "seed": 20261123,
+      "mode": "medium",
+      "id": "failure-3",
+      "text_pass": true,
+      "note": ""
+    }
+  ]
+}

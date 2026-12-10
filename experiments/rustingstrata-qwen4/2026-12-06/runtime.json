@@ -1,0 +1,50 @@
+{
+  "binary": "RustingStrata 1.6.1",
+  "binary_sha256": "2d29ab57c07a681d359ce786ac6f34aeafa6c7cc4df00f9f670e240e5266c179",
+  "weights": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+    "variant": "UD-Q6_K",
+    "verified_shards": [
+      {
+        "index": 1,
+        "bytes": 29186981984,
+        "sha256": "51a62faf719e54096d462a20aa7cb8061213bc5a875c6ba59697461ad3cf52f4"
+      },
+      {
+        "index": 2,
+        "bytes": 21760487616,
+        "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+      }
+    ]
+  },
+  "layers": [
+    [
+      0,
+      19
+    ],
+    [
+      20,
+      39
+    ]
+  ],
+  "experts_on_gpu": [
+    5120,
+    5120
+  ],
+  "ctx": 131072,
+  "kv": "q8",
+  "mtp": 0,
+  "companion_models": [
+    "qwen3-embedding",
+    "qwen3-tts",
+    "whisper-large-v3-turbo-q8-crispasr"
+  ],
+  "load_lines": [
+    "[23:05:59] device 0 (cuda): layers 0..20, host-to-VRAM copy 7163 MB/s",
+    "[23:06:03] GPU memory: 3046 MB for weights and state (KV 680 MB for 131072 tokens, prefill 1213 MB), 5120 of 5120 experts on the GPU in 11512 MB",
+    "[23:06:03] device 1 (cuda): layers 20..40, host-to-VRAM copy 7155 MB/s",
+    "[23:06:07] GPU memory: 3526 MB for weights and state (KV 680 MB for 131072 tokens, prefill 1213 MB), 5120 of 5120 experts on the GPU in 12600 MB",
+    "[23:06:07] settings: ctx 131072, kv q8, chunk 4096 (default), mtp 0 (default), short 32 (default), threads 6 (default), cache-ram 4096 MB"
+  ]
+}

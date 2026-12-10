@@ -1,0 +1,30 @@
+[
+  {
+    "reference": "experiments/inkling-prefix-caching/2026-11-23/inkling-pc-ha-low.jsonl",
+    "candidate": "full/qwen4-ha-low.jsonl",
+    "matched": 52,
+    "total": 52,
+    "scope": "Prompt hashes only; tool schemas, runtime and sampling are separate provenance dimensions."
+  },
+  {
+    "reference": "experiments/inkling-prefix-caching/2026-11-23/inkling-pc-ha-none.jsonl",
+    "candidate": "full/qwen4-ha-none.jsonl",
+    "matched": 52,
+    "total": 52,
+    "scope": "Prompt hashes only; tool schemas, runtime and sampling are separate provenance dimensions."
+  },
+  {
+    "reference": "experiments/inkling-vs-hyperqwen/2026-11-23/inkling-ha-low.jsonl",
+    "candidate": "full/qwen4-ha-low.jsonl",
+    "matched": 52,
+    "total": 52,
+    "scope": "Prompt hashes only; tool schemas, runtime and sampling are separate provenance dimensions."
+  },
+  {
+    "reference": "experiments/inkling-vs-hyperqwen/2026-11-23/inkling-ha-none.jsonl",
+    "candidate": "full/qwen4-ha-none.jsonl",
+    "matched": 52,
+    "total": 52,
+    "scope": "Prompt hashes only; tool schemas, runtime and sampling are separate provenance dimensions."
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "qwen4": {
+    "llamaswap_model": "Qwen4-35B-A3B",
+    "litellm_low_model": "Qwen4-35B-A3B",
+    "litellm_none_model": "Qwen4-35B-A3B-nothink",
+    "ctk_low": {
+      "enable_thinking": true,
+      "reasoning_effort": "low"
+    },
+    "ctk_none": {
+      "enable_thinking": false,
+      "reasoning_effort": "off"
+    },
+    "ha_sampling_low": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "ha_sampling_none": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "presence_penalty": 1.5
+    },
+    "max_context": 131072,
+    "serving_api": "llamacpp"
+  },
+  "inkling": {
+    "llamaswap_model": "Inkling-2-Mini-vLLM",
+    "litellm_low_model": "home-hermes",
+    "litellm_none_model": "home-hermes",
+    "ctk_low": {
+      "reasoning_effort": "low"
+    },
+    "ctk_none": {
+      "reasoning_effort": "none"
+    },
+    "ha_sampling_low": {
+      "temperature": 1.0,
+      "top_p": 1.0
+    },
+    "ha_sampling_none": {
+      "temperature": 1.0,
+      "top_p": 1.0
+    },
+    "max_context": 131072
+  }
+}

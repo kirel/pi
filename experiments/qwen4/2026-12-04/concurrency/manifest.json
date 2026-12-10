@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "protocols": {
+    "concurrency": "warm-16k-c3-128/v1"
+  },
+  "profiles": {
+    "qwen4": {
+      "llamaswap_model": "Qwen4-35B-A3B",
+      "litellm_low_model": "Qwen4-35B-A3B",
+      "litellm_none_model": "Qwen4-35B-A3B-nothink",
+      "ctk_low": {
+        "enable_thinking": true,
+        "reasoning_effort": "low"
+      },
+      "ctk_none": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      },
+      "ha_sampling_low": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
+      "ha_sampling_none": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "presence_penalty": 1.5
+      },
+      "max_context": 131072,
+      "serving_api": "llamacpp"
+    }
+  },
+  "ha_seed": 20261123,
+  "fixture_sha256": {
+    "fixtures": {
+      "cases.json": "45fda714232f67c2b0a8fa5169cc29ea184db34905c39bdb1f42bd4ed65ef466",
+      "ha-tools-live.json": "62f57e049c33dd83292294a0960a51136786e8685e2b7a20aa2c17eaf3902bd3",
+      "system.txt": "c862baeca352329c66200371c34fcf0dc4b3cc8b45de2f3b72b8593631d9818a"
+    },
+    "agent_source": {
+      "README.md": "accdbb2b424ca64949f3eed35f7e816f1b4f2394acf41ac2d2b98e86036d1517",
+      "llms.yml": "40700813cdd006acf427d8d8f82328536314b9e253dd33a136888648fc674d40",
+      "run-vllm.sh": "0a6507edfb2bf1e0f7eb3e4a8fb15345179543c05f92eb785f16696fe6a2681b"
+    }
+  },
+  "harness_sha256": {
+    "benchmark_local_model.py": "e9fd7dafc5edb231d6f13678d0fb13ac24f528217e1d4ab509df970cbbc62bcf",
+    "benchmark_ha_tool_quality.py": "829d6149a62e70acbd2443520e8b708bea4f8b62cb14b0702a0524d76b8a20ff",
+    "benchmark_hermes_agent.py": "ff0200d7babd0fda7440cb018981056c3b897075d44e05bb183ab553ba7a2ea4",
+    "benchmark_qwen_serving.py": "0486d7238fe0cab0a6d42cb13d99c5c6200daf51580a94322530ff1c0d40f808",
+    "benchmark_summarize.py": "f04ff0b9befaa752b13d6de51c1f13831ad4a356601f471fc370099c5830692c"
+  },
+  "reference_runs": [
+    "inkling-20261127-2048"
+  ],
+  "runtime_evidence": {
+    "qwen4": "qwen4-snapshot.json"
+  },
+  "outcomes": "Read raw stage results and restoration.json; a manifest is not a pass claim."
+}

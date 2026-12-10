@@ -1,0 +1,39 @@
+[
+  {
+    "id": "sha256:0a038edc439bad5835c0724d4d1119c3efa2d16053476404155260416e18fbe3",
+    "tags": [
+      "local/wan2gp:rollback-20261006"
+    ],
+    "size": 17843093536,
+    "container_references": [],
+    "descendant_images": [],
+    "eligible": true
+  },
+  {
+    "id": "sha256:5bc5ba1cc47a1c37d08cb79cec6775de9440cbd5c4265c4db0edf091b00047f8",
+    "tags": [
+      "local/wan2gp:rollback-20261009",
+      "local/wan2gp:rollback-20261110"
+    ],
+    "size": 18438742503,
+    "container_references": [],
+    "descendant_images": [
+      "sha256:cd5c05d2b2ae1244c0d96f5465050a1e9859758cf6d5925e96865b62d438be24",
+      "sha256:174b5a942f55f50f184e74dc47a96f80af6c904967dffcff87f5864a28b8318b"
+    ],
+    "eligible": false
+  },
+  {
+    "id": "sha256:48e97fe5d6698dc350e285dad0761ea11ac07d441a1a90203ea4c27f73e75854",
+    "tags": [
+      "local/comfyui:rollback-20261110"
+    ],
+    "size": 11739204187,
+    "container_references": [],
+    "descendant_images": [
+      "sha256:0849179220bb753d19f205b4687bb6d503e574cb826e3bf557f55674a9dcd5d6",
+      "sha256:dea5233fd15394a9e5a01a71c063947a01de9e0ee8c454f82bf2f5f9ad5653f9"
+    ],
+    "eligible": false
+  }
+]

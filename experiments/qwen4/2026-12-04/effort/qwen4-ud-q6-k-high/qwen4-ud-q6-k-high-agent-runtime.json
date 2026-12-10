@@ -1,0 +1,6 @@
+{
+  "image_id": "sha256:8642eca3adb87dce91c3138da62e59d410c63409bc11dae14a07741392d98190",
+  "harness_sha256": "a840ccadb299a462b39293eda2ea407202f639b7dfe2fabcefa009f9b3fe299f",
+  "low_model": "qwen4-ud-q6-k-high",
+  "none_model": "Qwen4-35B-A3B-nothink"
+}

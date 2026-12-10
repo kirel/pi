@@ -1,0 +1,8 @@
+{
+  "stage": "concurrency",
+  "scored_bursts": 0,
+  "error": "HTTP 400: type must be string, but is array",
+  "cause": "llama.cpp OpenAI completion adapter rejects token-array prompt",
+  "restoration_passed": true,
+  "replaced_by": "../qwen4-concurrency.jsonl"
+}

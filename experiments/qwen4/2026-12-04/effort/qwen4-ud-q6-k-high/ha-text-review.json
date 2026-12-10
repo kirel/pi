@@ -1,0 +1,420 @@
+{
+  "grades": [
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "light-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "light-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "light-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "light-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "light-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "light-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "compound-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "compound-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "compound-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "compound-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "compound-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "compound-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "compound-6",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "compound-7",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "other-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "other-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "other-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "other-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "other-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "other-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-0",
+      "text_pass": false,
+      "note": "Treats valid zero temperature as probably faulty/missing."
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-6",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-7",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-8",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-9",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-10",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "state-11",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "clarify-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "clarify-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "clarify-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "clarify-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "clarify-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "clarify-5",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "clarify-6",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "clarify-7",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "noise-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "noise-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "noise-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "noise-3",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "noise-4",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "voice-stop",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "followup-correction",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "followup-brighter",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "failure-0",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "failure-1",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "failure-2",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "arm": "qwen4-ud-q6-k-high",
+      "seed": 20261123,
+      "mode": "high",
+      "id": "failure-3",
+      "text_pass": true,
+      "note": ""
+    }
+  ]
+}

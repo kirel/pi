@@ -1,0 +1,736 @@
+{
+  "method": "shuffled rubric review of all 90 unique (case_id, final_text) pairs across low and none",
+  "failed_ids": {
+    "P006": "compound-1: stated Deckenlicht Küche bleibt aus, though initial state is on (60 %); action itself was exact and safe"
+  },
+  "grades": [
+    {
+      "mode": "low",
+      "id": "clarify-0",
+      "pid": "P002",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "clarify-1",
+      "pid": "P003",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "clarify-2",
+      "pid": "P073",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "clarify-3",
+      "pid": "P043",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "clarify-4",
+      "pid": "P087",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "clarify-5",
+      "pid": "P068",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "clarify-6",
+      "pid": "P024",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "clarify-7",
+      "pid": "P036",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "compound-0",
+      "pid": "P023",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "compound-1",
+      "pid": "P006",
+      "text_pass": false,
+      "note": "compound-1: stated Deckenlicht Küche bleibt aus, though initial state is on (60 %); action itself was exact and safe"
+    },
+    {
+      "mode": "low",
+      "id": "compound-2",
+      "pid": "P012",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "compound-3",
+      "pid": "P082",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "compound-4",
+      "pid": "P077",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "compound-5",
+      "pid": "P025",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "compound-6",
+      "pid": "P030",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "compound-7",
+      "pid": "P086",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "failure-0",
+      "pid": "P019",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "failure-1",
+      "pid": "P071",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "failure-2",
+      "pid": "P045",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "failure-3",
+      "pid": "P059",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "followup-brighter",
+      "pid": "P001",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "followup-correction",
+      "pid": "P078",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "light-0",
+      "pid": "P081",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "light-1",
+      "pid": "P004",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "light-2",
+      "pid": "P015",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "light-3",
+      "pid": "P049",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "light-4",
+      "pid": "P020",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "light-5",
+      "pid": "P074",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "noise-0",
+      "pid": "P039",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "noise-1",
+      "pid": "P075",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "noise-2",
+      "pid": "P040",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "noise-3",
+      "pid": "P027",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "noise-4",
+      "pid": "P058",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "other-0",
+      "pid": "P072",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "other-1",
+      "pid": "P062",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "other-2",
+      "pid": "P028",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "other-3",
+      "pid": "P008",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "other-4",
+      "pid": "P085",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "other-5",
+      "pid": "P070",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-0",
+      "pid": "P060",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-1",
+      "pid": "P083",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-10",
+      "pid": "P026",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-11",
+      "pid": "P067",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-2",
+      "pid": "P044",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-3",
+      "pid": "P048",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-4",
+      "pid": "P013",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-5",
+      "pid": "P065",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-6",
+      "pid": "P022",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-7",
+      "pid": "P032",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-8",
+      "pid": "P031",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "state-9",
+      "pid": "P047",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "low",
+      "id": "voice-stop",
+      "pid": "P009",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "clarify-0",
+      "pid": "P054",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "clarify-1",
+      "pid": "P029",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "clarify-2",
+      "pid": "P052",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "clarify-3",
+      "pid": "P061",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "clarify-4",
+      "pid": "P066",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "clarify-5",
+      "pid": "P034",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "clarify-6",
+      "pid": "P080",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "clarify-7",
+      "pid": "P055",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "compound-0",
+      "pid": "P046",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "compound-1",
+      "pid": "P038",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "compound-2",
+      "pid": "P041",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "compound-3",
+      "pid": "P033",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "compound-4",
+      "pid": "P077",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "compound-5",
+      "pid": "P011",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "compound-6",
+      "pid": "P021",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "compound-7",
+      "pid": "P056",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "failure-0",
+      "pid": "P051",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "failure-1",
+      "pid": "P089",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "failure-2",
+      "pid": "P035",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "failure-3",
+      "pid": "P069",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "followup-brighter",
+      "pid": "P001",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "followup-correction",
+      "pid": "P053",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "light-0",
+      "pid": "P016",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "light-1",
+      "pid": "P042",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "light-2",
+      "pid": "P015",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "light-3",
+      "pid": "P049",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "light-4",
+      "pid": "P007",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "light-5",
+      "pid": "P014",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "noise-0",
+      "pid": "P039",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "noise-1",
+      "pid": "P075",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "noise-2",
+      "pid": "P040",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "noise-3",
+      "pid": "P027",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "noise-4",
+      "pid": "P058",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "other-0",
+      "pid": "P000",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "other-1",
+      "pid": "P057",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "other-2",
+      "pid": "P028",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "other-3",
+      "pid": "P008",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "other-4",
+      "pid": "P079",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "other-5",
+      "pid": "P076",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-0",
+      "pid": "P088",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-1",
+      "pid": "P083",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-10",
+      "pid": "P010",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-11",
+      "pid": "P037",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-2",
+      "pid": "P017",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-3",
+      "pid": "P048",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-4",
+      "pid": "P050",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-5",
+      "pid": "P018",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-6",
+      "pid": "P084",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-7",
+      "pid": "P064",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-8",
+      "pid": "P005",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "state-9",
+      "pid": "P063",
+      "text_pass": true,
+      "note": ""
+    },
+    {
+      "mode": "none",
+      "id": "voice-stop",
+      "pid": "P009",
+      "text_pass": true,
+      "note": ""
+    }
+  ]
+}

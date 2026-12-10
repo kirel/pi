@@ -1,0 +1,38 @@
+{
+  "total_scored": 18,
+  "total_passed": 18,
+  "excluded_infrastructure": 0,
+  "warmups": 1,
+  "groups": {
+    "source_medium": {
+      "passed": 6,
+      "elapsed_s": {
+        "n": 6,
+        "median": 16.026,
+        "min": 14.045,
+        "max": 17.435
+      },
+      "schema_errors": 0
+    },
+    "edit_medium": {
+      "passed": 6,
+      "elapsed_s": {
+        "n": 6,
+        "median": 3.5940000000000003,
+        "min": 3.506,
+        "max": 7.402
+      },
+      "schema_errors": 0
+    },
+    "retrieval_medium": {
+      "passed": 6,
+      "elapsed_s": {
+        "n": 6,
+        "median": 2.9459999999999997,
+        "min": 2.33,
+        "max": 3.295
+      },
+      "schema_errors": 0
+    }
+  }
+}

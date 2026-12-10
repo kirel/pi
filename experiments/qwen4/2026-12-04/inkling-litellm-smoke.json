@@ -1,0 +1,57 @@
+{
+  "arm": "inkling",
+  "litellm_url": "https://litellm.kirelabs.org/v1",
+  "responses_bridge": {
+    "passed": true,
+    "status": "completed",
+    "elapsed_s": 0.466,
+    "output_types": [
+      "reasoning",
+      "message"
+    ],
+    "text": "56",
+    "usage": {
+      "input_tokens": 31,
+      "input_tokens_details": null,
+      "output_tokens": 76,
+      "output_tokens_details": {
+        "audio_tokens": null,
+        "reasoning_tokens": 68,
+        "text_tokens": null
+      },
+      "total_tokens": 107,
+      "cost": null
+    }
+  },
+  "mode_low": {
+    "passed": true,
+    "model": "home-hermes",
+    "elapsed_s": 0.235,
+    "content": "42",
+    "reasoning_chars": 135,
+    "reasoning_tokens": 39,
+    "usage": {
+      "completion_tokens": 47,
+      "prompt_tokens": 34,
+      "total_tokens": 81,
+      "completion_tokens_details": {
+        "reasoning_tokens": 39
+      }
+    }
+  },
+  "mode_none": {
+    "passed": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "tool_roundtrip": {
+    "passed": true,
+    "tool_call_valid": true,
+    "elapsed_s": 0.799,
+    "final_text": "Gerät **pump-17**: Status **running**, Druck **2.4 bar**."
+  },
+  "vision_smoke": {
+    "passed": true,
+    "elapsed_s": 0.461,
+    "text": "Links rot, rechts blau."
+  }
+}

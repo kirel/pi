@@ -1,0 +1,1 @@
+{"count": 16, "max_model_len": 131072, "tokens": [200002, 200004, 34182, 279, 154554, 150628, 25, 220, 15, 13, 22, 200010, 200000, 200004, 33031, 200010], "token_strs": ["<|message_system|>", "<|content_text|>", "Think", "ing", "\u0120effort", "\u0120level", ":", "\u0120", "0", ".", "7", "<|end_message|>", "<|message_user|>", "<|content_text|>", "probe", "<|end_message|>"]}

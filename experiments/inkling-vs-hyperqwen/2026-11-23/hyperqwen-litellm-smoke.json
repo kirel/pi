@@ -1,0 +1,84 @@
+{
+  "arm": "hyperqwen",
+  "litellm_url": "https://litellm.kirelabs.org/v1",
+  "responses_bridge": {
+    "passed": true,
+    "status": "completed",
+    "elapsed_s": 0.307,
+    "output_types": [
+      "reasoning",
+      "message"
+    ],
+    "text": "\n\n56",
+    "usage": {
+      "input_tokens": 55,
+      "input_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0,
+        "cached_tokens_details": null,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": null
+      },
+      "output_tokens": 37,
+      "output_tokens_details": {
+        "audio_tokens": null,
+        "reasoning_tokens": 32,
+        "text_tokens": null
+      },
+      "total_tokens": 92,
+      "cost": null
+    }
+  },
+  "mode_low": {
+    "passed": true,
+    "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM",
+    "elapsed_s": 0.281,
+    "content": "\n\n42",
+    "reasoning_chars": 85,
+    "reasoning_tokens": 34,
+    "usage": {
+      "completion_tokens": 39,
+      "prompt_tokens": 60,
+      "total_tokens": 99,
+      "completion_tokens_details": {
+        "reasoning_tokens": 34
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    }
+  },
+  "mode_none": {
+    "passed": true,
+    "model": "Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink",
+    "elapsed_s": 0.119,
+    "content": "42",
+    "reasoning_chars": 0,
+    "reasoning_tokens": 0,
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 32,
+      "total_tokens": 35,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    }
+  },
+  "tool_roundtrip": {
+    "passed": true,
+    "tool_call_valid": true,
+    "elapsed_s": 1.844,
+    "final_text": "\n\n**Status von Gerät pump-17:**\n\n| Feld | Wert |\n|------|------|\n| **Geräte-ID** | pump-17 |\n| **Zustand** | running (läuft) |\n| **Druck** | 2,4 bar |\n\nDas Gerät ist aktuell in Betrieb und arbeitet mi"
+  },
+  "vision_smoke": {
+    "passed": true,
+    "elapsed_s": 0.583,
+    "text": "Die linke Hälfte ist rot, die rechte Hälfte ist blau."
+  }
+}

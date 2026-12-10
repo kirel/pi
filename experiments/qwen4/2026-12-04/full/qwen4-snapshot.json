@@ -1,0 +1,345 @@
+{
+  "at": 1796366853.8301778,
+  "running_llamaswap": [
+    "Qwen4-35B-A3B",
+    "qwen3-embedding",
+    "qwen3-tts",
+    "whisper-large-v3-turbo-q8-crispasr"
+  ],
+  "gpu": [
+    "0, NVIDIA GeForce RTX 3090, 15346 MiB, 8772 MiB, 24576 MiB, 84, 155.42 W, 0x0000000000000000",
+    "1, NVIDIA GeForce RTX 3090, 14995 MiB, 9132 MiB, 24576 MiB, 71, 141.68 W, 0x0000000000000000",
+    "2, NVIDIA GeForce RTX 5060 Ti, 3544 MiB, 12308 MiB, 16311 MiB, 43, 22.73 W, 0x0000000000000000"
+  ],
+  "model_inspect": {
+    "image": "local/llama-qwen4:72a780e6a6b5",
+    "image_id": "sha256:53bffef33bb4307ab8c6c8a18f01fb60a9e6b593a02cafd5853719dd2d980a59",
+    "cmd": [
+      "--model",
+      "/model/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "--mmproj",
+      "/model/mmproj-BF16.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "5806",
+      "--alias",
+      "Qwen4-35B-A3B",
+      "--ctx-size",
+      "131072",
+      "--parallel",
+      "1",
+      "--n-gpu-layers",
+      "99",
+      "--n-predict",
+      "32768",
+      "--split-mode",
+      "layer",
+      "--fit",
+      "off",
+      "--flash-attn",
+      "on",
+      "--load-mode",
+      "mmap",
+      "--lazy-mode",
+      "on",
+      "-ot",
+      "per_layer_token_embd=CPU",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "2",
+      "--temp",
+      "1.0",
+      "--top-p",
+      "0.95",
+      "--top-k",
+      "20",
+      "--min-p",
+      "0.0",
+      "--presence-penalty",
+      "0.0",
+      "--reasoning-effort",
+      "low",
+      "--jinja",
+      "--metrics"
+    ],
+    "entrypoint": [
+      "/app/llama-server"
+    ],
+    "started_at": "2026-12-04T06:47:19.00106038Z"
+  },
+  "kv_logs": [
+    "0.11.450.424 I common_speculative_init_result: creating MTP draft context against the target model '/model/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf'"
+  ],
+  "neighbors": [
+    {
+      "id": "5e6443bebcb4",
+      "name": "Qwen4-35B-A3B",
+      "image": "local/llama-qwen4:72a780e6a6b5",
+      "status": "Up 14 seconds",
+      "started_at": "2026-12-04T06:47:19.00106038Z",
+      "restarts": 0
+    },
+    {
+      "id": "7c1cdb2a007f",
+      "name": "llamaswap-crispasr-tts",
+      "image": "ghcr.io/crispstrobe/crispasr",
+      "status": "Up 24 minutes",
+      "started_at": "2026-12-04T06:23:25.479273266Z",
+      "restarts": 0
+    },
+    {
+      "id": "ce13003de792",
+      "name": "llamaswap-crispasr-asr",
+      "image": "ghcr.io/crispstrobe/crispasr",
+      "status": "Up 24 minutes",
+      "started_at": "2026-12-04T06:23:20.604530864Z",
+      "restarts": 0
+    },
+    {
+      "id": "44ae47765435",
+      "name": "ha-mcp",
+      "image": "ghcr.io/homeassistant-ai/ha-mcp:9.4.0",
+      "status": "Up 7 hours (healthy)",
+      "started_at": "2026-12-04T00:15:24.666252413Z",
+      "restarts": 0
+    },
+    {
+      "id": "e64579501ae6",
+      "name": "cad-desktops-solidcraft-mcp-1",
+      "image": "cad-desktops-solidcraft-mcp",
+      "status": "Up 3 days",
+      "started_at": "2026-11-30T09:46:41.293193973Z",
+      "restarts": 0
+    },
+    {
+      "id": "25526bf2dff5",
+      "name": "cad-desktops-solidcraft-1",
+      "image": "lscr.io/linuxserver/freecad:1.1.4-ls161",
+      "status": "Up 3 days",
+      "started_at": "2026-11-30T09:46:41.063905091Z",
+      "restarts": 0
+    },
+    {
+      "id": "b2ca620b7fec",
+      "name": "t3-code",
+      "image": "local/t3-code:0.1.12-nightly.20261120.5009",
+      "status": "Up 2 days",
+      "started_at": "2026-12-01T10:48:11.290811996Z",
+      "restarts": 0
+    },
+    {
+      "id": "cff44422358d",
+      "name": "WolfSteam_abafd4eb-d93e-4be7-8813-87799ce4240c",
+      "image": "ghcr.io/games-on-whales/steam",
+      "status": "Up 9 days",
+      "started_at": "2026-11-24T14:05:00.947664953Z",
+      "restarts": 0
+    },
+    {
+      "id": "ed4cb2fba8a7",
+      "name": "Wolf-UI_3952673198871591391",
+      "image": "ghcr.io/games-on-whales/wolf-ui:main",
+      "status": "Up 9 days",
+      "started_at": "2026-11-24T13:23:25.093072937Z",
+      "restarts": 0
+    },
+    {
+      "id": "d04cbbe58cf6",
+      "name": "wolf-wolf-1",
+      "image": "ghcr.io/games-on-whales/wolf",
+      "status": "Up 9 days",
+      "started_at": "2026-11-24T09:14:13.854844414Z",
+      "restarts": 0
+    },
+    {
+      "id": "157aeb76290f",
+      "name": "llama-swap",
+      "image": "kirelabs/llama-swap:cuda-b12211-swap274",
+      "status": "Up 24 minutes (healthy)",
+      "started_at": "2026-12-04T06:23:17.864080791Z",
+      "restarts": 0
+    },
+    {
+      "id": "6cc505d229a1",
+      "name": "hermes-local",
+      "image": "hermes-agent-supervisor:latest",
+      "status": "Up 2 weeks",
+      "started_at": "2026-11-16T13:53:01.333440779Z",
+      "restarts": 0
+    },
+    {
+      "id": "ee2f0a6ca86a",
+      "name": "jitsi-private-jvb-1",
+      "image": "ghcr.io/jitsi/jvb:stable-11248-3",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-13T15:46:41.423770276Z",
+      "restarts": 0
+    },
+    {
+      "id": "378e95196341",
+      "name": "jitsi-private-prosody-1",
+      "image": "ghcr.io/jitsi/prosody:stable-11248-3",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-13T15:46:41.220675354Z",
+      "restarts": 0
+    },
+    {
+      "id": "92c400b02bd2",
+      "name": "jitsi-private-web-1",
+      "image": "ghcr.io/jitsi/web:stable-11248-3",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-13T15:33:53.371942362Z",
+      "restarts": 0
+    },
+    {
+      "id": "f866deaca82f",
+      "name": "jitsi-private-jicofo-1",
+      "image": "ghcr.io/jitsi/jicofo:stable-11248-3",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-13T15:33:53.122863299Z",
+      "restarts": 0
+    },
+    {
+      "id": "86ffc8738c14",
+      "name": "attendee-phil-pilot-app-1",
+      "image": "19e232dcc0c3",
+      "status": "Up 2 weeks",
+      "started_at": "2026-11-13T13:26:52.530794335Z",
+      "restarts": 0
+    },
+    {
+      "id": "152ab40e96df",
+      "name": "attendee-phil-pilot-postgres-1",
+      "image": "049a8e6cb3b4",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-13T13:25:35.380856192Z",
+      "restarts": 0
+    },
+    {
+      "id": "5e263efc6594",
+      "name": "attendee-phil-pilot-redis-1",
+      "image": "bb8953020f65",
+      "status": "Up 2 weeks (healthy)",
+      "started_at": "2026-11-13T13:25:35.257334175Z",
+      "restarts": 0
+    },
+    {
+      "id": "23fd1d5ffaaa",
+      "name": "comfyui",
+      "image": "local/comfyui:update-20261110",
+      "status": "Up 12 days",
+      "started_at": "2026-11-21T17:48:39.201178839Z",
+      "restarts": 0
+    },
+    {
+      "id": "568ed5cd775a",
+      "name": "wan2gp",
+      "image": "local/wan2gp:latest",
+      "status": "Up 12 days",
+      "started_at": "2026-11-21T17:48:56.587646628Z",
+      "restarts": 0
+    },
+    {
+      "id": "ef8d5337c35b",
+      "name": "litellm-proxy-container",
+      "image": "8db2589e2be6",
+      "status": "Up 12 minutes (healthy)",
+      "started_at": "2026-12-04T06:35:01.841972698Z",
+      "restarts": 0
+    },
+    {
+      "id": "6e2675e61457",
+      "name": "google-workspace-mcp",
+      "image": "0878c1afd5e3",
+      "status": "Up 3 weeks",
+      "started_at": "2026-11-08T11:57:04.245360406Z",
+      "restarts": 0
+    },
+    {
+      "id": "c7948a83e6d2",
+      "name": "litellm-postgres",
+      "image": "81bd698b4594",
+      "status": "Up 3 weeks (healthy)",
+      "started_at": "2026-11-08T11:57:04.006177467Z",
+      "restarts": 0
+    },
+    {
+      "id": "f5348f8f441a",
+      "name": "litellm-redis",
+      "image": "f84b0c467801",
+      "status": "Up 3 weeks",
+      "started_at": "2026-11-08T11:57:03.886883656Z",
+      "restarts": 0
+    },
+    {
+      "id": "147aedb958da",
+      "name": "tessera-build",
+      "image": "ghcr.io/esphome/esphome:2026.10.2",
+      "status": "Up 3 weeks (healthy)",
+      "started_at": "2026-11-06T10:59:39.475749124Z",
+      "restarts": 0
+    },
+    {
+      "id": "7575f84b7ef2",
+      "name": "ts-tessera-build",
+      "image": "tailscale/tailscale:v1.98.8",
+      "status": "Up 3 weeks",
+      "started_at": "2026-11-06T10:59:21.094201466Z",
+      "restarts": 0
+    },
+    {
+      "id": "7294adfd4a76",
+      "name": "immich_machine_learning",
+      "image": "49298b63af7d",
+      "status": "Up 4 weeks (healthy)",
+      "started_at": "2026-11-01T22:39:51.372514814Z",
+      "restarts": 0
+    },
+    {
+      "id": "a6cfb795562a",
+      "name": "hermes-dashboard-ingress",
+      "image": "hermes-agent-caddy:2.11.4",
+      "status": "Up 4 weeks",
+      "started_at": "2026-11-01T22:14:32.267221105Z",
+      "restarts": 0
+    },
+    {
+      "id": "32296380a48f",
+      "name": "wyoming-openai",
+      "image": "ghcr.io/roryeckel/wyoming_openai:latest",
+      "status": "Up 5 weeks",
+      "started_at": "2026-10-28T11:26:44.341467642Z",
+      "restarts": 0
+    },
+    {
+      "id": "1ffef5f0487d",
+      "name": "beszel-agent",
+      "image": "henrygd/beszel-agent-nvidia:0.18.7",
+      "status": "Up 5 weeks (healthy)",
+      "started_at": "2026-10-28T11:26:44.344297312Z",
+      "restarts": 0
+    },
+    {
+      "id": "32737e8e6fa3",
+      "name": "dozzle-agent",
+      "image": "amir20/dozzle:latest",
+      "status": "Up 5 weeks (healthy)",
+      "started_at": "2026-10-28T11:26:44.323962257Z",
+      "restarts": 0
+    },
+    {
+      "id": "747f3f02034d",
+      "name": "dockerproxy",
+      "image": "ghcr.io/tecnativa/docker-socket-proxy:latest",
+      "status": "Up 5 weeks",
+      "started_at": "2026-10-28T11:26:44.338064654Z",
+      "restarts": 0
+    }
+  ]
+}

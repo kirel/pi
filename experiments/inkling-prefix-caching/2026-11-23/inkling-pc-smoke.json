@@ -1,0 +1,15 @@
+{
+  "arm": "inkling-pc",
+  "upstream": "http://127.0.0.1:18827",
+  "tool_roundtrip": {
+    "passed": true,
+    "tool_call_valid": true,
+    "elapsed_s": 1.27,
+    "final_text": "Gerät **pump-17**: Status **running**, Druck **2.4 bar**."
+  },
+  "vision_smoke": {
+    "passed": true,
+    "elapsed_s": 0.48,
+    "text": "Links rot, rechts blau."
+  }
+}
