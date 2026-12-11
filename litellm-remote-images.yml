@@ -1,14 +1,17 @@
 ---
+# --tags cpa-upgrade updates only the CPA image; no model routes or grants.
 - name: Update only remote CPA and explicit image routes
   hosts: dashserv
   gather_facts: false
   become: true
   tasks:
     - name: Read the owning CPA image pin
+      tags: [cpa-upgrade]
       ansible.builtin.include_vars:
         file: roles/cpa/defaults/main.yml
         name: cpa_defaults
     - name: Reconcile CPA and image routes with private backup and readiness rollback
+      tags: [cpa-upgrade]
       ansible.builtin.command:
         argv:
           - python3
@@ -17,13 +20,14 @@
           - "{{ ansible_check_mode | ternary('check', 'apply') }}"
         stdin: >-
           {{ {'image': cpa_defaults.cpa_image,
-          'models': litellm_extra_models | selectattr('model_name', 'match', '^gpt-image-2[.]6-') | list} | to_json }}
+          'models': [] if 'cpa-upgrade' in ansible_run_tags else (litellm_extra_models | selectattr('model_name', 'match', '^gpt-image-2[.]6-') | list)} | to_json }}
       register: image_update
       changed_when: (image_update.stdout | from_json).changed
       check_mode: false
       no_log: true
       diff: false
     - name: Report only image version model names and private rollback location
+      tags: [cpa-upgrade]
       ansible.builtin.debug:
         msg: "{{ image_update.stdout | from_json }}"
 

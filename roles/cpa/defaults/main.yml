@@ -1,5 +1,5 @@
 ---
-cpa_image: eceasy/cli-proxy-api:v8.1.10@sha256:a3f676ce2cffc8075cecb2dfb9a1f532851fe36869a8d9fc3685b3e03dd09295
+cpa_image: eceasy/cli-proxy-api:v8.1.21@sha256:b23a07518286c1a4fbe4cba2277a29447926b8f1cf8cf7afd8aab20fb928b2c3
 cpa_usage_keeper_image: ghcr.io/willxup/cpa-usage-keeper:v2.1.2@sha256:9a550f7504f7e9bcc5f92879c207ed7e2d473ff2add682eb196ac3e7818c8415
 cpa_container_name: cli-proxy-api
 cpa_usage_keeper_container_name: cpa-usage-keeper

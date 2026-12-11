@@ -108,6 +108,11 @@ if not apply:
 backup = None
 if result['changed']:
     backup = Path(tempfile.mkdtemp(prefix='image-models-backup-', dir=root))
+    backup.chmod(0o700)
+    if image_changed:
+        auth_mount = next(m for m in before['cpa']['Mounts'] if m['Destination'] == '/root/.cli-proxy-api')
+        shutil.copytree(auth_mount['Source'], backup / 'auth-state', symlinks=True)
+        (backup / 'auth-state').chmod(0o700)
     for path in (compose_path, config_path, cpa_config_path):
         shutil.copy2(path, backup / path.name)
         (backup / path.name).chmod(0o600)
@@ -127,6 +132,12 @@ try:
         up('proxy', before['proxy']['Image'])
     wait_for(proxy_ready)
     assert inspect('proxy')['Image'] == before['proxy']['Image']
+    if not changed_models:
+        assert inspect('proxy')['Id'] == before['proxy']['Id']
+        if backup:
+            assert config_path.read_bytes() == (backup / config_path.name).read_bytes()
+    if not catalog_changed:
+        assert cpa_config_path.read_text() == cpa_original
     for service in ('postgres', 'redis', 'caddy'):
         assert inspect(service)['Id'] == before[service]['Id']
     version = run(['docker', 'exec', 'litellm-remote-cpa-1', './CLIProxyAPI', '--help']).decode().splitlines()[0]
