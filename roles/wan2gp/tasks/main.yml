@@ -23,7 +23,7 @@
     - { path: "{{ wan2gp_generated_music_dir }}", mode: "0775" }
 
 - name: Look up Wan2GP archive owner
-  tags: [autokuma-labels]
+  tags: [autokuma-labels, wan2gp-container]
   ansible.builtin.getent:
     database: passwd
     key: "{{ username_personal }}"
@@ -262,7 +262,7 @@
   register: wan2gp_dockerfile_compat_result
 
 - name: Detect Wan2GP GPU name
-  tags: [autokuma-labels]
+  tags: [autokuma-labels, wan2gp-container]
   check_mode: false
   ansible.builtin.command:
     cmd: "nvidia-smi -i {{ gpu_5060ti_uuid }} --query-gpu=name --format=csv,noheader,nounits"
@@ -270,7 +270,7 @@
   changed_when: false
 
 - name: Detect Wan2GP GPU VRAM
-  tags: [autokuma-labels]
+  tags: [autokuma-labels, wan2gp-container]
   check_mode: false
   ansible.builtin.command:
     cmd: "nvidia-smi -i {{ gpu_5060ti_uuid }} --query-gpu=memory.total --format=csv,noheader,nounits"
@@ -278,7 +278,7 @@
   changed_when: false
 
 - name: Configure Wan2GP GPU build settings
-  tags: [autokuma-labels]
+  tags: [autokuma-labels, wan2gp-container]
   ansible.builtin.set_fact:
     wan2gp_gpu_name: "{{ wan2gp_gpu_name_result.stdout | trim }}"
     wan2gp_gpu_vram_gb: "{{ ((wan2gp_gpu_vram_result.stdout | trim | int) / 1024) | round(0, 'floor') | int }}"
@@ -389,7 +389,7 @@
       {% else %}4{% endif %}
 
 - name: Configure Wan2GP runtime arguments
-  tags: [autokuma-labels]
+  tags: [autokuma-labels, wan2gp-container]
   ansible.builtin.set_fact:
     wan2gp_runtime_args: >-
       {{
@@ -404,7 +404,7 @@
       }}
 
 - name: Configure Wan2GP container command
-  tags: [autokuma-labels]
+  tags: [autokuma-labels, wan2gp-container]
   ansible.builtin.set_fact:
     wan2gp_container_command: >-
       {{
@@ -441,7 +441,7 @@
   register: wan2gp_image_build_result
 
 - name: Ensure Wan2GP container is running
-  tags: [autokuma-labels]
+  tags: [autokuma-labels, wan2gp-container]
   community.docker.docker_container:
     name: "{{ wan2gp_container_name }}"
     image: "{{ wan2gp_image }}"
@@ -468,6 +468,14 @@
     env:
       NVIDIA_VISIBLE_DEVICES: "{{ gpu_5060ti_uuid }}"
       NVIDIA_DRIVER_CAPABILITIES: all
+      # PyTorch loads its CUDA 13.0 NVRTC by path, but NVRTC resolves builtins by name.
+      LD_LIBRARY_PATH: >-
+        {{
+          '/opt/venv/lib/python3.11/site-packages/nvidia/cublas/lib:'
+          ~ '/opt/venv/lib/python3.11/site-packages/nvidia/cuda_runtime/lib:'
+          ~ '/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:'
+          ~ '/opt/venv/lib/python3.11/site-packages/nvidia/cu13/lib'
+        }}
       AI_MEDIA_ROOT: /generated
       AI_MEDIA_ALLOWED_SOURCE_ROOTS: "{{ wan2gp_ai_media_source_roots | join(':') }}"
       AI_MEDIA_OWNER_UID: "{{ ansible_facts.getent_passwd[username_personal][1] }}"
