@@ -33,6 +33,35 @@ does not establish provider authentication or workspace access.
 For the independent LiteLLM MCP integration and remote gateway reconciliation,
 use [T3 MCP through LiteLLM](../../docs/t3-mcp-litellm.md).
 
+## Provider updates
+
+Resolve the configured provider executable in T3 before updating it. A CLI
+found on the shell PATH need not be the runtime T3 uses.
+
+- Codex's image-installed package is pinned by `t3_code_codex_version`.
+  Keep that pin consistent with runtime upgrades so a rebuild preserves them.
+- Claude Code can use the native installation in the shared home directory.
+  Verify T3's configured path before using its native updater.
+- Antigravity with an empty `binaryPath` uses T3's managed installation under
+  `/data/tools/antigravity-acp/`, independently of `~/.local/bin/agy`.
+  Use T3's provider installation/update flow. Do not run `agy update` inside
+  a managed version directory, change its permissions, or overwrite its binary.
+  These directories are intentionally immutable; T3 installs a new version
+  and switches `active.json`, preserving running processes.
+
+For headless Antigravity maintenance, the verified RPC contract uses
+`provider.install.start` with `{"instanceId":"antigravity"}`, followed by
+`provider.install.subscribe` until `phase: succeeded` or a failure. The generic
+`server.updateProvider` method is not supported for this managed installation.
+Recheck the live contract after T3 upgrades. Use scoped, short-lived credentials
+without printing them; installation requires `providers:manage`.
+
+Verify the terminal installation result and run `--version` on the executable
+selected by `active.json`. Shell `agy --version` alone is insufficient. Keep
+the persistent `/data` mount and T3's ownership of its version directories;
+provider-only updates do not require recreating the container. A version check
+does not prove a new authenticated model session works.
+
 ## Codex sandbox profiles
 
 Docker's default Seccomp and AppArmor profiles block nested Bubblewrap namespaces
