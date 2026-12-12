@@ -275,6 +275,7 @@ access_policy:
       models: '{{ access_model_profiles.docker_chat }}'
     models_mealie:
       models:
+      - gpt-6.3-astra-cpa
       - gpt-6.1-sol-cpa
     models_home_assist:
       models: [home-ha]
@@ -384,12 +385,14 @@ access_model_profiles:
   - home-tts
   - home-tts-design
   all_models:
+  - gpt-6.3-astra-cpa
   - gpt-6.2-astra-cpa
   - gpt-6.2-sol-cpa
   - all-team-models
   - glm-5.3
   - home-asr-stream
   docker_chat:
+  - gpt-6.3-astra-cpa
   - gpt-6.2-astra-cpa
   - gpt-6.2-sol-cpa
   - gpt-image-2.6-sunburst
@@ -433,3 +436,8 @@ access_tool_profiles:
     - complete-tasks
     - delete-object
 access_mcp_site_owners: '{{ (lookup(''file'', playbook_dir ~ ''/roles/llm_tools/defaults/main.yml'') | from_yaml).litellm_mcp_site_owners }}'
+
+# Explicit remote-only additions for legacy clients without managed ownership.
+access_remote_legacy_model_grants:
+  aliases: [agentgateway, n8n]
+  models: [gpt-6.3-astra-cpa]

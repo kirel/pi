@@ -1,5 +1,6 @@
 ---
-# Publishes routes only. Key and team permissions belong to access-policy.yml.
+# Managed key and team permissions belong to access-policy.yml.
+# Legacy model additions are explicitly declared in the central access configuration.
 - name: Publish remote subscription routes without an image upgrade
   hosts: dashserv
   gather_facts: false
@@ -25,3 +26,20 @@
     - name: Report public route result
       ansible.builtin.debug:
         msg: "{{ subscription_routes.stdout | from_json }}"
+
+    - name: Add declared model grants to legacy remote clients
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - "{{ lookup('file', 'roles/litellm_remote/files/update-image-grants.py') }}"
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+        stdin: "{{ access_remote_legacy_model_grants | combine({'explicit_models': true}) | to_json }}"
+      register: legacy_grants
+      changed_when: (legacy_grants.stdout | from_json).changed
+      check_mode: false
+      no_log: true
+      diff: false
+    - name: Report legacy model grant result
+      ansible.builtin.debug:
+        msg: "{{ legacy_grants.stdout | from_json }}"
