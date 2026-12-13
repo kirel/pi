@@ -1,0 +1,79 @@
+{
+  "arm": "dflash2",
+  "litellm_url": "http://127.0.0.1:15909/v1",
+  "responses_bridge": {
+    "passed": true,
+    "status": "completed",
+    "elapsed_s": 0.608,
+    "output_types": [
+      "reasoning",
+      "message"
+    ],
+    "text": "56",
+    "usage": {
+      "input_tokens": 37,
+      "input_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0,
+        "cached_tokens_details": null,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": null
+      },
+      "output_tokens": 28,
+      "output_tokens_details": {
+        "audio_tokens": null,
+        "reasoning_tokens": 24,
+        "text_tokens": null
+      },
+      "total_tokens": 65,
+      "cost": null
+    }
+  },
+  "mode_low": {
+    "passed": true,
+    "model": "qe-tp2-low",
+    "elapsed_s": 0.114,
+    "content": "42",
+    "reasoning_chars": 51,
+    "reasoning_tokens": 20,
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 42,
+      "total_tokens": 66,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "mode_none": {
+    "passed": true,
+    "model": "qe-tp2-off",
+    "elapsed_s": 0.344,
+    "content": "42",
+    "reasoning_chars": 0,
+    "reasoning_tokens": null,
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 43,
+      "total_tokens": 46,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "tool_roundtrip": {
+    "passed": true,
+    "tool_call_valid": true,
+    "elapsed_s": 0.676,
+    "final_text": "Der Status von Gerät **pump-17** ist wie folgt:\n\n- **Zustand:** running (läuft)\n- **Druck:** 2.4 bar\n\nDas Gerät ist also aktiv im Betrieb und der Druck liegt bei 2.4 bar. Soll ich noch etwas weiter pr"
+  },
+  "vision_smoke": {
+    "passed": true,
+    "elapsed_s": 0.38,
+    "text": "Die linke Hälfte ist rot, die rechte Hälfte ist blau."
+  }
+}

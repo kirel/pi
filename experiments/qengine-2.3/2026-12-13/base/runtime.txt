@@ -1,0 +1,2 @@
+env: CUDA_VISIBLE_DEVICES=0,1 FLASH_DFLASH=0 FLASH_EC_MARGIN_MB=3072,3072 FLASH_KV_ARCHIVE_GB=4 FLASH_KV_AUTO=0 FLASH_MAX_SEQS=3 FLASH_NGRAM_PIN=0 FLASH_PAR=tp FLASH_PP_CP=0 QE_DEVICES=0,1 QE_MODEL=/model QE_PORT=5807 QE_RUNSH_DEVICES=qe QE_SAMPLING_NON_THINKING=temperature=0.7,top_p=0.8,top_k=20,min_p=0,presence_penalty=1.5 QE_SAMPLING_THINKING=temperature=1.0,top_p=0.95,top_k=20,min_p=0,presence_penalty=0
+context: requested 131072 tokens, KV pool 131072 tokens, served 131072 tokens per conversation

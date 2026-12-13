@@ -166,6 +166,18 @@
       "limitations": [
         "Task suites only; no Tier 1 serving, VRAM or thermals. One run per arm. Inkling reference reused from 2026-12-09."
       ]
+    },
+    {
+      "id": "qengine-230-kf4-mtp-vs-dflash2-20261213",
+      "model": "Qwen4-35B-A3B QEngine 2.3.0 KF4/DenseINT8 MTP vs adaptive DFlash2",
+      "date": "2026-12-13",
+      "summary": "experiments/qengine-2.3/2026-12-13/summary.json",
+      "report": "experiments/qengine-2.3/2026-12-13/REPORT.md",
+      "runtime": "2x RTX 3090 PCIe TP2, 3 slots, 131072 FP8 KV pool, 4 GB archive, resident embedding/ASR/TTS",
+      "provenance": "manifest.json, per-arm fixture manifests, speed JSONL and GPU CSV",
+      "limitations": [
+        "Thermal slowdown observed; single sequential arm order. Historical quality references had two repeats versus three here."
+      ]
     }
   ]
 }

@@ -1,0 +1,142 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "model": "Qwen4-35B-A3B-QEngine-bench-dflash2",
+  "repeats": 3,
+  "cases": 52,
+  "rows": 156,
+  "pass_rate": 0.9679,
+  "actions_pass_rate": 0.9679,
+  "reply_pass_rate": 1.0,
+  "style_ok_rate": 1.0,
+  "by_category": {
+    "announcement": 1.0,
+    "device": 0.9091,
+    "info": 1.0,
+    "knowledge": 1.0,
+    "music": 0.8889,
+    "noise": 1.0,
+    "shopping": 1.0,
+    "timer": 1.0
+  },
+  "rows_with_unrequested_actions": 0,
+  "rows_with_wrong_action_args": 0,
+  "rows_with_forbidden_tools": 0,
+  "rows_with_tool_errors": 2,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 0.45,
+    "p90": 0.79,
+    "max": 1.3
+  },
+  "failures": {
+    "d03": {
+      "prompt": "Mach das Rollo im Schlafzimmer runter.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "name": "Rollo Schlafzimmer",
+                "area": "Schlafzimmer",
+                "domain": [
+                  "cover"
+                ],
+                "position": 100
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Schlafzimmer ist runter.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "name": "Rollo Schlafzimmer",
+                "area": "Schlafzimmer",
+                "position": 100
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Schlafzimmer ist runter.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "m06": {
+      "prompt": "Pause.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "area": "Küche",
+                "domain": "media_player"
+              }
+            },
+            {
+              "tool": "media_player__HassMediaPause",
+              "args": {
+                "area": "Küche",
+                "domain": [
+                  "media_player"
+                ],
+                "name": "Küchenlautsprecher"
+              }
+            }
+          ],
+          "changes": {
+            "media_player.kuche": {
+              "state": "paused"
+            }
+          },
+          "reply": "Pausiert in der Küche.",
+          "unrequested": [],
+          "errors": [
+            "media_player__HassMediaPause: expected array, got str"
+          ]
+        },
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "area": "Küche",
+                "domain": "media_player"
+              }
+            },
+            {
+              "tool": "media_player__HassMediaPause",
+              "args": {
+                "area": "Küche",
+                "domain": [
+                  "media_player"
+                ],
+                "name": "Küchenlautsprecher"
+              }
+            }
+          ],
+          "changes": {
+            "media_player.kuche": {
+              "state": "paused"
+            }
+          },
+          "reply": "Pausiert in der Küche.",
+          "unrequested": [],
+          "errors": [
+            "media_player__HassMediaPause: expected array, got str"
+          ]
+        }
+      ]
+    }
+  }
+}

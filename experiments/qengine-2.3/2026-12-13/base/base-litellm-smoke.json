@@ -1,0 +1,24 @@
+{
+  "arm": "base",
+  "litellm_url": "https://litellm.kirelabs.org/v1",
+  "responses_bridge": {
+    "passed": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "mode_low": {
+    "passed": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "mode_none": {
+    "passed": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "tool_roundtrip": {
+    "passed": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "vision_smoke": {
+    "passed": false,
+    "error": "HTTP Error 403: Forbidden"
+  }
+}

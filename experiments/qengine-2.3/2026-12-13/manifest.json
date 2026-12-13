@@ -1,0 +1,123 @@
+{
+  "protocols": [
+    "local-serving-token-budget/v2",
+    "litellm-real-path/v2",
+    "ha-assist/v0.1",
+    "shopping-sort/v2"
+  ],
+  "date": "2026-12-13",
+  "baseline_aliases": {
+    "home-ha": "Qwen4-35B-A3B-QEngine",
+    "home-hermes": "Qwen4-35B-A3B-QEngine-high",
+    "home-shopping": "Qwen4-35B-A3B-QEngine"
+  },
+  "artifacts": {
+    "verified.json": {
+      "repo": "bpx03/Qwen4-35B-A3B-KF4-DenseINT8-QEngine",
+      "revision": "02884b13d6ffa79ce2959c2cc6650d4ac8f775fb",
+      "files": 98,
+      "bytes": 46869368106
+    },
+    "draft-verified.json": {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "files": 3,
+      "bytes": 790339963
+    }
+  },
+  "image": "ghcr.io/bpx03/qengine:2.3.0-vision@sha256:c55a4080adae7d688182c25a42032c2ceddb6f432a9f31e753b6e9b27e3799a5",
+  "image_id": "sha256:a30ffcaf03b2594de2a93bc4aea403af07b91de6dd3b58c6dca88434d2afe532",
+  "profiles": {
+    "base": {
+      "profile": {
+        "llamaswap_model": "Qwen4-35B-A3B-QEngine",
+        "ctk_low": {
+          "enable_thinking": true,
+          "reasoning_effort": "low"
+        },
+        "ctk_none": {
+          "enable_thinking": false,
+          "reasoning_effort": "off"
+        },
+        "litellm_low_model": "home-ha",
+        "litellm_none_model": "Qwen4-35B-A3B-QEngine-nothink"
+      },
+      "models": [
+        {
+          "id": "Qwen4-35B-A3B-QEngine",
+          "object": "model",
+          "owned_by": "qengine",
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "max_model_len": 131072,
+          "max_num_seqs": 3,
+          "max_prompt_tokens": 131068,
+          "max_output_tokens": null,
+          "kv_pool_tokens": 131072,
+          "kv_cache": "vram"
+        }
+      ],
+      "running": [
+        "Qwen4-35B-A3B-QEngine",
+        "qwen3-embedding",
+        "qwen3-tts",
+        "whisper-large-v3-turbo-q8-crispasr"
+      ]
+    },
+    "dflash2": {
+      "profile": {
+        "llamaswap_model": "Qwen4-35B-A3B-QEngine-bench-dflash2",
+        "ctk_low": {
+          "enable_thinking": true,
+          "reasoning_effort": "low"
+        },
+        "ctk_none": {
+          "enable_thinking": false,
+          "reasoning_effort": "off"
+        },
+        "litellm_low_model": "home-ha",
+        "litellm_none_model": "Qwen4-35B-A3B-QEngine-nothink"
+      },
+      "models": [
+        {
+          "id": "Qwen4-35B-A3B-QEngine-bench-dflash2",
+          "object": "model",
+          "owned_by": "qengine",
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "max_model_len": 131072,
+          "max_num_seqs": 3,
+          "max_prompt_tokens": 131068,
+          "max_output_tokens": null,
+          "kv_pool_tokens": 131072,
+          "kv_cache": "vram"
+        }
+      ],
+      "running": [
+        "Qwen4-35B-A3B-QEngine-bench-dflash2",
+        "qwen3-embedding",
+        "qwen3-tts",
+        "whisper-large-v3-turbo-q8-crispasr"
+      ]
+    }
+  },
+  "ha_seed": 20261209,
+  "shopping_seed": 20261209,
+  "quality_sampling": "Per-arm HA and shopping manifests",
+  "speed_sampling": "temperature 0, top_p 1, fresh cold prefixes per repetition",
+  "sha256": {
+    "benchmark_local_model.py": "d3d546d25a1d45ad096eb26ff463c0e04a32c677b3ea4bb382e9943ec6bf694c",
+    "benchmark_ha_assist.py": "47874d334589ec55cfda0006f11b9ba8824932f96196f340e5e66feb76202946",
+    "benchmark_shopping_sort.py": "260c9c401d94b9a407ebe11270b5d474885125f4986637a61b97a05abe29f0da",
+    "shopping/sort_prompt.py": "8442b5ab9bf7b2897a21f7dfc484487dc151581c0c504572f4acf571a51f1d1d"
+  },
+  "corpus_sha256": "83eca3bd91bc0fe5c2a202055d55721d0c06e53b0130915545e7d73176385e2c",
+  "references": [
+    "qwen4-engine-tuning-tasks-20261210"
+  ],
+  "control": "GPU0/1 only, 3 slots, no D3, 4 GB archive, TP2 without peer access; only FLASH_DFLASH changed between arms"
+}

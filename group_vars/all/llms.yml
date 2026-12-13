@@ -390,7 +390,7 @@ llamaswap_models:
             enable_thinking: false
             reasoning_effort: "off"
 
-  # Same KF4 checkpoint and PCIe TP settings as the 1.7.3 reference run.
+  # QEngine KF4 reasoning-loop fix, PCIe TP2 with resident voice services.
   - alias: Qwen4-35B-A3B-QEngine
     cmd: >-
       docker run --rm --init --pull never --name ${MODEL_ID}
@@ -399,15 +399,15 @@ llamaswap_models:
       --cap-drop ALL --security-opt no-new-privileges
       --memory 36g --memory-swap 36g --ulimit memlock=-1 --shm-size 1g
       --log-driver local --log-opt max-size=10m --log-opt max-file=3
-      -v /data/qengine-qwen4-c4320d8/model:/model:ro
-      -v /data/qengine-qwen4-c4320d8/cache:/root/.cache/qengine
+      -v /data/qengine-qwen4-02884b1/model:/model:ro
+      -v /data/qengine-qwen4-02884b1/cache:/root/.cache/qengine
       -e QE_MODEL=/model -e QE_PORT=${PORT} -e QE_DEVICES=0,1
       -e FLASH_PAR=tp -e FLASH_PP_CP=0 -e FLASH_KV_AUTO=0 -e FLASH_MAX_SEQS=3
       -e FLASH_EC_MARGIN_MB=3072,3072 -e FLASH_NGRAM_PIN=0
       -e FLASH_KV_ARCHIVE_GB=4 -e FLASH_DFLASH=0
       -e QE_SAMPLING_THINKING=temperature=1.0,top_p=0.95,top_k=20,min_p=0,presence_penalty=0
       -e QE_SAMPLING_NON_THINKING=temperature=0.7,top_p=0.8,top_k=20,min_p=0,presence_penalty=1.5
-      ghcr.io/bpx03/qengine:2.1.0-vision
+      ghcr.io/bpx03/qengine:2.3.0-vision
       --host 127.0.0.1 --metrics-port 0 --served-name ${MODEL_ID}
       --max-ctx 131072 --vision 1 --reasoning-effort high
     cmd_stop: docker stop --timeout 15 ${MODEL_ID}

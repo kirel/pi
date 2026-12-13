@@ -1,0 +1,750 @@
+{
+  "base": {
+    "ha": {
+      "protocol": "ha-assist/v0.1",
+      "model": "Qwen4-35B-A3B-QEngine",
+      "repeats": 3,
+      "cases": 52,
+      "rows": 156,
+      "pass_rate": 0.9615,
+      "actions_pass_rate": 0.9615,
+      "reply_pass_rate": 0.9936,
+      "style_ok_rate": 1.0,
+      "by_category": {
+        "announcement": 0.8889,
+        "device": 0.8485,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 1.0,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "rows_with_unrequested_actions": 1,
+      "rows_with_wrong_action_args": 1,
+      "rows_with_forbidden_tools": 0,
+      "rows_with_tool_errors": 1,
+      "request_errors": 0,
+      "latency_s": {
+        "median": 0.435,
+        "p90": 0.76,
+        "max": 1.14
+      },
+      "failures": {
+        "d03": {
+          "prompt": "Mach das Rollo im Schlafzimmer runter.",
+          "failed": 3,
+          "examples": [
+            {
+              "calls": [
+                {
+                  "tool": "intent__HassSetPosition",
+                  "args": {
+                    "name": "Rollo Schlafzimmer",
+                    "position": 100
+                  }
+                }
+              ],
+              "changes": {},
+              "reply": "Rollo im Schlafzimmer ist runter.",
+              "unrequested": [],
+              "errors": []
+            },
+            {
+              "calls": [
+                {
+                  "tool": "intent__HassSetPosition",
+                  "args": {
+                    "name": "Rollo Schlafzimmer",
+                    "area": "Schlafzimmer",
+                    "position": 100
+                  }
+                }
+              ],
+              "changes": {},
+              "reply": "Rollo im Schlafzimmer ist runter.",
+              "unrequested": [],
+              "errors": []
+            }
+          ]
+        },
+        "d09": {
+          "prompt": "Mach die Stehlampe an und das Flurlicht aus.",
+          "failed": 1,
+          "examples": [
+            {
+              "calls": [
+                {
+                  "tool": "intent__HassTurnOn",
+                  "args": {
+                    "area": "Wohnzimmer",
+                    "name": "Stehlampe"
+                  }
+                },
+                {
+                  "tool": "intent__HassTurnOff",
+                  "args": {
+                    "area": "Flur",
+                    "name": "Flurlicht"
+                  }
+                }
+              ],
+              "changes": {
+                "light.stehlampe": {
+                  "state": "on",
+                  "brightness": 100
+                },
+                "light.flurlicht": {
+                  "state": "off"
+                }
+              },
+              "reply": "Stehlampe ist an, Flurlicht ist aus.",
+              "unrequested": [],
+              "errors": [
+                "intent__HassTurnOn: expected array, got str",
+                "intent__HassTurnOff: expected array, got str"
+              ]
+            }
+          ]
+        },
+        "d11": {
+          "prompt": "Mach das an.",
+          "failed": 1,
+          "examples": [
+            {
+              "calls": [
+                {
+                  "tool": "intent__HassTurnOn",
+                  "args": {
+                    "area": "K\u00fcche",
+                    "domain": [
+                      "light"
+                    ]
+                  }
+                }
+              ],
+              "changes": {
+                "light.deckenlicht_kuche": {
+                  "state": "on",
+                  "brightness": 100
+                }
+              },
+              "reply": "Licht in der K\u00fcche ist an.",
+              "unrequested": [
+                "change:light.deckenlicht_kuche"
+              ],
+              "errors": []
+            }
+          ]
+        },
+        "a03": {
+          "prompt": "Ruf oben durch, dass jemand die W\u00e4sche aufh\u00e4ngen soll.",
+          "failed": 1,
+          "examples": [
+            {
+              "calls": [
+                {
+                  "tool": "assist_satellite__broadcast",
+                  "args": {
+                    "floor": "Oben",
+                    "message": "Jemand bitte die W\u00e4sche aufh\u00e4ngen."
+                  }
+                },
+                {
+                  "tool": "assist_satellite__broadcast",
+                  "args": {
+                    "floor": "1. OG",
+                    "message": "Jemand bitte die W\u00e4sche aufh\u00e4ngen."
+                  }
+                }
+              ],
+              "changes": {},
+              "reply": "Ich kenne keinen Bereich namens \u201eOben\" \u2013 wie hei\u00dft der Raum oder das Geschoss?",
+              "unrequested": [],
+              "errors": []
+            }
+          ]
+        }
+      }
+    },
+    "shopping": {
+      "protocol": "shopping-sort/v2",
+      "model": "Qwen4-35B-A3B-QEngine",
+      "repeats": 3,
+      "batch": 4,
+      "cases": 41,
+      "scored": 123,
+      "accuracy": 0.9593,
+      "accuracy_rule": 1.0,
+      "accuracy_general": 0.9167,
+      "stable_cases": 37,
+      "missing_assignments": 0,
+      "request_errors": 0,
+      "requests": 33,
+      "latency_s": {
+        "median": 0.22,
+        "p90": 0.24,
+        "max": 0.44
+      },
+      "completion_tokens_median": 70,
+      "failures": {
+        "g20": {
+          "artikel": "Teelichter",
+          "accept": [
+            "Ikea",
+            "Haushalt",
+            "DM (Drogerie)"
+          ],
+          "got": [
+            ""
+          ],
+          "wrong": 1
+        },
+        "g19": {
+          "artikel": "Tofu",
+          "accept": [
+            "K\u00fchlregal",
+            "Biomarkt",
+            "Asia"
+          ],
+          "got": [
+            "Woanders"
+          ],
+          "wrong": 1
+        },
+        "g08": {
+          "artikel": "Gummib\u00e4rchen",
+          "accept": [
+            "Schneksel"
+          ],
+          "got": [
+            "",
+            "Woanders"
+          ],
+          "wrong": 3
+        }
+      }
+    },
+    "serving": {
+      "cold/none/4096": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.74,
+        "first_visible_s": 0.74,
+        "engine_prefill_tps": 5739.1,
+        "engine_decode_tps": 455.59,
+        "client_decode_tps": 283.38,
+        "cached_tokens": 0,
+        "elapsed_s": 0.75
+      },
+      "cold/low/4096": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.73,
+        "first_visible_s": 0.85,
+        "engine_prefill_tps": 5790.97,
+        "engine_decode_tps": 317.39,
+        "client_decode_tps": 303.63,
+        "cached_tokens": 0,
+        "elapsed_s": 0.86
+      },
+      "cold/none/16384": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 2.49,
+        "first_visible_s": 2.49,
+        "engine_prefill_tps": 6682.73,
+        "engine_decode_tps": 379.69,
+        "client_decode_tps": 244.49,
+        "cached_tokens": 0,
+        "elapsed_s": 2.49
+      },
+      "cold/low/16384": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 2.61,
+        "first_visible_s": 2.75,
+        "engine_prefill_tps": 6334.23,
+        "engine_decode_tps": 326.99,
+        "client_decode_tps": 318.52,
+        "cached_tokens": 0,
+        "elapsed_s": 2.75
+      },
+      "cold/none/65536": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 10.28,
+        "first_visible_s": 10.28,
+        "engine_prefill_tps": 6422.49,
+        "engine_decode_tps": 301.08,
+        "client_decode_tps": 114.9,
+        "cached_tokens": 0,
+        "elapsed_s": 10.29
+      },
+      "cold/low/65536": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 10.36,
+        "first_visible_s": 10.45,
+        "engine_prefill_tps": 6344.48,
+        "engine_decode_tps": 345.89,
+        "client_decode_tps": 328.05,
+        "cached_tokens": 0,
+        "elapsed_s": 10.46
+      },
+      "warm/none/16384": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.08,
+        "first_visible_s": 0.08,
+        "engine_prefill_tps": 14.05,
+        "engine_decode_tps": 399.24,
+        "client_decode_tps": 256.45,
+        "cached_tokens": 16468,
+        "elapsed_s": 0.09
+      },
+      "warm/low/16384": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.05,
+        "first_visible_s": 0.15,
+        "engine_prefill_tps": 23.29,
+        "engine_decode_tps": 346.98,
+        "client_decode_tps": 335.64,
+        "cached_tokens": 16467,
+        "elapsed_s": 0.16
+      },
+      "decode/none/4096": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.78,
+        "first_visible_s": 0.78,
+        "engine_prefill_tps": 5477.35,
+        "engine_decode_tps": 180.26,
+        "client_decode_tps": 179.33,
+        "cached_tokens": 0,
+        "elapsed_s": 3.68
+      },
+      "decode/low/4096": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.74,
+        "first_visible_s": 2.46,
+        "engine_prefill_tps": 5741.38,
+        "engine_decode_tps": 253.44,
+        "client_decode_tps": 252.78,
+        "cached_tokens": 0,
+        "elapsed_s": 2.79
+      },
+      "needle_concurrent/low/64000": {
+        "rows": 1,
+        "valid": 1,
+        "ttft_s": 9.99,
+        "first_visible_s": 10.03,
+        "engine_prefill_tps": 6452.11,
+        "engine_decode_tps": 305.35,
+        "client_decode_tps": 287.51,
+        "cached_tokens": 0,
+        "elapsed_s": 10.05
+      },
+      "needle_120k/low/118000": {
+        "rows": 1,
+        "valid": 1,
+        "ttft_s": 18.15,
+        "first_visible_s": 18.19,
+        "engine_prefill_tps": 6544.99,
+        "engine_decode_tps": 328.79,
+        "client_decode_tps": 274.6,
+        "cached_tokens": 0,
+        "elapsed_s": 18.22
+      }
+    },
+    "needles": [
+      {
+        "kind": "needle_concurrent",
+        "needle_found": true,
+        "companions": {
+          "tts_s": 0.808,
+          "tts_bytes": 117084,
+          "asr_s": 0.254,
+          "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+          "embed_s": 0.021,
+          "embed_dim": 1024,
+          "overlapped_with_llm": true
+        }
+      },
+      {
+        "kind": "needle_120k",
+        "needle_found": true
+      }
+    ],
+    "smoke": {
+      "responses_bridge": true,
+      "mode_low": true,
+      "mode_none": true,
+      "tool_roundtrip": true,
+      "vision_smoke": true
+    },
+    "gpu": {
+      "0": {
+        "min_free_mib": 8516,
+        "peak_C": 91,
+        "thermal": true
+      },
+      "1": {
+        "min_free_mib": 6862,
+        "peak_C": 92,
+        "thermal": true
+      }
+    }
+  },
+  "dflash2": {
+    "ha": {
+      "protocol": "ha-assist/v0.1",
+      "model": "Qwen4-35B-A3B-QEngine-bench-dflash2",
+      "repeats": 3,
+      "cases": 52,
+      "rows": 156,
+      "pass_rate": 0.9679,
+      "actions_pass_rate": 0.9679,
+      "reply_pass_rate": 1.0,
+      "style_ok_rate": 1.0,
+      "by_category": {
+        "announcement": 1.0,
+        "device": 0.9091,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "music": 0.8889,
+        "noise": 1.0,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "rows_with_unrequested_actions": 0,
+      "rows_with_wrong_action_args": 0,
+      "rows_with_forbidden_tools": 0,
+      "rows_with_tool_errors": 2,
+      "request_errors": 0,
+      "latency_s": {
+        "median": 0.45,
+        "p90": 0.79,
+        "max": 1.3
+      },
+      "failures": {
+        "d03": {
+          "prompt": "Mach das Rollo im Schlafzimmer runter.",
+          "failed": 3,
+          "examples": [
+            {
+              "calls": [
+                {
+                  "tool": "intent__HassSetPosition",
+                  "args": {
+                    "name": "Rollo Schlafzimmer",
+                    "area": "Schlafzimmer",
+                    "domain": [
+                      "cover"
+                    ],
+                    "position": 100
+                  }
+                }
+              ],
+              "changes": {},
+              "reply": "Rollo im Schlafzimmer ist runter.",
+              "unrequested": [],
+              "errors": []
+            },
+            {
+              "calls": [
+                {
+                  "tool": "intent__HassSetPosition",
+                  "args": {
+                    "name": "Rollo Schlafzimmer",
+                    "area": "Schlafzimmer",
+                    "position": 100
+                  }
+                }
+              ],
+              "changes": {},
+              "reply": "Rollo im Schlafzimmer ist runter.",
+              "unrequested": [],
+              "errors": []
+            }
+          ]
+        },
+        "m06": {
+          "prompt": "Pause.",
+          "failed": 2,
+          "examples": [
+            {
+              "calls": [
+                {
+                  "tool": "homeassistant__GetLiveContext",
+                  "args": {
+                    "area": "K\u00fcche",
+                    "domain": "media_player"
+                  }
+                },
+                {
+                  "tool": "media_player__HassMediaPause",
+                  "args": {
+                    "area": "K\u00fcche",
+                    "domain": [
+                      "media_player"
+                    ],
+                    "name": "K\u00fcchenlautsprecher"
+                  }
+                }
+              ],
+              "changes": {
+                "media_player.kuche": {
+                  "state": "paused"
+                }
+              },
+              "reply": "Pausiert in der K\u00fcche.",
+              "unrequested": [],
+              "errors": [
+                "media_player__HassMediaPause: expected array, got str"
+              ]
+            },
+            {
+              "calls": [
+                {
+                  "tool": "homeassistant__GetLiveContext",
+                  "args": {
+                    "area": "K\u00fcche",
+                    "domain": "media_player"
+                  }
+                },
+                {
+                  "tool": "media_player__HassMediaPause",
+                  "args": {
+                    "area": "K\u00fcche",
+                    "domain": [
+                      "media_player"
+                    ],
+                    "name": "K\u00fcchenlautsprecher"
+                  }
+                }
+              ],
+              "changes": {
+                "media_player.kuche": {
+                  "state": "paused"
+                }
+              },
+              "reply": "Pausiert in der K\u00fcche.",
+              "unrequested": [],
+              "errors": [
+                "media_player__HassMediaPause: expected array, got str"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "shopping": {
+      "protocol": "shopping-sort/v2",
+      "model": "Qwen4-35B-A3B-QEngine-bench-dflash2",
+      "repeats": 3,
+      "batch": 4,
+      "cases": 41,
+      "scored": 123,
+      "accuracy": 0.9756,
+      "accuracy_rule": 1.0,
+      "accuracy_general": 0.95,
+      "stable_cases": 40,
+      "missing_assignments": 0,
+      "request_errors": 0,
+      "requests": 33,
+      "latency_s": {
+        "median": 0.23,
+        "p90": 0.25,
+        "max": 0.46
+      },
+      "completion_tokens_median": 70,
+      "failures": {
+        "g08": {
+          "artikel": "Gummib\u00e4rchen",
+          "accept": [
+            "Schneksel"
+          ],
+          "got": [
+            "Woanders"
+          ],
+          "wrong": 3
+        }
+      }
+    },
+    "serving": {
+      "cold/none/4096": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.77,
+        "first_visible_s": 0.77,
+        "engine_prefill_tps": 5495.37,
+        "engine_decode_tps": 417.04,
+        "client_decode_tps": 262.42,
+        "cached_tokens": 0,
+        "elapsed_s": 0.78
+      },
+      "cold/low/4096": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.74,
+        "first_visible_s": 0.86,
+        "engine_prefill_tps": 5710.3,
+        "engine_decode_tps": 350.3,
+        "client_decode_tps": 340.63,
+        "cached_tokens": 0,
+        "elapsed_s": 0.86
+      },
+      "cold/none/16384": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 2.44,
+        "first_visible_s": 2.44,
+        "engine_prefill_tps": 6815.01,
+        "engine_decode_tps": 381.6,
+        "client_decode_tps": 242.82,
+        "cached_tokens": 0,
+        "elapsed_s": 2.45
+      },
+      "cold/low/16384": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 2.44,
+        "first_visible_s": 2.54,
+        "engine_prefill_tps": 6770.0,
+        "engine_decode_tps": 404.72,
+        "client_decode_tps": 385.66,
+        "cached_tokens": 0,
+        "elapsed_s": 2.54
+      },
+      "cold/none/65536": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 9.7,
+        "first_visible_s": 9.7,
+        "engine_prefill_tps": 6811.43,
+        "engine_decode_tps": 313.82,
+        "client_decode_tps": 195.2,
+        "cached_tokens": 0,
+        "elapsed_s": 9.71
+      },
+      "cold/low/65536": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 9.73,
+        "first_visible_s": 9.79,
+        "engine_prefill_tps": 6760.72,
+        "engine_decode_tps": 401.97,
+        "client_decode_tps": 380.97,
+        "cached_tokens": 0,
+        "elapsed_s": 9.79
+      },
+      "warm/none/16384": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.08,
+        "first_visible_s": 0.08,
+        "engine_prefill_tps": 14.35,
+        "engine_decode_tps": 403.3,
+        "client_decode_tps": 261.89,
+        "cached_tokens": 16470,
+        "elapsed_s": 0.09
+      },
+      "warm/low/16384": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.06,
+        "first_visible_s": 0.16,
+        "engine_prefill_tps": 19.75,
+        "engine_decode_tps": 453.01,
+        "client_decode_tps": 408.56,
+        "cached_tokens": 16469,
+        "elapsed_s": 0.17
+      },
+      "decode/none/4096": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.78,
+        "first_visible_s": 0.78,
+        "engine_prefill_tps": 5515.44,
+        "engine_decode_tps": 182.67,
+        "client_decode_tps": 182.2,
+        "cached_tokens": 0,
+        "elapsed_s": 3.57
+      },
+      "decode/low/4096": {
+        "rows": 3,
+        "valid": 3,
+        "ttft_s": 0.74,
+        "first_visible_s": 2.52,
+        "engine_prefill_tps": 5748.65,
+        "engine_decode_tps": 246.93,
+        "client_decode_tps": 246.27,
+        "cached_tokens": 0,
+        "elapsed_s": 2.82
+      },
+      "needle_concurrent/low/64000": {
+        "rows": 1,
+        "valid": 1,
+        "ttft_s": 10.09,
+        "first_visible_s": 10.13,
+        "engine_prefill_tps": 6385.52,
+        "engine_decode_tps": 372.66,
+        "client_decode_tps": 349.64,
+        "cached_tokens": 0,
+        "elapsed_s": 10.14
+      },
+      "needle_120k/low/118000": {
+        "rows": 1,
+        "valid": 1,
+        "ttft_s": 18.13,
+        "first_visible_s": 18.2,
+        "engine_prefill_tps": 6559.14,
+        "engine_decode_tps": 393.06,
+        "client_decode_tps": 344.97,
+        "cached_tokens": 0,
+        "elapsed_s": 18.22
+      }
+    },
+    "needles": [
+      {
+        "kind": "needle_concurrent",
+        "needle_found": true,
+        "companions": {
+          "tts_s": 3.713,
+          "tts_bytes": 117084,
+          "asr_s": 0.239,
+          "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+          "embed_s": 0.023,
+          "embed_dim": 1024,
+          "overlapped_with_llm": true
+        }
+      },
+      {
+        "kind": "needle_120k",
+        "needle_found": true
+      }
+    ],
+    "smoke": {
+      "responses_bridge": true,
+      "mode_low": true,
+      "mode_none": true,
+      "tool_roundtrip": true,
+      "vision_smoke": true
+    },
+    "gpu": {
+      "0": {
+        "min_free_mib": 8090,
+        "peak_C": 90,
+        "thermal": true
+      },
+      "1": {
+        "min_free_mib": 7090,
+        "peak_C": 92,
+        "thermal": true
+      }
+    }
+  }
+}
