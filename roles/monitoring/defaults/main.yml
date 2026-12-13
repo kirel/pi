@@ -1,6 +1,6 @@
 ---
 monitoring_pull_policy: missing
-monitoring_pi_maintenance: true
+monitoring_pi_maintenance: false
 monitoring_pi_monitor_names:
   - Pihole Nameserver Web
   - Pihole Nameserver Container
