@@ -175,7 +175,7 @@ static_dhcp:
   fan:
     mac: CC:B5:D1:6A:45:8F
     ip_suffix: 81
-  # Kiosk displays .82-.84 (outside both dynamic DHCP pools)
+  # Kiosk displays .82-.85 (outside both dynamic DHCP pools)
   kiosk-kueche:
     mac: "00:F4:8D:91:22:0D"
     ip_suffix: 82
@@ -185,6 +185,9 @@ static_dhcp:
   kiosk-buero:
     mac: "44:42:01:7E:50:53"
     ip_suffix: 84
+  kiosk-schlafzimmer:
+    mac: "84:B8:B8:03:2F:AA"
+    ip_suffix: 85
   maveo-connect:
     mac: "40:22:D8:40:68:FC"
     ip_suffix: 249
