@@ -1,0 +1,16 @@
+---
+- name: Verify native sign-in and administrator access before releasing the private site
+  ansible.builtin.command:
+    argv: [python3, -c, "{{ lookup('file', role_path ~ '/files/provision.py') }}", login,
+           "{{ openwish_service.domain }}", "{{ homelab_nuc_ip }}", "{{ openwish_item }}", "{{ openwish_operator }}"]
+  delegate_to: ailab-ubuntu
+  become: false
+  no_log: true
+  diff: false
+  register: openwish_signin
+  changed_when: false
+  failed_when: false
+
+- ansible.builtin.assert:
+    that: openwish_signin.rc == 0
+    fail_msg: "{{ openwish_signin.stdout | default('Private login failed') }}"

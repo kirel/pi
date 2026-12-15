@@ -1,0 +1,63 @@
+---
+- name: Count accounts before first use
+  ansible.builtin.command:
+    argv: [docker, exec, openwish-database-1, psql, -U, openwish, -Atc, 'SELECT count(*) FROM "AspNetUsers"']
+  changed_when: false
+  register: openwish_users
+
+- name: Never claim an existing account
+  ansible.builtin.assert:
+    that: openwish_users.stdout == '0'
+
+- name: Provision only an empty instance through its first-user form
+  when: openwish_users.stdout == '0'
+  block:
+    - name: Save operator login in 1Password and register over private HTTPS
+      ansible.builtin.command:
+        argv: [python3, -c, "{{ lookup('file', role_path ~ '/files/provision.py') }}", register,
+               "{{ openwish_service.domain }}", "{{ homelab_nuc_ip }}", "{{ openwish_item }}", "{{ openwish_operator }}"]
+      delegate_to: ailab-ubuntu
+      become: false
+      no_log: true
+      diff: false
+      register: openwish_registration
+      failed_when: false
+    - ansible.builtin.assert:
+        that: openwish_registration.rc == 0
+        fail_msg: "{{ openwish_registration.stdout | default('Private registration failed') }}"
+
+- name: Activate only the newly provisioned local operator and close registration
+  ansible.builtin.command:
+    argv: [docker, exec, -i, openwish-database-1, psql, -X, -U, openwish, -v, ON_ERROR_STOP=1]
+    stdin: |
+      BEGIN;
+      LOCK TABLE "AspNetUsers" IN EXCLUSIVE MODE;
+      DO $$
+      BEGIN
+        IF (SELECT count(*) FROM "AspNetUsers") <> 1 OR NOT EXISTS (
+          SELECT 1 FROM "AspNetUsers" u JOIN "AspNetUserRoles" ur ON ur."UserId"=u."Id"
+          JOIN "AspNetRoles" r ON r."Id"=ur."RoleId"
+          WHERE u."Email"='{{ openwish_operator }}' AND r."Name"='Administrator'
+        ) THEN RAISE EXCEPTION 'Unexpected initial account'; END IF;
+      END $$;
+      UPDATE "AspNetUsers" SET "EmailConfirmed"=true WHERE "Email"='{{ openwish_operator }}';
+      INSERT INTO "InstanceSettings" ("Id","RegistrationMode","UpdatedOn") VALUES (1,'Closed',now())
+      ON CONFLICT ("Id") DO UPDATE SET "RegistrationMode"='Closed',"UpdatedOn"=now();
+      COMMIT;
+  no_log: true
+  diff: false
+
+- ansible.builtin.include_tasks: signin.yml
+
+- name: Record successful initialization without retaining credentials
+  ansible.builtin.copy:
+    content: "initialized\n"
+    dest: "{{ openwish_root }}/.initialized"
+    mode: '0600'
+
+- name: Release the site to LAN and Tailnet
+  ansible.builtin.include_tasks: route.yml
+  vars:
+    services: "{{ {'openwish': openwish_catalog_entry} }}"
+    openwish_edge: false
+    openwish_initial: false

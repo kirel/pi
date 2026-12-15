@@ -1,0 +1,25 @@
+---
+- name: Check Caddy and preserve every other live route before hot reload
+  ansible.builtin.command:
+    argv: [python3, -c, "{{ lookup('file', role_path ~ '/files/route.py') }}"]
+    stdin: >-
+      {{ dict(domain=openwish_service.domain, edge=openwish_edge, remove=(openwish_remove | default(false) | bool), check=ansible_check_mode,
+              path=('/opt/litellm-remote/Caddyfile' if openwish_edge else caddy_folder ~ '/Caddyfile'),
+              controller=hostvars['ailab-ubuntu'].ansible_host,
+              bootstrap=openwish_initial | default(false),
+              rendered=lookup('template', playbook_dir ~ '/roles/' ~
+                ('litellm_remote' if openwish_edge else 'caddy') ~ '/templates/Caddyfile.j2', lstrip_blocks=True)) | to_json }}
+  register: openwish_route
+  no_log: true
+  diff: false
+  check_mode: false
+  changed_when: openwish_route.stdout != 'converged'
+  failed_when: false
+
+- name: Report only the routing result
+  ansible.builtin.debug:
+    msg: "{{ openwish_route.stdout | default('render failed') }}"
+
+- name: Require a valid isolated route
+  ansible.builtin.assert:
+    that: openwish_route.rc | default(1) == 0

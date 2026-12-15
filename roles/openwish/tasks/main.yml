@@ -1,0 +1,29 @@
+---
+- name: Manage only the OpenWish application and the selected publication phase
+  when: inventory_hostname == 'homelab-nuc'
+  block:
+    - name: Stop only OpenWish and retain its data
+      when: openwish_phase == 'stop'
+      block:
+        - ansible.builtin.systemd_service:
+            name: openwish-backup.timer
+            state: stopped
+            enabled: false
+        - community.docker.docker_compose_v2:
+            project_src: "{{ openwish_root }}"
+            state: stopped
+          no_log: true
+    - ansible.builtin.import_tasks: app.yml
+      when: openwish_phase == 'app'
+    - ansible.builtin.include_tasks: private.yml
+      when: openwish_phase in ['bootstrap', 'private']
+    - ansible.builtin.include_tasks: backup.yml
+      when: openwish_phase in ['backup', 'app']
+    - ansible.builtin.include_tasks: verify.yml
+      when: openwish_phase == "verify" and not ansible_check_mode
+    - ansible.builtin.include_tasks: dns.yml
+      when: openwish_phase == 'public-dns'
+
+- name: Reconcile only the public OpenWish viewer on the existing listener
+  ansible.builtin.include_tasks: edge.yml
+  when: inventory_hostname == 'dashserv-m-1' and openwish_phase == 'edge'

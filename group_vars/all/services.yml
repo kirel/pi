@@ -178,6 +178,33 @@ services:
           path: '/api/timeline/bucket'
           query: 'albumId=[a-f0-9-]{36}&(key=[A-Za-z0-9_-]{67}|key=[a-fA-F0-9]{100}|slug=[A-Za-z0-9_-]+)&order=(asc|desc)&timeBucket=[0-9TZ.-]+(:|%3A)[0-9]{2}(:|%3A)[0-9.]+Z'
           authorize: /api/shared-links/me
+  openwish:
+    name: OpenWish
+    target: homelab-nuc.lan
+    domain: openwish.kirelabs.org
+    group: Family
+    http_port: 18723
+    public: false
+    dns_hosts_file: true
+    access_log: false
+    dns:
+      type: A
+      data: "{{ hostvars['dashserv-m-1'].ansible_host }}"
+      ttl: 300
+    public_ingress:
+      host: dashserv-m-1
+      upstream: 100.124.155.112:443
+      upstream_tls: true
+      form_cookies:
+        - .AspNetCore.Antiforgery.Dz-01v7HE9c
+        - OpenWish.PublicWishlist
+      allow:
+        - method: GET
+          path: &wishlist_path '/shared/wishlists/[A-F0-9]{64}'
+        - method: POST
+          path: *wishlist_path
+        - method: GET
+          path: '/(lib/bootstrap/dist/css/bootstrap[.]min[.]46ein0sx1k[.]css|theme[.]jxcbb9euv2[.]css|app[.]5hg82o9vfl[.]css|OpenWish[.]Web[.]f9gszsafin[.]styles[.]css|icons/app/openwish-app[.]svg)'
   uptime:
     name: Uptime Kuma
     group: Monitoring

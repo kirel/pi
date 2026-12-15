@@ -162,7 +162,7 @@
   ansible.builtin.set_fact:
     custom_cname_list: >-
       {%- set entries = [] -%}
-      {%- for service_name, props in services.items() if props.cad_mcp_port is not defined -%}
+      {%- for service_name, props in services.items() if props.cad_mcp_port is not defined and not props.dns_hosts_file | default(false) -%}
         {%- set cname = props.domain | default(service_name ~ '.lan') -%}
         {%- set proxy = props.dns_target | default("homelab-nuc.lan") -%}
         {%- set _ = entries.append(cname ~ ',' ~ proxy) -%}
@@ -303,3 +303,21 @@
   ansible.builtin.assert:
     that:
       - output.containers | selectattr('Name', 'equalto', 'pihole') | map(attribute='State') | list | first == 'running'
+
+- name: Serve catalog hosts from the existing watched hosts directory
+  ansible.builtin.copy:
+    content: "{{ homelab_nuc_ip }} {{ item.domain }}\n"
+    dest: "{{ pihole_config_folder }}/hosts/{{ item.domain }}.list"
+    mode: "0644"
+  loop: "{{ services.values() | selectattr('dns_hosts_file', 'defined') | selectattr('dns_hosts_file') | list }}"
+  loop_control:
+    label: "{{ item.domain }}"
+  when: not (openwish_remove | default(false) | bool and item.domain == services.openwish.domain)
+  tags: [openwish-dns]
+
+- name: Withdraw only the private OpenWish hosts entry on rollback
+  ansible.builtin.file:
+    path: "{{ pihole_config_folder }}/hosts/{{ services.openwish.domain }}.list"
+    state: absent
+  when: openwish_remove | default(false) | bool
+  tags: [openwish-dns]

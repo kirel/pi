@@ -1,0 +1,9 @@
+---
+openwish_root: "{{ config_root }}/openwish"
+openwish_service: "{{ services.openwish }}"
+# 0.28.0, d9514dd4b8e786624754078276da460b62e5bc50
+openwish_image: ghcr.io/mitch-b/openwish-web:202612@sha256:6523040b0fffdcb06d2f3ec13885cba42f50e0cab5ca88f2246f2a6dbb25de30
+openwish_postgres: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+openwish_operator: admin@openwish.invalid
+openwish_item: OpenWish Administrator
+openwish_phase: app

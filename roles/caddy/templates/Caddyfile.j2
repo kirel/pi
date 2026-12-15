@@ -115,7 +115,9 @@ danishkirel.asuscomm.com {
                 }
         }
         {% endif %}
+{% if props.access_log | default(true) %}
         log
+{% endif %}
 }
 {% endfor %}
 

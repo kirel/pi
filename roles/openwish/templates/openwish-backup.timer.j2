@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh the OpenWish backup before Borg runs
+
+[Timer]
+OnCalendar=*-*-* *:45:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

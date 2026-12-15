@@ -1,0 +1,27 @@
+---
+- name: Change only the test list guest options
+  ansible.builtin.command:
+    argv: "{{ sql_command }}"
+    stdin: |
+      UPDATE "Wishlists" SET {{ '"PublicShareToken"=NULL' if guest_mode == 'revoked' else '"AllowGuestReservations"=true,"AllowGuestPurchases"=true' }}
+      WHERE "Name"='{{ fixture_name }}' AND "OwnerId"=(SELECT "Id" FROM "AspNetUsers" WHERE "Email"='{{ openwish_operator }}');
+  when: guest_mode != 'off'
+  no_log: true
+
+- name: Verify public guest flow from outside the Tailnet
+  ansible.builtin.command:
+    argv: ["{{ probe_root }}/.venv/bin/python", "{{ role_path }}/files/guest.py", "{{ services.openwish.dns.data }}", "{{ guest_mode }}", "{{ openwish_probe | default('dns') }}"]
+    stdin: "{{ guest.stdout }}"
+  environment:
+    PLAYWRIGHT_BROWSERS_PATH: "{{ probe_root }}/browsers"
+  delegate_to: localhost
+  become: false
+  register: outcome
+  no_log: true
+  changed_when: false
+  failed_when: false
+
+- ansible.builtin.debug:
+    msg: "{{ outcome.stdout | replace('\n',' ') }}"
+- ansible.builtin.assert:
+    that: outcome.rc == 0

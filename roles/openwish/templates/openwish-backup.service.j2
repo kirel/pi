@@ -1,0 +1,10 @@
+[Unit]
+Description=Prepare a consistent OpenWish database dump for Borg
+After=docker.service
+
+[Service]
+Type=oneshot
+UMask=0077
+WorkingDirectory={{ openwish_root }}
+ExecStart=/bin/sh -ec 'docker exec openwish-database-1 pg_dump -Fc -U openwish openwish > database.tmp && docker exec -i openwish-database-1 pg_restore --list < database.tmp > /dev/null && mv database.tmp database.dump'
+ExecStopPost=/usr/bin/rm -f database.tmp

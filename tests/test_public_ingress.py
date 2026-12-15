@@ -24,7 +24,8 @@ def matches(method, uri):
 class PublicIngressTest(unittest.TestCase):
     def test_only_explicit_services_and_no_implicit_public_grant(self):
         names = [name for name, service in SERVICES.items() if 'public_ingress' in service]
-        self.assertEqual(names, ['immich'])
+        self.assertEqual(names, ['immich', 'openwish'])
+        self.assertFalse(SERVICES['openwish']['public'])
         self.assertFalse(SERVICES['immich']['public'])
         self.assertNotIn('dns_target', SERVICES['immich'])
 
@@ -56,6 +57,23 @@ class PublicIngressTest(unittest.TestCase):
         self.assertIn('uri /verify', guarded)
         self.assertLess(guarded.index('forward_auth'), guarded.index('respond "[]" 200'))
         self.assertNotIn('reverse_proxy', guarded)
+
+    def test_openwish_guest_forms_only(self):
+        edge = SERVICES['openwish']['public_ingress']
+        self.assertTrue(edge['upstream_tls'])
+        self.assertEqual(edge['form_cookies'], ['.AspNetCore.Antiforgery.Dz-01v7HE9c',
+                                                'OpenWish.PublicWishlist'])
+        share = '/shared/wishlists/' + 'A' * 64
+
+        def methods(uri):
+            return [r['method'] for r in edge['allow'] if re.fullmatch(r['path'], uri)]
+
+        self.assertEqual(methods(share), ['GET', 'POST'])
+        self.assertEqual(methods('/icons/app/openwish-app.svg'), ['GET'])
+        for uri in ['/', '/Account/Register', '/Account/Login', '/admin', '/mcp',
+                    '/oauth/authorize', '/api/wishlists', '/setup', '/wishlists',
+                    share + '?x=1', share[:-1], share + '/edit']:
+            self.assertEqual(methods(uri), [])
 
     def test_view_and_password(self):
         self.assertEqual(len(matches('GET', f'/share/{KEY}')), 1)

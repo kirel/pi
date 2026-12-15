@@ -1,0 +1,23 @@
+---
+- name: Keep the public site separate from private authentication
+  ansible.builtin.assert:
+    that:
+      - not services.openwish.public
+      - services.openwish.public_ingress.upstream_tls
+      - services.openwish.public_ingress.host == inventory_hostname
+      - services.openwish.public_ingress.form_cookies == ['.AspNetCore.Antiforgery.Dz-01v7HE9c', 'OpenWish.PublicWishlist']
+      - services.openwish.public_ingress.allow | selectattr('method','equalto','POST') | map(attribute='path') | list == ['/shared/wishlists/[A-F0-9]{64}']
+
+- name: Limit rollback to this public site
+  ansible.builtin.set_fact:
+    openwish_catalog_entry: "{{ services.openwish }}"
+    openwish_edge_catalog: >-
+      {{ services | dict2items | rejectattr('key','equalto','openwish') | list | items2dict
+         if openwish_remove | default(false) | bool else services }}
+
+- name: Validate the separate public listener
+  ansible.builtin.include_tasks: route.yml
+  vars:
+    openwish_edge: true
+    openwish_service: "{{ openwish_catalog_entry }}"
+    services: "{{ openwish_edge_catalog }}"

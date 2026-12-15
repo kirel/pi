@@ -69,12 +69,17 @@ https://{{ service.domain }}:8443 {
         >X-Content-Type-Options nosniff
     }
     route {
-{% if edge.cookie is defined %}
+{% if edge.form_cookies is defined %}
+        vars allowed_cookie "{% for name in edge.form_cookies %}{{ name }}={http.request.cookie.{{ name }}}{% if not loop.last %}; {% endif %}{% endfor %}"
+{% elif edge.cookie is defined %}
         vars allowed_cookie "{{ edge.cookie }}={http.request.cookie.{{ edge.cookie }}}"
 {% endif %}
 {% for rule in edge.allow %}
         @allow{{ loop.index }} {
             method {{ rule.method }}
+{% if edge.form_cookies is defined and rule.method == 'POST' %}
+            header Content-Type application/x-www-form-urlencoded
+{% endif %}
             expression `{http.request.orig_uri}.matches(r'^{{ rule.path }}{% if rule.query is defined %}[?]{{ rule.query }}{% endif %}$')`
         }
         handle @allow{{ loop.index }} {
@@ -90,7 +95,19 @@ https://{{ service.domain }}:8443 {
 {% else %}
             reverse_proxy {{ edge.upstream }} {
                 import public_headers
+{% if edge.upstream_tls | default(false) %}
+                header_up Host {{ service.domain }}
+                transport http {
+                    tls
+                    tls_server_name {{ service.domain }}
+                }
+{% endif %}
+{% if edge.form_cookies is defined %}
 {% if rule.method == 'POST' %}
+                header_up Content-Type application/x-www-form-urlencoded
+{% endif %}
+                header_down Set-Cookie "^(.+)$" "$1; Secure"
+{% elif rule.method == 'POST' %}
                 header_up Content-Type application/json
                 header_down Set-Cookie "^(.+)$" "$1; Secure"
 {% else %}

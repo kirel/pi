@@ -1,0 +1,50 @@
+---
+- ansible.builtin.include_tasks: signin.yml
+
+- name: Set up a disposable guest test with a unique marker
+  ansible.builtin.set_fact:
+    fixture_name: "OpenWishSmoke-{{ lookup('password', '/dev/null length=20 chars=ascii_letters') }}"
+    sql_command: [docker, exec, -i, openwish-database-1, psql, -X, -U, openwish, -Atq, -v, ON_ERROR_STOP=1]
+
+- name: Verify native sharing and always remove the synthetic records
+  block:
+    - name: Create a synthetic list and two items
+      ansible.builtin.command:
+        argv: "{{ sql_command }}"
+        stdin: |
+          WITH fixture AS (
+            INSERT INTO "Wishlists" ("Name","OwnerId","IsCollaborative","Deleted","PublicShareToken","IsPrivate","IsFriendsOnly","AllowGuestReservations","AllowGuestPurchases")
+            SELECT '{{ fixture_name }}',"Id",false,false,upper(replace(gen_random_uuid()::text || gen_random_uuid()::text,'-','')),false,false,false,false
+            FROM "AspNetUsers" WHERE "Email"='{{ openwish_operator }}' RETURNING "Id","PublicShareToken"
+          ), items AS (
+            INSERT INTO "WishlistItems" ("Name","WishlistId","IsPrivate","Deleted","IsHiddenFromOwner")
+            SELECT x.name,f."Id",x.private,false,false FROM fixture f CROSS JOIN (VALUES ('SyntheticGuest',false),('SyntheticPrivate',true)) x(name,private)
+          ) SELECT "PublicShareToken" FROM fixture;
+      register: guest
+      no_log: true
+      diff: false
+      failed_when: guest.rc != 0 or guest.stdout | length != 64
+
+    - name: Test native forms and revocation
+      ansible.builtin.include_tasks: guest.yml
+      loop: ['off', 'on', 'revoked']
+      loop_control:
+        loop_var: guest_mode
+  always:
+    - name: Remove only this run's test records and verify absence
+      ansible.builtin.command:
+        argv: "{{ sql_command }}"
+        stdin: |
+          BEGIN;
+          CREATE TEMP TABLE fixture AS SELECT "Id" FROM "Wishlists" WHERE "Name"='{{ fixture_name }}' AND "OwnerId"=(SELECT "Id" FROM "AspNetUsers" WHERE "Email"='{{ openwish_operator }}');
+          CREATE TEMP TABLE ideas AS SELECT "Id" FROM "WishlistItems" WHERE "WishlistId" IN (SELECT * FROM fixture);
+          DELETE FROM "ItemReservations" WHERE "WishlistItemId" IN (SELECT * FROM ideas);
+          DELETE FROM "WishlistItems" WHERE "Id" IN (SELECT * FROM ideas);
+          DELETE FROM "Wishlists" WHERE "Id" IN (SELECT * FROM fixture);
+          COMMIT;
+          SELECT (SELECT count(*) FROM "Wishlists" WHERE "Id" IN (SELECT * FROM fixture)) +
+                 (SELECT count(*) FROM "WishlistItems" WHERE "Id" IN (SELECT * FROM ideas)) +
+                 (SELECT count(*) FROM "ItemReservations" WHERE "WishlistItemId" IN (SELECT * FROM ideas));
+      register: cleaned
+      failed_when: cleaned.rc != 0 or cleaned.stdout != '0'
+      no_log: true

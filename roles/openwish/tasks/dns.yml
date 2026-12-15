@@ -1,0 +1,23 @@
+---
+- name: Select one public DNS record
+  ansible.builtin.set_fact:
+    openwish_record: >-
+      {{ services.openwish | combine({'dns': {'state': 'absent' if openwish_remove | default(false) | bool else 'present'}}, recursive=true) }}
+
+- name: Reconcile only the public OpenWish A record
+  ansible.builtin.include_role:
+    name: regfish_dns
+    apply:
+      tags: [openwish]
+      no_log: true
+  vars:
+    regfish_dns_zones:
+      kirelabs.org: []
+    services: "{{ {'openwish': openwish_record} }}"
+
+- name: Check the scoped plan
+  ansible.builtin.assert:
+    that:
+      - _regfish_plan.changes | length <= 1
+      - _regfish_desired['kirelabs.org'] | length == 1
+      - _regfish_desired['kirelabs.org'][0].name == 'openwish.kirelabs.org.'

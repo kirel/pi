@@ -1,0 +1,48 @@
+name: openwish
+services:
+  database:
+    image: {{ openwish_postgres }}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openwish
+      POSTGRES_DB: openwish
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?missing database password}
+    volumes:
+      - /var/lib/openwish/postgresql:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "openwish", "-d", "openwish"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  web:
+    image: {{ openwish_image }}
+    restart: unless-stopped
+    user: "1654:1654"
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:{{ openwish_service.http_port }}:8080"
+    volumes:
+      - ./keys:/key-ring
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      AllowedHosts: "{{ openwish_service.domain }}"
+      ConnectionStrings__OpenWish: "Host=database;Database=openwish;Username=openwish;Password=${DB_PASSWORD:?missing database password}"
+      OpenWishSettings__OwnDatabaseUpgrades: "true"
+      OpenWishSettings__DataProtectionKeysPath: /key-ring
+      OpenWishSettings__BaseUri: "https://{{ openwish_service.domain }}/"
+      OpenWishSettings__Integrations__Mcp__Enabled: "true"
+      ForwardedHeaders__KnownProxies__0: 10.209.0.1
+      Logging__LogLevel__Default: Warning
+      Logging__LogLevel__Microsoft: Warning
+      Logging__LogLevel__Microsoft.AspNetCore.Hosting.Diagnostics: None
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.209.0.0/28
+          gateway: 10.209.0.1

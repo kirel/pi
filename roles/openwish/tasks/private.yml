@@ -1,0 +1,24 @@
+---
+- name: Detect completed first run
+  ansible.builtin.stat:
+    path: "{{ openwish_root }}/.initialized"
+  register: openwish_initialized
+
+- name: Require explicit private initialization
+  ansible.builtin.assert:
+    that: openwish_initialized.stat.exists or openwish_phase == 'bootstrap'
+
+- name: Select the single private catalog entry
+  ansible.builtin.set_fact:
+    openwish_catalog_entry: "{{ services.openwish }}"
+
+- name: Publish initially to the credential controller only
+  ansible.builtin.include_tasks: route.yml
+  vars:
+    services: "{{ {'openwish': openwish_catalog_entry} }}"
+    openwish_edge: false
+    openwish_initial: "{{ not openwish_initialized.stat.exists }}"
+
+- name: Initialize a new local operator once
+  ansible.builtin.include_tasks: bootstrap.yml
+  when: not ansible_check_mode and not openwish_initialized.stat.exists

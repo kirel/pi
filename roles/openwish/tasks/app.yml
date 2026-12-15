@@ -1,0 +1,69 @@
+---
+- name: Check for existing database credentials
+  ansible.builtin.stat:
+    path: "{{ openwish_root }}/.env"
+  register: openwish_password
+
+- name: Check whether database already exists
+  ansible.builtin.stat:
+    path: /var/lib/openwish/postgresql/18/docker/PG_VERSION
+  register: openwish_database
+
+- name: Refuse implicit database credential replacement
+  ansible.builtin.assert:
+    that: openwish_password.stat.exists or not openwish_database.stat.exists
+
+- name: Prepare private persistent directories
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    mode: "{{ item.mode | default('0700') }}"
+  loop:
+    - { path: "{{ openwish_root }}", owner: root }
+    - { path: "{{ openwish_root }}/keys", owner: "1654" }
+    - { path: /var/lib/openwish, owner: root }
+    - { path: /var/lib/openwish/postgresql, owner: root, mode: '0755' }
+
+- name: Generate the internal database credential once on the NUC
+  ansible.builtin.shell: |
+    set -eu
+    umask 077
+    key=$(openssl rand -hex 36)
+    printf 'DB_PASSWORD=%s\n' "$key" > .env
+  args:
+    chdir: "{{ openwish_root }}"
+    creates: "{{ openwish_root }}/.env"
+  when: not openwish_password.stat.exists and not ansible_check_mode
+  no_log: true
+  diff: false
+
+- name: Install pinned OpenWish Compose definition
+  ansible.builtin.template:
+    src: compose.yaml.j2
+    dest: "{{ openwish_root }}/compose.yaml"
+    mode: '0600'
+  when: not ansible_check_mode or openwish_password.stat.exists
+
+- name: Reconcile only the two OpenWish containers
+  community.docker.docker_compose_v2:
+    project_src: "{{ openwish_root }}"
+    pull: missing
+    wait: true
+    wait_timeout: 120
+  when: not ansible_check_mode or openwish_password.stat.exists
+  no_log: true
+  diff: false
+
+- name: Require the application to serve the login page privately
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ openwish_service.http_port }}/Account/Login"
+    headers:
+      Host: "{{ openwish_service.domain }}"
+    status_code: 200
+  register: openwish_ready
+  until: openwish_ready.status == 200
+  retries: 24
+  delay: 3
+  when: not ansible_check_mode
+  no_log: true
