@@ -41,7 +41,10 @@ cloud_security_ssh_kbd_interactive_authentication: "no"
 # Docker host on a public VPS: allow container ingress only via trusted paths
 # such as tailscale0 unless explicitly opened later.
 cloud_security_docker_user_firewall_enabled: true
-cloud_security_docker_published_tcp_services: []
+cloud_security_docker_published_tcp_services: >-
+  {{ [{'address': ansible_host, 'port': 443, 'container_port': 8443}]
+     if services.values() | selectattr('public_ingress', 'defined')
+        | selectattr('public_ingress.host', 'equalto', inventory_hostname) | list else [] }}
 
 # Permit direct encrypted Tailscale transport, including IPv6 from the mobile LAN.
 cloud_security_ufw_allow_udp_ports: [41641]

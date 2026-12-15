@@ -1,0 +1,126 @@
+---
+# Keep the LAN CNAME independent of the public record. The only NUC change is
+# the service catalog's normal internal_only ACL, applied to this site alone.
+- name: Reconcile the existing Immich split DNS entry
+  hosts: homelab,nameserver
+  gather_facts: false
+  become: true
+  tags: [private]
+  tasks:
+    - name: Require existing Pi-hole service mapping without recreating either resolver
+      ansible.builtin.command: docker exec pihole pihole-FTL --config dns.cnameRecords
+      register: local_names
+      check_mode: false
+      changed_when: false
+      failed_when: (services.immich.domain ~ ',' ~ services.immich.dns_target | default('homelab-nuc.lan')) not in local_names.stdout
+      no_log: true
+      diff: false
+
+- name: Apply only the private Immich Caddy policy
+  hosts: homelab
+  become: true
+  gather_facts: false
+  tags: [private]
+  tasks:
+    - name: Verify the full active HTTP configuration and hot reload only a scoped change
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - |
+            import json, os, pathlib, re, subprocess, tempfile
+            domain = '{{ services.immich.domain }}'
+            assert not {{ services.immich.public | bool | ternary('True','False') }}
+            path = pathlib.Path('{{ caddy_folder }}/Caddyfile')
+            old = path.read_bytes()
+            def cmd(action, data):
+                return subprocess.run(['docker','exec','-i','caddy','caddy',action,
+                                       '--config','-','--adapter','caddyfile'],
+                                      input=data,capture_output=True,check=True).stdout
+            def live():
+                return json.loads(subprocess.check_output(['curl','-fsS','--max-time','5',
+                                  'http://localhost:2019/config/apps/http/servers/']))
+            def adapt(data):
+                return json.loads(cmd('adapt', data))['apps']['http']['servers']
+            assert live() == adapt(old)
+            site, = re.finditer(rb'(?ms)^'+re.escape(domain.encode())+rb' \{.*?^\}', old)
+            if b'import internal_only' in site.group():
+                print('converged')
+                raise SystemExit
+            data = old[:site.end()-1] + b'        import internal_only\n' + old[site.end()-1:]
+            cmd('validate',data)
+            expected = adapt(data)
+            if {{ ansible_check_mode | ternary('True','False') }}:
+                print('planned')
+                raise SystemExit
+            backup = pathlib.Path(tempfile.mkdtemp(dir='/var/backups',prefix='immich-ingress-'))
+            (backup/'Caddyfile').write_bytes(old)
+            (backup/'Caddyfile').chmod(0o600)
+            def write(data):
+                with path.open('r+b') as f:
+                    f.write(data); f.truncate(); f.flush(); os.fsync(f.fileno())
+                cmd('reload',data)
+            try:
+                write(data)
+                assert live() == expected
+            except Exception:
+                write(old)
+                raise
+            print('changed',backup)
+      register: private_result
+      no_log: true
+      diff: false
+      changed_when: private_result.stdout != 'converged'
+      check_mode: false
+    - ansible.builtin.debug:
+        msg: "{{ private_result.stdout }}"
+
+# Never run DNS as an implicit side effect of a private reconciliation.
+- name: Switch just the public Immich record after external validation
+  hosts: homelab
+  connection: local
+  gather_facts: false
+  tags: [never, public-dns]
+  vars:
+    dns_direction: plan
+  tasks:
+    - name: Capture the sole destination and previous record
+      ansible.builtin.set_fact:
+        share_a: "{{ services.immich.dns | combine({'name': services.immich.domain}) }}"
+        share_cname:
+          name: "{{ services.immich.domain }}"
+          type: CNAME
+          data: "{{ regfish_dns_home_target }}"
+          ttl: 600
+    - name: Require an explicit deployment or rollback
+      ansible.builtin.assert:
+        that:
+          - dns_direction in ['publish','rollback']
+          - share_a.type == 'A' and share_a.data == hostvars['dashserv-m-1'].ansible_host
+          - share_a.name == 'immich.kirelabs.org'
+    - name: Remove only the exact old record before changing type
+      ansible.builtin.include_role:
+        name: regfish_dns
+        apply:
+          tags: [public-dns]
+          no_log: true
+      vars:
+        services: {}
+        regfish_dns_zones:
+          kirelabs.org:
+            - "{{ (share_cname if dns_direction == 'publish' else share_a) | combine({'state':'absent'}) }}"
+    - name: Report the scoped removal plan
+      ansible.builtin.debug:
+        msg: "{{ _regfish_plan.changes | map(attribute='record') | list }}"
+    - name: Install and verify the single destination after removal
+      ansible.builtin.include_role:
+        name: regfish_dns
+        apply:
+          tags: [public-dns]
+          no_log: true
+      vars:
+        services: {}
+        regfish_dns_zones:
+          kirelabs.org:
+            - "{{ share_a if dns_direction == 'publish' else share_cname }}"
+      when: not ansible_check_mode or _regfish_plan.changes | length == 0

@@ -130,11 +130,47 @@ services:
     http_port: "{{ immich_http_port }}"
     domain: immich.kirelabs.org
     dns:
-      type: CNAME
-      data: "{{ regfish_dns_home_target }}"
+      type: A
+      data: "{{ hostvars['dashserv-m-1'].ansible_host }}"
+      ttl: 300
     group: Media
     icon: immich
-    public: true
+    public: false
+    public_ingress:
+      host: dashserv-m-1
+      upstream: "100.124.155.112:{{ immich_http_port }}"
+      cookie: immich_shared_link_token
+      # Full original URI patterns, including the native viewer's query order.
+      # Never accept sessionKey, apiKey, arbitrary filters or multiple credentials.
+      allow:
+        - method: GET
+          path: '/(share/[A-Za-z0-9_-]{67}|share/[a-fA-F0-9]{100}|s/[A-Za-z0-9_-]+)(/photos/[a-f0-9-]{36})?'
+        - method: GET
+          path: '/_app/immutable/((entry|chunks|nodes)/[A-Za-z0-9_.-]+[.]js|assets/[A-Za-z0-9_.-]+[.](css|ttf|svg|woff2))'
+        - method: GET
+          path: '/api/server/(config|features)'
+        - method: GET
+          path: '/api/shared-links/me'
+          query: &share_query '(key=[A-Za-z0-9_-]{67}|key=[a-fA-F0-9]{100}|slug=[A-Za-z0-9_-]+)'
+        - method: POST
+          path: '/api/shared-links/login'
+          query: *share_query
+        - method: GET
+          path: '/api/assets/[a-f0-9-]{36}'
+          query: *share_query
+          authorize: /api/shared-links/me
+        - method: GET
+          path: '/api/assets/[a-f0-9-]{36}/thumbnail'
+          query: '(key=[A-Za-z0-9_-]{67}|key=[a-fA-F0-9]{100}|slug=[A-Za-z0-9_-]+)(&size=(thumbnail|preview))?(&c=([A-Za-z0-9_+/-]|%2[BbFf]|%3[Dd]){1,64})?(&edited=(true|false))?'
+          authorize: /api/shared-links/me
+        - method: GET
+          path: '/api/timeline/buckets'
+          query: 'albumId=[a-f0-9-]{36}&(key=[A-Za-z0-9_-]{67}|key=[a-fA-F0-9]{100}|slug=[A-Za-z0-9_-]+)&order=(asc|desc)'
+          authorize: /api/shared-links/me
+        - method: GET
+          path: '/api/timeline/bucket'
+          query: 'albumId=[a-f0-9-]{36}&(key=[A-Za-z0-9_-]{67}|key=[a-fA-F0-9]{100}|slug=[A-Za-z0-9_-]+)&order=(asc|desc)&timeBucket=[0-9TZ.-]+(:|%3A)[0-9]{2}(:|%3A)[0-9.]+Z'
+          authorize: /api/shared-links/me
   uptime:
     name: Uptime Kuma
     group: Monitoring

@@ -73,7 +73,7 @@ $IPTABLES -w -A "$CHAIN" -s {{ cidr | quote }} -j RETURN
 
 # Only explicitly published public services may pass the external ingress guard.
 {% for service in cloud_security_docker_published_tcp_services %}
-$IPTABLES -w -A "$CHAIN" -p tcp -m conntrack --ctdir ORIGINAL --ctorigdst {{ service.address | quote }} --ctorigdstport {{ service.port | int }} -j RETURN
+$IPTABLES -w -A "$CHAIN" -p tcp -m conntrack --ctdir ORIGINAL --ctorigdst {{ service.address | quote }} --ctorigdstport {{ service.port | int }}{% if service.container_port is defined %} --dport {{ service.container_port | int }}{% endif %} -j RETURN
 {% endfor %}
 
 {% if cloud_security_docker_log_dropped | bool %}
