@@ -123,6 +123,7 @@ litellm_mcp_site_owners:
   hamcp: local
   home_assistant: local
   immich: local
+  openwish: local
   n8n: remote
   shopping: remote
   todoist: remote
@@ -139,6 +140,23 @@ litellm_mcp_selected_servers: >-
   {{ litellm_mcp_servers | litellm_mcp_for_site(litellm_mcp_site_owners, litellm_mcp_site, litellm_mcp_retained_servers) }}
 
 litellm_mcp_servers:
+  openwish:
+    # Registered via the local management API for a stable server ID without
+    # restarting the proxy. Do not also register a config-file copy.
+    managed_by_api: true
+    url: "https://{{ services.openwish.domain }}/mcp"
+    transport: http
+    auth_type: oauth2
+    oauth2_flow: authorization_code
+    credentials:
+      scopes: [wishlist.items]
+      upstream_resource: "https://{{ services.openwish.domain }}/mcp"
+    allowed_tools: "{{ access_policy.local_mcp_key_grants.openwish.tools }}"
+    allow_all_keys: false
+    available_on_public_internet: false
+    delegate_auth_to_upstream: false
+    oauth_passthrough: false
+    dcr_bridge: false
   freecad:
     transport: http
     url: "https://{{ services.freecad.domain }}/mcp"

@@ -17,6 +17,37 @@ pending separate scoped cleanup; they no longer provide a running WebUI.
 
 The old standalone `mcp-proxy` container is no longer deployed. MCP servers are defined in `litellm_mcp_servers` in [defaults/main.yml](defaults/main.yml). The LiteLLM template, image preinstalls and stdio allowlist are generated from that catalog; add servers there, not directly in the template.
 
+### OpenWish personal read pilot
+
+The local catalog entry uses LiteLLM's management API. The proxy loads it
+from its database, so never add a second YAML server. The explicit tag
+reconciles this server and one unified access group without a restart.
+The key is selected by exact alias and checked against its team and SSO
+subject. Team grants would also reach other keys. OAuth credentials belong
+to a user and server pair, independently of the key name.
+
+```sh
+uv run ansible-playbook setup.yml --limit litellm_local --tags openwish-mcp --check
+uv run ansible-playbook setup.yml --limit litellm_local --tags openwish-mcp
+```
+
+Sign in with personal Pocket ID at
+[Integrations](https://litellm.kirelabs.org/ui/chat/integrations/), then select
+MCP Servers → openwish → Connect. OpenWish redirects to the gateway's
+`/callback`, which returns to `/ui/mcp/oauth/callback`. The user chooses
+the lists. The gateway restricts the native scope to the two read tools.
+Keep the OpenWish selector separate. Including an unconnected OAuth server
+in mixed discovery can return 401 for the entire request.
+
+After consent check `/mcp-rest/tools/list?server_id=openwish` with the
+personal key, and confirm the other agents still receive 403. Then check
+isolated native discovery using `x-mcp-servers: openwish`. The bare-metal
+client configuration remains user-managed. No agent restart is part of
+this role. For rollback disconnect in Integrations first, then run the
+same tag with `-e openwish_mcp_action=withdraw` in check mode before
+applying it. Withdrawal removes the dedicated group and server.
+
+
 ## NUC Autoheal and the Gluetun exception
 
 The `autoheal` service watches the whole NUC, not just this Compose project.

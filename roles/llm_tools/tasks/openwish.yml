@@ -1,0 +1,37 @@
+---
+- name: Require a personal SSO binding and a local-only read pilot
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname in groups['litellm_local']
+      - litellm_mcp_site == 'local'
+      - litellm_mcp_site_owners.openwish == 'local'
+      - litellm_mcp_selected_servers.openwish.managed_by_api
+      - access_policy.local_mcp_key_grants.openwish.client == 'hermes'
+      - access_policy.login.oauth_bindings.hermes == 'daniel'
+      - access_policy.clients.hermes.owner == 'daniel'
+      - openwish_mcp_action | default('ensure') in ['ensure', 'withdraw']
+
+- name: Reconcile only the database-backed MCP server and single-key group over loopback
+  ansible.builtin.command:
+    argv: [docker, exec, -i, "{{ litellm_proxy_container_name }}", python, -c,
+           "{{ lookup('file', role_path ~ '/files/openwish.py') }}"]
+    stdin: >-
+      {{ dict(server=litellm_mcp_selected_servers.openwish,
+              alias=access_policy.local_mcp_key_grants.openwish.client,
+              team=access_policy.clients.hermes.team_id,
+              user=access_policy.login.identities.daniel.id,
+              port=litellm_proxy_port_container,
+              check=ansible_check_mode,
+              withdraw=(openwish_mcp_action | default('ensure') == 'withdraw')) | to_json }}
+  check_mode: false
+  diff: false
+  no_log: true
+  register: openwish_result
+  changed_when: "'change' in openwish_result.stdout"
+  failed_when: false
+
+- name: Require a verified server and exact key membership
+  ansible.builtin.assert:
+    that: openwish_result.rc == 0
+    success_msg: "{{ openwish_result.stdout }}"
+    fail_msg: "{{ openwish_result.stdout | default('Pilot check failed') }}"

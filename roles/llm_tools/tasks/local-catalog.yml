@@ -8,6 +8,7 @@
       ['url', 'transport', 'command', 'args', 'access_groups', 'timeout', 'connect_timeout'])
       | items2dict}) }}
   loop: "{{ litellm_mcp_servers | dict2items }}"
+  when: not item.value.managed_by_api | default(false)
   no_log: true
 
 - name: Reconcile public routes while preserving destination authentication
@@ -18,7 +19,7 @@
       config_root ~ '/litellm/config.yaml'] +
       (['--apply'] if not ansible_check_mode else []) }}
     stdin: >-
-      {{ {'manifest': local_mcp_manifest, 'owners': litellm_mcp_site_owners,
+      {{ {'manifest': local_mcp_manifest, 'owners': litellm_mcp_site_owners | dict2items | selectattr('key', 'in', local_mcp_manifest) | list | items2dict,
       'site': litellm_mcp_site,
       'approved_removals': litellm_local_mcp_approved_removals | default([]),
       'retained_servers': litellm_mcp_retained_servers | default([])} | to_json }}

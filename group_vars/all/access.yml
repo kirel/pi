@@ -82,6 +82,12 @@ access_policy:
       sites:
       - remote
       manage_mcp: false
+  # Unified access groups attach directly to one key. Never project these
+  # onto team permissions, which are inherited by other keys like pi-local.
+  local_mcp_key_grants:
+    openwish:
+      client: hermes
+      tools: [list_wishlists, list_ideas]
   client_groups:
     cad_desktop_client:
       members: [hermes-cad]

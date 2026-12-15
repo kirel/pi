@@ -139,7 +139,7 @@ litellm_settings:
   drop_params: true
 
 mcp_servers:
-{% for server_name, server in litellm_mcp_selected_servers.items() %}
+{% for server_name, server in litellm_mcp_selected_servers.items() if not server.get("managed_by_api", false) %}
   {{ server_name }}:
 {{ (server | dict2items | rejectattr('key', 'equalto', 'install') | items2dict) | to_json(vault_to_text=True) | from_json | to_nice_yaml(indent=4, sort_keys=False, width=1000) | indent(4, true) }}
 {% endfor %}

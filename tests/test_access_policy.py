@@ -79,7 +79,21 @@ class AccessPolicyTest(unittest.TestCase):
                   if c.get('mcp_servers') and c.get('include_shared_servers', True)}
         self.assertEqual(set(access_server_groups(self.policy, 'diyfpv')), groups)
         for server in self.owners:
-            self.assertTrue(access_server_groups(self.policy, server))
+            if server in self.policy['local_mcp_key_grants']:
+                with self.assertRaises(AnsibleFilterError):
+                    access_server_groups(self.policy, server)
+            else:
+                self.assertTrue(access_server_groups(self.policy, server))
+
+    def test_openwish_is_key_only_and_read_only(self):
+        grant = self.policy['local_mcp_key_grants']['openwish']
+        self.assertEqual(grant, {'client': 'hermes', 'tools': ['list_wishlists', 'list_ideas']})
+        self.assertEqual(self.owners['openwish'], 'local')
+        self.assertEqual(self.policy['login']['oauth_bindings'][grant['client']], 'daniel')
+        # Until consent a mixed request also gets 401. Keep existing selections intact.
+        for alias in self.policy['clients']:
+            for site in ('local', 'remote'):
+                self.assertNotIn('openwish', access_selection(self.policy, alias, self.owners, site).split(','))
 
     def test_better_mealie_is_the_only_recipe_server(self):
         self.assertEqual(self.policy['capabilities']['recipes']['mcp_servers'], ['mealie'])

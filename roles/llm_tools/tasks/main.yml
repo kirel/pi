@@ -306,3 +306,8 @@
 - name: Preserve regular backups after the gateway host move
   ansible.builtin.import_tasks: backup.yml
   tags: [litellm-local-backup]
+
+- name: Manage the isolated local OpenWish pilot only on explicit request
+  ansible.builtin.import_tasks: openwish.yml
+  when: "'openwish-mcp' in ansible_run_tags"
+  tags: [openwish-mcp]

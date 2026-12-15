@@ -36,6 +36,24 @@ class MCPSitesTest(unittest.TestCase):
             self.assertEqual(env.from_string(before).render(self.defaults),
                              env.from_string(source).render(self.defaults))
 
+    def test_openwish_has_one_local_api_registration_and_no_yaml_copy(self):
+        server = self.catalog['openwish']
+        self.assertIs(server['managed_by_api'], True)
+        self.assertEqual(self.owners['openwish'], 'local')
+        self.assertEqual(server['auth_type'], 'oauth2')
+        self.assertEqual(server['oauth2_flow'], 'authorization_code')
+        self.assertEqual(server['credentials'], {'scopes': ['wishlist.items'],
+                                                 'upstream_resource': server['url']})
+        for flag in ('allow_all_keys', 'available_on_public_internet',
+                     'delegate_auth_to_upstream', 'oauth_passthrough'):
+            self.assertIs(server[flag], False)
+        template = Path(__file__).parents[1] / 'roles/llm_tools/templates/litellm_config.yaml.j2'
+        section = template.read_text().split('mcp_servers:\n', 1)[1].split('general_settings:', 1)[0]
+        env = Environment(undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+        env.filters.update(FilterModule().filters())
+        rendered = env.from_string(section).render(litellm_mcp_selected_servers={'openwish': server})
+        self.assertFalse(rendered.strip())
+
     def test_baseline_and_partition_preserve_definitions(self):
         self.assertEqual(litellm_mcp_for_site(self.catalog, self.owners), self.catalog)
         local = litellm_mcp_for_site(self.catalog, self.owners, "local")
