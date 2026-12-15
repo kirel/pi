@@ -1,0 +1,30 @@
+---
+- name: Restrict the callback change to the local private proxy
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'homelab-nuc'
+      - services.litellm.domain == 'litellm.kirelabs.org'
+      - not services.litellm.public | default(false) | bool
+
+- name: Validate the entire active configuration and reload only the exact callback delta
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - "{{ lookup('file', role_path ~ '/files/litellm_callback.py') }}"
+      - "{{ caddy_folder }}/Caddyfile"
+      - "{{ 'enable' if caddy_litellm_callback_enabled | default(true) | bool else 'disable' }}"
+      - "{{ 'check' if ansible_check_mode else 'apply' }}"
+    stdin: "{{ lookup('file', role_path ~ '/templates/litellm-mcp-callback.caddy') }}"
+  register: caddy_callback_result
+  check_mode: false
+  changed_when: "'changed' in caddy_callback_result.stdout"
+  diff: false
+  no_log: true
+  failed_when: false
+
+- name: Verify the isolated callback rollout
+  ansible.builtin.assert:
+    that: caddy_callback_result.rc == 0
+    success_msg: "{{ caddy_callback_result.stdout }}"
+    fail_msg: "{{ caddy_callback_result.stdout | default('Caddy validation failed') }}"

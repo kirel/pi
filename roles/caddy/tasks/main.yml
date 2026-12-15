@@ -182,3 +182,9 @@
 
 # Note: Installing the cert into the host's trust store is now handled by the 'trust-internal-ca' role.
 # The fetch task above provides the cert to the controller so it can be distributed to all hosts.
+
+# Dedicated route-only rollout. The normal role also manages images and Compose.
+- name: Reconcile the private LiteLLM UI callback without restarting Caddy
+  ansible.builtin.import_tasks: litellm-callback.yml
+  when: "'caddy-litellm-callback' in ansible_run_tags"
+  tags: [caddy-litellm-callback]

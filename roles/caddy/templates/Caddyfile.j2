@@ -18,6 +18,9 @@ danishkirel.asuscomm.com {
 
 {% for service, props in services.items() %}
 {% if props.tls_skip | default(false) %}http://{% endif %}{{ props.domain|default(service ~ ".lan") }}{% if props.proxy_port is defined %}:{{ props.proxy_port }}{% endif %} {
+{% if service == 'litellm' and caddy_litellm_callback_enabled | default(true) | bool %}
+{% include 'litellm-mcp-callback.caddy' %}
+{% endif %}
 {% if service == 'cpa' %}
         # Send browser navigation to the admin UI, preserving API requests.
         @management_ui {

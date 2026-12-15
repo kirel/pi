@@ -1,0 +1,6 @@
+        # LiteLLM's UI omits the slash required by Starlette's static directory.
+        @mcp_callback {
+                method GET HEAD
+                path /ui/mcp/oauth/callback
+        }
+        rewrite @mcp_callback /ui/mcp/oauth/callback/
