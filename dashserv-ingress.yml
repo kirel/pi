@@ -34,7 +34,9 @@
     - name: Restrict matcher input to data and fixed same-upstream authorization paths
       ansible.builtin.assert:
         that:
-          - item.keys() | difference(['method', 'path', 'query', 'authorize']) | length == 0
+          - item.keys() | difference(['method', 'path', 'query', 'authorize', 'empty_list']) | length == 0
+          - item.empty_list | default(false) is boolean
+          - not (item.empty_list | default(false)) or (item.method == 'GET' and item.authorize is defined)
           - item.method in ['GET', 'POST', 'HEAD']
           - item.path is match('^/[]a-zA-Z0-9_./()|+?{},[-]+$')
           - item.query | default('none') is match('^[]a-zA-Z0-9_./()|+?{},%&=:[-]+$')

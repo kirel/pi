@@ -84,6 +84,10 @@ https://{{ service.domain }}:8443 {
                 import public_headers
             }
 {% endif %}
+{% if rule.empty_list | default(false) %}
+            header Content-Type application/json
+            respond "[]" 200
+{% else %}
             reverse_proxy {{ edge.upstream }} {
                 import public_headers
 {% if rule.method == 'POST' %}
@@ -93,6 +97,7 @@ https://{{ service.domain }}:8443 {
                 header_down -Set-Cookie
 {% endif %}
             }
+{% endif %}
         }
 {% endfor %}
         respond 404

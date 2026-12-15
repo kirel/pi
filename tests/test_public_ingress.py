@@ -50,6 +50,13 @@ class PublicIngressTest(unittest.TestCase):
         self.assertIn('header_up -*', output)
         self.assertIn('strict_sni_host on', output)
 
+        example['public_ingress']['allow'] = [
+            dict(method='GET', path='/points', authorize='/verify', empty_list=True)]
+        guarded = render(example=example).split('handle @allow1 {', 1)[1]
+        self.assertIn('uri /verify', guarded)
+        self.assertLess(guarded.index('forward_auth'), guarded.index('respond "[]" 200'))
+        self.assertNotIn('reverse_proxy', guarded)
+
     def test_view_and_password(self):
         self.assertEqual(len(matches('GET', f'/share/{KEY}')), 1)
         self.assertEqual(len(matches('POST', f'/api/shared-links/login?key={KEY}')), 1)
@@ -66,6 +73,16 @@ class PublicIngressTest(unittest.TestCase):
             with self.subTest(uri=uri):
                 rule, = matches('GET', uri)
                 self.assertEqual(rule['authorize'], '/api/shared-links/me')
+
+    def test_album_markers_return_no_location_data(self):
+        path = f'/api/albums/{ASSET}/map-markers'
+        rule, = matches('GET', f'{path}?key={KEY}')
+        self.assertIs(rule['empty_list'], True)
+        self.assertEqual(rule['authorize'], '/api/shared-links/me')
+        self.assertFalse(matches('GET', path))
+        self.assertFalse(matches('POST', f'{path}?key={KEY}'))
+        self.assertFalse(matches('GET', f'{path}?key={KEY}&sessionKey=other'))
+        self.assertFalse(matches('GET', f'/api/albums/{ASSET}?key={KEY}'))
 
     def test_closed_by_default(self):
         for uri in [
