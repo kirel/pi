@@ -45,7 +45,8 @@
         headers:
           x-api-key: "{{ regfish_dns_api_key }}"
         follow_redirects: none
-        body_format: json
+        # A JSON-formatted omitted body is serialized as "null" by uri.
+        body_format: "{{ 'raw' if item.method == 'DELETE' else 'json' }}"
         body: "{{ item.body | default(omit) }}"
         return_content: true
       loop: "{{ _regfish_plan.changes }}"
