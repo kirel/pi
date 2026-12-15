@@ -83,6 +83,14 @@
     - { role: split_dns, become: true, tags: [internal-dns] }
     - { role: cloud_monitoring, become: true, tags: [cloud-monitoring] }
     - { role: beszel, become: true, tags: [beszel, monitoring] }
+  tasks:
+    - name: Manage only the private Remote LiteLLM callback on explicit request
+      ansible.builtin.import_role:
+        name: litellm_remote
+        tasks_from: mcp-callback
+      become: true
+      when: "'remote-mcp-callback' in ansible_run_tags"
+      tags: [never, remote-mcp-callback]
 
 - name: Setup nameserver
   hosts: nameserver

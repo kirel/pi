@@ -1,0 +1,32 @@
+---
+- name: Require the existing private Dashserv listener
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'dashserv-m-1'
+      - services['litellm-remote'].proxy_host == inventory_hostname
+      - services['litellm-remote'].domain == 'litellm-remote.kirelabs.org'
+      - not services['litellm-remote'].public | default(false) | bool
+
+- name: Validate the complete remote configuration and apply only the callback delta
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - "{{ lookup('file', role_path ~ '/files/mcp_callback.py') }}"
+      - "{{ litellm_remote_root | default('/opt/litellm-remote') }}/Caddyfile"
+      - "{{ 'check' if ansible_check_mode else 'apply' }}"
+      - "{{ 'enable' if litellm_remote_callback_enabled | default(true) | bool else 'disable' }}"
+    stdin: "{{ lookup('template', role_path ~ '/templates/Caddyfile.j2', lstrip_blocks=True) }}"
+    stdin_add_newline: false
+  register: remote_callback_result
+  changed_when: "'changed' in remote_callback_result.stdout"
+  check_mode: false
+  no_log: true
+  diff: false
+  failed_when: false
+
+- name: Require the live server and mounted file to match the verified result
+  ansible.builtin.assert:
+    that: remote_callback_result.rc == 0
+    success_msg: "{{ remote_callback_result.stdout }}"
+    fail_msg: "{{ remote_callback_result.stdout | default('Remote validation failed') }}"
