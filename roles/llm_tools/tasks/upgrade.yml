@@ -1,0 +1,55 @@
+---
+# Explicit image-only transaction. No normal role handlers or config rendering.
+- name: Select existing gateway and frozen MCP runtime
+  ansible.builtin.set_fact:
+    litellm_upgrade_site: "{{ 'local' if inventory_hostname in groups['litellm_local'] else 'remote' }}"
+    litellm_upgrade_donor: "{{ 'local/litellm-mcp-runtime:better-mealie-image-put-r2' if inventory_hostname in groups['litellm_local'] else 'local/litellm-remote:1.103.0-mcp-oauth-viewer' }}"
+
+- name: Create private upgrade staging directory
+  ansible.builtin.file:
+    path: /var/lib/litellm-image-upgrade
+    state: directory
+    mode: '0700'
+
+- name: Render pinned image retaining existing MCP runtimes
+  ansible.builtin.template:
+    src: Dockerfile.upgrade.j2
+    dest: /var/lib/litellm-image-upgrade/Dockerfile
+    mode: '0600'
+
+- name: Install independent image transaction and watchdog
+  ansible.builtin.copy:
+    src: image-upgrade.py
+    dest: /usr/local/sbin/litellm-image-upgrade
+    mode: '0700'
+
+- name: Stage and validate candidate without touching running services
+  ansible.builtin.command:
+    argv: [python3, /usr/local/sbin/litellm-image-upgrade, "{{ litellm_upgrade_site }}", stage]
+  register: upgrade_stage
+  changed_when: (upgrade_stage.stdout | from_json).changed
+  when: not ansible_check_mode
+  no_log: true
+
+- name: Report sanitized staging result
+  ansible.builtin.debug:
+    msg: "{{ upgrade_stage.stdout | from_json }}"
+  when: not ansible_check_mode
+
+- name: Start image-only transaction independently of the connection
+  ansible.builtin.command:
+    argv: [systemd-run, --unit=litellm-image-upgrade-apply, --collect, --property=UMask=0077, /usr/bin/python3, /usr/local/sbin/litellm-image-upgrade, "{{ litellm_upgrade_site }}", apply]
+  when: not ansible_check_mode and 'litellm-upgrade-apply' in ansible_run_tags and (upgrade_stage.stdout | from_json).needs_upgrade
+  changed_when: true
+
+- name: Accept only after independent inference and native MCP verification
+  ansible.builtin.command:
+    argv: [python3, /usr/local/sbin/litellm-image-upgrade, "{{ litellm_upgrade_site }}", accept]
+  when: not ansible_check_mode and 'litellm-upgrade-accept' in ansible_run_tags
+  changed_when: true
+
+- name: Restore the previous proxy after a rejected verification
+  ansible.builtin.command:
+    argv: [python3, /usr/local/sbin/litellm-image-upgrade, "{{ litellm_upgrade_site }}", rollback]
+  when: not ansible_check_mode and 'litellm-upgrade-rollback' in ansible_run_tags
+  changed_when: true

@@ -20,7 +20,7 @@ litellm_local_mcp_approved_removals:
   - tavily
   - todoist
 
-# Preserve the verified runtime during the host move; upgrade separately.
-litellm_proxy_runtime_image: local/litellm-mcp-runtime:better-mealie-image-put-r2
+# Stable proxy upgrade; MCP packages remain frozen in the donor above.
+litellm_proxy_runtime_image: local/litellm-local:1.113.5-preserved-mcp
 litellm_ca_dir: "{{ config_root }}/litellm/ca"
 litellm_trusted_proxy_ranges: ["{{ homelab_nuc_ip }}/32"]

@@ -92,6 +92,18 @@
       when: "'remote-mcp-callback' in ansible_run_tags"
       tags: [never, remote-mcp-callback]
 
+- name: Upgrade only explicitly selected LiteLLM proxies
+  hosts: litellm_local:dashserv
+  gather_facts: false
+  tasks:
+    - name: Stage or apply a pinned LiteLLM image without other role tasks
+      ansible.builtin.import_role:
+        name: llm_tools
+        tasks_from: upgrade
+      become: true
+      tags: [never, litellm-upgrade-stage, litellm-upgrade-apply, litellm-upgrade-accept, litellm-upgrade-rollback]
+      when: "ansible_run_tags | intersect(['litellm-upgrade-stage', 'litellm-upgrade-apply', 'litellm-upgrade-accept', 'litellm-upgrade-rollback']) | length > 0"
+
 - name: Setup nameserver
   hosts: nameserver
   roles:

@@ -26,7 +26,7 @@ litellm_mcp_runtime_image: ""
 litellm_proxy_runtime_image: ""
 litellm_trusted_proxy_ranges: [192.168.32.1/32]
 litellm_ca_dir: "{{ caddy_data_folder }}/caddy/pki/authorities/local"
-litellm_proxy_image: "ghcr.io/berriai/litellm:v1.109.0-dev.2@sha256:8a1e132563ef9cae391f0518f652eb7c643fac39ded5c40a0106ee3e06945986"
+litellm_proxy_image: "ghcr.io/berriai/litellm:v1.113.5@sha256:929120feb76d45552a9514f1b22a30a18d1ba1fbd0518a70dae63be5dc956759"
 litellm_proxy_container_name: "litellm-proxy-container"
 litellm_proxy_config_dir_host: "{{ llm_base_config_path }}/litellm"
 litellm_proxy_config_filename: "config.yaml"
