@@ -23,6 +23,13 @@
     dest: /usr/local/sbin/litellm-image-upgrade
     mode: '0700'
 
+- name: Record scoped approval for existing Remote stdio transports
+  ansible.builtin.copy:
+    dest: /var/lib/litellm-image-upgrade/stdio-approval.json
+    mode: '0600'
+    content: "{{ {'enabled': litellm_upgrade_enable_existing_stdio | default(false) | bool, 'aliases': ['fetch', 'tavily', 'n8n', 'notion']} | to_json }}\n"
+  when: litellm_upgrade_site == 'remote'
+
 - name: Stage and validate candidate without touching running services
   ansible.builtin.command:
     argv: [python3, /usr/local/sbin/litellm-image-upgrade, "{{ litellm_upgrade_site }}", stage]

@@ -8,6 +8,8 @@ import json
 import logging
 from pathlib import Path
 import sys
+import os
+from collections import Counter
 
 logging.disable(logging.CRITICAL)
 from hermes_agent.compat import install
@@ -39,6 +41,20 @@ async def main():
                 break
         assert not cursor
         tool_count = len(tools)
+        names = sorted(t.name for t in tools)
+        counts = dict(sorted(Counter(n.split('-', 1)[0] for n in names).items()))
+        catalog = Path('/tmp/litellm-upgrade-' + name + '-catalog.json')
+        comparison = {}
+        if '--snapshot' in sys.argv:
+            fd = os.open(catalog, os.O_CREAT | os.O_TRUNC | os.O_WRONLY, 0o600)
+            with os.fdopen(fd, 'w') as stream:
+                json.dump(names, stream)
+        if '--compare' in sys.argv:
+            before = set(json.loads(catalog.read_text()))
+            comparison = {'exact_catalog_match': before == set(names),
+                          'added_count': len(set(names) - before),
+                          'removed_count': len(before - set(names))}
+        print(json.dumps({'server': name, 'catalog_counts': counts, **comparison}), flush=True)
         stage = 'read_tool_present'
         tool_name = 'immich-get_server_version' if name == 'litellm_local' else 'fetch-fetch'
         assert any(t.name == tool_name for t in tools)
@@ -51,6 +67,8 @@ async def main():
         print(json.dumps({'server': name, 'initialized': True, 'all_pages': True,
                           'tools': len(tools), 'diyfpv_tools': sum(t.name.startswith('diyfpv-') for t in tools),
                           'read_tool': tool_name, 'read_ok': True}), flush=True)
+        stage = 'catalog_comparison'
+        assert comparison.get('exact_catalog_match', True)
     except Exception as error:
         print(json.dumps({'server': name, 'passed': False, 'error_type': type(error).__name__,
                           'stage': stage, 'tools': tool_count}), flush=True)

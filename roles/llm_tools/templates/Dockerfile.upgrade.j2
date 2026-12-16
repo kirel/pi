@@ -15,9 +15,13 @@ RUN ln -sf /root/.local/share/uv/tools/immich-photo-manager/bin/immich-photo-man
 COPY --from=runtime /usr/local/bin/uv /usr/local/bin/uv
 COPY --from=runtime /usr/local/bin/uvx /usr/local/bin/uvx
 COPY --from=runtime /usr/local/bin/mcp-server-fetch /usr/local/bin/mcp-server-fetch
-COPY --from=runtime /usr/local/bin/tavily-mcp /usr/local/bin/tavily-mcp
-COPY --from=runtime /usr/local/bin/n8n-mcp /usr/local/bin/n8n-mcp
-COPY --from=runtime /usr/local/bin/notion-mcp-server /usr/local/bin/notion-mcp-server
-RUN /root/.local/share/uv/tools/mcp-server-fetch/bin/python -c "import mcp_server_fetch"
+# COPY dereferences npm bin symlinks, breaking package-relative imports/assets.
+RUN ln -sf /usr/local/lib/node_modules/tavily-mcp/build/index.js /usr/local/bin/tavily-mcp \
+ && ln -sf /usr/local/lib/node_modules/n8n-mcp/dist/mcp/stdio-wrapper.js /usr/local/bin/n8n-mcp \
+ && ln -sf /usr/local/lib/node_modules/@notionhq/notion-mcp-server/bin/cli.mjs /usr/local/bin/notion-mcp-server \
+ && test -e /usr/local/bin/tavily-mcp \
+ && test -e /usr/local/bin/n8n-mcp \
+ && test -e /usr/local/bin/notion-mcp-server \
+ && /root/.local/share/uv/tools/mcp-server-fetch/bin/python -c "import mcp_server_fetch"
 {% endif %}
 RUN python -c "import importlib.metadata; assert importlib.metadata.version('litellm') == '1.113.5'"

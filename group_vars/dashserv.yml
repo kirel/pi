@@ -3,6 +3,8 @@ basic_swap_size_mib: 8192
 
 # LAN clients now connect directly to the local gateway; keep remote OAuth IDs/state.
 litellm_remote_mcp_site: remote
+# Owner-approved compatibility switch for the four existing stdio servers only.
+litellm_upgrade_enable_existing_stdio: true
 # AI-Lab T3 now uses local LiteLLM with verified personal OAuth.
 litellm_remote_mcp_retained_servers: []
 litellm_remote_mcp_approved_removals:

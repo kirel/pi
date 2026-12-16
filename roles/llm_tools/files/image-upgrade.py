@@ -80,9 +80,10 @@ def compose_args():
 def up(image):
     override = STATE / 'image.override.json'
     state = json.loads((STATE / 'transaction.json').read_text())
+    overrides = state.get('candidate_environment_overrides', state.get('environment_overrides', {})) if image == IMAGE else state.get('environment_overrides', {})
     write(override, {'services': {SERVICE: {'image': image,
         'entrypoint': inspect(image)['Config']['Entrypoint'],
-        'environment': state.get('environment_overrides', {})}}})
+        'environment': overrides}}})
     run(compose_args() + ['-f', str(override), 'up', '-d', '--no-deps',
                          '--no-build', '--pull', 'never', SERVICE], timeout=240)
 
@@ -90,6 +91,16 @@ def up(image):
 def neighbours():
     rows = json.loads(run(['docker', 'inspect'] + run(['docker', 'ps', '-q']).decode().split()))
     return {d['Name']: [d['Id'], d['State']['StartedAt']] for d in rows if d['Name'] != '/' + CONTAINER}
+
+
+def check_stdio_scope(approval):
+    import yaml
+    config = yaml.safe_load((ROOT / 'config.yaml').read_text())
+    aliases = {k for k, v in config.get('mcp_servers', {}).items()
+               if v.get('transport') == 'stdio' or v.get('command')}
+    assert aliases == set(approval['aliases']) == {'fetch', 'tavily', 'n8n', 'notion'}, 'unexpected_stdio_catalog'
+    query = "SELECT count(*) FROM \"LiteLLM_MCPServerTable\" WHERE lower(transport)='stdio' OR command IS NOT NULL;"
+    assert run(['docker', 'exec', DB, 'psql', '-U', 'litellm', '-d', 'litellm', '-tAc', query]).strip() == b'0', 'unexpected_db_stdio'
 
 
 def rollback(state):
@@ -135,6 +146,8 @@ def main():
             rollback(state)
         else:
             assert not state.get('rolled_back')
+            if state.get('stdio_approval'):
+                check_stdio_scope(state['stdio_approval'])
             healthy()
             assert version() == '1.113.5'
             assert neighbours() == state['neighbours'], 'neighbour_changed'
@@ -146,7 +159,7 @@ def main():
             if isinstance(original_env, list):
                 compose['services'][SERVICE]['environment'] = dict(
                     entry.split('=', 1) if '=' in entry else (entry, None) for entry in original_env)
-            for key, value in state.get('environment_overrides', {}).items():
+            for key, value in state.get('candidate_environment_overrides', state.get('environment_overrides', {})).items():
                 if value is None:
                     compose['services'][SERVICE].get('environment', {}).pop(key, None)
                 else:
@@ -168,14 +181,20 @@ def main():
     old = inspect(CONTAINER)
     rendered = json.loads(run(compose_args() + ['config', '--format', 'json']))['services'][SERVICE]
     env = dict(x.split('=', 1) for x in old['Config']['Env'] if '=' in x)
-    # Both existing gateways use stdio MCP. New releases require explicit opt-in;
-    # do not silently add it when the upgrade scope forbids opt-in features.
-    assert env.get('LITELLM_ENABLE_MCP_STDIO', '').strip().lower() == 'true', 'stdio_opt_in_required'
+    approval_file = STATE / 'stdio-approval.json'
+    approval = json.loads(approval_file.read_text()) if SITE == 'remote' and approval_file.exists() else {}
+    approved_stdio = approval.get('enabled') is True
+    if approved_stdio:
+        check_stdio_scope(approval)
+    assert approved_stdio or env.get('LITELLM_ENABLE_MCP_STDIO', '').strip().lower() == 'true', 'stdio_opt_in_required'
     environment_overrides = {k: env.get(k) for k, v in rendered.get('environment', {}).items()
                              if str(v) != env.get(k)}
     # Only known non-secret runtime drift can be preserved automatically.
     assert set(environment_overrides) <= {'LITELLM_MCP_STDIO_EXTRA_COMMANDS', 'PATH',
         'UV_COMPILE_BYTECODE', 'UV_LINK_MODE', 'UV_TOOL_BIN_DIR'}, 'unreviewed_compose_env_drift'
+    candidate_environment_overrides = dict(environment_overrides)
+    if approved_stdio:
+        candidate_environment_overrides['LITELLM_ENABLE_MCP_STDIO'] = 'true'
     # Refuse stale Compose snapshots that would change mounts or command.
     actual_mounts = {(m['Source'], m['Destination'], m['RW']) for m in old['Mounts']}
     planned_mounts = {(m['source'], m['target'], not m.get('read_only', False)) for m in rendered.get('volumes', [])}
@@ -200,8 +219,12 @@ def main():
         assert source.read(5) == b'PGDMP'
         source.seek(0)
         run(['docker', 'exec', '-i', DB, 'pg_restore', '--list'], stdin=source, timeout=60)
+    if approved_stdio:
+        check_stdio_scope(approval)
     state = {'backup': str(backup), 'old_image': old['Image'], 'old_version': version(),
              'neighbours': neighbours(), 'environment_overrides': environment_overrides,
+             'candidate_environment_overrides': candidate_environment_overrides,
+             'stdio_approval': approval if approved_stdio else None,
              'config_hash': hashlib.sha256((ROOT / 'config.yaml').read_bytes()).hexdigest()}
     write(state_path, state)
     subprocess.run(['systemctl', 'stop', 'litellm-image-upgrade-rollback.timer'],
@@ -214,7 +237,9 @@ def main():
         up(IMAGE)
         wait_health('1.113.5')
         current_env = dict(x.split('=', 1) for x in inspect(CONTAINER)['Config']['Env'] if '=' in x)
-        assert all(current_env.get(k) == v for k, v in env.items() if k != 'LITELLM_RELEASE_TAG'), 'runtime_environment_changed'
+        allowed_changed = {'LITELLM_RELEASE_TAG'} | ({'LITELLM_ENABLE_MCP_STDIO'} if approved_stdio else set())
+        assert all(current_env.get(k) == v for k, v in env.items() if k not in allowed_changed), 'runtime_environment_changed'
+        assert current_env.get('LITELLM_ENABLE_MCP_STDIO', '').lower() == 'true', 'stdio_opt_in_required'
         assert all(current_env.get(k) is None for k, v in environment_overrides.items() if v is None)
         assert neighbours() == state['neighbours'], 'neighbour_changed'
         print(json.dumps({'changed': True, 'version': version(), 'awaiting_acceptance': True,
@@ -230,6 +255,6 @@ except Exception as error:
     # Never relay Compose, provider, configuration or database output.
     reason = str(error) if str(error) in {'stdio_opt_in_required', 'compose_mount_drift',
         'compose_command_drift', 'unreviewed_compose_env_drift', 'legacy_accounting_backlog',
-        'runtime_environment_changed', 'neighbour_changed'} else None
+        'runtime_environment_changed', 'neighbour_changed', 'unexpected_stdio_catalog', 'unexpected_db_stdio'} else None
     print(json.dumps({'failed': True, 'error_type': type(error).__name__, 'reason': reason}))
     sys.exit(1)

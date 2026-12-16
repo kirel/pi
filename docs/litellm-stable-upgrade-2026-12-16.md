@@ -61,9 +61,10 @@ entrypoint, and staging also runs its CLI help in an isolated container.
 
 UI verification means HTTP availability and API authentication, not an interactive
 SSO login. The harmless MCP probes do not exercise every upstream OAuth grant.
-No optional feature, model route, access grant, CPA or inference service is changed.
+No model route, access grant, CPA or inference service is changed. The separately
+approved Remote stdio compatibility switch is documented below.
 
-## Observed result and Remote blocker
+## Initial result and Remote blocker
 
 Local passed 1.109.0 -> 1.113.5: 20 models, complete non-fallback `home` streams
 on both APIs, 178 native Hausfee MCP tools and the Immich version read.
@@ -75,7 +76,7 @@ Responses inference, but native Hausfee discovery fell from 57 to 21 tools.
 The requested scope expressly excludes opt-in features, so the transaction was
 rejected and Remote rollback selected. No flag or access grant was added.
 Future apply now rejects this known incompatibility before backup or disruption.
-Completing the Remote upgrade requires an explicit decision about that switch.
+The owner subsequently approved that switch to retain the existing stdio servers.
 
 Remote rollback was verified against the exact old image (1.103.0), unchanged
 configuration and unchanged neighbour container IDs/start times. Readiness/UI,
@@ -84,3 +85,62 @@ initialize/list/read passed with 51 tools; the six DIYFPV tools are currently
 absent alongside DIYFPV upstream errors. This separate upstream issue was not
 changed. No database dump was restored over newer writes. Both watchdogs are
 disarmed; both private archives and prior images are retained.
+
+## Approved Remote stdio continuation
+
+`group_vars/dashserv.yml` now owns approval for the existing stdio transports.
+The transaction adds only `LITELLM_ENABLE_MCP_STDIO=true` to the candidate and
+accepted Compose environment. Rollback retains the original environment. Before
+replacement and acceptance, it checks that the configured stdio aliases remain
+exactly `fetch`, `tavily`, `n8n`, `notion`, with no DB-registered stdio servers.
+Command allowlists, MCP ACLs and other runtime environment values are preserved.
+
+Fresh preflight inventory: four configured stdio servers, zero DB MCP server
+rows. Hausfee sees fetch=1, tavily=5, notion=24 tools; n8n is outside this client's
+catalog (workflow_admin/coding_agents scope). Thus the earlier 57-to-21 change
+comprised 30 stdio tools plus six unavailable DIYFPV HTTP tools, not 36 stdio tools.
+
+Create/edit/delete server handlers require proxy-admin in both deployed and target
+implementations. Three non-expired keys attached to the admin account are restricted
+to `llm_api_routes`; the target's native all-role route validator rejects MCP
+configuration mutations for that restriction. Other account roles are viewers.
+No account, key, team, grant or route restriction is modified.
+
+The native smoke helper can snapshot tool names privately inside the client and
+compare exact sets after upgrade; it outputs only catalog counts and differences,
+never credentials or tool content. Inference uses the existing Pi credentials
+separately, without requiring MCP access for those keys.
+
+The first approved candidate restored fetch but exposed a packaging defect:
+Docker COPY dereferenced the three npm bin symlinks, breaking package-relative
+imports/assets. Native discovery returned 22 instead of 51 tools. The candidate
+was rejected; rollback to 1.103.0 restored the exact 51-tool set and fetch read.
+The upgrade Dockerfile now recreates the original Tavily, Notion and n8n symlink
+targets within the unchanged copied npm packages. An isolated, network-disabled
+initialize/tools-list test with synthetic credentials passed for all three:
+Tavily 5, Notion 24, n8n 28 tools. This n8n count is package discovery, not proof
+of workflow access through Hausfee, which remains outside that server's scope.
+
+The corrected Remote candidate was accepted after a fresh verified PostgreSQL
+archive and independent rollout. Runtime package metadata reports 1.113.5;
+`LITELLM_ENABLE_MCP_STDIO=true` is present both in the running process and persisted
+Compose. The running image matches the staged build, and the acknowledgement
+watchdog is disarmed. Previous images, archives and rollback configuration remain
+private and retained; the rejected candidate exercised successful rollback.
+
+Final verification used the same native Hausfee connection and exact tool-name
+snapshot: 51 tools, zero additions/removals, successful fetch read. Counts are
+craft_family=4, fetch=1, google_maps=6, notion=24, shopping=4, tavily=5, todoist=7.
+DIYFPV remains unavailable independently of this upgrade, as in the immediate
+baseline. No private upstream contents were read. Pi Remote model discovery
+returned 40 models; a synthetic nonpersistent Responses stream completed with
+text and fallback disabled. UI/readiness returned 200; unauthenticated model
+discovery returned 401. Interactive SSO and every upstream grant were not tested.
+
+Metadata fingerprints for persistent key policy, object permissions, team policy
+and account roles remained identical. The configuration hash and all neighbouring
+container identities/start times remained unchanged. Local LiteLLM's container,
+image, start time and configuration also matched its preflight snapshot; it
+remained on 1.113.5 and was not deployed. Remote-only Ansible check/diff reported
+changed=0 and failed=0. Repeating the actual Remote apply tag after acceptance also
+reported changed=0 and failed=0, without another proxy replacement.
