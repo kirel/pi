@@ -5,10 +5,10 @@
 litellm_mcp_runtime_image: local/litellm-mcp-runtime:better-mealie-image-put-r2
 litellm_model_site: local
 litellm_mcp_site: local
-# Remote GitHub/n8n verified after T3 restart. Retain only unresolved upstreams:
-# DIYFPV remote 502, Regfish remote 401; remove after real remote calls pass.
-litellm_mcp_retained_servers: [diyfpv, regfish]
+# Retain DIYFPV until its unresolved remote 502 is cleared by a real call.
+litellm_mcp_retained_servers: [diyfpv]
 litellm_local_mcp_approved_removals:
+  - regfish
   - github
   - n8n
   - craft
