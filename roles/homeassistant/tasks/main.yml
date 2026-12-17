@@ -200,6 +200,13 @@
         matter-server:
           image: ghcr.io/matter-js/python-matter-server:stable
           container_name: matter-server
+          command:
+            - --storage-path
+            - /data
+            - --paa-root-cert-dir
+            - /data/credentials
+            - --primary-interface
+            - eno1
           restart: unless-stopped
           # Required for mDNS to work correctly
           network_mode: host
