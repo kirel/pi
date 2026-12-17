@@ -23,9 +23,6 @@ static_dhcp:
   homelab-nuc:
     mac: 1C:69:7A:0B:4A:8B
     ip: "{{ homelab_nuc_ip }}"
-  # virtualhere:
-  # mac: "B8:27:EB:C1:21:9D"
-  # ip_suffix: 7
   reisegeraet:
     mac: 92:83:C4:4F:66:A2
     ip_suffix: 6
@@ -54,6 +51,9 @@ static_dhcp:
   receiver:
     mac: "00:09:B0:F2:F4:A4"
     ip_suffix: 15
+  pi-voice-assistant:
+    mac: "B8:27:EB:C1:21:9D"
+    ip_suffix: 16
   dashboard-10:
     mac: 10:CE:02:F5:67:BC
     ip_suffix: 17
