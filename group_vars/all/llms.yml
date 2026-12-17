@@ -407,7 +407,7 @@ llamaswap_models:
       -e FLASH_KV_ARCHIVE_GB=4 -e FLASH_DFLASH=0
       -e QE_SAMPLING_THINKING=temperature=1.0,top_p=0.95,top_k=20,min_p=0,presence_penalty=0
       -e QE_SAMPLING_NON_THINKING=temperature=0.7,top_p=0.8,top_k=20,min_p=0,presence_penalty=1.5
-      ghcr.io/bpx03/qengine:2.3.0-vision
+      ghcr.io/bpx03/qengine:2.4.0-vision
       --host 127.0.0.1 --metrics-port 0 --served-name ${MODEL_ID}
       --max-ctx 131072 --vision 1 --reasoning-effort high
     cmd_stop: docker stop --timeout 15 ${MODEL_ID}

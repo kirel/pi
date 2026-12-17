@@ -178,6 +178,18 @@
       "limitations": [
         "Thermal slowdown observed; single sequential arm order. Historical quality references had two repeats versus three here."
       ]
+    },
+    {
+      "id": "qengine-240-kf4-mtp-20261217",
+      "model": "Qwen4-35B-A3B QEngine 2.4.0 KF4/DenseINT8 MTP",
+      "date": "2026-12-17",
+      "summary": "experiments/qengine-2.4/2026-12-17/summary.json",
+      "report": "experiments/qengine-2.4/2026-12-17/REPORT.md",
+      "runtime": "2x RTX 3090 PCIe TP2, 3 slots, 131072 FP8 KV pool, 4 GB archive, resident embedding/ASR/TTS",
+      "provenance": "manifest.json, per-suite manifests, serving JSONL, GPU CSV and live smoke",
+      "limitations": [
+        "Historical QEngine 2.3.0 MTP reference measured on December 13."
+      ]
     }
   ]
 }

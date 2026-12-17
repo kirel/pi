@@ -1,0 +1,24 @@
+{
+  "home-ha": {
+    "ok": true,
+    "finish": "stop"
+  },
+  "home-hermes": {
+    "ok": true,
+    "finish": "stop"
+  },
+  "home-shopping": {
+    "ok": true,
+    "finish": "stop"
+  },
+  "tts_bytes": 117084,
+  "asr_ok": true,
+  "embed_dim": 1024,
+  "models": {
+    "Qwen4-35B-A3B-QEngine": "ready",
+    "qwen3-embedding": "ready",
+    "qwen3-tts": "ready",
+    "whisper-large-v3-turbo-q8-crispasr": "ready"
+  },
+  "image": "ghcr.io/bpx03/qengine:2.4.0-vision sha256:ce9220c2f4c26195777374057e21712b7c7fe944f1dd33b60820eedc25c840bb"
+}
