@@ -34,7 +34,8 @@ services:
       - sonarr
     environment:
       TZ: Europe/Berlin
-      CRON_SCHEDULE: "{{ sonarr_recyclarr_cron_schedule }}"
+    env_file:
+      - "{{ sonarr_recyclarr_config_folder }}/.server.env"
     volumes:
       - "{{ sonarr_recyclarr_config_folder }}:/config"
     read_only: true

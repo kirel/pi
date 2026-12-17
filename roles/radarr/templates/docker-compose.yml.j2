@@ -34,7 +34,8 @@ services:
       - radarr
     environment:
       TZ: Europe/Berlin
-      CRON_SCHEDULE: "{{ radarr_recyclarr_cron_schedule }}"
+    env_file:
+      - "{{ radarr_recyclarr_config_folder }}/.server.env"
     volumes:
       - "{{ radarr_recyclarr_config_folder }}:/config"
     read_only: true

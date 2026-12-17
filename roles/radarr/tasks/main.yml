@@ -79,6 +79,20 @@
     mode: "0600"
   no_log: true
 
+- name: Generate the local Recyclarr server API key
+  ansible.builtin.shell:
+    cmd: |
+      set -eu
+      umask 077
+      temp_file=$(mktemp .server.env.XXXXXX)
+      trap 'rm -f "$temp_file"' EXIT
+      api_key=$(openssl rand -hex 32)
+      printf 'RECYCLARR_API_KEY=%s\n' "$api_key" > "$temp_file"
+      mv "$temp_file" .server.env
+    chdir: "{{ radarr_recyclarr_config_folder }}"
+    creates: "{{ radarr_recyclarr_config_folder }}/.server.env"
+  no_log: true
+
 - name: Deploy Radarr
   community.docker.docker_compose_v2:
     project_name: radarr
@@ -90,6 +104,9 @@
   ansible.builtin.command:
     cmd: docker exec recyclarr-radarr recyclarr sync radarr --preview --log info
   register: radarr_recyclarr_preview
+  until: radarr_recyclarr_preview.rc == 0
+  retries: 12
+  delay: 5
   changed_when: false
 
 - name: Synchronize the Radarr quality profiles
