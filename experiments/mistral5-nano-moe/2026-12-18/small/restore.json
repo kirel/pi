@@ -1,0 +1,12 @@
+{
+  "home_hermes": true,
+  "tts_bytes": 117084,
+  "asr": true,
+  "embedding_dim": 1024,
+  "models": {
+    "Qwen4-35B-A3B-QEngine": "ready",
+    "qwen3-embedding": "ready",
+    "qwen3-tts": "ready",
+    "whisper-large-v3-turbo-q8-crispasr": "ready"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-18",
+  "profile": "Mistral5-Nano-MXFP4-llamaCPP",
+  "context": 16384,
+  "baseline": "qengine-240-kf4-mtp-20261217",
+  "protocol": "HA assist v0.1 and shopping-sort/v2 plus exploratory 14.5K prefix reuse",
+  "reference": "mistral5-nano-mxfp4-llamacpp-20261218",
+  "artifacts": {
+    "checkpoint": {
+      "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "revision": "5b23cecc099385045e5a93341377e3996b42a536",
+      "files": 3,
+      "bytes": 100310843744
+    },
+    "image_id": "sha256:a8360cbe70ca445612772e36953c05641ecfa848fea2683578b912fa97697a8d",
+    "llama_cpp_commit": "3ea58b123c87a5a9f414fd9cd7476092655e6b8f"
+  },
+  "sha256": {
+    "experiments/mistral5-nano-mxfp4/2026-12-18/corpus.json": "0bf999f6fd3971b03e8d2186baaefe1174d6a359236fc8ca29f219a5b060db99",
+    "scripts/benchmark_local_model.py": "d3d546d25a1d45ad096eb26ff463c0e04a32c677b3ea4bb382e9943ec6bf694c"
+  },
+  "seeds": {
+    "needle": 9064,
+    "ha": 20261209,
+    "shopping_order": 20261209
+  },
+  "common": "--ctx-size 16384 --parallel 1 --n-predict 4096 --split-mode layer --fit on --fit-target 2304,2304 --fit-ctx 16384 --jinja --no-mmproj-offload --metrics -lv 4",
+  "additional_flags": {
+    "initial": "--moe-cache-fit",
+    "small": "--moe-cache-fit --batch-size 512 --ubatch-size 512 --checkpoint-min-step 256",
+    "winner": "--moe-cache-fit"
+  },
+  "gpu_csv_offset": "+01:00",
+  "timestamps": "Unix seconds in run.log and ram.jsonl",
+  "probe_sampling": {
+    "temperature": 0,
+    "top_p": 1,
+    "reasoning_effort": "low",
+    "max_tokens": 512,
+    "reasoning_budget": 128
+  },
+  "ha_segments": [
+    "initial rows 1-14 from 11:41:33 UTC including warmup, paused after 14 completed trials",
+    "winner rows 15-156 after restart and warmup. Its CLI manifest timestamps cover the resumed segment. First 14 rows copied verbatim for scoring."
+  ]
+}

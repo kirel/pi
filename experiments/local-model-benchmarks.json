@@ -214,6 +214,18 @@
       "limitations": [
         "Serving subset only. Direct loopback, resident companions, sequential thermal drift."
       ]
+    },
+    {
+      "id": "mistral5-nano-mxfp4-moe-20261218",
+      "model": "Mistral 5 Nano 95B-A7B MXFP4 via llama.cpp",
+      "date": "2026-12-18",
+      "summary": "experiments/mistral5-nano-moe/2026-12-18/summary.json",
+      "report": "experiments/mistral5-nano-moe/2026-12-18/REPORT.md",
+      "runtime": "llama.cpp 3ea58b1, 2 RTX 3090, CPU projector, moe-cache-fit, 16K, one slot",
+      "provenance": "HA and shopping manifests, synthetic document probe, GPU samples and restore checks",
+      "limitations": [
+        "HA resumed after 14 cases. Direct loopback. Document reuse trial with a single document."
+      ]
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "model": "Mistral5-Nano-MXFP4-llamaCPP",
+  "repeats": 1,
+  "cases": 6,
+  "rows": 6,
+  "pass_rate": 1.0,
+  "actions_pass_rate": 1.0,
+  "reply_pass_rate": 1.0,
+  "style_ok_rate": 1.0,
+  "by_category": {
+    "device": 1.0
+  },
+  "rows_with_unrequested_actions": 0,
+  "rows_with_wrong_action_args": 0,
+  "rows_with_forbidden_tools": 0,
+  "rows_with_tool_errors": 0,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 6.775,
+    "p90": 8.38,
+    "max": 9.19
+  },
+  "failures": {}
+}

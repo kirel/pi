@@ -1,0 +1,21 @@
+0.02.327.665 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 21250 --moe-cache-cpu-share 0.00 -lm auto -t 6 -tb 6 -ub 8192 -b 8192
+0.04.010.111 I llama_kv_cache:      CUDA0 KV buffer size =    64.00 MiB
+0.04.010.274 I llama_kv_cache:      CUDA1 KV buffer size =    64.00 MiB
+0.04.010.696 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB
+0.04.010.769 I llama_kv_cache:      CUDA1 KV buffer size =    16.00 MiB
+0.29.893.995 I slot   operator(): id  0 | task 51 | restored context checkpoint (pos_min = 14480, pos_max = 14480, n_tokens = 14481, n_past = 14481, size = 54.188 MiB)
+0.35.372.359 I slot   operator(): id  0 | task 130 | restored context checkpoint (pos_min = 14480, pos_max = 14480, n_tokens = 14481, n_past = 14481, size = 54.188 MiB)
+0.39.604.428 I slot   operator(): id  0 | task 205 | restored context checkpoint (pos_min = 14480, pos_max = 14480, n_tokens = 14481, n_past = 14481, size = 54.188 MiB)
+0.43.537.984 I slot   operator(): id  0 | task 279 | restored context checkpoint (pos_min = 14480, pos_max = 14480, n_tokens = 14481, n_past = 14481, size = 54.188 MiB)
+22.48.028.605 I llama_moe_cache: ubatch <= 8: hits = 8594565, misses = 350641 (0 on the CPU), hit rate = 96.08%, uploaded = 1117668.19 MiB
+22.48.028.614 I llama_moe_cache: ubatch  > 8: hits = 126773, misses = 8832 (0 on the CPU), hit rate = 93.49%, uploaded = 28152.00 MiB
+22.48.028.617 I llama_moe_cache: large batches: 747476 experts copied from the cache, 1191289.88 MiB
+22.48.028.620 I llama_moe_cache: direct I/O: 3138670.98 MiB read
+22.48.028.624 I llama_moe_cache: CUDA0 compute buffer: 4 layers, 1243 slots, filled 151 times
+22.48.028.625 I llama_moe_cache: CUDA1 compute buffer: 3 layers, 887 slots, filled 151 times
+D start 1797594655.9229736 --moe-cache-fit
+start ha 1797594703.9392774
+end ha 1797595715.4545186
+start shopping 1797595715.4569933
+end shopping 1797596024.1352816
+D end 1797596024.861517

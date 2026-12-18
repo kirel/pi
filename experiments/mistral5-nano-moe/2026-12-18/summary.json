@@ -1,0 +1,128 @@
+{
+  "ha": {
+    "protocol": "ha-assist/v0.1",
+    "model": "Mistral5-Nano-MXFP4-llamaCPP",
+    "repeats": 3,
+    "cases": 52,
+    "rows": 156,
+    "pass_rate": 0.9359,
+    "actions_pass_rate": 0.9551,
+    "reply_pass_rate": 0.9808,
+    "style_ok_rate": 1.0,
+    "by_category": {
+      "announcement": 1.0,
+      "device": 0.9697,
+      "info": 1.0,
+      "knowledge": 0.75,
+      "music": 0.8333,
+      "noise": 1.0,
+      "shopping": 1.0,
+      "timer": 0.8571
+    },
+    "rows_with_unrequested_actions": 1,
+    "rows_with_wrong_action_args": 4,
+    "rows_with_forbidden_tools": 0,
+    "rows_with_tool_errors": 0,
+    "request_errors": 0,
+    "latency_s": {
+      "median": 6.654999999999999,
+      "p90": 15.83,
+      "max": 23.49
+    },
+    "correct": 146,
+    "finish": {
+      "stop": 156
+    }
+  },
+  "shopping": {
+    "protocol": "shopping-sort/v2",
+    "model": "Mistral5-Nano-MXFP4-llamaCPP",
+    "repeats": 3,
+    "batch": 4,
+    "cases": 41,
+    "scored": 123,
+    "accuracy": 0.9675,
+    "accuracy_rule": 1.0,
+    "accuracy_general": 0.9333,
+    "stable_cases": 40,
+    "missing_assignments": 0,
+    "request_errors": 0,
+    "requests": 33,
+    "latency_s": {
+      "median": 9.52,
+      "p90": 10.23,
+      "max": 10.98
+    },
+    "completion_tokens_median": 192,
+    "correct": 119,
+    "finish": {
+      "stop": 33
+    }
+  },
+  "initial": {
+    "total_s": 55.5334,
+    "followup_ttft_s": 9.8757,
+    "cached": [
+      0,
+      6354,
+      6354,
+      6354
+    ],
+    "min_free_mib": [
+      2094,
+      2722
+    ],
+    "max_c": [
+      90,
+      82
+    ],
+    "thermal_samples": [
+      43,
+      0
+    ]
+  },
+  "small": {
+    "total_s": 138.5449,
+    "followup_ttft_s": 3.9766,
+    "cached": [
+      0,
+      14034,
+      14034,
+      14034
+    ],
+    "min_free_mib": [
+      2268,
+      2768
+    ],
+    "max_c": [
+      90,
+      81
+    ],
+    "thermal_samples": [
+      241,
+      0
+    ]
+  },
+  "winner": {
+    "total_s": 37.7309,
+    "followup_ttft_s": 2.2004,
+    "cached": [
+      14481,
+      14481,
+      14481,
+      14481
+    ],
+    "min_free_mib": [
+      2110,
+      2726
+    ],
+    "max_c": [
+      90,
+      92
+    ],
+    "thermal_samples": [
+      970,
+      402
+    ]
+  }
+}
