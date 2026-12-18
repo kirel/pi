@@ -127,7 +127,7 @@
             - kuma.homeassistant-container.docker.docker_host_name=local
             - kuma.homeassistant-container.docker.interval=60
         music-assistant-server:
-          image: ghcr.io/music-assistant/server:2.10.16
+          image: ghcr.io/music-assistant/server:2.11.0
           container_name: music-assistant-server
           restart: unless-stopped
           network_mode: host
