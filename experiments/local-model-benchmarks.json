@@ -190,6 +190,18 @@
       "limitations": [
         "Historical QEngine 2.3.0 MTP reference measured on December 13."
       ]
+    },
+    {
+      "id": "mistral5-nano-mxfp4-llamacpp-20261218",
+      "model": "Mistral 5 Nano 95B-A7B MXFP4 via llama.cpp",
+      "date": "2026-12-18",
+      "summary": "experiments/mistral5-nano-mxfp4/2026-12-18/summary.json",
+      "report": "experiments/mistral5-nano-mxfp4/2026-12-18/REPORT.md",
+      "runtime": "llama.cpp 3ea58b1, 2 RTX 3090 PCIe layer split with CPU experts, 16K context and one slot, resident embedding/ASR/TTS",
+      "provenance": "Manifest, HA and shopping fixture manifests, speed JSONL and GPU CSV",
+      "limitations": [
+        "Serving grid limited to 4K, 8K and 14.5K input. Quality uses a 128-token reasoning budget for Nano."
+      ]
     }
   ]
 }

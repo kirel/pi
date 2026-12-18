@@ -1,0 +1,254 @@
+{
+  "protocol": "ha-assist/v0.1",
+  "model": "Mistral5-Nano-MXFP4-llamaCPP",
+  "repeats": 3,
+  "cases": 52,
+  "rows": 156,
+  "pass_rate": 0.9295,
+  "actions_pass_rate": 0.9487,
+  "reply_pass_rate": 0.9808,
+  "style_ok_rate": 1.0,
+  "by_category": {
+    "announcement": 1.0,
+    "device": 0.9697,
+    "info": 1.0,
+    "knowledge": 0.75,
+    "music": 0.8333,
+    "noise": 1.0,
+    "shopping": 1.0,
+    "timer": 0.8095
+  },
+  "rows_with_unrequested_actions": 1,
+  "rows_with_wrong_action_args": 4,
+  "rows_with_forbidden_tools": 0,
+  "rows_with_tool_errors": 0,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 5.62,
+    "p90": 8.17,
+    "max": 13.96
+  },
+  "failures": {
+    "d02": {
+      "prompt": "Stell das Wohnzimmerlicht auf 30 Prozent.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              }
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_kuche": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.deckenlicht_wohnzimmer": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.stehlampe": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.flurlicht": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.badlicht": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.schlafzimmerlicht": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.kinderzimmerlicht": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.burolampe": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            }
+          },
+          "reply": "Das Wohnzimmerlicht ist auf 30 Prozent gestellt.",
+          "unrequested": [
+            "change:light.deckenlicht_kuche",
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "change:light.schlafzimmerlicht",
+            "change:light.kinderzimmerlicht",
+            "change:light.burolampe"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "t02": {
+      "prompt": "Timer für die Nudeln, acht Minuten.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassStartTimer",
+              "args": {
+                "minutes": 8,
+                "seconds": 0
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Timer für die Nudeln läuft: acht Minuten.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassStartTimer",
+              "args": {
+                "minutes": 8,
+                "seconds": 0
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Der Nudel-Timer für 8 Minuten läuft.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "t07": {
+      "prompt": "Gib dem Timer noch fünf Minuten dazu.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [],
+          "changes": {},
+          "reply": "Welcher Timer?",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "m01": {
+      "prompt": "Spiel Jazz im Wohnzimmer.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "Jazz",
+                "media_type": "track",
+                "media_description": "Jazz",
+                "shuffle": false,
+                "media_player": []
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Läuft im Wohnzimmer.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "m06": {
+      "prompt": "Pause.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [],
+          "changes": {},
+          "reply": "Was soll pausiert werden?",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [],
+          "changes": {},
+          "reply": "Was soll ich pausieren?",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "k01": {
+      "prompt": "Was ist die Hauptstadt von Australien?",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "search_web",
+              "args": {
+                "query": "Hauptstadt von Australien"
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Die Suche hat keine Treffer geliefert.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "search_web",
+              "args": {
+                "query": "Hauptstadt von Australien"
+              }
+            },
+            {
+              "tool": "search_wikipedia",
+              "args": {
+                "query": "Canberra Hauptstadt Australien"
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Die Suche liefert gerade keine verwertbaren Treffer.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "k02": {
+      "prompt": "Wie lange muss ein Ei kochen, damit es weich ist?",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "search_web",
+              "args": {
+                "query": "Ei weich kochen Kochzeit weich gekochtes Ei"
+              }
+            }
+          ],
+          "changes": {},
+          "reply": "Meinst du ein weich gekochtes Ei oder ein Ei mit weichem Eigelb?",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

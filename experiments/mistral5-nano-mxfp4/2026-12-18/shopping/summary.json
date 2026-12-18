@@ -1,0 +1,54 @@
+{
+  "protocol": "shopping-sort/v2",
+  "model": "Mistral5-Nano-MXFP4-llamaCPP",
+  "repeats": 3,
+  "batch": 4,
+  "cases": 41,
+  "scored": 123,
+  "accuracy": 0.9593,
+  "accuracy_rule": 1.0,
+  "accuracy_general": 0.9167,
+  "stable_cases": 39,
+  "missing_assignments": 0,
+  "request_errors": 0,
+  "requests": 33,
+  "latency_s": {
+    "median": 6.97,
+    "p90": 7.59,
+    "max": 8.42
+  },
+  "completion_tokens_median": 194,
+  "failures": {
+    "g18": {
+      "artikel": "Glühbirne E27",
+      "accept": [
+        "Baumarkt",
+        "Ikea"
+      ],
+      "got": [
+        "Haushalt"
+      ],
+      "wrong": 1
+    },
+    "g08": {
+      "artikel": "Gummibärchen",
+      "accept": [
+        "Schneksel"
+      ],
+      "got": [
+        "Woanders"
+      ],
+      "wrong": 3
+    },
+    "g01": {
+      "artikel": "Bananen",
+      "accept": [
+        "Obst und Gemüse"
+      ],
+      "got": [
+        ""
+      ],
+      "wrong": 1
+    }
+  }
+}

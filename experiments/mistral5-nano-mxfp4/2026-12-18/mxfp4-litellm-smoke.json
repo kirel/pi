@@ -1,0 +1,72 @@
+{
+  "arm": "mxfp4",
+  "litellm_url": "http://127.0.0.1:15910/v1",
+  "responses_bridge": {
+    "passed": true,
+    "status": "completed",
+    "elapsed_s": 27.881,
+    "output_types": [
+      "reasoning",
+      "message"
+    ],
+    "text": "56",
+    "usage": {
+      "input_tokens": 31,
+      "input_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0,
+        "cached_tokens_details": null,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": null
+      },
+      "output_tokens": 38,
+      "output_tokens_details": null,
+      "total_tokens": 69,
+      "cost": null
+    }
+  },
+  "mode_low": {
+    "passed": true,
+    "model": "qe-tp2-low",
+    "elapsed_s": 2.128,
+    "content": "42",
+    "reasoning_chars": 59,
+    "reasoning_tokens": null,
+    "usage": {
+      "completion_tokens": 23,
+      "prompt_tokens": 34,
+      "total_tokens": 57,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "mode_none": {
+    "passed": false,
+    "model": "qe-tp2-off",
+    "elapsed_s": 3.123,
+    "content": "42",
+    "reasoning_chars": 263,
+    "reasoning_tokens": null,
+    "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 34,
+      "total_tokens": 109,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "tool_roundtrip": {
+    "passed": true,
+    "tool_call_valid": true,
+    "elapsed_s": 6.673,
+    "final_text": "Gerät **pump-17** läuft (**running**). Aktueller Druck: **2,4 bar**."
+  },
+  "vision_smoke": {
+    "passed": true,
+    "elapsed_s": 2.762,
+    "text": "Links rot, rechts blau."
+  }
+}

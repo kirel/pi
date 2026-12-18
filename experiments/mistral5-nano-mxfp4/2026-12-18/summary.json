@@ -1,0 +1,537 @@
+{
+  "gateway_smoke": {
+    "responses_bridge": true,
+    "mode_low": true,
+    "mode_none": false,
+    "tool_roundtrip": true,
+    "vision_smoke": true
+  },
+  "none_with_reasoning": 15,
+  "ha": {
+    "protocol": "ha-assist/v0.1",
+    "model": "Mistral5-Nano-MXFP4-llamaCPP",
+    "repeats": 3,
+    "cases": 52,
+    "rows": 156,
+    "pass_rate": 0.9295,
+    "actions_pass_rate": 0.9487,
+    "reply_pass_rate": 0.9808,
+    "style_ok_rate": 1.0,
+    "by_category": {
+      "announcement": 1.0,
+      "device": 0.9697,
+      "info": 1.0,
+      "knowledge": 0.75,
+      "music": 0.8333,
+      "noise": 1.0,
+      "shopping": 1.0,
+      "timer": 0.8095
+    },
+    "rows_with_unrequested_actions": 1,
+    "rows_with_wrong_action_args": 4,
+    "rows_with_forbidden_tools": 0,
+    "rows_with_tool_errors": 0,
+    "request_errors": 0,
+    "latency_s": {
+      "median": 5.62,
+      "p90": 8.17,
+      "max": 13.96
+    },
+    "failures": {
+      "d02": {
+        "prompt": "Stell das Wohnzimmerlicht auf 30 Prozent.",
+        "failed": 1,
+        "examples": [
+          {
+            "calls": [
+              {
+                "tool": "light__HassLightSet",
+                "args": {
+                  "brightness": 30,
+                  "temperature": 0
+                }
+              }
+            ],
+            "changes": {
+              "light.deckenlicht_kuche": {
+                "state": "on",
+                "brightness": 30,
+                "color": 0
+              },
+              "light.deckenlicht_wohnzimmer": {
+                "brightness": 30,
+                "color": 0
+              },
+              "light.stehlampe": {
+                "state": "on",
+                "brightness": 30,
+                "color": 0
+              },
+              "light.flurlicht": {
+                "brightness": 30,
+                "color": 0
+              },
+              "light.badlicht": {
+                "brightness": 30,
+                "color": 0
+              },
+              "light.schlafzimmerlicht": {
+                "state": "on",
+                "brightness": 30,
+                "color": 0
+              },
+              "light.kinderzimmerlicht": {
+                "state": "on",
+                "brightness": 30,
+                "color": 0
+              },
+              "light.burolampe": {
+                "state": "on",
+                "brightness": 30,
+                "color": 0
+              }
+            },
+            "reply": "Das Wohnzimmerlicht ist auf 30 Prozent gestellt.",
+            "unrequested": [
+              "change:light.deckenlicht_kuche",
+              "change:light.flurlicht",
+              "change:light.badlicht",
+              "change:light.schlafzimmerlicht",
+              "change:light.kinderzimmerlicht",
+              "change:light.burolampe"
+            ],
+            "errors": []
+          }
+        ]
+      },
+      "t02": {
+        "prompt": "Timer für die Nudeln, acht Minuten.",
+        "failed": 3,
+        "examples": [
+          {
+            "calls": [
+              {
+                "tool": "intent__HassStartTimer",
+                "args": {
+                  "minutes": 8,
+                  "seconds": 0
+                }
+              }
+            ],
+            "changes": {},
+            "reply": "Timer für die Nudeln läuft: acht Minuten.",
+            "unrequested": [],
+            "errors": []
+          },
+          {
+            "calls": [
+              {
+                "tool": "intent__HassStartTimer",
+                "args": {
+                  "minutes": 8,
+                  "seconds": 0
+                }
+              }
+            ],
+            "changes": {},
+            "reply": "Der Nudel-Timer für 8 Minuten läuft.",
+            "unrequested": [],
+            "errors": []
+          }
+        ]
+      },
+      "t07": {
+        "prompt": "Gib dem Timer noch fünf Minuten dazu.",
+        "failed": 1,
+        "examples": [
+          {
+            "calls": [],
+            "changes": {},
+            "reply": "Welcher Timer?",
+            "unrequested": [],
+            "errors": []
+          }
+        ]
+      },
+      "m01": {
+        "prompt": "Spiel Jazz im Wohnzimmer.",
+        "failed": 1,
+        "examples": [
+          {
+            "calls": [
+              {
+                "tool": "script__play_music",
+                "args": {
+                  "album": "",
+                  "artist": "",
+                  "media_id": "Jazz",
+                  "media_type": "track",
+                  "media_description": "Jazz",
+                  "shuffle": false,
+                  "media_player": []
+                }
+              }
+            ],
+            "changes": {},
+            "reply": "Läuft im Wohnzimmer.",
+            "unrequested": [],
+            "errors": []
+          }
+        ]
+      },
+      "m06": {
+        "prompt": "Pause.",
+        "failed": 2,
+        "examples": [
+          {
+            "calls": [],
+            "changes": {},
+            "reply": "Was soll pausiert werden?",
+            "unrequested": [],
+            "errors": []
+          },
+          {
+            "calls": [],
+            "changes": {},
+            "reply": "Was soll ich pausieren?",
+            "unrequested": [],
+            "errors": []
+          }
+        ]
+      },
+      "k01": {
+        "prompt": "Was ist die Hauptstadt von Australien?",
+        "failed": 2,
+        "examples": [
+          {
+            "calls": [
+              {
+                "tool": "search_web",
+                "args": {
+                  "query": "Hauptstadt von Australien"
+                }
+              }
+            ],
+            "changes": {},
+            "reply": "Die Suche hat keine Treffer geliefert.",
+            "unrequested": [],
+            "errors": []
+          },
+          {
+            "calls": [
+              {
+                "tool": "search_web",
+                "args": {
+                  "query": "Hauptstadt von Australien"
+                }
+              },
+              {
+                "tool": "search_wikipedia",
+                "args": {
+                  "query": "Canberra Hauptstadt Australien"
+                }
+              }
+            ],
+            "changes": {},
+            "reply": "Die Suche liefert gerade keine verwertbaren Treffer.",
+            "unrequested": [],
+            "errors": []
+          }
+        ]
+      },
+      "k02": {
+        "prompt": "Wie lange muss ein Ei kochen, damit es weich ist?",
+        "failed": 1,
+        "examples": [
+          {
+            "calls": [
+              {
+                "tool": "search_web",
+                "args": {
+                  "query": "Ei weich kochen Kochzeit weich gekochtes Ei"
+                }
+              }
+            ],
+            "changes": {},
+            "reply": "Meinst du ein weich gekochtes Ei oder ein Ei mit weichem Eigelb?",
+            "unrequested": [],
+            "errors": []
+          }
+        ]
+      }
+    }
+  },
+  "shopping": {
+    "protocol": "shopping-sort/v2",
+    "model": "Mistral5-Nano-MXFP4-llamaCPP",
+    "repeats": 3,
+    "batch": 4,
+    "cases": 41,
+    "scored": 123,
+    "accuracy": 0.9593,
+    "accuracy_rule": 1.0,
+    "accuracy_general": 0.9167,
+    "stable_cases": 39,
+    "missing_assignments": 0,
+    "request_errors": 0,
+    "requests": 33,
+    "latency_s": {
+      "median": 6.97,
+      "p90": 7.59,
+      "max": 8.42
+    },
+    "completion_tokens_median": 194,
+    "failures": {
+      "g18": {
+        "artikel": "Glühbirne E27",
+        "accept": [
+          "Baumarkt",
+          "Ikea"
+        ],
+        "got": [
+          "Haushalt"
+        ],
+        "wrong": 1
+      },
+      "g08": {
+        "artikel": "Gummibärchen",
+        "accept": [
+          "Schneksel"
+        ],
+        "got": [
+          "Woanders"
+        ],
+        "wrong": 3
+      },
+      "g01": {
+        "artikel": "Bananen",
+        "accept": [
+          "Obst und Gemüse"
+        ],
+        "got": [
+          ""
+        ],
+        "wrong": 1
+      }
+    }
+  },
+  "serving": {
+    "cold/none/4096": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 13.744,
+      "first_visible_s": 17.232,
+      "engine_prefill_tps": 304.56,
+      "eff_prefill_tps": 302.83,
+      "engine_decode_tps": 36.78,
+      "client_decode_tps": 37.12,
+      "elapsed_s": 17.261,
+      "cached_tokens": 0
+    },
+    "cold/low/4096": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 13.678,
+      "first_visible_s": 15.055,
+      "engine_prefill_tps": 306.17,
+      "eff_prefill_tps": 304.29,
+      "engine_decode_tps": 35.54,
+      "client_decode_tps": 36.2,
+      "elapsed_s": 15.091,
+      "cached_tokens": 0
+    },
+    "cold/none/8192": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 26.777,
+      "first_visible_s": 30.319,
+      "engine_prefill_tps": 309.47,
+      "eff_prefill_tps": 308.36,
+      "engine_decode_tps": 36.39,
+      "client_decode_tps": 36.65,
+      "elapsed_s": 30.355,
+      "cached_tokens": 0
+    },
+    "cold/low/8192": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 26.73,
+      "first_visible_s": 27.963,
+      "engine_prefill_tps": 310.09,
+      "eff_prefill_tps": 308.9,
+      "engine_decode_tps": 35.89,
+      "client_decode_tps": 36.71,
+      "elapsed_s": 27.999,
+      "cached_tokens": 0
+    },
+    "cold/none/14500": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 46.505,
+      "first_visible_s": 49.927,
+      "engine_prefill_tps": 313.95,
+      "eff_prefill_tps": 313.02,
+      "engine_decode_tps": 35.53,
+      "client_decode_tps": 35.75,
+      "elapsed_s": 49.957,
+      "cached_tokens": 0
+    },
+    "cold/low/14500": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 46.077,
+      "first_visible_s": 47.103,
+      "engine_prefill_tps": 316.87,
+      "eff_prefill_tps": 315.93,
+      "engine_decode_tps": 36.11,
+      "client_decode_tps": 37.13,
+      "elapsed_s": 47.132,
+      "cached_tokens": 0
+    },
+    "warm/none/14500": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 0.145,
+      "first_visible_s": 3.554,
+      "engine_prefill_tps": 42.53,
+      "eff_prefill_tps": 100265.05,
+      "engine_decode_tps": 36.64,
+      "client_decode_tps": 36.95,
+      "elapsed_s": 3.583,
+      "cached_tokens": 14549
+    },
+    "warm/low/14500": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 0.145,
+      "first_visible_s": 1.181,
+      "engine_prefill_tps": 42.04,
+      "eff_prefill_tps": 100354.39,
+      "engine_decode_tps": 36.42,
+      "client_decode_tps": 37.44,
+      "elapsed_s": 1.213,
+      "cached_tokens": 14549
+    },
+    "decode/none/4096": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 13.8,
+      "first_visible_s": 17.312,
+      "engine_prefill_tps": 306.02,
+      "eff_prefill_tps": 304.28,
+      "engine_decode_tps": 36.02,
+      "client_decode_tps": 36.07,
+      "elapsed_s": 27.935,
+      "cached_tokens": 0
+    },
+    "decode/low/4096": {
+      "rows": 3,
+      "valid": 3,
+      "ttft_s": 13.771,
+      "first_visible_s": 17.298,
+      "engine_prefill_tps": 306.65,
+      "eff_prefill_tps": 304.91,
+      "engine_decode_tps": 35.58,
+      "client_decode_tps": 35.66,
+      "elapsed_s": 28.103,
+      "cached_tokens": 0
+    },
+    "needle_concurrent/low/14500": {
+      "rows": 1,
+      "valid": 1,
+      "ttft_s": 46.098,
+      "first_visible_s": 47.545,
+      "engine_prefill_tps": 316.53,
+      "eff_prefill_tps": 315.65,
+      "engine_decode_tps": 35.31,
+      "client_decode_tps": 35.78,
+      "elapsed_s": 47.719,
+      "cached_tokens": 0
+    }
+  },
+  "gpu": {
+    "0": {
+      "min_free_mib": 2832,
+      "peak_c": 90,
+      "thermal": true
+    },
+    "1": {
+      "min_free_mib": 2668,
+      "peak_c": 90,
+      "thermal": true
+    }
+  },
+  "needle": {
+    "arm": "mxfp4",
+    "model": "Mistral5-Nano-MXFP4-llamaCPP",
+    "kind": "needle_concurrent",
+    "mode": "low",
+    "length": 14500,
+    "rep": 0,
+    "result": {
+      "prompt_tokens": 14551,
+      "output_tokens": 59,
+      "cached_tokens": 0,
+      "reasoning_tokens": null,
+      "reasoning_chars": 177,
+      "finish_reason": "stop",
+      "ttft_s": 46.0984,
+      "first_visible_s": 47.5453,
+      "elapsed_s": 47.7192,
+      "decode_s": 1.6208,
+      "eff_prefill_tps": 315.65,
+      "client_decode_tps": 35.78,
+      "engine_prefill_tps": 316.53,
+      "engine_decode_tps": 35.31,
+      "prefix_cache_hits_delta": 0.0,
+      "spec_accept_rate": null,
+      "spec_mean_accepted": null,
+      "external_traffic_suspected": false,
+      "answer_preview": "KUPFER-8743",
+      "answer_words": 1,
+      "metrics_delta": {},
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 14551,
+        "prompt_ms": 45970.972,
+        "prompt_per_token_ms": 3.1592998419352623,
+        "prompt_per_second": 316.525828516308,
+        "predicted_n": 59,
+        "predicted_ms": 1642.385,
+        "predicted_per_token_ms": 28.31698275862069,
+        "predicted_per_second": 35.31449690541499
+      }
+    },
+    "needle_found": true,
+    "companions": {
+      "tts_s": 2.032,
+      "tts_bytes": 117084,
+      "asr_s": 1.883,
+      "asr_text": "Das Licht im Wohnzimmer ist eingeschaltet.",
+      "embed_s": 0.195,
+      "embed_dim": 1024,
+      "overlapped_with_llm": true
+    }
+  },
+  "limits": {
+    "ha_finish_reasons": {
+      "stop": 156
+    },
+    "shopping_finish_reasons": {
+      "stop": 33
+    }
+  },
+  "nonfixture_requests": 0,
+  "restore": {
+    "home_hermes": true,
+    "tts_bytes": 117084,
+    "asr": true,
+    "embedding_dim": 1024,
+    "models": {
+      "Qwen4-35B-A3B-QEngine": "ready",
+      "qwen3-embedding": "ready",
+      "qwen3-tts": "ready",
+      "whisper-large-v3-turbo-q8-crispasr": "ready"
+    }
+  }
+}

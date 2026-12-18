@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-18",
+  "profile": "Mistral5-Nano-MXFP4-llamaCPP",
+  "context": 16384,
+  "reasoning_budget": 128,
+  "seeds": {
+    "ha": 20261209,
+    "shopping": 20261209
+  },
+  "baseline": "qengine-240-kf4-mtp-20261217",
+  "artifacts": {
+    "protocol": "local-nemochonk-smoke/v1",
+    "checkpoint": {
+      "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "revision": "5b23cecc099385045e5a93341377e3996b42a536",
+      "files": 3,
+      "bytes": 100310843744
+    },
+    "image_id": "sha256:a8360cbe70ca445612772e36953c05641ecfa848fea2683578b912fa97697a8d",
+    "llama_cpp_commit": "3ea58b123c87a5a9f414fd9cd7476092655e6b8f",
+    "model_config_sha256": "793be4d2319f8eb39dac1ff6902de4d54d950833c1fafe91ff38bce5f9cbe955",
+    "build_recipe_sha256": "4ca88cd80109083052f6e4797420520f33cb8d6794eb58363b0852ea8b9e8fee",
+    "smoke_script_sha256": "03d79b1620ad22a51d02ad1531da82f435d7608c720402ccf628328098a6d6be",
+    "settings": {
+      "temperature": 0.65,
+      "top_p": 1.0,
+      "min_p": 0.005,
+      "seed": 20261218,
+      "reasoning_effort": "low",
+      "reasoning_budget_tokens": 128,
+      "max_tokens": 768
+    }
+  },
+  "sha256": {
+    "scripts/benchmark_local_model.py": "d3d546d25a1d45ad096eb26ff463c0e04a32c677b3ea4bb382e9943ec6bf694c",
+    "scripts/benchmark_ha_assist.py": "47874d334589ec55cfda0006f11b9ba8824932f96196f340e5e66feb76202946",
+    "scripts/benchmark_shopping_sort.py": "260c9c401d94b9a407ebe11270b5d474885125f4986637a61b97a05abe29f0da",
+    "experiments/mistral5-nano-mxfp4/2026-12-18/bench.py": "7e881f34d709216a8cc7a92b0e4b6a2eb5b7e25ea14f2f3c7be72e94842f187d",
+    "experiments/mistral5-nano-mxfp4/2026-12-18/corpus.json": "0bf999f6fd3971b03e8d2186baaefe1174d6a359236fc8ca29f219a5b060db99"
+  }
+}
