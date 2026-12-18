@@ -1,0 +1,198 @@
+{
+  "profiles": {
+    "IQ2_M": {
+      "text": {
+        "ok": true,
+        "usage": {
+          "completion_tokens": 132,
+          "prompt_tokens": 31,
+          "total_tokens": 163,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 30.671,
+        "finish": "stop",
+        "text_preview": "42",
+        "reasoning_chars": 442
+      },
+      "request_settings": {
+        "temperature": 0.65,
+        "top_p": 1.0,
+        "min_p": 0.005,
+        "seed": 20261218,
+        "reasoning_effort": "low",
+        "reasoning_budget_tokens": 128,
+        "max_tokens": 768
+      },
+      "gpu_after_load": [
+        [
+          0,
+          2378,
+          80
+        ],
+        [
+          1,
+          2676,
+          74
+        ]
+      ],
+      "companions_before": [
+        "Mistral5-Nano-IQ2_M-llamaCPP",
+        "qwen3-embedding",
+        "qwen3-tts",
+        "whisper-large-v3-turbo-q8-crispasr"
+      ],
+      "tools": {
+        "ok": true,
+        "auto_finish": "tool_calls",
+        "forced": false,
+        "call_valid": true,
+        "follow_finish": "stop",
+        "seconds": 3.702,
+        "reply_preview": "pump-17 pressure: 2.4 bar."
+      },
+      "vision": {
+        "ok": true,
+        "seconds": 2.327,
+        "finish": "stop"
+      },
+      "context": {
+        "ok": true,
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 14520,
+          "total_tokens": 15032,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 19.028,
+        "finish": "length",
+        "text_preview": "I need to extract a unique access code from the list of records. Each record has a German description with fields Anlage",
+        "reasoning_chars": 583
+      },
+      "companions": {
+        "ok": true,
+        "tts_s": 0.664,
+        "asr_s": 0.196,
+        "embedding_s": 0.1
+      },
+      "gpu_after_smoke": [
+        [
+          0,
+          2336,
+          83
+        ],
+        [
+          1,
+          2644,
+          82
+        ]
+      ]
+    },
+    "MXFP4": {
+      "text": {
+        "ok": true,
+        "usage": {
+          "completion_tokens": 71,
+          "prompt_tokens": 31,
+          "total_tokens": 102,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 27.63,
+        "finish": "stop",
+        "text_preview": "42",
+        "reasoning_chars": 249
+      },
+      "request_settings": {
+        "temperature": 0.65,
+        "top_p": 1.0,
+        "min_p": 0.005,
+        "seed": 20261218,
+        "reasoning_effort": "low",
+        "reasoning_budget_tokens": 128,
+        "max_tokens": 768
+      },
+      "gpu_after_load": [
+        [
+          0,
+          2876,
+          51
+        ],
+        [
+          1,
+          2726,
+          46
+        ]
+      ],
+      "companions_before": [
+        "Mistral5-Nano-MXFP4-llamaCPP",
+        "qwen3-embedding",
+        "qwen3-tts",
+        "whisper-large-v3-turbo-q8-crispasr"
+      ],
+      "tools": {
+        "ok": true,
+        "auto_finish": "tool_calls",
+        "forced": false,
+        "call_valid": true,
+        "follow_finish": "stop",
+        "seconds": 6.204,
+        "reply_preview": "The current pressure of **pump-17** is **2.4 bar**."
+      },
+      "vision": {
+        "ok": true,
+        "seconds": 2.714,
+        "finish": "stop"
+      },
+      "context": {
+        "ok": true,
+        "usage": {
+          "completion_tokens": 49,
+          "prompt_tokens": 14520,
+          "total_tokens": 14569,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 49.028,
+        "finish": "stop",
+        "text_preview": "LOTUS-482",
+        "reasoning_chars": 176
+      },
+      "companions": {
+        "ok": true,
+        "tts_s": 0.399,
+        "asr_s": 0.123,
+        "embedding_s": 0.03
+      },
+      "gpu_after_smoke": [
+        [
+          0,
+          2832,
+          66
+        ],
+        [
+          1,
+          2706,
+          58
+        ]
+      ]
+    }
+  },
+  "restoration": {
+    "home_hermes": true,
+    "tts_bytes": 117084,
+    "asr": true,
+    "embedding_dim": 1024,
+    "models": {
+      "Qwen4-35B-A3B-QEngine": "ready",
+      "qwen3-embedding": "ready",
+      "qwen3-tts": "ready",
+      "whisper-large-v3-turbo-q8-crispasr": "ready"
+    }
+  }
+}

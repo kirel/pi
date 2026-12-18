@@ -1,0 +1,23 @@
+{
+  "protocol": "local-nemochonk-smoke/v1",
+  "checkpoint": {
+    "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "revision": "5b23cecc099385045e5a93341377e3996b42a536",
+    "files": 3,
+    "bytes": 100310843744
+  },
+  "image_id": "sha256:a8360cbe70ca445612772e36953c05641ecfa848fea2683578b912fa97697a8d",
+  "llama_cpp_commit": "3ea58b123c87a5a9f414fd9cd7476092655e6b8f",
+  "model_config_sha256": "793be4d2319f8eb39dac1ff6902de4d54d950833c1fafe91ff38bce5f9cbe955",
+  "build_recipe_sha256": "4ca88cd80109083052f6e4797420520f33cb8d6794eb58363b0852ea8b9e8fee",
+  "smoke_script_sha256": "03d79b1620ad22a51d02ad1531da82f435d7608c720402ccf628328098a6d6be",
+  "settings": {
+    "temperature": 0.65,
+    "top_p": 1.0,
+    "min_p": 0.005,
+    "seed": 20261218,
+    "reasoning_effort": "low",
+    "reasoning_budget_tokens": 128,
+    "max_tokens": 768
+  }
+}

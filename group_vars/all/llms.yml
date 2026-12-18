@@ -487,6 +487,59 @@ llamaswap_models:
             enable_thinking: false
             reasoning_effort: "off"
 
+  # Pinned upstream GGUF revision 5b23cecc099385045e5a93341377e3996b42a536.
+  - alias: Mistral5-Nano-IQ2_M-llamaCPP
+    cmd: >-
+      docker run --rm --init --pull never --name ${MODEL_ID}
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      --cap-drop ALL --security-opt no-new-privileges
+      --log-driver local --log-opt max-size=10m --log-opt max-file=3
+      -v /data/nemochonk-5b23cec/model:/model:ro
+      kirelabs/llama-cpp:nemochonk-3ea58b1
+      --host 127.0.0.1 --port ${PORT} --alias ${MODEL_ID}
+      --model /model/NemoChonk-Nano-95B-A7B-Preview-IQ2_M.gguf
+      --mmproj /model/mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf
+      --ctx-size 16384 --parallel 1 --n-predict 4096
+      --split-mode layer --fit on --fit-target 2304,2304 --fit-ctx 16384
+      --jinja
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    check_endpoint: /health
+    group: "3090"
+    use_chat_completions_api: true
+    supports_function_calling: true
+    supports_reasoning: true
+    supports_vision: true
+    context_window: 16384
+    max_input_tokens: 16384
+    max_output_tokens: 4096
+
+  - alias: Mistral5-Nano-MXFP4-llamaCPP
+    cmd: >-
+      docker run --rm --init --pull never --name ${MODEL_ID}
+      --gpus '"device={{ gpu_3090_0_uuid }},{{ gpu_3090_1_uuid }}"'
+      --network container:llama-swap
+      --cap-drop ALL --security-opt no-new-privileges
+      --log-driver local --log-opt max-size=10m --log-opt max-file=3
+      -v /data/nemochonk-5b23cec/model:/model:ro
+      kirelabs/llama-cpp:nemochonk-3ea58b1
+      --host 127.0.0.1 --port ${PORT} --alias ${MODEL_ID}
+      --model /model/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf
+      --mmproj /model/mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf
+      --ctx-size 16384 --parallel 1 --n-predict 4096
+      --split-mode layer --fit on --fit-target 2304,2304 --fit-ctx 16384
+      --jinja
+    cmd_stop: docker stop --timeout 15 ${MODEL_ID}
+    check_endpoint: /health
+    group: "3090"
+    use_chat_completions_api: true
+    supports_function_calling: true
+    supports_reasoning: true
+    supports_vision: true
+    context_window: 16384
+    max_input_tokens: 16384
+    max_output_tokens: 4096
+
   - alias: Qwen3.6-35B-A3B-Instruct
     # Keep the proven total KV budget, but share it dynamically across three
     # concurrent sequences. Idle histories are moved to the host prompt cache

@@ -1,0 +1,89 @@
+{
+  "text": {
+    "ok": true,
+    "usage": {
+      "completion_tokens": 132,
+      "prompt_tokens": 31,
+      "total_tokens": 163,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "seconds": 31.354,
+    "finish": "stop",
+    "text_preview": "42",
+    "reasoning_chars": 442
+  },
+  "request_settings": {
+    "temperature": 0.65,
+    "top_p": 1.0,
+    "min_p": 0.005,
+    "seed": 20261218,
+    "reasoning_effort": "low",
+    "reasoning_budget_tokens": 128,
+    "max_tokens": 768
+  },
+  "gpu_after_load": [
+    [
+      0,
+      2378,
+      74
+    ],
+    [
+      1,
+      2676,
+      70
+    ]
+  ],
+  "companions_before": [
+    "Mistral5-Nano-IQ2_M-llamaCPP",
+    "qwen3-embedding",
+    "qwen3-tts",
+    "whisper-large-v3-turbo-q8-crispasr"
+  ],
+  "tools": {
+    "ok": false,
+    "finish": "stop",
+    "seconds": 2.471,
+    "tool_calls": 0,
+    "reasoning_chars": 632
+  },
+  "vision": {
+    "ok": true,
+    "seconds": 2.314,
+    "finish": "stop"
+  },
+  "context": {
+    "ok": false,
+    "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 14530,
+      "total_tokens": 15042,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "seconds": 18.754,
+    "finish": "length",
+    "text_preview": "I need to process the list of records to extract a password. Each entry follows a pattern of Anlage S, Wert, and Status ",
+    "reasoning_chars": 631
+  },
+  "companions": {
+    "ok": true,
+    "tts_s": 0.51,
+    "asr_s": 0.194,
+    "embedding_s": 0.097
+  },
+  "gpu_after_smoke": [
+    [
+      0,
+      2336,
+      77
+    ],
+    [
+      1,
+      2652,
+      78
+    ]
+  ]
+}

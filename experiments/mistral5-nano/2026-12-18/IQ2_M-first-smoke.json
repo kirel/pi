@@ -1,0 +1,15 @@
+{
+  "text": {
+    "ok": false,
+    "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 31,
+      "total_tokens": 543,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "seconds": 42.991,
+    "finish": "length"
+  }
+}
