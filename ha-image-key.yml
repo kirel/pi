@@ -1,0 +1,25 @@
+---
+# Only the dedicated Remote key/team APIs and 1Password; no service deployment.
+- name: Provision the dedicated HA image credential through the existing secret host
+  hosts: ailab_ubuntus
+  gather_facts: false
+  tasks:
+    - name: Reconcile only the HA image key and team
+      ansible.builtin.command:
+        argv:
+          - python3
+          - -c
+          - "{{ lookup('file', 'scripts/ha_image_key.py') }}"
+        stdin: >-
+          {{ {'manifest': access_policy | access_manifest('remote'),
+              'destination': hostvars['dashserv-m-1'].ansible_user ~ '@' ~ hostvars['dashserv-m-1'].ansible_host,
+              'backend': lookup('file', 'scripts/ha_image_key_backend.py'),
+              'check': ansible_check_mode} | to_json }}
+      check_mode: false
+      no_log: true
+      diff: false
+      register: ha_image_key_result
+      changed_when: (ha_image_key_result.stdout | from_json).changed
+    - name: Report only sanitized verification
+      ansible.builtin.debug:
+        msg: "{{ ha_image_key_result.stdout | from_json }}"

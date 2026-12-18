@@ -55,6 +55,12 @@ access_policy:
       team_id: homeassistant-assist
       sites: [local]
       manage_mcp: false
+    homeassistant-gpt-image:
+      owner: daniel
+      kind: service
+      team_id: homeassistant-gpt-image
+      sites: [remote]
+      allowed_routes: [/v1/images/generations, /images/generations, /v1/models, /models, /model/info, /key/info]
     n8n-shopping:
       owner: daniel
       kind: service
@@ -182,6 +188,9 @@ access_policy:
     home_voice_assistant:
       members: [homeassistant-assist]
       capabilities: [models_home_assist]
+    home_image_tasks:
+      members: [homeassistant-gpt-image]
+      capabilities: [models_home_images]
     shopping_sorter:
       members: [n8n-shopping]
       capabilities: [models_home_shopping]
@@ -285,6 +294,8 @@ access_policy:
       - gpt-6.1-sol-cpa
     models_home_assist:
       models: [home-ha]
+    models_home_images:
+      models: [gpt-image-2.6-sunburst]
     models_home_shopping:
       models: [home-shopping]
     models_pi_remote:
@@ -382,6 +393,7 @@ access_policy:
     hermes-ailab: hermes-ailab-local
     mealie: mealie
     homeassistant-assist: homeassistant-assist
+    homeassistant-gpt-image: homeassistant-gpt-image
     n8n-shopping: n8n-shopping
 access_model_profiles:
   local_hermes: "{{ ((access_model_profiles.docker_chat | reject('match', '^gpt-5') | list) + ['home-hermes', 'Qwen3.8-27B-Instruct-AutoRound-vLLM', 'Qwen3.8-27B-Instruct-AutoRound-vLLM-nothink', 'Qwen4-35B-A3B', 'Qwen4-35B-A3B-nothink']) | unique | list }}"
