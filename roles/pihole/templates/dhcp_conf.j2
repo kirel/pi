@@ -1,6 +1,16 @@
-dhcp-option=option:dns-server,{{ internal_dns_resolvers | map(attribute='lan') | join(',') }}
-dhcp-option=tag:nopihole,option:dns-server,{{ google_dns_servers | join(',') }},{{ internal_dns_resolvers | map(attribute='lan') | join(',') }}
-dhcp-option=54,{{ homelab_nuc_ip }}
+# Independent split scopes must ignore requests selecting the other server.
+# Use the local dhcp-helper relay address as server ID, including for renewals.
+dhcp-proxy={{ ansible_host }}
+dhcp-leasefile=/etc/pihole/dhcp.leases
+dhcp-range={{ dhcp_start }},{{ dhcp_end }},{{ cidr | ansible.utils.ipaddr('netmask') }},1h
+dhcp-option=option:router,{{ router_ip }}
+dhcp-option=option:ntp-server,0.0.0.0
+{% set dns_servers = [homelab_nuc_ip, nameserver_pi_ip] %}
+dhcp-option=option:dns-server,{{ dns_servers | join(',') }}
+dhcp-option=tag:nopihole,option:dns-server,{{ (google_dns_servers + dns_servers) | join(',') }}
+{% for host, entry in static_dhcp.items() %}
+dhcp-host={{ entry.mac }},{{ entry.ip if entry.ip is defined else ip_prefix ~ entry.ip_suffix }},{{ entry.hostname | default(host) }}{{ ',set:nopihole' if entry.nopihole | default(false) else '' }}
+{% endfor %}
 
 # Push a route from LAN DHCP clients to the Tailnet via homelab-nuc.
 # Option 121 is RFC 3442 classless static routes; option 249 is the Windows equivalent.

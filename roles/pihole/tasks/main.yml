@@ -109,33 +109,6 @@
     state: absent
   notify: Reload pihole dns
 
-- name: Construct static DHCP entries list
-  ansible.builtin.set_fact:
-    static_dhcp_list: >-
-      {%- set entries = [] -%}
-      {%- for host, properties in static_dhcp.items() -%}
-        {%- set ip = properties.ip | default(ip_prefix ~ properties.ip_suffix if (properties.ip_suffix is defined and ip_prefix
-      is defined) else omit) -%}
-        {%- set hostname = properties.hostname | default(host) -%}
-        {%- set entry_parts = [properties.mac] -%}
-        {%- if ip is defined and ip -%}
-          {%- set _ = entry_parts.append(ip) -%}
-        {%- endif -%}
-        {%- if hostname is defined and hostname -%}
-          {%- set _ = entry_parts.append(hostname) -%}
-        {%- endif -%}
-        {%- if properties.nopihole is defined and properties.nopihole -%}
-          {%- set _ = entry_parts.append('set:nopihole') -%}
-        {%- endif -%}
-        {%- set _ = entries.append(entry_parts | join(',')) -%}
-      {%- endfor -%}
-      {{- entries | join(';') -}}
-
-- name: Debug static_dhcp_list
-  ansible.builtin.debug:
-    var: static_dhcp_list
-    verbosity: 1 # Only show in verbose mode
-
 - name: Construct custom DNS entries list from inventory and config
   ansible.builtin.set_fact:
     custom_dns_list: >-
@@ -179,6 +152,8 @@
     project_name: pihole
     pull: "{{ pihole_pull_policy | default('always') }}"
     state: present # Ensure the services are started
+    wait: true
+    wait_timeout: 120
     definition:
       networks:
         backend:
@@ -207,15 +182,12 @@
             FTLCONF_dns_listeningMode: all
             FTLCONF_dns_bogusPriv: "true"
             FTLCONF_dns_domainNeeded: "true"
-            FTLCONF_dhcp_active: "true"
-            FTLCONF_dhcp_start: "{{ dhcp_start }}"
-            FTLCONF_dhcp_end: "{{ dhcp_end }}"
-            FTLCONF_dhcp_router: "{{ router_ip }}"
+            # FTL's generator adds dhcp-authoritative. The split pools live in dhcp_conf.j2.
+            FTLCONF_dhcp_active: "false"
             FTLCONF_dns_domain_name: lan
             FTLCONF_misc_etc_dnsmasq_d: "true"
             FTLCONF_dns_hosts: "{{ custom_dns_list }}"
             FTLCONF_dns_cnameRecords: "{{ custom_cname_list }}"
-            FTLCONF_dhcp_hosts: "{{ static_dhcp_list }}"
             # DNS Cache Optimization
             FTLCONF_dns_cache_size: "{{ pihole_cache_size | default(10000) }}"
             FTLCONF_dns_cache_optimizer: "{{ pihole_stale_cache_ttl }}"
@@ -293,6 +265,26 @@
             homepage.container: dnsmasq_leases_ui
 
   register: output
+
+# The persistent file can still contain the previous generator's DHCP block at startup.
+- name: Wait for FTL to load the split scope configuration
+  ansible.builtin.command:
+    argv:
+      - docker
+      - exec
+      - pihole
+      - awk
+      - >-
+        /^dhcp-/ { stale=1 }
+        $0 == "conf-dir=/etc/dnsmasq.d,*.conf" { included=1 }
+        END { exit (stale || !included) }
+      - /etc/pihole/dnsmasq.conf
+  register: pihole_generated_config
+  changed_when: false
+  until: pihole_generated_config.rc == 0
+  retries: 10
+  delay: 2
+  when: not ansible_check_mode
 
 - name: Validate Pi-hole DNS configuration
   ansible.builtin.command:
