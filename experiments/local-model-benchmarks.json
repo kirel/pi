@@ -202,6 +202,18 @@
       "limitations": [
         "Serving grid limited to 4K, 8K and 14.5K input. Quality uses a 128-token reasoning budget for Nano."
       ]
+    },
+    {
+      "id": "mistral5-nano-mxfp4-flags-20261218",
+      "model": "Mistral 5 Nano 95B-A7B MXFP4 via llama.cpp",
+      "date": "2026-12-18",
+      "summary": "experiments/mistral5-nano-flags/2026-12-18/summary.json",
+      "report": "experiments/mistral5-nano-flags/2026-12-18/REPORT.md",
+      "runtime": "llama.cpp 3ea58b1, 2 RTX 3090, CPU projector, layer split, 16K, one slot",
+      "provenance": "Five flag variants, three Low 4K/512 decode rows each, historical MXFP4 reference",
+      "limitations": [
+        "Serving subset only. Direct loopback, resident companions, sequential thermal drift."
+      ]
     }
   ]
 }

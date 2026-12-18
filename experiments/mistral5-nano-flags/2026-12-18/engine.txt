@@ -1,0 +1,76 @@
+B.log:0.06.200.529 I load_tensors:   CPU_Mapped model buffer size = 17952.00 MiB
+B.log:0.06.200.529 I load_tensors:   CPU_Mapped model buffer size =    48.00 MiB
+B.log:0.06.200.530 I load_tensors:   CPU_Mapped model buffer size =     6.00 MiB
+B.log:0.06.200.530 I load_tensors:   CPU_Mapped model buffer size =  1536.00 MiB
+B.log:0.06.200.531 I load_tensors:        CUDA0 model buffer size = 17976.88 MiB
+B.log:0.06.200.531 I load_tensors:        CUDA1 model buffer size = 17799.49 MiB
+B.log:0.18.638.740 I llama_kv_cache:      CUDA0 KV buffer size =    48.00 MiB
+B.log:0.18.638.980 I llama_kv_cache:      CUDA1 KV buffer size =    80.00 MiB
+B.log:0.18.639.559 I llama_kv_cache:      CUDA0 KV buffer size =    12.00 MiB
+B.log:0.18.639.650 I llama_kv_cache:      CUDA1 KV buffer size =    20.00 MiB
+B.log:0.29.373.330 I mtmd_backends: using CPU backend
+C.log:0.12.402.910 I load_tensors:        CUDA0 model buffer size = 17976.88 MiB
+C.log:0.12.402.911 I load_tensors:        CUDA1 model buffer size = 17799.49 MiB
+C.log:0.12.402.911 I load_tensors:    CUDA_Host model buffer size = 19542.00 MiB
+C.log:0.33.734.209 I llama_kv_cache:      CUDA0 KV buffer size =    48.00 MiB
+C.log:0.33.734.405 I llama_kv_cache:      CUDA1 KV buffer size =    80.00 MiB
+C.log:0.33.734.808 I llama_kv_cache:      CUDA0 KV buffer size =    12.00 MiB
+C.log:0.33.734.895 I llama_kv_cache:      CUDA1 KV buffer size =    20.00 MiB
+C.log:0.35.931.976 I mtmd_backends: using CPU backend
+D.log:0.02.503.486 I common_moe_cache_fit: MoE cache arguments, 45696 MiB of experts in the CPU:
+D.log:0.02.503.489 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 54664 MiB, the devices have 41955 MiB free)
+D.log:0.02.503.489 I common_moe_cache_fit:   --ubatch-size          : 8192, with --batch-size 8192 (7026 MiB of compute buffers on the devices, the cache keeps 6983 MiB of experts in them during generation)
+D.log:0.02.503.489 I common_moe_cache_fit:   --load-mode            : auto (the host weights + 4096 MiB do not fit in the available RAM)
+D.log:0.02.503.489 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+D.log:0.02.503.489 I common_moe_cache_fit:   --threads              : 6, batch 6 (not changed)
+D.log:0.02.503.490 I common_moe_cache_fit:   --moe-cache-mib        : 21250 (what 2 devices have free after the model, the context, the compute buffers and the margins)
+D.log:0.02.503.493 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 21250 --moe-cache-cpu-share 0.00 -lm auto -t 6 -tb 6 -ub 8192 -b 8192
+D.log:0.03.150.317 I load_tensors:   CPU_Mapped model buffer size = 45696.00 MiB
+D.log:0.03.150.318 I load_tensors:   CPU_Mapped model buffer size =  1536.00 MiB
+D.log:0.03.150.318 I load_tensors:        CUDA0 model buffer size =  3573.88 MiB
+D.log:0.03.150.319 I load_tensors:        CUDA1 model buffer size =  4512.48 MiB
+D.log:0.05.906.896 I llama_kv_cache:      CUDA0 KV buffer size =    64.00 MiB
+D.log:0.05.907.051 I llama_kv_cache:      CUDA1 KV buffer size =    64.00 MiB
+D.log:0.05.907.432 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB
+D.log:0.05.907.504 I llama_kv_cache:      CUDA1 KV buffer size =    16.00 MiB
+D.log:0.07.785.272 I mtmd_backends: using CPU backend
+D.log:1.12.808.614 I llama_moe_cache: ubatch <= 8: hits = 426577, misses = 17042 (0 on the CPU), hit rate = 96.16%, uploaded = 54321.38 MiB
+D.log:1.12.808.616 I llama_moe_cache: ubatch  > 8: hits = 530, misses = 1784 (0 on the CPU), hit rate = 22.90%, uploaded = 5686.50 MiB
+D.log:1.12.808.617 I llama_moe_cache: large batches: 16834 experts copied from the cache, 26829.19 MiB
+D.log:1.12.808.617 I llama_moe_cache: direct I/O: 141120.58 MiB read
+D.log:1.12.808.618 I llama_moe_cache: CUDA0 compute buffer: 4 layers, 1243 slots, filled 4 times
+D.log:1.12.808.619 I llama_moe_cache: CUDA1 compute buffer: 3 layers, 887 slots, filled 4 times
+E.log:0.07.003.535 I load_tensors:   CPU_Mapped model buffer size = 20400.00 MiB
+E.log:0.07.003.535 I load_tensors:   CPU_Mapped model buffer size =    24.00 MiB
+E.log:0.07.003.536 I load_tensors:   CPU_Mapped model buffer size =  1536.00 MiB
+E.log:0.07.003.536 I load_tensors:        CUDA0 model buffer size = 17976.88 MiB
+E.log:0.07.003.536 I load_tensors:        CUDA1 model buffer size = 17167.39 MiB
+E.log:0.17.598.214 I llama_kv_cache:      CUDA0 KV buffer size =    48.00 MiB
+E.log:0.17.598.413 I llama_kv_cache:      CUDA1 KV buffer size =    80.00 MiB
+E.log:0.17.598.859 I llama_kv_cache:      CUDA0 KV buffer size =    12.00 MiB
+E.log:0.17.598.948 I llama_kv_cache:      CUDA1 KV buffer size =    20.00 MiB
+E.log:0.18.222.479 I llama_kv_cache:      CUDA1 KV buffer size =    16.00 MiB
+E.log:0.18.224.325 I llama_kv_cache:      CUDA1 KV buffer size =     4.00 MiB
+E.log:0.19.940.676 I mtmd_backends: using CPU backend
+E.log:0.20.359.720 I srv    load_model: speculative decoding context initialized
+E.log:0.25.232.346 I slot print_timing: id  0 | task 2 | draft acceptance = 0.69231 (   18 accepted /    26 generated), mean len =  2.38
+E.log:1.04.820.678 I slot print_timing: id  0 | task 26 | draft acceptance = 0.36881 (  149 accepted /   404 generated), mean len =  1.74
+E.log:1.39.255.308 I slot print_timing: id  0 | task 396 | draft acceptance = 0.40299 (  162 accepted /   402 generated), mean len =  1.81
+E.log:2.13.155.324 I slot print_timing: id  0 | task 753 | draft acceptance = 0.42424 (  168 accepted /   396 generated), mean len =  1.85
+F.log:0.07.107.164 I load_tensors:   CPU_Mapped model buffer size = 20400.00 MiB
+F.log:0.07.107.164 I load_tensors:   CPU_Mapped model buffer size =    24.00 MiB
+F.log:0.07.107.165 I load_tensors:   CPU_Mapped model buffer size =  1536.00 MiB
+F.log:0.07.107.165 I load_tensors:        CUDA0 model buffer size = 17976.88 MiB
+F.log:0.07.107.166 I load_tensors:        CUDA1 model buffer size = 17167.39 MiB
+F.log:0.18.977.233 I llama_kv_cache:      CUDA0 KV buffer size =    48.00 MiB
+F.log:0.18.977.432 I llama_kv_cache:      CUDA1 KV buffer size =    80.00 MiB
+F.log:0.18.977.922 I llama_kv_cache:      CUDA0 KV buffer size =    12.00 MiB
+F.log:0.18.978.001 I llama_kv_cache:      CUDA1 KV buffer size =    20.00 MiB
+F.log:0.19.600.933 I llama_kv_cache:      CUDA1 KV buffer size =    16.00 MiB
+F.log:0.19.602.686 I llama_kv_cache:      CUDA1 KV buffer size =     4.00 MiB
+F.log:0.21.468.312 I mtmd_backends: using CPU backend
+F.log:0.21.841.225 I srv    load_model: speculative decoding context initialized
+F.log:0.26.989.040 I slot print_timing: id  0 | task 2 | draft acceptance = 0.60606 (   20 accepted /    33 generated), mean len =  2.82
+F.log:1.14.542.805 I slot print_timing: id  0 | task 25 | draft acceptance = 0.28007 (  156 accepted /   557 generated), mean len =  1.84
+F.log:1.52.492.659 I slot print_timing: id  0 | task 388 | draft acceptance = 0.29038 (  160 accepted /   551 generated), mean len =  1.87
+F.log:2.30.129.121 I slot print_timing: id  0 | task 747 | draft acceptance = 0.29358 (  160 accepted /   545 generated), mean len =  1.88
