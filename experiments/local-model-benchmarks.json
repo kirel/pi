@@ -238,6 +238,18 @@
       "limitations": [
         "Thermal slowdown, profile-specific sampling, mixed local transports."
       ]
+    },
+    {
+      "id": "ha-manufacturer-20261219",
+      "model": "Qwen4 QEngine / Muse Glimmer DFlash2 / NemoChonk Nano MXFP4 / Inkling 2 Mini",
+      "date": "2026-12-19",
+      "summary": "experiments/ha-manufacturer/2026-12-19/summary.json",
+      "report": "experiments/ha-manufacturer/2026-12-19/REPORT.md",
+      "runtime": "2 RTX 3090, profile-specific manufacturer sampling",
+      "provenance": "HA v0.2 × 3 seeds, paired with ha-assist-v02-20261219 plus Qwen control",
+      "limitations": [
+        "Thermal slowdown, third Nano repeat replayed after production traffic."
+      ]
     }
   ]
 }
