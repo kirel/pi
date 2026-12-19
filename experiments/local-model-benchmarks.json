@@ -226,6 +226,18 @@
       "limitations": [
         "HA resumed after 14 cases. Direct loopback. Document reuse trial with a single document."
       ]
+    },
+    {
+      "id": "ha-assist-v02-20261219",
+      "model": "Qwen4 QEngine / Muse Glimmer DFlash2 / NemoChonk Nano MXFP4 / Inkling 2 Mini",
+      "date": "2026-12-19",
+      "summary": "experiments/ha-assist-v02/2026-12-19/summary.json",
+      "report": "experiments/ha-assist-v02/2026-12-19/REPORT.md",
+      "runtime": "2 RTX 3090, companions resident, sequential",
+      "provenance": "ha-assist/v0.2, 120 synthetic cases × 3 seeds per profile",
+      "limitations": [
+        "Thermal slowdown, profile-specific sampling, mixed local transports."
+      ]
     }
   ]
 }

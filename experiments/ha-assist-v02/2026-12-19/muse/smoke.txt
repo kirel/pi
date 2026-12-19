@@ -1,0 +1,4 @@
+glimmer/engine start 1797661656.6961884 --spec-type draft-dflash2 --spec-draft-model /model/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --spec-draft-n-max 15 --spec-draft-ngl all
+strength 8 True
+warmup stop {'cache_n': 0, 'prompt_n': 171, 'prompt_ms': 375.31, 'prompt_per_token_ms': 2.194795321637427, 'prompt_per_second': 455.62335136287334, 'predicted_n': 210, 'predicted_ms': 676.646, 'predicted_per_token_ms': 3.2375406698564593, 'predicted_per_second': 308.87642873821767, 'draft_n': 240, 'draft_n_accepted': 193}
+{"repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF", "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa", "files": 3, "bytes": 19234547392}

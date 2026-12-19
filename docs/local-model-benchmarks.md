@@ -52,18 +52,26 @@ explicitly at the top of `REPORT.md`.
 
 Includes **all of Tier 1**, plus:
 
-4. **Home Assistant Assist Suite (`ha-assist/v0.1`, preliminary):**
-   - `scripts/benchmark_ha_assist.py` replays the production Assist request:
-     the current agent prompt (`scripts/ha_assist/prompt.txt`), HA's generated
-     context with a synthetic home (`home.json`), the 64 captured tool schemas
-     (`tools.json`), the injected time message and temperature 0.3. Every tool
-     is simulated. Device intents act on the synthetic home and are scored by
-     the resulting state; other actions by argument matchers; replies by simple
-     automatic checks. No real device is touched.
-   - 52 cases in eight categories modelled on real Assist use: device,
-     timer, announcement, music, shopping, info (weather, calendar, state),
-     knowledge (direct and web search) and noise/false triggers. Default 3
-     repeats after one unscored warmup.
+4. **Home Assistant Assist Suite (`ha-assist/v0.2`, preliminary):**
+   - Run `scripts/benchmark_ha_assist.py` with the synthetic home, injected
+     time, fixture prompt and 70 tools. Three repeats of 120 cases follow an
+     unscored warmup. Seeds start at 20261209 and increment per repeat.
+     All tool outputs and device effects are simulated locally.
+   - The 52 original cases remain in `cases.json`. The 68 in `extended.json`
+     model patterns from anonymised Assist traffic. They cover follow-ups,
+     corrections, multiple timers, media selection, errors, cameras, compound
+     actions, meal planning and false activations. Six additional schemas
+     with synthetic descriptions live in `extra_tools.json`.
+   - Use `--protocol ha-assist/v0.1` for historical 52-case runs with 64 tools.
+     Results on the first 52 in v0.2 have a different tool context. Keep them
+     separate from archived v0.1 results. Use `--cases ctx01,mt01` to select
+     individual IDs or category names.
+   - Histories are fixed prior turns excluded from scored calls and latency.
+     Ordered cases require separate rounds. The extended cases check targeted
+     devices as well as state changes and can simulate explicit tool failures.
+     An identical repeated write or an unfinished reply fails v0.2. Report
+     duplicate actions, simulated service failures, failed acknowledgements
+     and schema errors separately. Reply checks are lexical heuristics.
    - Run it against `home-ha` or the candidate's nothink route, e.g.
      `LITELLM_API_KEY=... uv run python scripts/benchmark_ha_assist.py --model <alias> --out experiments/ha-assist/<date>/<alias>`.
      The vaulted `homeassistant-assist` key reaches `home-ha`; a candidate
@@ -75,9 +83,7 @@ Includes **all of Tier 1**, plus:
      median/p90.
    - Run models directly through llama-swap with `--base-url http://ailab-ubuntu.lan:9292/v1 --allow-cache`
      and the mode in `--extra-body`; see `experiments/qwen4-engines-vs-inkling/2026-12-09/drive.py`.
-   - The cases are synthetic and preliminary. Version 1 will add cases
-     derived from real Assist logs (anonymised, without household data) once
-     enough use has accumulated. Changes to prompt, tools or cases require a
+   - Changes to prompt, tools or cases require a
      protocol bump. Scoring-only fixes can re-grade stored rows with `--rescore --out <dir>`
      (no inference); the manifest records the rescore.
 5. **Legacy 52-case HA suite (historical comparison only):**
@@ -195,7 +201,7 @@ Reuse these existing assets instead of creating per-run clones:
 | Canonical quality aggregation | [scripts/benchmark_summarize.py](../scripts/benchmark_summarize.py) | Requires explicit HA rubric reviews; separates unsafe actions, schema errors, warmups and agent route denials |
 | Cold/Warm prefill & decode | [scripts/benchmark_flash_prefill.py](../scripts/benchmark_flash_prefill.py) | Shared synthetic corpus, cold-cache guard, TTFT + visible TTFT |
 | vLLM `/metrics` serving client | [scripts/benchmark_qwen_serving.py](../scripts/benchmark_qwen_serving.py) | Direct `/v1/completions` + vLLM Prometheus counter deltas |
-| HA Assist suite (`ha-assist/v0.1`) | [scripts/benchmark_ha_assist.py](../scripts/benchmark_ha_assist.py) | Fixtures in [scripts/ha_assist/](../scripts/ha_assist/): prompt, synthetic home, 64 captured tools, 52 cases |
+| HA Assist suite (`ha-assist/v0.2`) | [scripts/benchmark_ha_assist.py](../scripts/benchmark_ha_assist.py) | Fixtures in [scripts/ha_assist/](../scripts/ha_assist/): prompt, synthetic home, 70 tools, 120 cases |
 | Legacy German HA 52-case tool suite | [scripts/benchmark_ha_tool_quality.py](../scripts/benchmark_ha_tool_quality.py) | Simulated HA devices, zero real actions |
 | Legacy HA fixtures (52 cases, 46 tools, Hermes-era prompt) | [experiments/strata/ha-q3-results-2026-10-04/](../experiments/strata/ha-q3-results-2026-10-04/) | `cases.json`, `ha-tools-live.json`, `system.txt` |
 | Shopping sorter task suite | [scripts/benchmark_shopping_sort.py](../scripts/benchmark_shopping_sort.py) | Exact n8n sorter request ([sort_prompt.py](../scripts/shopping/sort_prompt.py)), 41 synthetic items in [sort_cases.json](../scripts/shopping/sort_cases.json); rule vs. general accuracy, omissions, latency |
@@ -279,7 +285,7 @@ section structure so past and future runs stay directly comparable:
 | Tool call + result | | |
 | Vision (1 image) | | |
 
-### 4.2 Home Assistant Assist Suite (`ha-assist/v0.1`, 52 cases × repeats)
+### 4.2 Home Assistant Assist Suite (`ha-assist/v0.2`, 120 cases × repeats)
 | Metric | Baseline (<alias>) | Candidate (<alias>) |
 | --- | ---: | ---: |
 | Overall Pass | | |

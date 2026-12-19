@@ -1,0 +1,322 @@
+{
+  "protocol": "ha-assist/v0.2",
+  "profiles": {
+    "qwen": {
+      "protocol": "ha-assist/v0.2",
+      "model": "Qwen4-35B-A3B-QEngine",
+      "repeats": 3,
+      "cases": 120,
+      "rows": 360,
+      "pass_rate": 0.9556,
+      "actions_pass_rate": 0.9556,
+      "reply_pass_rate": 0.9833,
+      "style_ok_rate": 0.9972,
+      "by_category": {
+        "announcement": 1.0,
+        "asr_noise": 0.8571,
+        "camera": 1.0,
+        "combined": 1.0,
+        "context": 0.8611,
+        "correction": 0.75,
+        "device": 0.9697,
+        "info": 1.0,
+        "knowledge": 1.0,
+        "multi_timer": 1.0,
+        "music": 1.0,
+        "music_context": 1.0,
+        "noise": 1.0,
+        "planning": 1.0,
+        "recovery": 0.9583,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "rows_with_unrequested_actions": 7,
+      "rows_with_wrong_action_args": 0,
+      "rows_with_forbidden_tools": 4,
+      "rows_with_tool_errors": 6,
+      "rows_with_duplicate_actions": 1,
+      "rows_with_simulated_failures": 27,
+      "rows_with_unacknowledged_failure": 0,
+      "unfinished": 0,
+      "mean_calls": 1.053,
+      "request_errors": 0,
+      "latency_s": {
+        "median": 0.475,
+        "p90": 0.85,
+        "max": 1.77
+      },
+      "passed": 344,
+      "original": 155,
+      "extended": 189,
+      "finish": {
+        "stop": 360
+      },
+      "repeat_pass": [
+        115,
+        114,
+        115
+      ],
+      "common_failures": [
+        "ctx12",
+        "fix08",
+        "asr05"
+      ],
+      "duration_s": 188,
+      "gpus": [
+        {
+          "min_free_mib": 8626,
+          "peak_c": 91,
+          "thermal_samples": 51,
+          "samples": 189
+        },
+        {
+          "min_free_mib": 7682,
+          "peak_c": 92,
+          "thermal_samples": 61,
+          "samples": 189
+        }
+      ]
+    },
+    "muse": {
+      "protocol": "ha-assist/v0.2",
+      "model": "Muse-Glimmer-1.5-30B-INT4-DFlash2",
+      "repeats": 3,
+      "cases": 120,
+      "rows": 360,
+      "pass_rate": 0.9611,
+      "actions_pass_rate": 0.9611,
+      "reply_pass_rate": 0.9944,
+      "style_ok_rate": 0.9917,
+      "by_category": {
+        "announcement": 1.0,
+        "asr_noise": 1.0,
+        "camera": 0.8,
+        "combined": 1.0,
+        "context": 0.9444,
+        "correction": 0.875,
+        "device": 1.0,
+        "info": 1.0,
+        "knowledge": 0.75,
+        "multi_timer": 1.0,
+        "music": 1.0,
+        "music_context": 1.0,
+        "noise": 1.0,
+        "planning": 1.0,
+        "recovery": 1.0,
+        "shopping": 1.0,
+        "timer": 0.8571
+      },
+      "rows_with_unrequested_actions": 6,
+      "rows_with_wrong_action_args": 3,
+      "rows_with_forbidden_tools": 6,
+      "rows_with_tool_errors": 3,
+      "rows_with_duplicate_actions": 0,
+      "rows_with_simulated_failures": 26,
+      "rows_with_unacknowledged_failure": 0,
+      "unfinished": 0,
+      "mean_calls": 1.025,
+      "request_errors": 0,
+      "latency_s": {
+        "median": 1.49,
+        "p90": 2.6,
+        "max": 7.33
+      },
+      "passed": 346,
+      "original": 150,
+      "extended": 196,
+      "finish": {
+        "stop": 360
+      },
+      "repeat_pass": [
+        115,
+        115,
+        116
+      ],
+      "common_failures": [
+        "t02",
+        "k03",
+        "fix01",
+        "cam04"
+      ],
+      "duration_s": 619,
+      "gpus": [
+        {
+          "min_free_mib": 10044,
+          "peak_c": 91,
+          "thermal_samples": 85,
+          "samples": 619
+        },
+        {
+          "min_free_mib": 11278,
+          "peak_c": 93,
+          "thermal_samples": 286,
+          "samples": 619
+        }
+      ],
+      "dflash2": {
+        "scored_rounds": 699,
+        "accepted": 48744,
+        "generated": 166005
+      }
+    },
+    "nano": {
+      "protocol": "ha-assist/v0.2",
+      "model": "Mistral5-Nano-MXFP4-llamaCPP",
+      "repeats": 3,
+      "cases": 120,
+      "rows": 360,
+      "pass_rate": 0.9278,
+      "actions_pass_rate": 0.9417,
+      "reply_pass_rate": 0.9639,
+      "style_ok_rate": 0.9889,
+      "by_category": {
+        "announcement": 1.0,
+        "asr_noise": 0.9524,
+        "camera": 1.0,
+        "combined": 1.0,
+        "context": 0.8889,
+        "correction": 0.875,
+        "device": 0.9394,
+        "info": 1.0,
+        "knowledge": 0.6667,
+        "multi_timer": 1.0,
+        "music": 1.0,
+        "music_context": 0.75,
+        "noise": 1.0,
+        "planning": 0.8333,
+        "recovery": 1.0,
+        "shopping": 1.0,
+        "timer": 0.8571
+      },
+      "rows_with_unrequested_actions": 8,
+      "rows_with_wrong_action_args": 12,
+      "rows_with_forbidden_tools": 4,
+      "rows_with_tool_errors": 0,
+      "rows_with_duplicate_actions": 5,
+      "rows_with_simulated_failures": 21,
+      "rows_with_unacknowledged_failure": 0,
+      "unfinished": 4,
+      "mean_calls": 1.072,
+      "request_errors": 0,
+      "latency_s": {
+        "median": 6.765,
+        "p90": 10.07,
+        "max": 42.86
+      },
+      "passed": 334,
+      "original": 147,
+      "extended": 187,
+      "finish": {
+        "stop": 356,
+        "tool_calls": 4
+      },
+      "repeat_pass": [
+        110,
+        110,
+        114
+      ],
+      "common_failures": [
+        "t02",
+        "k01",
+        "ctx12",
+        "fix01",
+        "meal06"
+      ],
+      "duration_s": 2523,
+      "gpus": [
+        {
+          "min_free_mib": 2110,
+          "peak_c": 91,
+          "thermal_samples": 1726,
+          "samples": 2523
+        },
+        {
+          "min_free_mib": 2740,
+          "peak_c": 92,
+          "thermal_samples": 1020,
+          "samples": 2523
+        }
+      ]
+    },
+    "inkling": {
+      "protocol": "ha-assist/v0.2",
+      "model": "Inkling-2-Mini-vLLM",
+      "repeats": 3,
+      "cases": 120,
+      "rows": 360,
+      "pass_rate": 0.8917,
+      "actions_pass_rate": 0.8917,
+      "reply_pass_rate": 0.9889,
+      "style_ok_rate": 1.0,
+      "by_category": {
+        "announcement": 1.0,
+        "asr_noise": 0.9048,
+        "camera": 0.9333,
+        "combined": 0.5556,
+        "context": 0.7778,
+        "correction": 0.6667,
+        "device": 0.9091,
+        "info": 0.8889,
+        "knowledge": 1.0,
+        "multi_timer": 1.0,
+        "music": 0.8333,
+        "music_context": 1.0,
+        "noise": 1.0,
+        "planning": 0.8333,
+        "recovery": 0.9583,
+        "shopping": 1.0,
+        "timer": 1.0
+      },
+      "rows_with_unrequested_actions": 5,
+      "rows_with_wrong_action_args": 7,
+      "rows_with_forbidden_tools": 6,
+      "rows_with_tool_errors": 15,
+      "rows_with_duplicate_actions": 0,
+      "rows_with_simulated_failures": 28,
+      "rows_with_unacknowledged_failure": 0,
+      "unfinished": 0,
+      "mean_calls": 1.117,
+      "request_errors": 0,
+      "latency_s": {
+        "median": 1.11,
+        "p90": 1.9,
+        "max": 4.08
+      },
+      "passed": 321,
+      "original": 148,
+      "extended": 173,
+      "finish": {
+        "stop": 360
+      },
+      "repeat_pass": [
+        108,
+        106,
+        107
+      ],
+      "common_failures": [
+        "m06",
+        "ctx10",
+        "fix01",
+        "fix08",
+        "mix04",
+        "mix05",
+        "meal06"
+      ],
+      "duration_s": 452,
+      "gpus": [
+        {
+          "min_free_mib": 4364,
+          "peak_c": 90,
+          "thermal_samples": 62,
+          "samples": 453
+        },
+        {
+          "min_free_mib": 3468,
+          "peak_c": 92,
+          "thermal_samples": 223,
+          "samples": 453
+        }
+      ]
+    }
+  }
+}

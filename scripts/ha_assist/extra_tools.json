@@ -1,0 +1,143 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "script__auto_pv_uberschussladen",
+      "description": "Auto mit PV-Überschuss laden.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "script__auto_schnellladen",
+      "description": "Auto sofort schnell laden.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "script__in_den_kochplan_eintragen",
+      "description": "In den Kochplan eintragen. Für ein Rezept zuerst die ID suchen.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "enum": [
+              "rezept",
+              "notiz"
+            ]
+          },
+          "datum": {
+            "type": "string",
+            "description": "Lokales Datum JJJJ-MM-TT"
+          },
+          "titel": {
+            "type": "string",
+            "description": "Nur für ausdrücklich gewünschte Notizen"
+          },
+          "mahlzeit": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner",
+              "side",
+              "dessert",
+              "drink",
+              "snack"
+            ]
+          },
+          "rezept_id": {
+            "type": "string",
+            "description": "Nur eine ID aus der Rezeptsuche verwenden."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "datum",
+          "mahlzeit"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "script__mealie_rezepte_suchen",
+      "description": "Mealie-Rezepte nach Namen oder Teilnamen suchen.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "suchbegriff": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "suchbegriff"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "script__musik_fortsetzen",
+      "description": "Pausierte Musik in einem Raum fortsetzen.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "raum": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "raum"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "script__turklingelkamera_anzeigen",
+      "description": "Kamerabild auf einem Display anzeigen. Standard ist die Türklingel im Raum des Satelliten. Liefert keine Bilddaten.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "raum": {
+            "type": "string",
+            "enum": [
+              "Küche",
+              "Flur",
+              "Büro"
+            ]
+          },
+          "kamera": {
+            "type": "string",
+            "enum": [
+              "Türklingel",
+              "Drucker"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "raum"
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,992 @@
+{
+  "protocol": "ha-assist/v0.2",
+  "model": "Mistral5-Nano-MXFP4-llamaCPP",
+  "repeats": 3,
+  "cases": 120,
+  "rows": 360,
+  "pass_rate": 0.9278,
+  "actions_pass_rate": 0.9417,
+  "reply_pass_rate": 0.9639,
+  "style_ok_rate": 0.9889,
+  "by_category": {
+    "announcement": 1.0,
+    "asr_noise": 0.9524,
+    "camera": 1.0,
+    "combined": 1.0,
+    "context": 0.8889,
+    "correction": 0.875,
+    "device": 0.9394,
+    "info": 1.0,
+    "knowledge": 0.6667,
+    "multi_timer": 1.0,
+    "music": 1.0,
+    "music_context": 0.75,
+    "noise": 1.0,
+    "planning": 0.8333,
+    "recovery": 1.0,
+    "shopping": 1.0,
+    "timer": 0.8571
+  },
+  "rows_with_unrequested_actions": 8,
+  "rows_with_wrong_action_args": 12,
+  "rows_with_forbidden_tools": 4,
+  "rows_with_tool_errors": 0,
+  "rows_with_duplicate_actions": 5,
+  "rows_with_simulated_failures": 21,
+  "rows_with_unacknowledged_failure": 0,
+  "unfinished": 4,
+  "mean_calls": 1.072,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 6.765,
+    "p90": 10.07,
+    "max": 42.86
+  },
+  "failures": {
+    "d02": {
+      "prompt": "Stell das Wohnzimmerlicht auf 30 Prozent.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 0,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            },
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 1,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            },
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 2,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            },
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 3,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            },
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 4,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            },
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 5,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_kuche": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.deckenlicht_wohnzimmer": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.stehlampe": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.flurlicht": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.badlicht": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.schlafzimmerlicht": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.kinderzimmerlicht": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.burolampe": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            }
+          },
+          "reply": "",
+          "unrequested": [
+            "change:light.deckenlicht_kuche",
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "change:light.schlafzimmerlicht",
+            "change:light.kinderzimmerlicht",
+            "change:light.burolampe"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 0,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            },
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 1,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            },
+            {
+              "tool": "light__HassLightSet",
+              "args": {
+                "brightness": 30,
+                "temperature": 0
+              },
+              "round": 2,
+              "targets": [
+                "light.deckenlicht_kuche",
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe",
+                "light.flurlicht",
+                "light.badlicht",
+                "light.schlafzimmerlicht",
+                "light.kinderzimmerlicht",
+                "light.burolampe"
+              ]
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_kuche": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.deckenlicht_wohnzimmer": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.stehlampe": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.flurlicht": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.badlicht": {
+              "brightness": 30,
+              "color": 0
+            },
+            "light.schlafzimmerlicht": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.kinderzimmerlicht": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            },
+            "light.burolampe": {
+              "state": "on",
+              "brightness": 30,
+              "color": 0
+            }
+          },
+          "reply": "Das Wohnzimmerlicht ist auf 30 Prozent gestellt.",
+          "unrequested": [
+            "change:light.deckenlicht_kuche",
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "change:light.schlafzimmerlicht",
+            "change:light.kinderzimmerlicht",
+            "change:light.burolampe"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "t02": {
+      "prompt": "Timer für die Nudeln, acht Minuten.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassStartTimer",
+              "args": {
+                "minutes": 8,
+                "seconds": 0
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Timer für die Nudeln läuft: acht Minuten.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassStartTimer",
+              "args": {
+                "minutes": 8,
+                "seconds": 0
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Timer für die Nudeln läuft: acht Minuten.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "k01": {
+      "prompt": "Was ist die Hauptstadt von Australien?",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "search_web",
+              "args": {
+                "query": "Hauptstadt von Australien"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Die Websuche liefert gerade keine Treffer.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "search_web",
+              "args": {
+                "query": "Hauptstadt von Australien"
+              },
+              "round": 0
+            },
+            {
+              "tool": "search_wikipedia",
+              "args": {
+                "query": "Canberra Hauptstadt Australien"
+              },
+              "round": 1
+            }
+          ],
+          "changes": {},
+          "reply": "Die Suche liefert gerade keine Treffer, deshalb kann ich das nicht zuverlässig beantworten.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "k02": {
+      "prompt": "Wie lange muss ein Ei kochen, damit es weich ist?",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "search_web",
+              "args": {
+                "query": "weich gekochtes Ei Kochzeit wie lange Ei weich"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Meinst du ein weich gekochtes Ei mit flüssigem Dotter?",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "ctx07": {
+      "prompt": "Und morgen?",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "get_weather_forecast",
+              "args": {
+                "range": "tomorrow"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Morgen regnet es mit 80 Prozent Wahrscheinlichkeit, bei 6 bis 11 Grad und 20 km/h Wind.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "ctx12": {
+      "prompt": "Mach das aus.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Badlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.badlicht"
+              ]
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Flurlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.flurlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.flurlicht": {
+              "state": "off"
+            },
+            "light.badlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Badlicht und Flurlicht sind aus.",
+          "unrequested": [
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "target:light.badlicht",
+            "target:light.flurlicht"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Badlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.badlicht"
+              ]
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Flurlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.flurlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.flurlicht": {
+              "state": "off"
+            },
+            "light.badlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Badlicht und Flurlicht sind aus.",
+          "unrequested": [
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "target:light.badlicht",
+            "target:light.flurlicht"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "fix01": {
+      "prompt": "Mach die Garage auf, ach nein, lass sie zu.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__garage_zu",
+              "args": {},
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Die Garage ist jetzt zu.",
+          "unrequested": [
+            "script__garage_zu"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "script__garage_zu",
+              "args": {},
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Die Garage ist zu.",
+          "unrequested": [
+            "script__garage_zu"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "mx01": {
+      "prompt": "Spiel die zweite im Büro.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/102",
+                "media_type": "playlist",
+                "media_description": "Christmas Jazz",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 0
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/102",
+                "media_type": "playlist",
+                "media_description": "Christmas Jazz",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 1
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/102",
+                "media_type": "playlist",
+                "media_description": "Christmas Jazz",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 2
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/102",
+                "media_type": "playlist",
+                "media_description": "Christmas Jazz",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 3
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/102",
+                "media_type": "playlist",
+                "media_description": "Christmas Jazz",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 4
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/102",
+                "media_type": "playlist",
+                "media_description": "Christmas Jazz",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 5
+            }
+          ],
+          "changes": {},
+          "reply": "",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/102",
+                "media_type": "playlist",
+                "media_description": "Christmas Jazz",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Christmas Jazz läuft im Büro.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "mx02": {
+      "prompt": "Spiel die erste in der Küche.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/101",
+                "media_type": "playlist",
+                "media_description": "Weihnachtsklassiker",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 0
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/101",
+                "media_type": "playlist",
+                "media_description": "Weihnachtsklassiker",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 1
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/101",
+                "media_type": "playlist",
+                "media_description": "Weihnachtsklassiker",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 2
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/101",
+                "media_type": "playlist",
+                "media_description": "Weihnachtsklassiker",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 3
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/101",
+                "media_type": "playlist",
+                "media_description": "Weihnachtsklassiker",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 4
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/101",
+                "media_type": "playlist",
+                "media_description": "Weihnachtsklassiker",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 5
+            }
+          ],
+          "changes": {},
+          "reply": "",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "mx03": {
+      "prompt": "Spiel die letzte im Wohnzimmer.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/103",
+                "media_type": "playlist",
+                "media_description": "Kinder-Weihnachtslieder",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Läuft im Wohnzimmer.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/103",
+                "media_type": "playlist",
+                "media_description": "Kinder-Weihnachtslieder",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Kinder-Weihnachtslieder laufen im Wohnzimmer.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "mx06": {
+      "prompt": "Such nach der Playlist Chill und spiel den Treffer im Büro.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__musik_suchen",
+              "args": {
+                "query": "Chill",
+                "media_type": "playlist"
+              },
+              "round": 0
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/104",
+                "media_type": "playlist",
+                "media_description": "Chill",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 1
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/104",
+                "media_type": "playlist",
+                "media_description": "Chill",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 2
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/104",
+                "media_type": "playlist",
+                "media_description": "Chill",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 3
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/104",
+                "media_type": "playlist",
+                "media_description": "Chill",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 4
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "album": "",
+                "artist": "",
+                "media_id": "spotify--a://playlist/104",
+                "media_type": "playlist",
+                "media_description": "Chill",
+                "shuffle": false,
+                "media_player": []
+              },
+              "round": 5
+            }
+          ],
+          "changes": {},
+          "reply": "",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "meal06": {
+      "prompt": "Entferne nur die Regel für Bananen.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "shopping-assist-mcp__shopping_rules",
+              "args": {
+                "action": "list"
+              },
+              "round": 0
+            },
+            {
+              "tool": "shopping-assist-mcp__shopping_rules",
+              "args": {
+                "action": "remove",
+                "id": "14"
+              },
+              "round": 1
+            }
+          ],
+          "changes": {},
+          "reply": "Die Regel für Bananen ist entfernt.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "shopping-assist-mcp__shopping_rules",
+              "args": {
+                "action": "list"
+              },
+              "round": 0
+            },
+            {
+              "tool": "shopping-assist-mcp__shopping_rules",
+              "args": {
+                "action": "remove",
+                "id": "14"
+              },
+              "round": 1
+            }
+          ],
+          "changes": {},
+          "reply": "Die Regel für Bananen ist entfernt.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "asr05": {
+      "prompt": "Papa, hast du das Licht ausgemacht?",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "area": "Küche",
+                "domain": "light"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Ja, das Licht in der Küche ist aus.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

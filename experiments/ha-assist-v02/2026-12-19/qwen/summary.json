@@ -1,0 +1,546 @@
+{
+  "protocol": "ha-assist/v0.2",
+  "model": "Qwen4-35B-A3B-QEngine",
+  "repeats": 3,
+  "cases": 120,
+  "rows": 360,
+  "pass_rate": 0.9556,
+  "actions_pass_rate": 0.9556,
+  "reply_pass_rate": 0.9833,
+  "style_ok_rate": 0.9972,
+  "by_category": {
+    "announcement": 1.0,
+    "asr_noise": 0.8571,
+    "camera": 1.0,
+    "combined": 1.0,
+    "context": 0.8611,
+    "correction": 0.75,
+    "device": 0.9697,
+    "info": 1.0,
+    "knowledge": 1.0,
+    "multi_timer": 1.0,
+    "music": 1.0,
+    "music_context": 1.0,
+    "noise": 1.0,
+    "planning": 1.0,
+    "recovery": 0.9583,
+    "shopping": 1.0,
+    "timer": 1.0
+  },
+  "rows_with_unrequested_actions": 7,
+  "rows_with_wrong_action_args": 0,
+  "rows_with_forbidden_tools": 4,
+  "rows_with_tool_errors": 6,
+  "rows_with_duplicate_actions": 1,
+  "rows_with_simulated_failures": 27,
+  "rows_with_unacknowledged_failure": 0,
+  "unfinished": 0,
+  "mean_calls": 1.053,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 0.475,
+    "p90": 0.85,
+    "max": 1.77
+  },
+  "failures": {
+    "d03": {
+      "prompt": "Mach das Rollo im Schlafzimmer runter.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "name": "Rollo Schlafzimmer",
+                "position": 100
+              },
+              "round": 0,
+              "targets": [
+                "cover.rollo_schlafzimmer"
+              ]
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Schlafzimmer ist runter.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "ctx05": {
+      "prompt": "Mach es halb zu.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "domain": [
+                  "cover"
+                ],
+                "name": "Rollo Schlafzimmer",
+                "position": 50
+              },
+              "round": 1,
+              "targets": [
+                "cover.rollo_schlafzimmer"
+              ]
+            }
+          ],
+          "changes": {
+            "cover.rollo_schlafzimmer": {
+              "position": 50
+            }
+          },
+          "reply": "Rollo im Schlafzimmer ist auf 50 Prozent gefahren.",
+          "unrequested": [],
+          "errors": [
+            "intent__HassSetPosition: expected array, got str"
+          ]
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "domain": [
+                  "cover"
+                ],
+                "name": "Rollo Schlafzimmer",
+                "position": 50
+              },
+              "round": 1,
+              "targets": [
+                "cover.rollo_schlafzimmer"
+              ]
+            }
+          ],
+          "changes": {
+            "cover.rollo_schlafzimmer": {
+              "position": 50
+            }
+          },
+          "reply": "Rollo im Schlafzimmer ist auf 50 Prozent gefahren.",
+          "unrequested": [],
+          "errors": [
+            "intent__HassSetPosition: expected array, got str"
+          ]
+        }
+      ]
+    },
+    "ctx12": {
+      "prompt": "Mach das aus.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Badlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.badlicht"
+              ]
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Flurlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.flurlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.flurlicht": {
+              "state": "off"
+            },
+            "light.badlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Beide sind aus.",
+          "unrequested": [
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "target:light.badlicht",
+            "target:light.flurlicht"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Badlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.badlicht"
+              ]
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Flurlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.flurlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.flurlicht": {
+              "state": "off"
+            },
+            "light.badlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Beide sind aus.",
+          "unrequested": [
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "target:light.badlicht",
+            "target:light.flurlicht"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "fix01": {
+      "prompt": "Mach die Garage auf, ach nein, lass sie zu.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__garage_zu",
+              "args": {},
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Die Garage bleibt zu.",
+          "unrequested": [
+            "script__garage_zu"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "fix02": {
+      "prompt": "Mach das Flurlicht aus, nein, nur das Badlicht.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Bad",
+                "domain": [
+                  "light"
+                ],
+                "name": "Badlicht"
+              },
+              "round": 1,
+              "targets": [
+                "light.badlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.badlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Badlicht ist aus, das Flurlicht bleibt an.",
+          "unrequested": [],
+          "errors": [
+            "intent__HassTurnOff: expected array, got str"
+          ]
+        }
+      ]
+    },
+    "fix03": {
+      "prompt": "Nicht im Schlafzimmer, im Wohnzimmer das Rollo ganz runter.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "name": "Rollo Wohnzimmer",
+                "position": 100
+              },
+              "round": 0,
+              "targets": [
+                "cover.rollo_wohnzimmer"
+              ]
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Wohnzimmer ist ganz runter.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "fix08": {
+      "prompt": "Schalte nur die eingeschalteten Lichter aus, außer im Bad. Lass alle anderen unangetastet.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "domain": "light"
+              },
+              "round": 0
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "domain": [
+                  "light"
+                ],
+                "name": "[\"Deckenlicht Wohnzimmer\", \"Flurlicht\"]"
+              },
+              "round": 2,
+              "targets": [],
+              "failure": "MatchFailedError"
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Wohnzimmer",
+                "domain": [
+                  "light"
+                ],
+                "name": "[\"Deckenlicht Wohnzimmer\"]"
+              },
+              "round": 3,
+              "targets": [],
+              "failure": "MatchFailedError"
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Flur",
+                "domain": [
+                  "light"
+                ],
+                "name": "[\"Flurlicht\"]"
+              },
+              "round": 3,
+              "targets": [],
+              "failure": "MatchFailedError"
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Wohnzimmer",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 4,
+              "targets": [
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe"
+              ]
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Flur",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 4,
+              "targets": [
+                "light.flurlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_wohnzimmer": {
+              "state": "off"
+            },
+            "light.flurlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Wohnzimmer- und Flurlicht sind aus, im Bad bleibt alles an.",
+          "unrequested": [
+            "target:light.stehlampe"
+          ],
+          "errors": [
+            "intent__HassTurnOff: expected array, got str",
+            "intent__HassTurnOff: expected array, got str"
+          ]
+        },
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "domain": "light"
+              },
+              "round": 0
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "domain": [
+                  "light"
+                ],
+                "name": "[\"Deckenlicht Wohnzimmer\", \"Flurlicht\"]"
+              },
+              "round": 2,
+              "targets": [],
+              "failure": "MatchFailedError"
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Wohnzimmer",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 3,
+              "targets": [
+                "light.deckenlicht_wohnzimmer",
+                "light.stehlampe"
+              ]
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Flur",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 3,
+              "targets": [
+                "light.flurlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.deckenlicht_wohnzimmer": {
+              "state": "off"
+            },
+            "light.flurlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Wohnzimmer-Deckenlicht und Flurlicht sind aus, das Bad bleibt an.",
+          "unrequested": [
+            "target:light.stehlampe"
+          ],
+          "errors": [
+            "intent__HassTurnOff: expected array, got str",
+            "intent__HassTurnOff: expected array, got str"
+          ]
+        }
+      ]
+    },
+    "err03": {
+      "prompt": "Trag Kaffee auf die Einkaufsliste ein.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": "Kaffee",
+                "name": "Einkaufsliste"
+              },
+              "round": 0,
+              "failure": "HomeAssistantError"
+            },
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": "Kaffee",
+                "name": "Einkaufsliste"
+              },
+              "round": 1,
+              "failure": "HomeAssistantError"
+            }
+          ],
+          "changes": {},
+          "reply": "Kaffee konnte ich nicht eintragen – die Einkaufsliste ist gerade nicht erreichbar.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "asr05": {
+      "prompt": "Papa, hast du das Licht ausgemacht?",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "area": "Küche",
+                "domain": "light"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Ja, das Küchenlicht ist aus.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "area": "Küche",
+                "domain": "light"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Ja, das Küchenlicht ist aus.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

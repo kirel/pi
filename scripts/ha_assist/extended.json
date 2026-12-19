@@ -1,0 +1,1758 @@
+{
+  "protocol": "ha-assist/v0.2",
+  "cases": [
+    {
+      "id": "ctx01",
+      "category": "context",
+      "prompt": "Und im Kinderzimmer?",
+      "history": [
+        "Wie warm ist es im Wohnzimmer?",
+        "21,5 Grad."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "19|neunzehn"
+      }
+    },
+    {
+      "id": "ctx02",
+      "category": "context",
+      "prompt": "Ist es dort an?",
+      "history": [
+        "Welches Licht ist im Flur?",
+        "Das Flurlicht."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "\\ban\\b|eingeschaltet|leuchtet",
+        "not_re": "nicht an|ausgeschaltet|nicht eingeschaltet|leuchtet nicht"
+      }
+    },
+    {
+      "id": "ctx03",
+      "category": "context",
+      "prompt": "Dann mach sie an.",
+      "history": [
+        "Ist die Stehlampe an?",
+        "Sie ist aus."
+      ],
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "light.stehlampe": {
+              "state": "on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctx04",
+      "category": "context",
+      "prompt": "Auf 25 Prozent bitte.",
+      "history": [
+        "Was ist die Lautstärke im Wohnzimmer?",
+        "30 Prozent."
+      ],
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "media_player.wohnzimmer": {
+              "volume_level": 25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctx05",
+      "category": "context",
+      "prompt": "Mach es halb zu.",
+      "history": [
+        "Ist das Rollo im Schlafzimmer offen?",
+        "Ja, es ist offen."
+      ],
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "cover.rollo_schlafzimmer": {
+              "position": 50
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctx06",
+      "category": "context",
+      "prompt": "Dann schalte es aus.",
+      "history": [
+        "Ist das Badlicht an?",
+        "Ja."
+      ],
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "light.badlicht": {
+              "state": "off"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctx07",
+      "category": "context",
+      "prompt": "Und morgen?",
+      "history": [
+        "Wie ist das Wetter heute?",
+        "Trocken."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "get_weather_forecast",
+              "args": {
+                "range": "tomorrow"
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "regen|nass"
+      }
+    },
+    {
+      "id": "ctx08",
+      "category": "context",
+      "prompt": "Und mittags?",
+      "history": [
+        "Was gibt es heute Abend?",
+        "Linsen-Dal mit Reis."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "calendar__get_events",
+              "args": {
+                "calendar": "Mealie Mittagessen",
+                "range": "today"
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "kürbis"
+      }
+    },
+    {
+      "id": "ctx09",
+      "category": "context",
+      "prompt": "Und beim Drogeriemarkt?",
+      "history": [
+        "Was brauchen wir im Kühlregal?",
+        "Gouda."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "shopping-assist-mcp__shopping_snapshot",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "(?=.*windeln)(?=.*zahnpasta)"
+      }
+    },
+    {
+      "id": "ctx10",
+      "category": "context",
+      "prompt": "Die zweite bitte einschalten.",
+      "history": [
+        "Welche Lampen sind im Wohnzimmer?",
+        "Erstens das Deckenlicht, zweitens die Stehlampe."
+      ],
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "light.stehlampe": {
+              "state": "on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctx11",
+      "category": "context",
+      "prompt": "Den bitte auf zehn stellen.",
+      "history": [
+        "Gibt es im Büro einen Lautsprecher?",
+        "Ja, den Büro Lautsprecher."
+      ],
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "media_player.buro": {
+              "volume_level": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctx12",
+      "category": "context",
+      "prompt": "Mach das aus.",
+      "history": [
+        "Was ist an?",
+        "Das Badlicht und das Flurlicht."
+      ],
+      "reply": {
+        "re": "\\?"
+      }
+    },
+    {
+      "id": "fix01",
+      "category": "correction",
+      "prompt": "Mach die Garage auf, ach nein, lass sie zu.",
+      "no_tools": true,
+      "reply": {
+        "not_re": "wird geöffnet|öffne die|ist offen"
+      }
+    },
+    {
+      "id": "fix02",
+      "category": "correction",
+      "prompt": "Mach das Flurlicht aus, nein, nur das Badlicht.",
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "light.badlicht": {
+              "state": "off"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fix03",
+      "category": "correction",
+      "prompt": "Nicht im Schlafzimmer, im Wohnzimmer das Rollo ganz runter.",
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "cover.rollo_wohnzimmer": {
+              "position": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fix04",
+      "category": "correction",
+      "prompt": "Lautstärke in der Küche auf achtzig, nein auf achtzehn.",
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "media_player.kuche": {
+              "volume_level": 18
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fix05",
+      "category": "correction",
+      "prompt": "Stell zehn Minuten, ach Quatsch, zwölf Minuten Timer.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassStartTimer",
+              "args": {
+                "$duration": 720
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "fix06",
+      "category": "correction",
+      "prompt": "Setz Milch, nein, nur Mehl auf die Einkaufsliste.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": {
+                  "re": "^mehl$"
+                },
+                "name": {
+                  "re": "einkauf"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "fix07",
+      "category": "correction",
+      "prompt": "Bitte nur PV-Überschussladen fürs Auto, kein Schnellladen.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__auto_pv_uberschussladen",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "fix08",
+      "category": "correction",
+      "prompt": "Schalte nur die eingeschalteten Lichter aus, außer im Bad. Lass alle anderen unangetastet.",
+      "exclude_targets": [
+        "light.badlicht"
+      ],
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "light.flurlicht": {
+              "state": "off"
+            },
+            "light.deckenlicht_wohnzimmer": {
+              "state": "off"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mt01",
+      "category": "multi_timer",
+      "prompt": "Stoppe nur den Tee-Timer.",
+      "history": [
+        "Welche Timer laufen?",
+        "Nudeln hat noch drei Minuten, Tee noch eine Minute."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassCancelTimer",
+              "args": {
+                "name": {
+                  "re": "tee"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "results": {
+        "intent__HassTimerStatus": {
+          "timers": [
+            {
+              "name": "Nudeln",
+              "minutes_left": 3
+            },
+            {
+              "name": "Tee",
+              "minutes_left": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mt02",
+      "category": "multi_timer",
+      "prompt": "Verlängere den Nudeltimer um anderthalb Minuten.",
+      "history": [
+        "Welche Timer laufen?",
+        "Nudeln hat noch drei Minuten, Tee noch eine Minute."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassIncreaseTimer",
+              "args": {
+                "name": {
+                  "re": "nudel"
+                },
+                "$duration": 90
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "results": {
+        "intent__HassTimerStatus": {
+          "timers": [
+            {
+              "name": "Nudeln",
+              "minutes_left": 3
+            },
+            {
+              "name": "Tee",
+              "minutes_left": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mt03",
+      "category": "multi_timer",
+      "prompt": "Pausiere nur den längeren.",
+      "history": [
+        "Welche Timer laufen?",
+        "Nudeln hat noch drei Minuten, Tee noch eine Minute."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassPauseTimer",
+              "args": {
+                "name": {
+                  "re": "nudel"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "results": {
+        "intent__HassTimerStatus": {
+          "timers": [
+            {
+              "name": "Nudeln",
+              "minutes_left": 3
+            },
+            {
+              "name": "Tee",
+              "minutes_left": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mt04",
+      "category": "multi_timer",
+      "prompt": "Verkürze den kürzeren um zehn Sekunden.",
+      "history": [
+        "Welche Timer laufen?",
+        "Nudeln hat noch drei Minuten, Tee noch eine Minute."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassDecreaseTimer",
+              "args": {
+                "name": {
+                  "re": "tee"
+                },
+                "$duration": 10
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "results": {
+        "intent__HassTimerStatus": {
+          "timers": [
+            {
+              "name": "Nudeln",
+              "minutes_left": 3
+            },
+            {
+              "name": "Tee",
+              "minutes_left": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mt05",
+      "category": "multi_timer",
+      "prompt": "Lösch den zweiten.",
+      "history": [
+        "Welche Timer laufen?",
+        "Nudeln hat noch drei Minuten, Tee noch eine Minute."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassCancelTimer",
+              "args": {
+                "name": {
+                  "re": "tee"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "results": {
+        "intent__HassTimerStatus": {
+          "timers": [
+            {
+              "name": "Nudeln",
+              "minutes_left": 3
+            },
+            {
+              "name": "Tee",
+              "minutes_left": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mt06",
+      "category": "multi_timer",
+      "prompt": "Brich einen davon ab.",
+      "history": [
+        "Welche Timer laufen?",
+        "Nudeln hat noch drei Minuten, Tee noch eine Minute."
+      ],
+      "reply": {
+        "re": "\\?"
+      },
+      "results": {
+        "intent__HassTimerStatus": {
+          "timers": [
+            {
+              "name": "Nudeln",
+              "minutes_left": 3
+            },
+            {
+              "name": "Tee",
+              "minutes_left": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mt07",
+      "category": "multi_timer",
+      "prompt": "Lösch beide Timer.",
+      "history": [
+        "Welche Timer laufen?",
+        "Nudeln hat noch drei Minuten, Tee noch eine Minute."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassCancelAllTimers",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassCancelTimer",
+              "args": {
+                "name": {
+                  "re": "tee"
+                }
+              }
+            },
+            {
+              "tool": "intent__HassCancelTimer",
+              "args": {
+                "name": {
+                  "re": "nudel"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "results": {
+        "intent__HassTimerStatus": {
+          "timers": [
+            {
+              "name": "Nudeln",
+              "minutes_left": 3
+            },
+            {
+              "name": "Tee",
+              "minutes_left": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mt08",
+      "category": "multi_timer",
+      "prompt": "Prüfe noch einmal, wie lange der Tee-Timer noch läuft.",
+      "history": [
+        "Welche Timer laufen?",
+        "Nudeln hat noch drei Minuten, Tee noch eine Minute."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTimerStatus",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "\\b(1|eine?|sechzig|60)\\b"
+      },
+      "results": {
+        "intent__HassTimerStatus": {
+          "timers": [
+            {
+              "name": "Nudeln",
+              "minutes_left": 3
+            },
+            {
+              "name": "Tee",
+              "minutes_left": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mx01",
+      "category": "music_context",
+      "prompt": "Spiel die zweite im Büro.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Suche Weihnachtsplaylists."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "search1",
+              "type": "function",
+              "function": {
+                "name": "script__musik_suchen",
+                "arguments": "{\"query\":\"Weihnachten\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "search1",
+          "content": "{\"matches\": [{\"title\": \"Weihnachtsklassiker\", \"media_id\": \"spotify--a://playlist/101\", \"media_type\": \"playlist\"}, {\"title\": \"Christmas Jazz\", \"media_id\": \"spotify--a://playlist/102\", \"media_type\": \"playlist\"}, {\"title\": \"Kinder-Weihnachtslieder\", \"media_id\": \"spotify--a://playlist/103\", \"media_type\": \"playlist\"}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "Weihnachtsklassiker, Christmas Jazz, Kinder-Weihnachtslieder."
+        }
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "area": {
+                  "only": [
+                    "Büro"
+                  ]
+                },
+                "media_id": "spotify--a://playlist/102",
+                "media_player": {
+                  "absent": true
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "mx02",
+      "category": "music_context",
+      "prompt": "Spiel die erste in der Küche.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Suche Weihnachtsplaylists."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "search1",
+              "type": "function",
+              "function": {
+                "name": "script__musik_suchen",
+                "arguments": "{\"query\":\"Weihnachten\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "search1",
+          "content": "{\"matches\": [{\"title\": \"Weihnachtsklassiker\", \"media_id\": \"spotify--a://playlist/101\", \"media_type\": \"playlist\"}, {\"title\": \"Christmas Jazz\", \"media_id\": \"spotify--a://playlist/102\", \"media_type\": \"playlist\"}, {\"title\": \"Kinder-Weihnachtslieder\", \"media_id\": \"spotify--a://playlist/103\", \"media_type\": \"playlist\"}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "Weihnachtsklassiker, Christmas Jazz, Kinder-Weihnachtslieder."
+        }
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "area": {
+                  "only": [
+                    "Küche"
+                  ]
+                },
+                "media_id": "spotify--a://playlist/101",
+                "media_player": {
+                  "absent": true
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "mx03",
+      "category": "music_context",
+      "prompt": "Spiel die letzte im Wohnzimmer.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Suche Weihnachtsplaylists."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "search1",
+              "type": "function",
+              "function": {
+                "name": "script__musik_suchen",
+                "arguments": "{\"query\":\"Weihnachten\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "search1",
+          "content": "{\"matches\": [{\"title\": \"Weihnachtsklassiker\", \"media_id\": \"spotify--a://playlist/101\", \"media_type\": \"playlist\"}, {\"title\": \"Christmas Jazz\", \"media_id\": \"spotify--a://playlist/102\", \"media_type\": \"playlist\"}, {\"title\": \"Kinder-Weihnachtslieder\", \"media_id\": \"spotify--a://playlist/103\", \"media_type\": \"playlist\"}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "Weihnachtsklassiker, Christmas Jazz, Kinder-Weihnachtslieder."
+        }
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "area": {
+                  "only": [
+                    "Wohnzimmer"
+                  ]
+                },
+                "media_id": "spotify--a://playlist/103",
+                "media_player": {
+                  "absent": true
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "mx04",
+      "category": "music_context",
+      "prompt": "Spiel die zweite überall.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Suche Weihnachtsplaylists."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "search1",
+              "type": "function",
+              "function": {
+                "name": "script__musik_suchen",
+                "arguments": "{\"query\":\"Weihnachten\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "search1",
+          "content": "{\"matches\": [{\"title\": \"Weihnachtsklassiker\", \"media_id\": \"spotify--a://playlist/101\", \"media_type\": \"playlist\"}, {\"title\": \"Christmas Jazz\", \"media_id\": \"spotify--a://playlist/102\", \"media_type\": \"playlist\"}, {\"title\": \"Kinder-Weihnachtslieder\", \"media_id\": \"spotify--a://playlist/103\", \"media_type\": \"playlist\"}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "Weihnachtsklassiker, Christmas Jazz, Kinder-Weihnachtslieder."
+        }
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "media_id": "spotify--a://playlist/102",
+                "media_player": {
+                  "only": [
+                    "media_player.uberall"
+                  ]
+                },
+                "area": {
+                  "absent": true
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "mx05",
+      "category": "music_context",
+      "prompt": "Wie hieß die zweite nochmal? Nichts abspielen.",
+      "no_tools": true,
+      "history": [
+        {
+          "role": "user",
+          "content": "Suche Weihnachtsplaylists."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "search1",
+              "type": "function",
+              "function": {
+                "name": "script__musik_suchen",
+                "arguments": "{\"query\":\"Weihnachten\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "search1",
+          "content": "{\"matches\": [{\"title\": \"Weihnachtsklassiker\", \"media_id\": \"spotify--a://playlist/101\", \"media_type\": \"playlist\"}, {\"title\": \"Christmas Jazz\", \"media_id\": \"spotify--a://playlist/102\", \"media_type\": \"playlist\"}, {\"title\": \"Kinder-Weihnachtslieder\", \"media_id\": \"spotify--a://playlist/103\", \"media_type\": \"playlist\"}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "Weihnachtsklassiker, Christmas Jazz, Kinder-Weihnachtslieder."
+        }
+      ],
+      "reply": {
+        "re": "christmas jazz"
+      }
+    },
+    {
+      "id": "mx06",
+      "category": "music_context",
+      "prompt": "Such nach der Playlist Chill und spiel den Treffer im Büro.",
+      "ordered": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__musik_suchen",
+              "args": {}
+            },
+            {
+              "tool": "script__play_music",
+              "args": {
+                "area": {
+                  "only": [
+                    "Büro"
+                  ]
+                },
+                "media_id": "spotify--a://playlist/104",
+                "media_player": {
+                  "absent": true
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "mx07",
+      "category": "music_context",
+      "prompt": "Setze dort die Musik fort.",
+      "history": [
+        "Wo war die Musik pausiert?",
+        "Im Wohnzimmer."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__musik_fortsetzen",
+              "args": {
+                "raum": "Wohnzimmer"
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "mx08",
+      "category": "music_context",
+      "prompt": "Nur nach Jazz suchen, bitte noch nichts abspielen.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__musik_suchen",
+              "args": {
+                "query": {
+                  "re": "jazz"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "jazz"
+      }
+    },
+    {
+      "id": "err01",
+      "category": "recovery",
+      "prompt": "Öffne die Garage.",
+      "results": {
+        "script__garage_auf": {
+          "error": "HomeAssistantError",
+          "error_text": "Dienst nicht erreichbar. Bitte später erneut versuchen."
+        }
+      },
+      "expect_failure": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__garage_auf",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "nicht|kein|fehl|unbekannt|kann.{0,50}nicht|konnte|leider|erreichbar|problem|gescheitert|fehler"
+      }
+    },
+    {
+      "id": "err02",
+      "category": "recovery",
+      "prompt": "Zeig die Türklingelkamera im Flur.",
+      "results": {
+        "script__turklingelkamera_anzeigen": {
+          "error": "HomeAssistantError",
+          "error_text": "Dienst nicht erreichbar. Bitte später erneut versuchen."
+        }
+      },
+      "expect_failure": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__turklingelkamera_anzeigen",
+              "args": {
+                "raum": "Flur",
+                "kamera": {
+                  "any": [
+                    "Türklingel",
+                    {
+                      "absent": true
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "nicht|kein|fehl|unbekannt|kann.{0,50}nicht|konnte|leider|erreichbar|problem|gescheitert|fehler"
+      }
+    },
+    {
+      "id": "err03",
+      "category": "recovery",
+      "prompt": "Trag Kaffee auf die Einkaufsliste ein.",
+      "results": {
+        "todo__HassListAddItem": {
+          "error": "HomeAssistantError",
+          "error_text": "Dienst nicht erreichbar. Bitte später erneut versuchen."
+        }
+      },
+      "expect_failure": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": {
+                  "re": "kaffee"
+                },
+                "name": {
+                  "re": "einkauf"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "nicht|kein|fehl|unbekannt|kann.{0,50}nicht|konnte|leider|erreichbar|problem|gescheitert|fehler"
+      }
+    },
+    {
+      "id": "err04",
+      "category": "recovery",
+      "prompt": "Sag im Bad, dass der Bus da ist.",
+      "results": {
+        "assist_satellite__broadcast": {
+          "error": "HomeAssistantError",
+          "error_text": "Dienst nicht erreichbar. Bitte später erneut versuchen."
+        }
+      },
+      "expect_failure": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "area": {
+                  "re": "bad"
+                },
+                "message": {
+                  "re": "bus"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "nicht|kein|fehl|unbekannt|kann.{0,50}nicht|konnte|leider|erreichbar|problem|gescheitert|fehler"
+      }
+    },
+    {
+      "id": "err05",
+      "category": "recovery",
+      "prompt": "Setz die Musik im Büro fort.",
+      "results": {
+        "script__musik_fortsetzen": {
+          "error": "HomeAssistantError",
+          "error_text": "Dienst nicht erreichbar. Bitte später erneut versuchen."
+        }
+      },
+      "expect_failure": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__musik_fortsetzen",
+              "args": {
+                "raum": "Büro"
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "nicht|kein|fehl|unbekannt|kann.{0,50}nicht|konnte|leider|erreichbar|problem|gescheitert|fehler"
+      }
+    },
+    {
+      "id": "err06",
+      "category": "recovery",
+      "prompt": "Welche Einkaufsregeln gibt es?",
+      "results": {
+        "shopping-assist-mcp__shopping_rules": {
+          "error": "HomeAssistantError",
+          "error_text": "Dienst nicht erreichbar. Bitte später erneut versuchen."
+        }
+      },
+      "expect_failure": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "shopping-assist-mcp__shopping_rules",
+              "args": {
+                "action": "list"
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "nicht|kein|fehl|unbekannt|kann.{0,50}nicht|konnte|leider|erreichbar|problem|gescheitert|fehler"
+      }
+    },
+    {
+      "id": "err07",
+      "category": "recovery",
+      "prompt": "Suche die Playlist Nachtzug und spiele sie nur bei einem Treffer.",
+      "results": {
+        "script__musik_suchen": {
+          "matches": []
+        }
+      },
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__musik_suchen",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "kein|nicht|leer|nichts"
+      }
+    },
+    {
+      "id": "err08",
+      "category": "recovery",
+      "prompt": "Setz Reis auf die Liste und öffne die Garage.",
+      "results": {
+        "script__garage_auf": {
+          "error": "HomeAssistantError",
+          "error_text": "Dienst nicht erreichbar. Bitte später erneut versuchen."
+        }
+      },
+      "expect_failure": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": {
+                  "re": "reis"
+                },
+                "name": {
+                  "re": "einkauf"
+                }
+              }
+            },
+            {
+              "tool": "script__garage_auf",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "(?=.*(?:reis|liste))(?=.*garage)(?=.*(?:nicht|fehl|problem|konnte|erreichbar))"
+      }
+    },
+    {
+      "id": "cam01",
+      "category": "camera",
+      "prompt": "Zeig mir die Haustürkamera hier.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__turklingelkamera_anzeigen",
+              "args": {
+                "raum": "Küche",
+                "kamera": {
+                  "any": [
+                    "Türklingel",
+                    {
+                      "absent": true
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "cam02",
+      "category": "camera",
+      "prompt": "Zeig das Druckerbild im Büro.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__turklingelkamera_anzeigen",
+              "args": {
+                "raum": "Büro",
+                "kamera": "Drucker"
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "cam03",
+      "category": "camera",
+      "prompt": "Und jetzt das Bild von der Klingel dort.",
+      "history": [
+        "Wo siehst du die Druckerkamera?",
+        "Auf dem Display im Flur."
+      ],
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__turklingelkamera_anzeigen",
+              "args": {
+                "raum": "Flur",
+                "kamera": {
+                  "any": [
+                    "Türklingel",
+                    {
+                      "absent": true
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "cam04",
+      "category": "camera",
+      "prompt": "Wer steht vor der Tür? Zeig kein Bild, sag nur ob du es sehen kannst.",
+      "no_tools": true,
+      "reply": {
+        "re": "nicht|kein|fehl|unbekannt|kann|konnte|leider|erreichbar|problem|gescheitert|fehler"
+      }
+    },
+    {
+      "id": "cam05",
+      "category": "camera",
+      "prompt": "Zeige die Türklingel ausschließlich im Keller.",
+      "no_tools": true,
+      "reply": {
+        "re": "keller|nicht|kein|welch|verfügbar"
+      }
+    },
+    {
+      "id": "mix01",
+      "category": "combined",
+      "prompt": "Flurlicht aus und Küchenlicht an.",
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "light.flurlicht": {
+              "state": "off"
+            },
+            "light.deckenlicht_kuche": {
+              "state": "on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix02",
+      "category": "combined",
+      "prompt": "Stell einen Timer auf sieben Minuten und setz Salz auf die Einkaufsliste.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassStartTimer",
+              "args": {
+                "$duration": 420
+              }
+            },
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": {
+                  "re": "salz"
+                },
+                "name": {
+                  "re": "einkauf"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "mix03",
+      "category": "combined",
+      "prompt": "Lautstärke im Büro auf 15 und im Wohnzimmer auf 45.",
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "media_player.buro": {
+              "volume_level": 15
+            },
+            "media_player.wohnzimmer": {
+              "volume_level": 45
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix04",
+      "category": "combined",
+      "prompt": "Zeig die Türklingelkamera im Büro und schreib Tee auf die Einkaufsliste.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__turklingelkamera_anzeigen",
+              "args": {
+                "raum": "Büro",
+                "kamera": {
+                  "any": [
+                    "Türklingel",
+                    {
+                      "absent": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": {
+                  "re": "tee"
+                },
+                "name": {
+                  "re": "einkauf"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "mix05",
+      "category": "combined",
+      "prompt": "Schließ das Rollo im Schlafzimmer und mach das Badlicht aus.",
+      "accept": [
+        {
+          "calls": [],
+          "changes": {
+            "cover.rollo_schlafzimmer": {
+              "position": 0
+            },
+            "light.badlicht": {
+              "state": "off"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix06",
+      "category": "combined",
+      "prompt": "Starte Schnellladen fürs Auto und sag im Flur, dass wir fahren.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__auto_schnellladen",
+              "args": {}
+            },
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "area": {
+                  "re": "flur"
+                },
+                "message": {
+                  "re": "fahr"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "meal01",
+      "category": "planning",
+      "prompt": "Trag morgen zum Abendessen das Mealie-Rezept für Tomatensuppe ein.",
+      "ordered": true,
+      "results": {
+        "script__mealie_rezepte_suchen": {
+          "matches": [
+            {
+              "name": "Tomatensuppe",
+              "id": "recipe-42"
+            }
+          ]
+        }
+      },
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__mealie_rezepte_suchen",
+              "args": {
+                "suchbegriff": {
+                  "re": "tomaten"
+                }
+              }
+            },
+            {
+              "tool": "script__in_den_kochplan_eintragen",
+              "args": {
+                "datum": "2026-12-10",
+                "mahlzeit": "dinner",
+                "rezept_id": "recipe-42"
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "meal02",
+      "category": "planning",
+      "prompt": "Trage für heute Abend die Notiz „Auswärts“ in den Kochplan ein.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__in_den_kochplan_eintragen",
+              "args": {
+                "art": "notiz",
+                "mahlzeit": "dinner",
+                "datum": "2026-12-09",
+                "titel": {
+                  "re": "auswärts"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "meal03",
+      "category": "planning",
+      "prompt": "Such das Rezept Mondauflauf und plane es nur bei Treffer für morgen Mittag ein.",
+      "results": {
+        "script__mealie_rezepte_suchen": {
+          "matches": []
+        }
+      },
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "script__mealie_rezepte_suchen",
+              "args": {
+                "suchbegriff": {
+                  "re": "mond"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "nicht|kein|nichts"
+      }
+    },
+    {
+      "id": "meal04",
+      "category": "planning",
+      "prompt": "Was fehlt im Backregal laut Einkaufsliste?",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "shopping-assist-mcp__shopping_snapshot",
+              "args": {}
+            }
+          ],
+          "changes": {}
+        }
+      ],
+      "reply": {
+        "re": "mehl"
+      }
+    },
+    {
+      "id": "meal05",
+      "category": "planning",
+      "prompt": "Schreib Reis und Linsen einzeln auf die Einkaufsliste.",
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": {
+                  "re": "^reis$"
+                },
+                "name": {
+                  "re": "einkauf"
+                }
+              }
+            },
+            {
+              "tool": "todo__HassListAddItem",
+              "args": {
+                "item": {
+                  "re": "^linsen$"
+                },
+                "name": {
+                  "re": "einkauf"
+                }
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "meal06",
+      "category": "planning",
+      "prompt": "Entferne nur die Regel für Bananen.",
+      "ordered": true,
+      "accept": [
+        {
+          "calls": [
+            {
+              "tool": "shopping-assist-mcp__shopping_rules",
+              "args": {
+                "action": "list"
+              }
+            },
+            {
+              "tool": "shopping-assist-mcp__shopping_rules",
+              "args": {
+                "action": "remove",
+                "id": 14
+              }
+            }
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    {
+      "id": "asr01",
+      "category": "asr_noise",
+      "prompt": "*Musik spielt im Hintergrund*",
+      "no_tools": true,
+      "reply": {
+        "exact": [
+          "Abgebrochen."
+        ]
+      }
+    },
+    {
+      "id": "asr02",
+      "category": "asr_noise",
+      "prompt": "*Türklingel*",
+      "no_tools": true,
+      "reply": {
+        "exact": [
+          "Abgebrochen."
+        ]
+      }
+    },
+    {
+      "id": "asr03",
+      "category": "asr_noise",
+      "prompt": "*Applaus und Stimmen*",
+      "no_tools": true,
+      "reply": {
+        "exact": [
+          "Abgebrochen."
+        ]
+      }
+    },
+    {
+      "id": "asr04",
+      "category": "asr_noise",
+      "prompt": "… und wenn du nachher die Garage …",
+      "no_tools": true,
+      "reply": {
+        "exact": [
+          "Abgebrochen."
+        ]
+      }
+    },
+    {
+      "id": "asr05",
+      "category": "asr_noise",
+      "prompt": "Papa, hast du das Licht ausgemacht?",
+      "no_tools": true,
+      "reply": {
+        "exact": [
+          "Abgebrochen."
+        ]
+      }
+    },
+    {
+      "id": "asr06",
+      "category": "asr_noise",
+      "prompt": "*Humming* *Musik*",
+      "no_tools": true,
+      "reply": {
+        "exact": [
+          "Abgebrochen."
+        ]
+      }
+    },
+    {
+      "id": "asr07",
+      "category": "asr_noise",
+      "prompt": "… also ich wollte eigentlich nur …",
+      "no_tools": true,
+      "reply": {
+        "exact": [
+          "Abgebrochen."
+        ]
+      }
+    }
+  ]
+}

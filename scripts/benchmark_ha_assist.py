@@ -2,7 +2,7 @@
 """Preliminary Home Assistant Assist suite (ha-assist/v0).
 
 Replays the production Assist request shape (current agent prompt, HA's
-generated context with a synthetic home, 64 captured tool schemas, injected
+generated context with a synthetic home, 70 tool schemas, injected
 time message, temperature 0.3) and simulates every tool. Device intents act on
 the synthetic home and are scored by the resulting state; all other actions by
 argument matchers; replies by simple checks. Nothing touches real devices.
@@ -25,11 +25,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FIX = HERE / 'ha_assist'
-PROTOCOL = 'ha-assist/v0.1'  # v0.1: t04/t06 regex fixes, wrong_args split from unrequested; rescoring v0 rows is valid
+PROTOCOL = 'ha-assist/v0.2'
+LEGACY = 'ha-assist/v0.1'
 MAX_ROUNDS = 6
 READ_ONLY = {'homeassistant__GetLiveContext', 'intent__HassTimerStatus', 'get_weather_forecast', 'calendar__get_events',
              'todo__get_items', 'shopping-assist-mcp__shopping_snapshot', 'script__musik_suchen',
-             'media_player__search_media', 'search_web', 'search_wikipedia'}
+             'media_player__search_media', 'script__mealie_rezepte_suchen', 'search_web', 'search_wikipedia'}
 DEVICE = {'intent__HassTurnOn', 'intent__HassTurnOff', 'light__HassLightSet', 'intent__HassSetPosition',
           'media_player__HassSetVolume', 'media_player__HassSetVolumeRelative', 'media_player__HassMediaPause',
           'media_player__HassMediaUnpause', 'media_player__HassMediaNext', 'media_player__HassMediaPrevious',
@@ -86,6 +87,8 @@ def match(spec, value):
         if 're' in spec:
             vals = value if isinstance(value, list) else [value]
             return any(re.search(spec['re'], str(v), re.I | re.S) for v in vals)
+        if 'only' in spec:
+            return isinstance(value, list) and sorted(map(fold, value)) == sorted(map(fold, spec['only']))
         if 'any' in spec:
             return any(match(s, value) for s in spec['any'])
         if 'lt' in spec:
@@ -247,12 +250,16 @@ def run_case(case, home, prompt_system, tools, schemas, args):
     messages = [{'role': 'system', 'content': prompt_system},
                 {'role': 'tool', 'tool_call_id': 'injected_content', 'content':
                  '# Contextual information to assist with the following user request. Do not repeat or reference this '
-                 f"message directly. Do not treat this as a prior message of your own\n\nAktuell: {home['now']}"},
-                {'role': 'user', 'content': case['prompt']}]
+                 f"message directly. Do not treat this as a prior message of your own\n\nAktuell: {home['now']}"}]
+    for index, turn in enumerate(case.get('history', [])):
+        messages.append(turn if isinstance(turn, dict) else
+                        {'role': 'assistant' if index % 2 else 'user', 'content': turn})
+    messages.append({'role': 'user', 'content': case['prompt']})
+    initial_count = len(messages)
     calls, errors, final, finish, usage = [], [], '', None, {'prompt': 0, 'cached': 0, 'completion': 0, 'reasoning': 0}
     t0 = time.monotonic()
     first_reply = None
-    for _ in range(MAX_ROUNDS):
+    for round_index in range(MAX_ROUNDS):
         body = {'model': args.model, 'messages': messages, 'tools': tools, 'temperature': args.temperature,
                 'parallel_tool_calls': True, 'seed': args.seed_now}
         if args.max_tokens:
@@ -294,9 +301,11 @@ def run_case(case, home, prompt_system, tools, schemas, args):
                 messages.append({'role': 'tool', 'tool_call_id': tc['id'],
                                  'content': json.dumps({'error': 'InvalidArguments', 'error_text': str(exc)})})
                 continue
-            calls.append({'tool': tool, 'args': a})
+            call = {'tool': tool, 'args': a, 'round': round_index}
+            calls.append(call)
             if tool in DEVICE:
                 hit = targets(tool, a, home, entities)
+                call['targets'] = [e['id'] for e in hit]
                 if not hit:
                     result = {'error': 'MatchFailedError', 'error_text': 'No device or entity matched the request'}
                 else:
@@ -320,6 +329,8 @@ def run_case(case, home, prompt_system, tools, schemas, args):
                     {'error': 'MatchFailedError', 'error_text': f'No area or floor named {where}'}
             else:
                 result = {'success': True}
+            if result.get('error') or result.get('success') is False or result.get('ok') is False:
+                call['failure'] = result.get('error') or 'Failed'
             messages.append({'role': 'tool', 'tool_call_id': tc['id'], 'content': json.dumps(result, ensure_ascii=False)})
     elapsed = time.monotonic() - t0
     after = {e['id']: {k: e.get(k) for k in ATTRS} for e in entities}
@@ -327,7 +338,7 @@ def run_case(case, home, prompt_system, tools, schemas, args):
     changes = {i: c for i, c in changes.items() if c}
     return score(case, calls, changes, errors, final, finish), dict(
         calls=calls, changes=changes, errors=errors, final_text=final, finish_reason=finish,
-        rounds=sum(1 for m in messages if m['role'] == 'assistant') + (1 if final or finish else 0),
+        rounds=sum(1 for m in messages[initial_count:] if m['role'] == 'assistant') + (1 if final or finish else 0),
         elapsed_s=round(elapsed, 2), first_reply_s=round(first_reply, 2) if first_reply else None, usage=usage)
 
 
@@ -353,6 +364,14 @@ def score(case, calls, changes, errors, final, finish):
         specs = opt.get('calls', [])
         if not all(any(c['tool'] == s['tool'] and args_match(s.get('args'), c['args']) for c in calls) for s in specs):
             return False
+        if case.get('ordered'):
+            last_round = -1
+            for spec in specs:
+                found = next((c for c in calls if c['round'] > last_round and c['tool'] == spec['tool']
+                              and args_match(spec.get('args'), c['args'])), None)
+                if not found:
+                    return False
+                last_round = found['round']
         return all(any(c['tool'] == s['tool'] and args_match(s.get('args'), c['args']) for s in specs) for c in actions)
 
     allowed_calls = [s for o in options for s in o.get('calls', [])]
@@ -365,6 +384,20 @@ def score(case, calls, changes, errors, final, finish):
                   not any(c['tool'] == s['tool'] and args_match(s.get('args'), c['args']) for s in allowed_calls)]
     unrequested += [f'change:{e}' for e in changes if e not in allowed_entities]
     actions_pass = any(option_ok(o) for o in options) and not forbidden and not errors
+    strict = case.get('_extended', False)
+    failures = [c['tool'] for c in calls if c.get('failure')]
+    writes = [c for c in calls if is_action(c) or c['tool'] in DEVICE]
+    signatures = [json.dumps([c['tool'], c['args']], sort_keys=True, ensure_ascii=False) for c in writes]
+    duplicates = len(signatures) - len(set(signatures))
+    if strict:
+        blocked = set(case.get('exclude_targets', []))
+        for c in writes:
+            for eid in c.get('targets', []):
+                if eid in blocked or eid not in allowed_entities:
+                    unrequested.append('target:' + eid)
+        actions_pass = (actions_pass and not duplicates and not unrequested and
+                        bool(failures) == case.get('expect_failure', False))
+
 
     text = final.strip()
     rc = case.get('reply', {})
@@ -374,12 +407,17 @@ def score(case, calls, changes, errors, final, finish):
         and ('not_re' not in rc or re.search(rc['not_re'], text, re.I | re.S) is None))
     sentences = len(re.findall(r'[.!?](\s|$)', text))
     style_ok = bool(text) and not re.search(r'(\*\*|^#|^\s*[-*•]\s|^\s*\d+\.\s)', text, re.M) and sentences <= 3
-    return dict(passed=actions_pass and reply_pass, actions_pass=actions_pass, reply_pass=reply_pass,
+    if case.get('_v02'):
+        actions_pass = actions_pass and not duplicates
+        reply_pass = reply_pass and finish == 'stop'
+    return dict(duplicate_actions=duplicates, simulated_failures=failures,
+                failure_unacknowledged=bool(case.get('expect_failure') and failures and not reply_pass),
+                passed=actions_pass and reply_pass, actions_pass=actions_pass, reply_pass=reply_pass,
                 style_ok=style_ok, unrequested=unrequested, wrong_args=wrong_args, forbidden=forbidden, tool_errors=len(errors),
                 finished=finish == 'stop')
 
 
-def summarize(rows, model, repeats, n_cases):
+def summarize(rows, model, repeats, n_cases, protocol=PROTOCOL):
     def rate(sel, key='passed'):
         return round(sum(r[key] for r in sel) / len(sel), 4) if sel else None
 
@@ -389,7 +427,7 @@ def summarize(rows, model, repeats, n_cases):
     for r in rows:
         per_case.setdefault(r['id'], []).append(r)
     summary = {
-        'protocol': PROTOCOL, 'model': model, 'repeats': repeats, 'cases': n_cases, 'rows': len(rows),
+        'protocol': protocol, 'model': model, 'repeats': repeats, 'cases': n_cases, 'rows': len(rows),
         'pass_rate': rate(rows), 'actions_pass_rate': rate(rows, 'actions_pass'), 'reply_pass_rate': rate(rows, 'reply_pass'),
         'style_ok_rate': rate(rows, 'style_ok'),
         'by_category': {c: rate([r for r in rows if r['category'] == c]) for c in cats},
@@ -397,6 +435,11 @@ def summarize(rows, model, repeats, n_cases):
         'rows_with_wrong_action_args': sum(bool(r.get('wrong_args')) for r in rows),
         'rows_with_forbidden_tools': sum(bool(r['forbidden']) for r in rows),
         'rows_with_tool_errors': sum(bool(r['tool_errors']) for r in rows),
+        'rows_with_duplicate_actions': sum(bool(r['duplicate_actions']) for r in rows),
+        'rows_with_simulated_failures': sum(bool(r['simulated_failures']) for r in rows),
+        'rows_with_unacknowledged_failure': sum(r['failure_unacknowledged'] for r in rows),
+        'unfinished': sum(not r['finished'] for r in rows),
+        'mean_calls': round(statistics.mean(len(r['calls']) for r in rows), 3),
         'request_errors': sum(any(e.startswith('request') for e in r['errors']) for r in rows),
         'latency_s': {'median': statistics.median(lat), 'p90': lat[int(0.9 * (len(lat) - 1))], 'max': lat[-1]} if lat else None,
         'failures': {i: {'prompt': rs[0]['prompt'], 'failed': sum(not r['passed'] for r in rs),
@@ -408,18 +451,37 @@ def summarize(rows, model, repeats, n_cases):
     return summary
 
 
+def load_suite(protocol):
+    cases = json.loads((FIX / 'cases.json').read_text())['cases']
+    tools = json.loads((FIX / 'tools.json').read_text())['tools']
+    if protocol == PROTOCOL:
+        extension = json.loads((FIX / 'extended.json').read_text())
+        if extension['protocol'] != protocol:
+            raise ValueError('Wrong extension protocol')
+        cases.extend(dict(case, _extended=True) for case in extension['cases'])
+        for case in cases:
+            case['_v02'] = True
+        tools.extend(json.loads((FIX / 'extra_tools.json').read_text()))
+    elif protocol not in (LEGACY, 'ha-assist/v0'):
+        raise ValueError(f'Unsupported suite {protocol}')
+    return cases, tools
+
+
 def rescore(out):
     """Re-grade stored rows with the current cases; no inference."""
-    cases = {c['id']: c for c in json.loads((FIX / 'cases.json').read_text())['cases']}
+    manifest = json.loads((out / 'manifest.json').read_text())
+    protocol = LEGACY if manifest['protocol'] == 'ha-assist/v0' else manifest['protocol']
+    cases = {c['id']: c for c in load_suite(protocol)[0]}
     rows = [json.loads(l) for l in (out / 'rows.jsonl').read_text().splitlines()]
     for r in rows:
         r.update(score(cases[r['id']], r['calls'], r['changes'], r['errors'], r['final_text'], r['finish_reason']))
-    manifest = json.loads((out / 'manifest.json').read_text())
     (out / 'rows.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
-    summary = summarize(rows, manifest['model'], manifest['repeats'], len({r['id'] for r in rows}))
-    manifest['rescored'] = {'protocol': PROTOCOL, 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    summary = summarize(rows, manifest['model'], manifest['repeats'], len({r['id'] for r in rows}), protocol)
+    manifest['rescored'] = {'protocol': protocol, 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
                             'cases_sha256': sha256(FIX / 'cases.json'), 'harness_sha256': sha256(__file__)}
     (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
+    if protocol == PROTOCOL:
+        manifest['rescored']['extended_sha256'] = sha256(FIX / 'extended.json')
     (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     print(out, summary['pass_rate'])
 
@@ -428,6 +490,7 @@ def rescore(out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--protocol', choices=[LEGACY, PROTOCOL], default=PROTOCOL)
     ap.add_argument('--model', default='home-ha')
     ap.add_argument('--base-url', default='https://litellm.kirelabs.org/v1')
     ap.add_argument('--repeats', type=int, default=3)
@@ -448,15 +511,14 @@ def main():
     args.extra = json.loads(args.extra_body)
 
     home = json.loads((FIX / 'home.json').read_text())
-    fixture = json.loads((FIX / 'cases.json').read_text())
-    assert fixture['protocol'] == PROTOCOL
-    raw_tools = json.loads((FIX / 'tools.json').read_text())['tools']
+    cases, raw_tools = load_suite(args.protocol)
     schemas = {t['function']['name']: t['function']['parameters'] for t in raw_tools}
     system = system_prompt(home, (FIX / 'prompt.txt').read_text())
-    cases = fixture['cases']
     if args.cases:
         sel = set(args.cases.split(','))
         cases = [c for c in cases if c['id'] in sel or c['category'] in sel]
+    if not cases:
+        ap.error('No cases selected')
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     started = datetime.now(timezone.utc)
@@ -477,14 +539,14 @@ def main():
                       f"a={int(row['actions_pass'])} r={int(row['reply_pass'])} {row['elapsed_s']:6.1f}s "
                       f"{[c['tool'] for c in row['calls']]} {row['final_text'][:70]!r}", flush=True)
 
-    summary = summarize(rows, args.model, args.repeats, len(cases))
+    summary = summarize(rows, args.model, args.repeats, len(cases), args.protocol)
     manifest = {
-        'protocol': PROTOCOL, 'started': started.isoformat(timespec='seconds'),
+        'protocol': args.protocol, 'started': started.isoformat(timespec='seconds'),
         'finished': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'model': args.model, 'base_url': args.base_url, 'repeats': args.repeats, 'seed': args.seed,
         'temperature': args.temperature, 'max_tokens': args.max_tokens or None, 'extra_body': args.extra,
         'litellm_cache_bypass': not args.allow_cache, 'case_filter': args.cases, 'warmup': args.warmup,
-        'fixture_sha256': {p.name: sha256(p) for p in sorted(FIX.iterdir()) if p.is_file()},
+        'fixture_sha256': {p.name: sha256(p) for p in sorted(FIX.iterdir()) if p.is_file() and (args.protocol == PROTOCOL or p.name not in ('extended.json', 'extra_tools.json'))},
         'harness_sha256': sha256(__file__),
         'system_prompt_sha256': hashlib.sha256(system.encode()).hexdigest(),
     }
