@@ -250,6 +250,18 @@
       "limitations": [
         "Thermal slowdown, third Nano repeat replayed after production traffic."
       ]
+    },
+    {
+      "id": "basalt-qwen4-20261219",
+      "model": "Qwen4-35B-A3B NVFP4",
+      "date": "2026-12-19",
+      "summary": "experiments/basalt-qwen4/2026-12-19/summary.json",
+      "report": "experiments/basalt-qwen4/2026-12-19/REPORT.md",
+      "runtime": "Basalt 0.9.0 RTX 5060 Ti 16K INT8 KV",
+      "provenance": "HA v0.2 paired with ha-assist-v02-20261219",
+      "limitations": [
+        "GPU2 exception for this run only. Synthetic HA only."
+      ]
     }
   ]
 }

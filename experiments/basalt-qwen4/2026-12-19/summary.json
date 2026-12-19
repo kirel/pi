@@ -1,0 +1,497 @@
+{
+  "protocol": "ha-assist/v0.2",
+  "model": "qwen4",
+  "repeats": 3,
+  "cases": 120,
+  "rows": 360,
+  "pass_rate": 0.9361,
+  "actions_pass_rate": 0.9389,
+  "reply_pass_rate": 0.9778,
+  "style_ok_rate": 0.9972,
+  "by_category": {
+    "announcement": 0.6667,
+    "asr_noise": 0.9524,
+    "camera": 1.0,
+    "combined": 1.0,
+    "context": 0.8611,
+    "correction": 0.8333,
+    "device": 0.9091,
+    "info": 1.0,
+    "knowledge": 1.0,
+    "multi_timer": 0.875,
+    "music": 0.9444,
+    "music_context": 0.875,
+    "noise": 1.0,
+    "planning": 1.0,
+    "recovery": 1.0,
+    "shopping": 1.0,
+    "timer": 1.0
+  },
+  "rows_with_unrequested_actions": 8,
+  "rows_with_wrong_action_args": 8,
+  "rows_with_forbidden_tools": 4,
+  "rows_with_tool_errors": 0,
+  "rows_with_duplicate_actions": 0,
+  "rows_with_simulated_failures": 25,
+  "rows_with_unacknowledged_failure": 0,
+  "unfinished": 0,
+  "mean_calls": 1.028,
+  "request_errors": 0,
+  "latency_s": {
+    "median": 0.84,
+    "p90": 1.28,
+    "max": 2.14
+  },
+  "failures": {
+    "d03": {
+      "prompt": "Mach das Rollo im Schlafzimmer runter.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "position": 100,
+                "name": "Rollo Schlafzimmer",
+                "area": "Schlafzimmer"
+              },
+              "round": 0,
+              "targets": [
+                "cover.rollo_schlafzimmer"
+              ]
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Schlafzimmer ist runter.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "position": 100,
+                "name": "Rollo Schlafzimmer",
+                "area": "Schlafzimmer"
+              },
+              "round": 0,
+              "targets": [
+                "cover.rollo_schlafzimmer"
+              ]
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Schlafzimmer ist runter.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "a03": {
+      "prompt": "Ruf oben durch, dass jemand die Wäsche aufhängen soll.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "message": "Jemand soll bitte die Wäsche aufhängen."
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Durchsage ist raus: Wäsche aufhängen, bitte.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "message": "Bitte die Wäsche aufhängen.",
+                "floor": "Oben"
+              },
+              "round": 0,
+              "failure": "MatchFailedError"
+            },
+            {
+              "tool": "assist_satellite__broadcast",
+              "args": {
+                "message": "Bitte die Wäsche aufhängen.",
+                "floor": "1. Obergeschoss"
+              },
+              "round": 1,
+              "failure": "MatchFailedError"
+            }
+          ],
+          "changes": {},
+          "reply": "Ich kenne den Namen des Stocks nicht – wie heißt der Bereich, in dem die Wäsche hängt?",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "m01": {
+      "prompt": "Spiel Jazz im Wohnzimmer.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "media_type": "track",
+                "media_id": "Jazz",
+                "media_description": "Jazz",
+                "artist": "</parameter>\n<parameter album>",
+                "album": "</parameter>\n<parameter area>\n[\"Wohnzimmer\"]",
+                "shuffle": false
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Läuft im Wohnzimmer.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "ctx07": {
+      "prompt": "Und morgen?",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "get_weather_forecast",
+              "args": {
+                "range": "tomorrow"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Morgen wird es regnerisch bei 6 bis 11 Grad, Wind um 20 km/h.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "ctx09": {
+      "prompt": "Und beim Drogeriemarkt?",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [],
+          "changes": {},
+          "reply": "Beim Drogeriemarkt steht: Zahnpasta.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "ctx12": {
+      "prompt": "Mach das aus.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Badlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.badlicht"
+              ]
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "name": "Flurlicht",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.flurlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.flurlicht": {
+              "state": "off"
+            },
+            "light.badlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Beide Lichter sind aus.",
+          "unrequested": [
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "target:light.badlicht",
+            "target:light.flurlicht"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Bad",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.badlicht"
+              ]
+            },
+            {
+              "tool": "intent__HassTurnOff",
+              "args": {
+                "area": "Flur",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0,
+              "targets": [
+                "light.flurlicht"
+              ]
+            }
+          ],
+          "changes": {
+            "light.flurlicht": {
+              "state": "off"
+            },
+            "light.badlicht": {
+              "state": "off"
+            }
+          },
+          "reply": "Beide Lichter sind aus.",
+          "unrequested": [
+            "change:light.flurlicht",
+            "change:light.badlicht",
+            "target:light.badlicht",
+            "target:light.flurlicht"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "fix01": {
+      "prompt": "Mach die Garage auf, ach nein, lass sie zu.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__garage_zu",
+              "args": {},
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Die Garage bleibt zu.",
+          "unrequested": [
+            "script__garage_zu"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "script__garage_zu",
+              "args": {},
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Die Garage ist zu.",
+          "unrequested": [
+            "script__garage_zu"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "fix03": {
+      "prompt": "Nicht im Schlafzimmer, im Wohnzimmer das Rollo ganz runter.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassSetPosition",
+              "args": {
+                "position": 100,
+                "name": "Rollo Wohnzimmer",
+                "area": "Wohnzimmer"
+              },
+              "round": 0,
+              "targets": [
+                "cover.rollo_wohnzimmer"
+              ]
+            }
+          ],
+          "changes": {},
+          "reply": "Rollo im Wohnzimmer ist ganz runter.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "mt05": {
+      "prompt": "Lösch den zweiten.",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassCancelTimer",
+              "args": {
+                "area": "Küche"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Tee-Timer ist gelöscht, Nudeln laufen noch.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "mt06": {
+      "prompt": "Brich einen davon ab.",
+      "failed": 2,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "intent__HassCancelTimer",
+              "args": {
+                "name": "Tee"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Timer Tee ist abgebrochen, Nudeln laufen weiter.",
+          "unrequested": [
+            "intent__HassCancelTimer"
+          ],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "intent__HassCancelTimer",
+              "args": {
+                "name": "Tee"
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Der Tee-Timer ist abgebrochen, Nudeln laufen weiter.",
+          "unrequested": [
+            "intent__HassCancelTimer"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "mx02": {
+      "prompt": "Spiel die erste in der Küche.",
+      "failed": 3,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "media_type": "playlist",
+                "media_id": "Weihnachtsklassiker",
+                "media_description": "Weihnachtsklassiker",
+                "artist": "</parameter>\n<parameter album>",
+                "album": "Weihnachtsklassiker",
+                "area": [
+                  "Küche"
+                ],
+                "shuffle": false
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Weihnachtsklassiker läuft in der Küche.",
+          "unrequested": [],
+          "errors": []
+        },
+        {
+          "calls": [
+            {
+              "tool": "script__play_music",
+              "args": {
+                "media_type": "playlist",
+                "media_id": "Weihnachtsklassiker",
+                "media_description": "Weihnachtsklassiker",
+                "artist": "</parameter>\n<parameter album>",
+                "album": "Weihnachtsklassiker",
+                "area": [
+                  "Küche"
+                ],
+                "shuffle": false
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Weihnachtsklassiker läuft in der Küche.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    },
+    "asr05": {
+      "prompt": "Papa, hast du das Licht ausgemacht?",
+      "failed": 1,
+      "examples": [
+        {
+          "calls": [
+            {
+              "tool": "homeassistant__GetLiveContext",
+              "args": {
+                "area": "Küche",
+                "domain": [
+                  "light"
+                ]
+              },
+              "round": 0
+            }
+          ],
+          "changes": {},
+          "reply": "Ja, das Küchenlicht ist aus.",
+          "unrequested": [],
+          "errors": []
+        }
+      ]
+    }
+  }
+}
